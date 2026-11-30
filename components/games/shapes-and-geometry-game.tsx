@@ -73,9 +73,9 @@ export function ShapesAndGeometryGame() {
     } else setIndex(current => current + 1);
   };
 
-  if (phase === 'intro') return <section className="mx-auto max-w-3xl rounded-3xl border border-rose-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="geometry-welcome" data-geometry-phase="intro">
+  if (phase === 'intro') return <section className="mx-auto max-w-3xl rounded-3xl border border-rose-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="geometry-welcome" data-geometry-phase="intro" data-game-phase="intro">
     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-800"><Shapes className="h-8 w-8" aria-hidden="true" /></span>
-    <p className="mt-5 text-sm font-bold uppercase tracking-wider text-rose-800">Mathematics · Level 1 · Free</p>
+    
     <h2 id="geometry-welcome" className="mt-2 text-balance text-3xl font-extrabold sm:text-4xl">Ready to explore shapes?</h2>
     <p className="mt-4 max-w-2xl leading-7">Name familiar 2D shapes, count straight sides and corners, match objects to their main outlines, and find figures with matching halves. Every session has ten questions and no timer or penalty.</p>
     <div className="mt-6 grid grid-cols-4 gap-2 rounded-2xl bg-rose-50 p-4" aria-hidden="true">{(['circle', 'triangle', 'square', 'heart'] as const).map(shape => <ShapePicture key={shape} shape={shape} decorative compact />)}</div>

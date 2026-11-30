@@ -95,7 +95,7 @@ export function MemoryMatchGame() {
     event.preventDefault(); focusWithoutMotion(cards.current[next]);
   };
 
-  if (!round) return <section className="mx-auto max-w-3xl rounded-3xl border border-purple-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="memory-settings" data-memory-phase="settings">
+  if (!round) return <section className="mx-auto max-w-3xl rounded-3xl border border-purple-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="memory-settings" data-memory-phase="settings" data-game-phase="intro">
     <Layers className="h-12 w-12 text-purple-800" aria-hidden="true" /><h2 id="memory-settings" ref={settingsHeading} tabIndex={-1} className="mt-4 scroll-mt-24 text-3xl font-bold outline-none">Find the matching pairs</h2>
     <p className="mt-4 text-lg leading-8">Turn over two cards. If their pictures match, they stay up. Find every pair at your own pace.</p>
     <fieldset className="mt-6"><legend className="font-bold">Choose your Level 1 board</legend><div className="mt-3 grid gap-3 sm:grid-cols-3">{Object.entries(memoryDifficulties).map(([value, mode]) => <button key={value} type="button" aria-pressed={difficulty === value} onClick={() => setDifficulty(value as MemoryDifficulty)} className={`min-h-20 rounded-xl border-2 p-4 text-left ${focusClass} ${difficulty === value ? 'border-purple-700 bg-purple-50' : 'border-purple-200 bg-white'}`}><strong className="block">{mode.label}</strong><span className="mt-1 block text-sm">{mode.pairs} pairs · {mode.pairs * 2} cards</span></button>)}</div></fieldset>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Footprints, Minus, RotateCcw, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Footprints, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { trackEvent } from '@/lib/analytics';
@@ -57,8 +57,8 @@ export function SubtractionAdventureGame() {
   };
 
   if (phase === 'intro') return <Card className="mx-auto max-w-3xl overflow-hidden border-rose-200 bg-white shadow-[0_18px_48px_rgba(37,99,235,0.12)]" data-game-phase="intro"><CardContent className="px-5 py-10 text-center sm:px-10">
-    <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-amber-800"><Minus className="h-12 w-12" aria-hidden="true" /></span><p className="mt-5 text-sm font-bold uppercase tracking-wider text-rose-700">Mathematics · Level 1 · Free</p><h2 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Subtraction Adventure</h2><p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">Take objects away, solve number puzzles and hop backwards along a number line. Every journey has 10 challenges and no answer is below zero.</p>
-    <div className="mx-auto mt-7 grid max-w-2xl gap-3 sm:grid-cols-4"><div className="rounded-xl bg-rose-50 p-4"><strong className="block">🍎 Pictures</strong><span className="text-sm text-muted-foreground">Cross objects out</span></div><div className="rounded-xl bg-amber-50 p-4"><strong className="block">9 − 4</strong><span className="text-sm text-muted-foreground">Solve expressions</span></div><div className="rounded-xl bg-violet-50 p-4"><strong className="block">10 − ?</strong><span className="text-sm text-muted-foreground">Find missing parts</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">← ← ←</strong><span className="text-sm text-muted-foreground">Move backwards</span></div></div>
+    <h2 className="sr-only">Subtraction Adventure</h2><p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">Take objects away, solve number puzzles and hop backwards along a number line. Every journey has 10 challenges and no answer is below zero.</p>
+    <div className="mx-auto mt-7 grid max-w-2xl gap-3 sm:grid-cols-4"><div className="rounded-xl bg-rose-50 p-4"><strong className="block">Pictures</strong><span className="text-sm text-muted-foreground">Cross objects out</span></div><div className="rounded-xl bg-amber-50 p-4"><strong className="block">9 − 4</strong><span className="text-sm text-muted-foreground">Solve expressions</span></div><div className="rounded-xl bg-violet-50 p-4"><strong className="block">10 − ?</strong><span className="text-sm text-muted-foreground">Find missing parts</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">← ← ←</strong><span className="text-sm text-muted-foreground">Move backwards</span></div></div>
     <Button onClick={() => startGame()} size="lg" className="mt-8 min-h-12 w-full text-base sm:w-auto sm:min-w-52">Start Adventure<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
   </CardContent></Card>;
 

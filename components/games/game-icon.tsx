@@ -1,0 +1,42 @@
+import {
+  Apple, ArrowLeftRight, Award, Backpack, Bird, BookOpen, Brain, CalendarDays, Cat, Clock3, CloudSun, Coins, Compass, Dumbbell, Ear,
+  Flag, Globe2, Hash, HelpCircle, House, Landmark, Layers, Leaf, Library, Link2, ListChecks, MessageCircle, Minus, Package, Palette,
+  PawPrint, Pencil, Plus, Pointer, Puzzle, Search, Shapes, Shirt, Sparkles, Star, Trophy, User, Users, Utensils, Waves, Ban, Hand,
+  Footprints, type LucideIcon,
+} from 'lucide-react';
+
+/**
+ * Drawn icons for games and Learning Journey badges, in place of emoji. Keyed by game slug / id
+ * (English free and Academy games and the registry) and by achievement id.
+ */
+const gameIcons: Record<string, LucideIcon> = {
+  // English Grammar Level 1
+  'a-or-an': Apple, 'one-or-many': Cat, 'he-she-it': User, 'is-am-are': MessageCircle, 'can-or-cant': Bird,
+  'who-is-it': Users, 'whose-is-it': Backpack, 'where-is-it': Package, 'this-that-these-those': Pointer, 'has-or-have': Pencil,
+  // Zalea English Academy
+  'was-or-were': Clock3, 'do-or-does': HelpCircle, 'dont-or-doesnt': Ban, 'add-s-or-not': Plus, 'yesterday-actions': CalendarDays,
+  'sams-bag': Backpack, 'question-words': Search, 'and-but-because': Link2, 'in-on-at': Clock3, 'build-the-sentence': Puzzle,
+  'colour-quest': Palette, 'animal-friends': PawPrint, 'food-fun': Utensils, 'my-body': Hand, 'in-my-school-bag': Pencil,
+  'my-family': Users, 'what-are-we-wearing': Shirt, 'at-home': House, 'action-time': Footprints, 'opposite-match': ArrowLeftRight,
+  // Other subjects
+  'addition-level-1': Plus, 'subtraction-level-1': Minus, 'shapes-and-geometry': Shapes, 'number-sense': Hash,
+  'animal-habitats': PawPrint, 'living-or-non-living': Leaf, 'five-senses-explorer': Ear, 'weather-explorer': CloudSun,
+  'continent-explorer': Globe2, 'ocean-explorer': Waves, 'flag-detective': Flag, 'landmark-explorer': Landmark,
+  'pattern-detective': Puzzle, 'memory-match': Layers, 'time-detective': Clock3, 'money-match': Coins,
+  'daily-routine-builder': ListChecks, 'needs-vs-wants': Brain,
+};
+
+const achievementIcons: Record<string, LucideIcon> = {
+  'first-adventure': Star, 'curious-explorer': Search, 'subject-explorer': Library, 'perfect-round': Trophy,
+  'keep-practising': Dumbbell, 'world-explorer': Compass,
+};
+
+export function GameIcon({ id, className = 'h-6 w-6' }: { id: string; className?: string }) {
+  const Icon = gameIcons[id] ?? BookOpen;
+  return <Icon className={className} aria-hidden="true" />;
+}
+
+export function AchievementIcon({ id, className = 'h-6 w-6' }: { id: string; className?: string }) {
+  const Icon = achievementIcons[id] ?? (id.includes('explorer') ? Compass : id.includes('master') ? Award : Sparkles);
+  return <Icon className={className} aria-hidden="true" />;
+}

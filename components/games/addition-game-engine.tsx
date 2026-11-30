@@ -72,10 +72,8 @@ export function AdditionGameEngine() {
 
   if (phase === 'intro') {
     return <Card className="mx-auto max-w-2xl overflow-hidden border-rose-200 bg-white shadow-lg" data-game-phase="intro">
-      <CardContent className="flex min-h-[420px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
-        <span className="text-6xl" aria-hidden="true">➕</span>
-        <p className="mt-5 text-sm font-bold uppercase tracking-wider text-primary">Math · Level 1 · Free</p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Addition Level 1</h2>
+      <CardContent className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-10 sm:py-10">
+        <h2 className="sr-only">Addition Level 1</h2>
         <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">Choose a difficulty, then solve 10 friendly addition questions.</p>
         <fieldset className="mt-7 w-full max-w-lg">
           <legend className="mb-3 text-sm font-bold text-foreground">Choose difficulty</legend>
@@ -84,7 +82,7 @@ export function AdditionGameEngine() {
               const selected = difficulty === mode;
               const detail = difficultyDetails[mode];
               return <button key={mode} type="button" role="radio" aria-checked={selected} onClick={() => chooseDifficulty(mode)} className={`min-h-[72px] rounded-xl border-2 px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${selected ? 'border-primary bg-rose-50 text-primary' : 'border-border bg-white hover:border-primary/60'}`}>
-                <span className="block font-bold"><span aria-hidden="true">{detail.icon}</span> {detail.label}</span>
+                <span className="block font-bold">{detail.label}</span>
                 <span className="mt-1 block text-xs font-medium text-muted-foreground">{detail.description}</span>
               </button>;
             })}
@@ -98,7 +96,7 @@ export function AdditionGameEngine() {
 
   if (phase === 'results') {
     const percentage = score * 10;
-    const message = score === 10 ? 'Amazing work! 🌟' : score >= 8 ? 'Great job! 🎉' : score >= 6 ? 'Nice work — keep practising! 👍' : 'Good try! Play again and see if you can improve. 🌱';
+    const message = score === 10 ? 'Amazing work!' : score >= 8 ? 'Great job!' : score >= 6 ? 'Nice work — keep practising!' : 'Good try! Play again and see if you can improve.';
     return <Card className="mx-auto max-w-2xl overflow-hidden border-rose-200 bg-white shadow-lg" data-game-phase="results">
       <CardContent className="flex min-h-[440px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
         <Sparkles className="h-12 w-12 text-amber-500 motion-safe:animate-pulse" aria-hidden="true" />

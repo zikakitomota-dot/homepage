@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Feather, FlaskConical, Leaf, MoveRight, RotateCcw, Search, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Cat, Check, Feather, FlaskConical, Leaf, MoveRight, RotateCcw, Search, Sparkles, Sprout, X, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { trackEvent } from '@/lib/analytics';
@@ -149,16 +149,15 @@ function ItemIllustration({ item, large = false }: { item: LivingItem; large?: b
 
 function Intro({ onStart }: { onStart: () => void }) {
   return <Card className="mx-auto max-w-3xl overflow-hidden border-[#bdc8aa] bg-[#fffdf8] shadow-[0_16px_40px_rgba(64,81,56,0.12)]" data-game-phase="intro"><CardContent className="p-5 text-center sm:p-9">
-    <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#e7f0df] text-[#52704d]"><Search className="h-10 w-10" aria-hidden="true" /></span>
-    <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-[#68785f]">Science · Level 1 · Free</p>
-    <h2 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Living or Non-Living?</h2>
+    
+    <h2 className="sr-only">Living or Non-Living?</h2>
     <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">Look for evidence, sort familiar items and discover why movement alone does not make something alive. Ten challenges use plants, animals, objects and once-living materials.</p>
-    <div className="mx-auto mt-7 grid max-w-xl gap-3 text-left sm:grid-cols-2"><Feature emoji="🐈" title="Identify It">Classify familiar examples.</Feature><Feature emoji="🧪" title="Sorting Laboratory">Place every item in a zone.</Feature><Feature emoji="🌱" title="Spot the Evidence">Use growth and life-process clues.</Feature><Feature emoji="🔎" title="Science Detective">Think carefully about tricky observations.</Feature></div>
+    <div className="mx-auto mt-7 grid max-w-xl gap-3 text-left sm:grid-cols-2"><Feature icon={Cat} title="Identify It">Classify familiar examples.</Feature><Feature icon={FlaskConical} title="Sorting Laboratory">Place every item in a zone.</Feature><Feature icon={Sprout} title="Spot the Evidence">Use growth and life-process clues.</Feature><Feature icon={Search} title="Science Detective">Think carefully about tricky observations.</Feature></div>
     <Button onClick={onStart} size="lg" className="mt-8 min-h-12 bg-[#52704d] px-8 hover:bg-[#435e40]">Start Science Adventure<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
   </CardContent></Card>;
 }
 
-function Feature({ emoji, title, children }: { emoji: string; title: string; children: React.ReactNode }) { return <div className="rounded-2xl border border-[#d8decf] bg-[#f5f1e7] p-4"><span className="text-2xl" aria-hidden="true">{emoji}</span><strong className="ml-2">{title}</strong><p className="mt-2 text-sm text-muted-foreground">{children}</p></div>; }
+function Feature({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) { return <div className="rounded-2xl border border-[#d8decf] bg-[#f5f1e7] p-4"><strong className="flex items-center gap-2"><Icon className="h-5 w-5 shrink-0 text-[#52704d]" aria-hidden="true" />{title}</strong><p className="mt-2 text-sm text-muted-foreground">{children}</p></div>; }
 
 function Results({ score, onReplay, headingRef }: { score: number; onReplay: () => void; headingRef: React.Ref<HTMLHeadingElement> }) {
   const message = score >= 9 ? 'Science Superstar!' : score >= 7 ? 'Brilliant Observer!' : 'Curious Scientist!';

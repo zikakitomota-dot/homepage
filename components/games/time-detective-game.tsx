@@ -85,7 +85,7 @@ export function TimeDetectiveGame() {
     setSelectedChoice(null); setSubmittedTime(null); setSetting(initialClockSetting(following.answer)); setIndex(current => current + 1);
   };
 
-  if (phase === 'intro') return <section className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="time-welcome" data-time-phase="intro">
+  if (phase === 'intro') return <section className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="time-welcome" data-time-phase="intro" data-game-phase="intro">
     <Clock3 className="h-12 w-12 text-orange-800" aria-hidden="true" /><p className="mt-4 text-sm font-bold text-orange-800">Life Skills · Level 1</p>
     <h2 id="time-welcome" className="mt-2 text-3xl font-bold">Ready, Time Detective?</h2>
     <p className="mt-4 leading-7">Use the short hour hand and the long minute hand to read, match and set clocks. Each session has ten challenges and all four activity types. There is no countdown or penalty.</p>

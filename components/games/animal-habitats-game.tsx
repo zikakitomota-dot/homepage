@@ -162,9 +162,7 @@ export function AnimalHabitatsGame() {
 function Intro({ difficulty, chooseDifficulty, startGame }: { difficulty: HabitatDifficulty; chooseDifficulty: (mode: HabitatDifficulty) => void; startGame: () => void }) {
   return <Card className="mx-auto max-w-3xl overflow-hidden border-[#bdc8aa] bg-[#fffdf8] shadow-[0_16px_40px_rgba(64,81,56,0.12)]" data-game-phase="intro">
     <CardContent className="px-4 py-9 text-center sm:px-9 sm:py-12">
-      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#e6eedc] text-5xl shadow-inner" aria-hidden="true">🦊</div>
-      <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#68785f]">Animal Habitats</p>
-      <h2 className="mt-2 text-balance text-4xl font-extrabold tracking-tight text-[#2f3b2d] sm:text-5xl">Where Do I Live?</h2>
+      <h2 className="sr-only">Where Do I Live?</h2>
       <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-[#586355]">Match each animal to its habitat.</p>
       <fieldset className="mx-auto mt-8 max-w-2xl"><legend className="sr-only">Choose difficulty</legend><div className="grid gap-3 sm:grid-cols-3">
         {difficulties.map((mode) => { const selected = difficulty === mode; return <button key={mode} type="button" aria-pressed={selected} onClick={() => chooseDifficulty(mode)} className={`min-h-28 rounded-2xl border-2 px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#355d77] focus-visible:ring-offset-2 ${selected ? 'border-[#52704d] bg-[#eaf2e3] shadow-sm' : 'border-[#d8d5c7] bg-white hover:border-[#91aa79]'}`}><span className="block text-xl font-extrabold">{details[mode].label}</span><span className="mt-1 block text-sm font-semibold text-[#596454]">{details[mode].description}</span><span className="mt-2 block text-xs text-muted-foreground">{details[mode].note}</span></button>; })}

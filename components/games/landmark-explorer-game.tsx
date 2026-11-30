@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Landmark as LandmarkIcon, MapPin, RotateCcw, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MapPin, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { trackEvent } from '@/lib/analytics';
@@ -64,7 +64,7 @@ export function LandmarkExplorerGame() {
   };
 
   if (phase === 'intro') return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(14,116,144,0.12)]" data-game-phase="intro"><CardContent className="px-4 py-8 sm:px-8 sm:py-10">
-    <div className="mx-auto max-w-2xl text-center"><span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-amber-800"><LandmarkIcon className="h-11 w-11" aria-hidden="true" /></span><p className="mt-5 text-sm font-bold uppercase tracking-wider text-sky-800">Geography · Level 1 · Free</p><h2 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Landmark Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Use real photographs and friendly clues to recognise famous places, then connect each one with its country and continent.</p></div>
+    <div className="mx-auto max-w-2xl text-center"><h2 className="sr-only">Landmark Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Use real photographs and friendly clues to recognise famous places, then connect each one with its country and continent.</p></div>
     <div className="mx-auto mt-7 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3" aria-hidden="true"><LandmarkPicture landmarkId="petronas-towers" /><LandmarkPicture landmarkId="eiffel-tower" /><LandmarkPicture landmarkId="uluru" /></div>
     <div className="mx-auto mt-7 grid max-w-2xl gap-3 sm:grid-cols-3"><div className="rounded-xl bg-sky-50 p-4"><strong className="block">10 stops</strong><span className="text-sm text-muted-foreground">A new route each time</span></div><div className="rounded-xl bg-amber-50 p-4"><strong className="block">30 landmarks</strong><span className="text-sm text-muted-foreground">Built and natural wonders</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">4 challenge types</strong><span className="text-sm text-muted-foreground">Pictures, places and clues</span></div></div>
     <div className="text-center"><Button onClick={() => startGame()} size="lg" className="mt-7 min-h-12 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto sm:min-w-52">Start Exploring<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>

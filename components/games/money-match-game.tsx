@@ -133,7 +133,7 @@ export function MoneyMatchGame() {
     setCurrency(readMoneyCurrencyPreference()); setPhase('settings'); setSettingsMessage('Choose the currency and starting point for the next session.');
   };
 
-  if (phase === 'settings') return <section className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="money-settings" data-money-phase="settings">
+  if (phase === 'settings') return <section className="mx-auto max-w-3xl rounded-3xl border border-orange-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="money-settings" data-money-phase="settings" data-game-phase="intro">
     <Coins className="h-12 w-12 text-orange-800" aria-hidden="true" /><p className="mt-4 text-sm font-bold text-orange-800">Life Skills · Level 1</p>
     <h2 id="money-settings" ref={settingsHeading} tabIndex={-1} className="mt-2 scroll-mt-24 text-3xl font-bold outline-none">Choose your Money Match session</h2>
     <p className="mt-4 leading-7">Recognise, count and use simplified educational money illustrations. There is no timer, exchange-rate conversion or penalty.</p>

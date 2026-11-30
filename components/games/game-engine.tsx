@@ -12,7 +12,6 @@ import { useLearningSession } from '@/hooks/use-learning-session';
 
 type Phase = 'intro' | 'playing' | 'results';
 const difficultyLabels: Record<GameDifficulty, string> = { easy: 'Easy', normal: 'Medium', challenge: 'Hard' };
-const difficultyDots: Record<GameDifficulty, string> = { easy: '🟢', normal: '🔵', challenge: '🟣' };
 
 function shuffled<T>(items: readonly T[]) {
   const copy = [...items];
@@ -82,11 +81,9 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
 
   if (phase === 'intro') {
     return (
-      <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg">
-        <CardContent className="flex min-h-[420px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
-          <span className="text-6xl" aria-hidden="true">{game.icon}</span>
-          <p className="mt-5 text-sm font-bold uppercase tracking-wider text-primary">{game.category} · Level {game.level} · {game.access === 'premium' ? 'Academy' : 'Free'}</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{game.title}</h2>
+      <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg" data-game-phase="intro">
+        <CardContent className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-10 sm:py-10">
+          <h2 className="sr-only">{game.title}</h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">{game.instructions}</p>
           <fieldset className="mt-7 w-full max-w-lg">
             <legend className="mb-3 text-sm font-bold text-foreground">Choose difficulty</legend>
@@ -94,7 +91,7 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
               {gameDifficulties.map((mode) => {
                 const selected = difficulty === mode;
                 return <button key={mode} type="button" role="radio" aria-checked={selected} onClick={() => chooseDifficulty(mode)} className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${selected ? 'border-primary bg-blue-50 text-primary' : 'border-border bg-white hover:border-primary/60'}`}>
-                  <span aria-hidden="true">{difficultyDots[mode]}</span> {difficultyLabels[mode]}
+                  {difficultyLabels[mode]}
                 </button>;
               })}
             </div>
@@ -108,9 +105,9 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
 
   if (phase === 'results') {
     const percentage = score * 10;
-    const message = score === 10 ? 'Amazing! Perfect score! 🌟' : score >= 8 ? 'Fantastic work! 🎉' : score >= 6 ? 'Great job! Keep practising! 👍' : 'Nice try! Practice makes progress! 🌱';
+    const message = score === 10 ? 'Amazing! Perfect score!' : score >= 8 ? 'Fantastic work!' : score >= 6 ? 'Great job! Keep practising!' : 'Nice try! Practice makes progress!';
     return (
-      <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg">
+      <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg" data-game-phase="results">
         <CardContent className="flex min-h-[440px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
           <Sparkles className="h-12 w-12 text-amber-500 motion-safe:animate-pulse" aria-hidden="true" />
           <h2 className="mt-4 text-4xl font-bold">Well Done!</h2>
@@ -138,7 +135,7 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
   const progress = ((questionIndex + 1) / questions.length) * 100;
 
   return (
-    <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg">
+    <Card className="mx-auto max-w-2xl overflow-hidden border-blue-200 bg-white shadow-lg" data-game-phase="playing">
       <CardContent className="p-4 sm:p-8">
         <div className="flex items-center justify-between gap-3 text-sm font-bold text-muted-foreground">
           <span>Question {questionIndex + 1} of {questions.length}</span><span>{difficultyLabels[difficulty]} · Score: {score}</span>

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, Waves, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { trackEvent } from '@/lib/analytics';
@@ -102,7 +102,7 @@ export function OceanExplorerGame() {
   };
 
   if (phase === 'intro') return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(8,145,178,0.14)]" data-game-phase="intro"><CardContent className="px-4 py-8 sm:px-8 sm:py-10">
-    <div className="mx-auto max-w-2xl text-center"><span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-sky-100 text-sky-700"><Waves className="h-11 w-11" aria-hidden="true" /></span><p className="mt-5 text-sm font-bold uppercase tracking-wider text-sky-800">Geography · Level 1 · Free</p><h2 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Ocean Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Navigate the five named oceans, notice the continents around them, and learn why one global ocean matters.</p></div>
+    <div className="mx-auto max-w-2xl text-center"><h2 className="sr-only">Ocean Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Navigate the five named oceans, notice the continents around them, and learn why one global ocean matters.</p></div>
     <div className="mt-7"><OceanMap /></div>
     <div className="mx-auto mt-7 grid max-w-2xl gap-3 sm:grid-cols-3"><div className="rounded-xl bg-sky-50 p-4"><strong className="block">10 challenges</strong><span className="text-sm text-muted-foreground">A fresh mix each voyage</span></div><div className="rounded-xl bg-sky-50 p-4"><strong className="block">Choose markers</strong><span className="text-sm text-muted-foreground">Tap, click, or use a keyboard</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">Learn as you go</strong><span className="text-sm text-muted-foreground">Read a fact after every answer</span></div></div>
     <div className="text-center"><Button onClick={() => startGame()} size="lg" className="mt-7 min-h-12 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto sm:min-w-52">Start Exploring<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>
