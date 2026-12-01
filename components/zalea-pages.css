@@ -38,6 +38,9 @@ main > section:first-of-type:not(.zv)::after {
   opacity: 0.42;
 }
 :root[data-theme='night'] main > section:first-of-type:not(.zv)::after { opacity: 0.35; }
+/* Night: the hero stays on the night paper too. The Night colour remap would otherwise turn a
+   game page's pale tint (rose, sky, violet ...) into a coloured band, as it outranks the rule above. */
+:root[data-theme='night'] main > section:first-of-type:not(.zv) { background: var(--z-paper) !important; }
 @media (max-width: 640px) {
   main > section:first-of-type:not(.zv)::before { left: -110px; top: 12px; width: 180px; height: 150px; }
   main > section:first-of-type:not(.zv)::after { right: -100px; width: 170px; height: 140px; }
@@ -170,6 +173,25 @@ main > section:first-of-type:not(.zv) .rounded-full.border.text-xs {
 }
 .zalea-note-sum { margin-top: 14px; color: var(--z-ink); font-family: var(--z-font-display); font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; line-height: 1.15; }
 
+/* "Good to know": longer explanations folded into questions at the foot of hub pages. */
+.zalea-fold { border-radius: 18px 22px 16px 24px; background: var(--z-card); box-shadow: 3px 4px 0 var(--z-shadow); }
+.zalea-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; cursor: pointer; list-style: none; }
+.zalea-fold > summary::-webkit-details-marker { display: none; }
+.zalea-fold > summary h3 { margin: 0; color: var(--z-ink); font-size: 1.15rem; line-height: 1.3; }
+.zalea-fold > summary::after { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--z-shape-1); color: var(--z-ink); content: '+'; font-weight: 700; line-height: 28px; text-align: center; transition: transform 200ms ease; }
+.zalea-fold[open] > summary::after { transform: rotate(45deg); }
+.zalea-fold > summary:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 2px; border-radius: 16px; }
+.zalea-fold-body { padding: 0 20px 20px; color: hsl(var(--muted-foreground)); line-height: 1.7; }
+.zalea-fold-body > * + * { margin-top: 0.9rem; }
+.zalea-fold-body a { color: hsl(var(--primary)); font-weight: 600; }
+.zalea-fold-body a:hover { text-decoration: underline; }
+.zalea-fold-body table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+.zalea-fold-body th, .zalea-fold-body td { padding: 8px 10px; border-bottom: 1px solid var(--z-line); color: var(--z-body); }
+.zalea-fold-body th { color: var(--z-ink); }
+.zalea-fold-body .zalea-table-wrap { overflow-x: auto; }
+.zalea-know-note { margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: var(--z-paper-alt); color: var(--z-body); font-size: 0.95rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .zalea-fold > summary::after { transition: none; } }
+
 /* Peek strip on the homepage: three photos at different tilts. */
 .zalea-peek { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: start; }
 .zalea-peek > :nth-child(2) { margin-top: 28px; }
@@ -208,3 +230,10 @@ h3:not([class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl'], [class*='t
 h4:not([class*='text-3xl'], [class*='text-4xl']),
 .zalea-shot-caption,
 .zv-tile-title { font-weight: 500 !important; }
+
+/* Geography start cards: the three quick facts sit side by side on phones instead of stacking. */
+@media (max-width: 640px) {
+  .zalea-mini-facts > div { padding: 0.6rem 0.5rem; }
+  .zalea-mini-facts strong { font-size: 0.85rem; line-height: 1.25; }
+  .zalea-mini-facts span { display: block; margin-top: 2px; font-size: 0.75rem; line-height: 1.3; }
+}

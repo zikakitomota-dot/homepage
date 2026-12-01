@@ -1,7 +1,7 @@
 import { ResourceFinderLink } from '@/components/resources/resource-finder-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Calculator, Download, FileText, Gamepad2, GraduationCap, PencilRuler, ShoppingBag, WalletCards, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { HubHero } from '@/components/hub-hero';
 import { PrintableFan } from '@/components/printable-fan';
 import { FreebiesFilter } from '@/components/freebies/freebies-filter';
@@ -10,6 +10,7 @@ import { SiteHeader } from '@/components/site-header';
 import { publishedCategoryKeys, publishedFreebies } from '@/lib/freebies';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { Fold, GoodToKnow } from '@/components/good-to-know';
 
 const title = 'Zalea Freebies | Zalea Studio';
 const description = 'Choose free Zalea Studio printables by task, audience and format, with clear page lists for study, early learning and money planning.';
@@ -47,63 +48,20 @@ export default function FreebiesPage() {
           </div>
           <FreebiesFilter freebies={publishedFreebies} categories={publishedCategoryKeys} />
         </section>
-        <section className="border-y border-border/60 bg-secondary/25" aria-labelledby="inside-download-heading"><div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><p className="text-sm font-semibold text-primary">Check before you print</p><h2 id="inside-download-heading" className="mt-2 text-3xl font-bold tracking-tight">See what is actually inside</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">The collection is not a set of mystery download buttons. Each freebie page identifies its audience, exact page count, included pages, paper sizes and any supervision or educational notice. Where a worked example is available, it shows how the sheet can be filled in before you download it.</p><div className="mt-8 grid gap-5 md:grid-cols-3"><ProofCard href="/freebies/fine-motor-activity-cards" title="48 activity cards in a 20-page pack" detail="The contents list also identifies the grown-up guide, materials guide, planning sheet and observation pages." /><ProofCard href="/freebies/grade-tracker" title="Four clearly named study pages" detail="Cover, Grade Tracker, Assignment Tracker and Final Grade Planner—so students can check the scope before printing." /><ProofCard href="/freebies/big-purchase-planner" title="A filled planning example" detail="The landing page uses a laptop example to distinguish headline price, relevant extras, total cost and the amount still needed." /></div><p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">The PDFs and combined ZIP files are free. The separate <Link href="/shop" className="font-semibold text-primary hover:underline">Zalea Shop</Link> contains paid digital products; visiting or buying from the shop is not required to use these downloads.</p></div></section>
-        <section className="border-y border-border/60 bg-secondary/25" aria-labelledby="choose-download-heading"><div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><h2 id="choose-download-heading" className="text-3xl font-bold tracking-tight">Choose a download by the task in front of you</h2><div className="mt-7 grid gap-5 md:grid-cols-3"><div className="rounded-2xl border border-border/60 bg-white p-6"><h3 className="text-xl font-bold">Organise a learning week</h3><p className="mt-3 leading-6 text-muted-foreground">Use the <Link href="/freebies/study-planner" className="font-semibold text-primary hover:underline">Study Planner</Link> for upcoming work, or the <Link href="/freebies/grade-tracker" className="font-semibold text-primary hover:underline">Grade Tracker</Link> when the main need is recording scores and deadlines.</p></div><div className="rounded-2xl border border-border/60 bg-white p-6"><h3 className="text-xl font-bold">Support one early skill</h3><p className="mt-3 leading-6 text-muted-foreground">Choose phonics for first sounds, pre-writing for pencil paths, scissor practice for cutting, or the observation tracker when an adult needs factual notes rather than another child worksheet.</p></div><div className="rounded-2xl border border-border/60 bg-white p-6"><h3 className="text-xl font-bold">Plan a specific money goal</h3><p className="mt-3 leading-6 text-muted-foreground">A savings tracker records progress, the big-purchase sheet compares full costs, and the emergency-fund sheet separates unexpected essentials from planned spending.</p></div></div><p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">Preview each landing page before downloading. The page list, intended audience, safety notes and filled illustration—where provided—help you decide whether the printable fits the task.</p></div></section>
-        <section className="border-y border-border/60 bg-background" aria-labelledby="find-heading">
-          <div className="mx-auto max-w-[1100px] px-4 pt-14 sm:px-6 lg:px-8"><div className="flex flex-col gap-5 rounded-3xl border border-blue-200 bg-blue-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"><div className="max-w-2xl"><p className="text-sm font-bold uppercase tracking-wider text-blue-700">Create instead of download</p><h2 className="mt-2 text-2xl font-bold">Build a custom Mathematics Level 1 worksheet</h2><p className="mt-3 leading-relaxed text-muted-foreground">Choose addition, subtraction or mixed practice within 10 or 20, then print an A4 worksheet with an optional matching answer key.</p></div><Link href="/worksheets?subject=mathematics" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/90">Open Worksheet Studio<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Link></div></div>
-          <div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-            <div className="max-w-2xl"><p className="text-sm font-semibold text-primary">Made for everyday use</p><h2 id="find-heading" className="mt-2 text-3xl font-bold tracking-tight">What You&apos;ll Find Here</h2><p className="mt-4 leading-7 text-muted-foreground">Each collection is designed around a practical task, with printable sizes that work in different regions.</p></div>
-            <div className="mt-9 grid gap-5 md:grid-cols-3">
-              <CollectionCard icon={BookOpen} title="School & Study">Plan study time, keep grades organised and record learning observations for students, teachers, tutors and parents.</CollectionCard>
-              <CollectionCard icon={PencilRuler} title="Kids & Early Learning">Simple printable activities for early learners and the adults supporting relaxed, age-appropriate practice.</CollectionCard>
-              <CollectionCard icon={WalletCards} title="Money & Budgeting">Planning sheets for savings goals, larger purchases and emergency funds. They offer general educational support, not financial advice.</CollectionCard>
-            </div>
-          </div>
-        </section>
-        <section className="mx-auto grid max-w-[1100px] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
-          <div className="rounded-3xl border border-border/60 bg-card p-7 shadow-sm">
-            <Download className="h-8 w-8 text-primary" aria-hidden="true" />
-            <h2 className="mt-4 text-2xl font-bold tracking-tight">How Downloads Work</h2>
-            <ol className="mt-6 space-y-4 text-foreground/80">
-              {['Choose a freebie from the collection.', 'Preview what is included on its landing page.', 'Download A4, US Letter or the ZIP containing both sizes.', 'Print the pages you need and start using them.'].map((step, index) => <li key={step} className="flex gap-4"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">{index + 1}</span><span className="pt-0.5 leading-6">{step}</span></li>)}
-            </ol>
-          </div>
-          <div className="rounded-3xl border border-border/60 bg-secondary/40 p-7">
-            <FileText className="h-8 w-8 text-primary" aria-hidden="true" />
-            <h2 className="mt-4 text-2xl font-bold tracking-tight">A4 vs US Letter</h2>
-            <div className="mt-6 space-y-4">
-              <div><h3 className="font-bold">A4</h3><p className="mt-1 leading-6 text-muted-foreground">The common paper size used internationally.</p></div>
-              <div><h3 className="font-bold">US Letter</h3><p className="mt-1 leading-6 text-muted-foreground">The common paper size used in the United States and Canada.</p></div>
-            </div>
-            <p className="mt-6 text-sm leading-6 text-muted-foreground">Every current freebie includes both versions, so you can select the one that matches your printer settings.</p>
-          </div>
-        </section>
-        <section className="border-y border-border/60 bg-background" aria-labelledby="explore-zalea-heading">
-          <div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-            <h2 id="explore-zalea-heading" className="text-3xl font-bold tracking-tight">Explore More from Zalea Studio</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">Continue with practical calculators, learning games and digital products when they fit what you are working on.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <ExploreLink href="/education" icon={Calculator} title="Calculators">Education and planning tools</ExploreLink>
-              <ExploreLink href="/games/english/academy" icon={GraduationCap} title="Zalea Academy">Structured English practice</ExploreLink>
-              <ExploreLink href="/games" icon={Gamepad2} title="Games">Free educational games</ExploreLink>
-              <ExploreLink href="/shop" icon={ShoppingBag} title="Shop">Digital products and templates</ExploreLink>
-            </div>
-          </div>
-        </section>
+        <section className="mx-auto max-w-[1100px] px-4 pt-4 sm:px-6 lg:px-8"><div className="flex flex-col gap-5 rounded-3xl bg-[var(--z-grown-bg)] p-6 text-[color:var(--z-grown-fg)] sm:flex-row sm:items-center sm:justify-between sm:p-8"><div className="max-w-2xl"><h2 className="text-2xl font-bold">Rather make your own? Build a Maths worksheet</h2><p className="mt-3 leading-relaxed">Choose addition, subtraction or mixed practice within 10 or 20, then print an A4 worksheet with an optional matching answer key.</p></div><Link href="/worksheets?subject=mathematics" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-[var(--z-grown-fg)] px-5 font-semibold text-[color:var(--z-grown-bg)] hover:opacity-90">Open Worksheet Studio<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Link></div></section>
+        <GoodToKnow>
+          <Fold title="How do I know what is inside before I download?"><p>The collection is not a set of mystery download buttons. Each freebie page identifies its audience, exact page count, included pages, paper sizes and any supervision or educational notice. Where a worked example is available, it shows how the sheet can be filled in before you download it.</p><ul className="list-disc space-y-2 pl-5"><li><Link href="/freebies/fine-motor-activity-cards">48 activity cards in a 20-page pack</Link>: the contents list also identifies the grown-up guide, materials guide, planning sheet and observation pages.</li><li><Link href="/freebies/grade-tracker">Four clearly named study pages</Link>: Cover, Grade Tracker, Assignment Tracker and Final Grade Planner—so students can check the scope before printing.</li><li><Link href="/freebies/big-purchase-planner">A filled planning example</Link>: the landing page uses a laptop example to distinguish headline price, relevant extras, total cost and the amount still needed.</li></ul></Fold>
+          <Fold title="Which printable fits what I need to do?"><p><strong>Organise a learning week.</strong> Use the <Link href="/freebies/study-planner">Study Planner</Link> for upcoming work, or the <Link href="/freebies/grade-tracker">Grade Tracker</Link> when the main need is recording scores and deadlines.</p><p><strong>Support one early skill.</strong> Choose phonics for first sounds, pre-writing for pencil paths, scissor practice for cutting, or the observation tracker when an adult needs factual notes rather than another child worksheet.</p><p><strong>Plan a specific money goal.</strong> A savings tracker records progress, the big-purchase sheet compares full costs, and the emergency-fund sheet separates unexpected essentials from planned spending.</p><p>Preview each landing page before downloading. The page list, intended audience, safety notes and filled illustration—where provided—help you decide whether the printable fits the task.</p></Fold>
+          <Fold title="What is in each collection?"><p><strong>School &amp; Study:</strong> plan study time, keep grades organised and record learning observations for students, teachers, tutors and parents.</p><p><strong>Kids &amp; Early Learning:</strong> simple printable activities for early learners and the adults supporting relaxed, age-appropriate practice.</p><p><strong>Money &amp; Budgeting:</strong> planning sheets for savings goals, larger purchases and emergency funds. They offer general educational support, not financial advice.</p></Fold>
+          <Fold title="How do the downloads work?"><ol className="list-decimal space-y-2 pl-5"><li>Choose a freebie from the collection.</li><li>Preview what is included on its landing page.</li><li>Download A4, US Letter or the ZIP containing both sizes.</li><li>Print the pages you need and start using them.</li></ol><p>The PDFs and combined ZIP files are free. The separate <Link href="/shop">Zalea Shop</Link> contains paid digital products; visiting or buying from the shop is not required to use these downloads.</p></Fold>
+          <Fold title="A4 or US Letter: which should I print?"><p><strong>A4</strong> is the common paper size used internationally. <strong>US Letter</strong> is the common paper size used in the United States and Canada.</p><p>Every current freebie includes both versions, so you can select the one that matches your printer settings.</p></Fold>
+          <Fold title="What else can I use alongside these?"><p>Continue with practical calculators, learning games and digital products when they fit what you are working on: <Link href="/education">education and planning calculators</Link>, <Link href="/games/english/academy">Zalea English Academy</Link> for structured English practice, <Link href="/games">free educational games</Link>, and the <Link href="/shop">Shop</Link> for digital products and templates.</p></Fold>
+        </GoodToKnow>
       </main>
       <SiteFooter />
     </div>
   );
 }
 
-function CollectionCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
-  return <article className="rounded-2xl border border-border/60 bg-secondary/30 p-6"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sage-soft text-sage-foreground"><Icon className="h-6 w-6" aria-hidden={true} /></span><h3 className="mt-5 text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{children}</p></article>;
-}
 
-function ExploreLink({ href, icon: Icon, title, children }: { href: string; icon: LucideIcon; title: string; children: React.ReactNode }) {
-  return <Link href={href} className="group rounded-2xl border border-border/60 bg-secondary/30 p-5 outline-none transition hover:border-primary/60 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><Icon className="h-6 w-6 text-primary" aria-hidden={true} /><h3 className="mt-4 font-bold">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{children}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" /></span></Link>;
-}
 
-function ProofCard({ href, title, detail }: { href: string; title: string; detail: string }) {
-  return <article className="rounded-2xl border border-border/60 bg-white p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{detail}</p><Link href={href} className="mt-5 inline-flex items-center gap-1 font-semibold text-primary hover:underline">Inspect this freebie <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></article>;
-}

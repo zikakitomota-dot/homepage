@@ -111,7 +111,6 @@ export function LearningJourneyDashboard() {
   };
 
   return <div className="space-y-12">
-    <CurriculumProgressPanel />
     {summary.tried === 0 ? <section className="rounded-3xl border border-blue-200 bg-blue-50/60 p-6 text-center sm:p-10" aria-labelledby="empty-journey-heading">
       <Sparkles className="mx-auto h-10 w-10 text-amber-500" aria-hidden="true" />
       <h2 id="empty-journey-heading" className="mt-4 text-2xl font-bold">Your next adventure starts here</h2>
@@ -147,6 +146,7 @@ export function LearningJourneyDashboard() {
 
     {summary.recent.length > 0 && <section aria-labelledby="recent-games"><h2 id="recent-games" className="text-3xl font-bold tracking-tight">Recently played</h2><div className="mt-5 flex flex-wrap gap-3">{summary.recent.map((item) => { const game = availableGames.find((entry) => entry.gameId === item.gameId)!; return <Button key={item.gameId} asChild variant="outline"><Link href={game.route!} className="gap-2"><GameIcon id={game.gameId} className="h-4 w-4" />{game.title}</Link></Button>; })}</div></section>}
 
+    <CurriculumProgressPanel />
     <section className="rounded-3xl border bg-secondary/25 p-6 sm:p-8" aria-labelledby="progress-controls"><h2 id="progress-controls" className="text-2xl font-bold">Keep a copy of your progress</h2><p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">Export a JSON backup, restore a previous backup, or clear only this learning progress. Imports are checked for file size, schema version, valid values, and known game IDs before anything is saved.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button onClick={exportProgress} variant="outline"><Download className="mr-2 h-4 w-4" aria-hidden="true" />Export My Progress</Button><Button onClick={() => fileInput.current?.click()} variant="outline"><Upload className="mr-2 h-4 w-4" aria-hidden="true" />Import My Progress</Button><input ref={fileInput} type="file" accept="application/json,.json" className="sr-only" onChange={importProgress} aria-label="Choose a Zalea learning progress JSON file" /><Button onClick={clearProgress} variant="outline" className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800"><Eraser className="mr-2 h-4 w-4" aria-hidden="true" />Clear My Progress</Button></div><p className="mt-5 text-sm font-medium">Your progress is saved on this device. Clearing browser data may remove it.</p><p className="mt-2 text-sm text-muted-foreground">No names, email addresses, individual answers, or exported files are sent to Zalea Studio.</p><p className="mt-4 min-h-6 text-sm font-semibold" role="status" aria-live="polite">{message}</p></section>
   </div>;
 }
