@@ -1049,8 +1049,11 @@ a { color: var(--primary-dark); }
 .zalea-shot-frame:hover, .zalea-shot-frame:focus-visible { transform: translateY(-4px); box-shadow: 10px 14px 0 var(--z-shadow); }
 .zalea-shot-frame:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 4px; }
 .zalea-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.zalea-shot-caption { margin-top: 14px; color: var(--z-ink); font-family: var(--z-font-display); font-size: 1.15rem; font-weight: 700; text-align: center; }
+.zalea-shot-caption { margin-top: 14px; color: var(--z-ink); font-family: var(--z-font-display); font-size: 1.15rem; font-weight: 500; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .zalea-shot-frame { transition: none; } }
 @media (max-width: 1023px) {
   .hub-hero-split { grid-template-columns: 1fr; gap: 2.5rem; }
 }
+
+/* Small display headings (card titles and the like) use the lighter 500 weight; big ones stay bold. */
+h3, h4, .calc-card h3, .detail-content-grid > .prose h2, .zalea-shot-caption { font-weight: 500; }

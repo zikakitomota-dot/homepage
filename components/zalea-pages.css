@@ -199,3 +199,12 @@ a:hover > .zalea-card, a:focus-visible > .zalea-card { box-shadow: 6px 8px 0 var
 .grid > :nth-child(4n + 4) .rounded-xl[class*='bg-primary/10'] { background: var(--z-shape-4) !important; color: #ffffff !important; }
 :root[data-theme='soft'] .grid > :nth-child(4n + 4) .rounded-xl[class*='bg-primary/10'] { background: #7a63c9 !important; }
 :root[data-theme='night'] .grid > :nth-child(4n + 3) .rounded-xl[class*='bg-primary/10'] { background: #e0a93c !important; color: #17202b !important; }
+
+/* DynaPuff is a chunky display face: bold suits the big headings, but at card-title sizes the
+   letters crowd together. Small display text uses the lighter 500 weight instead. Matched by the
+   heading's own base size class, so a small title that grows on wider screens is covered too. */
+:is(h1, h2, h3, h4):is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl),
+h3:not([class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl'], [class*='text-6xl']),
+h4:not([class*='text-3xl'], [class*='text-4xl']),
+.zalea-shot-caption,
+.zv-tile-title { font-weight: 500 !important; }
