@@ -14,7 +14,7 @@ const {activeNavigationKey:active,currentNavigationValue:current,navigation}=req
 process.on('exit',()=>rmSync(output,{recursive:true,force:true}));
 
 test('all existing primary destinations and nested game pages select their section',()=>{
-  for(const [path,key] of [['/','/'],['/games','/games'],['/games/english/a-or-an','/games'],['/games/science/animal-habitats','/games'],['/games/english/academy','/games'],['/resources','/resources'],['/worksheets?subject=english','/worksheets'],['/freebies/grade-tracker','/freebies'],['/shop/little-money-master-volume-1','/shop']])assert.equal(active(path),key,path);
+  for(const [path,key] of [['/','/'],['/games','/games'],['/games/english/a-or-an','/games'],['/games/science/weather-explorer','/games'],['/games/english/academy','/games'],['/resources','/resources'],['/worksheets?subject=english','/worksheets'],['/freebies/grade-tracker','/freebies'],['/shop/little-money-master-volume-1','/shop']])assert.equal(active(path),key,path);
 });
 test('guided Learning routes win over their Games ancestor',()=>{
   for(const path of ['/games/missions','/games/missions/maths-explorer','/games/missions/','/games/my-learning-journey'])assert.equal(active(path),'learning',path);

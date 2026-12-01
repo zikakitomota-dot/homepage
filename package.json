@@ -27,6 +27,9 @@
     "test:memory-match": "node --test scripts/memory-match.test.mjs",
     "test:time-detective": "node --test scripts/time-detective.test.mjs",
     "test:money-match": "node --test scripts/money-match.test.mjs",
+    "test:weather-explorer": "node --test scripts/weather-explorer.test.mjs",
+    "test:five-senses": "node --test scripts/five-senses.test.mjs",
+    "test:number-sense": "node --test scripts/number-sense.test.mjs",
     "test:shapes-and-geometry": "node --test scripts/shapes-and-geometry.test.mjs"
   },
   "dependencies": {

@@ -65,12 +65,12 @@ test('mission aggregates are validated atomically; corrupt imports cannot damage
  const personal={...current,name:'must-not-survive',listeningMissions:current.listeningMissions.map(m=>({...m,childName:'must-not-survive'}))};assert.ok(!JSON.stringify(p.parseCurriculumProgress(JSON.stringify({version:1,sessions:[personal]}))).includes('must-not-survive'));
 });
 test('general registry, Missions and achievements stay independent',()=>{
- assert.equal(gameRegistry.filter(g=>g.status==='available').length, 23);assert.ok(!gameRegistry.some(g=>g.gameId===c.dengarSebutPilih.activityId));assert.equal(missions.length,4);
+ assert.equal(gameRegistry.filter(g=>g.status==='available').length,26);assert.ok(!gameRegistry.some(g=>g.gameId===c.dengarSebutPilih.activityId));assert.equal(missions.length,4);
  assert.ok(missions.every(m=>m.activities.every(a=>a.gameId!==c.dengarSebutPilih.activityId)));
  const empty=j.createEmptyJourney();assert.deepEqual(j.parseLearningJourneyImport(j.exportLearningJourney(empty)),empty);
 });
 test('Finder adds exactly one truthful curriculum entry and finds relevant Malay search terms',()=>{
- assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);assert.equal(resourceCatalogue.length, 75);assert.equal(resourceCatalogue.filter(r=>r.href===c.dengarSebutPilih.route).length,1);
+ assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);assert.equal(resourceCatalogue.length,78);assert.equal(resourceCatalogue.filter(r=>r.href===c.dengarSebutPilih.route).length,1);
  for(const query of ['Dengar Sebut Pilih','abjad','suku kata','intonasi','ujaran','rentak','KP2027'])assert.ok(searchResources(resourceCatalogue,{query,type:'game',category:'bahasa-melayu',sort:'relevance'}).some(r=>r.href===c.dengarSebutPilih.route),query);
 });
 test('owner-approved audio passes while absent human review still blocks release',()=>{

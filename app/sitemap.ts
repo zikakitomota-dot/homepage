@@ -181,7 +181,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-{
+    {
+      url: `${baseUrl}/games/math/number-sense`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/games/math/shapes-and-geometry`,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -196,7 +201,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-{
+    {
+      url: `${baseUrl}/games/science/weather-explorer`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/games/science/five-senses-explorer`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/games/science/living-or-non-living`,
       changeFrequency: "monthly",
       priority: 0.8,
