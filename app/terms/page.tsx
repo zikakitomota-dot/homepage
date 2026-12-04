@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { LegalList, LegalPage, LegalSection, legalLinkClass } from '@/components/legal-page';
 import { getLegalLastUpdated } from '@/lib/legal';
 import { PAYHIP_PRODUCT_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Terms of Use | Zalea Studio' },
   description: 'Read the plain-English terms governing Zalea Studio educational games, practical tools and future Academy products.',
   alternates: { canonical: '/terms-of-use' },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/terms')],
     title: 'Terms of Use | Zalea Studio',
     description: 'Terms for using Zalea Studio educational games, calculators and future premium products.',
     url: '/terms-of-use',

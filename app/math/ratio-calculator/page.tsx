@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Ratio Calculator – Simplify Ratios & Solve Proportions | Zalea Studio';
+const title = 'Ratio Calculator – Simplify Ratios & Proportions';
 const description = 'Free ratio calculator to simplify ratios, find equivalent ratios, solve proportions and calculate missing values. Supports decimals and three-number ratios.';
 const path = '/math/ratio-calculator';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/math/ratio-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

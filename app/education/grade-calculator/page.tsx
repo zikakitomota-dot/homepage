@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Point-Based Grade Calculator – Calculate Your Grade | Zalea Studio';
-const description = 'Calculate a grade from points earned and total points possible. Check one score or combine point-based assignments to see a percentage and estimated letter grade.';
+const title = 'Grade Calculator – Points to Percentage | Zalea Studio';
+const description = 'Calculate a grade from points earned and points possible, for one score or several assignments, with a percentage and estimated letter grade.';
 const path = '/education/grade-calculator';
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/education/grade-calculator')], title, description, url: path, type: 'website' } };
 
 const gradeScale = [
   ['97–100%', 'A+'], ['93–96.99%', 'A'], ['90–92.99%', 'A−'], ['87–89.99%', 'B+'], ['83–86.99%', 'B'], ['80–82.99%', 'B−'], ['77–79.99%', 'C+'], ['73–76.99%', 'C'], ['70–72.99%', 'C−'], ['67–69.99%', 'D+'], ['63–66.99%', 'D'], ['60–62.99%', 'D−'], ['Below 60%', 'F'],

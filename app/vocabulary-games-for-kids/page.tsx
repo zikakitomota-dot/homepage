@@ -7,7 +7,7 @@ import { vocabularyLevelOneGames } from '@/lib/games/academy-games';
 import { ACADEMY_SOCIAL_IMAGE, createEducationalMetadata } from '@/lib/seo';
 
 export const metadata = createEducationalMetadata({
-  title: 'Vocabulary Games for Kids – English Word Practice | Zalea Studio',
+  title: 'Vocabulary Games for Kids – Word Practice | Zalea Studio',
   description: 'Practical vocabulary guidance for parents and teachers, with simple activities that help children understand, recognise, remember and use new English words.',
   path: '/vocabulary-games-for-kids',
   image: ACADEMY_SOCIAL_IMAGE,

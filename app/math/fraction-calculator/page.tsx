@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Fraction Calculator – Add, Subtract, Multiply & Divide | Zalea Studio';
+const title = 'Fraction Calculator – Add, Subtract, Multiply & Divide';
 const description = 'Free fraction calculator to add, subtract, multiply and divide fractions and mixed numbers. Get simplified answers, decimals and clear step-by-step solutions.';
 const path = '/math/fraction-calculator';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/math/fraction-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

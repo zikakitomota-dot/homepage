@@ -8,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Average Calculator – Mean, Median, Mode & Range | Zalea Studio';
+const title = 'Average Calculator – Mean, Median & Mode | Zalea Studio';
 const description = 'Free average calculator to find the mean, median, mode, range, sum, minimum and maximum of any set of numbers with clear calculation steps.';
 const path = '/math/average-calculator';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/math/average-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

@@ -8,12 +8,13 @@ import { HubHero } from '@/components/hub-hero';
 import { shots } from '@/components/peek-shot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Free Math Calculators | Zalea Studio';
 const description = 'Free online math calculators for percentages, fractions, ratios, averages and everyday calculations with clear formulas and step-by-step explanations.';
 const mathIcons = { BadgePercent, Divide, Ratio, BarChart3, ChartNoAxesCombined };
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: '/math' }, openGraph: { title, description, url: '/math', type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: '/math' }, openGraph: { images: [shareImageFor('/math')], title, description, url: '/math', type: 'website' } };
 
 export default function MathToolsPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>

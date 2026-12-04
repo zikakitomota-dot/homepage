@@ -3,9 +3,9 @@ import { ArrowRight, BookOpen, Languages, Lightbulb, MessageCircle, RefreshCw, U
 import { EducationHubLayout } from '@/components/education-hub-layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { createEducationalMetadata } from '@/lib/seo';
+import { createEducationalMetadata, ENGLISH_GAMES_SOCIAL_IMAGE } from '@/lib/seo';
 
-export const metadata = createEducationalMetadata({
+export const metadata = createEducationalMetadata({ image: ENGLISH_GAMES_SOCIAL_IMAGE,
   title: 'Free English Games for Kids | Zalea Studio',
   description: 'Find free English grammar games for children ages 5–8, plus mobile-friendly grammar and vocabulary learning in Zalea English Academy.',
   path: '/english-games-for-kids',

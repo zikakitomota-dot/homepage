@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Salary to Hourly Calculator | Zalea Studio';
 const description = 'Convert annual, monthly or weekly salary into hourly pay—or calculate annual salary from an hourly rate using your actual work schedule.';
 const path = '/work-time/salary-to-hourly-calculator';
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/work-time/salary-to-hourly-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'How do I convert salary to an hourly rate?', answer: 'Divide annual gross salary by annual working hours. Annual working hours equal hours per day multiplied by days per week and weeks worked per year.' },

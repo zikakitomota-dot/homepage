@@ -9,8 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Overtime Calculator – Calculate Overtime Hours & Pay | Zalea Studio';
+const title = 'Overtime Calculator – Overtime Hours & Pay | Zalea Studio';
 const description = 'Calculate overtime hours, overtime rate and estimated overtime pay using your hourly wage, overtime threshold and custom multiplier.';
 const path = '/work-time/overtime-calculator';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/work-time/overtime-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

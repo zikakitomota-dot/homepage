@@ -15,7 +15,7 @@ export function generateStaticParams() { return missions.map((mission) => ({ mis
 export async function generateMetadata({ params }: PageProps<'/games/missions/[missionId]'>) {
   const mission = getMission((await params).missionId);
   if (!mission) return {};
-  return createEducationalMetadata({ title: `${mission.title} Learning Mission | Zalea Studio`, description: mission.shortDescription, path: `/games/missions/${mission.id}` });
+  return createEducationalMetadata({ title: `${mission.title} Learning Mission | Zalea Studio`, description: `${mission.shortDescription} A free Level 1 ${mission.subject} mission with progress saved on this device.`, path: `/games/missions/${mission.id}` });
 }
 
 export default async function MissionPage({ params }: PageProps<'/games/missions/[missionId]'>) {

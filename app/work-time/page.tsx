@@ -9,12 +9,13 @@ import { shots } from '@/components/peek-shot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { workTimeTools } from '@/lib/work-time';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Work & Time Tools | Zalea Studio' },
   description: 'Free work and time calculators for working hours, timesheets, schedules, pay and everyday work planning.',
   alternates: { canonical: '/work-time' },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/work-time')],
     title: 'Work & Time Tools | Zalea Studio',
     description: 'Free calculators for working hours, timesheets, schedules, pay and everyday work planning.',
     url: '/work-time',

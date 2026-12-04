@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { LegalList, LegalPage, LegalSection, legalLinkClass } from '@/components/legal-page';
 import { getLegalLastUpdated } from '@/lib/legal';
 import { PAYHIP_PRODUCT_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Privacy Policy | Zalea Studio' },
   description: 'Learn how Zalea Studio handles information across its educational games, practical tools, advertising and future Academy purchases.',
   alternates: { canonical: '/privacy-policy' },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/privacy')],
     title: 'Privacy Policy | Zalea Studio',
     description: 'Plain-English information about privacy, local game progress, Google services, Payhip and Cloudflare hosting.',
     url: '/privacy-policy',

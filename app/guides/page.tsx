@@ -8,14 +8,15 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Practical Guides for Everyday Learning and Decisions | Zalea Studio';
+const title = 'Practical Guides for Everyday Decisions | Zalea Studio';
 const description = 'Understand savings, shared costs, percentage language and pre-writing practice before choosing a related calculator, download or activity.';
 
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/guides' },
-  openGraph: { title, description, url: '/guides', type: 'website' },
-  twitter: { card: 'summary', title, description },
+  openGraph: { images: [shareImageFor('/guides')], title, description, url: '/guides', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 const guideIcons = { calculator: Calculator, learning: GraduationCap };

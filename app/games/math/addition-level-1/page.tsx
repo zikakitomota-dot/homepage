@@ -10,7 +10,7 @@ import { SITE_URL } from '@/lib/site';
 const gamePath = '/games/math/addition-level-1';
 
 export const metadata = createEducationalMetadata({
-  title: 'Addition Level 1 – Free Addition Game for Kids | Zalea Studio',
+  title: 'Addition Level 1 – Free Addition Game | Zalea Studio',
   description: 'Play a free addition game for ages 5–7 with addition within 10, addition within 20 and simple word problems. Ten questions per round, no login required.',
   path: gamePath,
 });

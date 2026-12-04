@@ -9,11 +9,12 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Test Grade Calculator & Easy Grader Chart | Zalea Studio';
 const description = 'Enter correct or wrong answers to calculate your test percentage and letter grade. View a complete easy-grader chart for every possible score.';
 const path = '/education/test-grade-calculator';
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/education/test-grade-calculator')], title, description, url: path, type: 'website' } };
 const faqs = [
   { question: 'How do I calculate my test grade?', answer: 'Divide correct answers by total questions and multiply by 100. For example, 18 ÷ 20 × 100 gives a test score of 90%.' },
   { question: 'How do I calculate a quiz score?', answer: 'Use the same formula as a test: correct answers ÷ total questions × 100. The calculator works as a quick quiz grader when every question has equal value.' },

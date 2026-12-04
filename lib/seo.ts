@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImageFor } from './share-images';
 
 export const ENGLISH_GAMES_SOCIAL_IMAGE = {
   url: '/images/english-games-social.png',
@@ -25,15 +26,11 @@ type EducationalMetadata = {
   title: string;
   description: string;
   path: string;
+  /** A specific share image. Leave it out (or pass null) to use the section's own (lib/share-images). */
   image?: typeof ENGLISH_GAMES_SOCIAL_IMAGE | typeof ACADEMY_SOCIAL_IMAGE | null;
 };
 
-export function createEducationalMetadata({
-  title,
-  description,
-  path,
-  image = ENGLISH_GAMES_SOCIAL_IMAGE,
-}: EducationalMetadata): Metadata {
+export function createEducationalMetadata({ title, description, path, image }: EducationalMetadata): Metadata {
   return {
     title: { absolute: title },
     description,
@@ -43,13 +40,13 @@ export function createEducationalMetadata({
       description,
       url: path,
       type: 'website',
-      images: image ? [image, ENGLISH_GAMES_PINTEREST_IMAGE] : [],
+      images: image ? [image, ENGLISH_GAMES_PINTEREST_IMAGE] : [shareImageFor(path)],
     },
     twitter: {
-      card: image ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: image ? [image.url] : [],
+      images: [image ? image.url : shareImageFor(path).url],
     },
   };
 }

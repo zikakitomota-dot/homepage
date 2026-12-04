@@ -11,7 +11,7 @@ import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata = createEducationalMetadata({
-  title: 'Free English Games for Kids | Grammar & Learning Games | Zalea Studio',
+  title: 'Free English Games for Kids | Grammar Games | Zalea Studio',
   description: 'Choose among 10 free English grammar games by language clue and practice stage, from articles and plurals to pronouns, verbs and position words.',
   path: '/games/english',
 });

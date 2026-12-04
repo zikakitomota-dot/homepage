@@ -10,11 +10,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { gpaScale } from '@/lib/gpa';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'GPA Calculator – Calculate Your GPA on a 4.0 Scale | Zalea Studio';
+const title = 'GPA Calculator – 4.0 Scale | Zalea Studio';
 const description = 'Calculate semester or cumulative GPA from letter grades, plus/minus grades and credit hours using a clearly documented 4.0 reference scale.';
 const path = '/education/gpa-calculator';
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/education/gpa-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'How do I calculate GPA on a 4.0 scale?', answer: 'Multiply each course grade point by its credit hours, add all quality points, then divide by the total credit hours.' },

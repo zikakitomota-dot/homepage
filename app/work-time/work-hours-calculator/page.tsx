@@ -9,8 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Work Hours Calculator – Calculate Hours, Breaks & Pay | Zalea Studio';
+const title = 'Work Hours Calculator – Hours, Breaks & Pay | Zalea Studio';
 const description = 'Calculate daily and weekly work hours, subtract unpaid breaks, convert hours to decimals, track overtime and estimate pay with this free work hours calculator.';
 const path = '/work-time/work-hours-calculator';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/work-time/work-hours-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

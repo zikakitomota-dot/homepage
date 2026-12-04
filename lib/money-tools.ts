@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImageFor } from './share-images';
 
 export type CurrencyCode = 'RM' | 'USD' | 'SGD' | 'GBP' | 'EUR' | 'AUD';
 
@@ -78,7 +79,7 @@ export function createMoneyMetadata(
     title: { absolute: `${title} | Zalea Studio` },
     description,
     alternates: { canonical: path },
-    openGraph: {
+    openGraph: { images: [shareImageFor(path)],
       title: `${title} | Zalea Studio`,
       description,
       url: path,

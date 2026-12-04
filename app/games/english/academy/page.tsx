@@ -28,8 +28,8 @@ import { ACADEMY_SOCIAL_IMAGE, createEducationalMetadata } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata = createEducationalMetadata({
-  title: 'Zalea English Academy – English Learning Games for Kids | Zalea Studio',
-  description: 'Help children practise grammar and vocabulary through interactive English games. Zalea English Academy offers mobile-friendly learning with one-time Lifetime Access.',
+  title: 'Zalea English Academy – English Games for Kids',
+  description: 'Grammar and vocabulary practice through interactive English games. Zalea English Academy is mobile-friendly, with one-time Lifetime Access.',
   path: '/games/english/academy',
   image: ACADEMY_SOCIAL_IMAGE,
 });

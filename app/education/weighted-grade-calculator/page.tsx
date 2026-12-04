@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Weighted Grade Calculator | Zalea Studio';
 const description = 'Calculate your weighted grade from assignments, tests or course categories. Enter each grade and weight to find your weighted average instantly.';
 const path = '/education/weighted-grade-calculator';
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/education/weighted-grade-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'What is a weighted grade?', answer: 'A weighted grade gives assignments or categories different levels of influence. A final exam worth 40% affects the overall grade more than homework worth 10%.' },

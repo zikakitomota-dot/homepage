@@ -8,13 +8,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { littleMoneyMaster, PAYHIP_LITTLE_MONEY_MASTER_URL, SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Needs or Wants? Money Game for Kids Ages 5–8 | Zalea Studio' },
   description:
-    'Teach children ages 5–8 the difference between needs and wants with Little Money Master™, an interactive financial literacy game with a Parent & Teacher Guide and completion certificate.',
+    'Teach children ages 5–8 needs versus wants with Little Money Master™, an interactive money game with a Parent & Teacher Guide and certificate.',
   alternates: { canonical: littleMoneyMaster.href },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/shop/little-money-master-volume-1')],
     type: 'website',
     title: 'Needs or Wants? Money Game for Kids Ages 5–8 | Zalea Studio',
     description:

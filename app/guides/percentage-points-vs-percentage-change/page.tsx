@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { GuidePage } from '@/components/guides/guide-page';
+import { shareImageFor } from '@/lib/share-images';
 
 const path = '/guides/percentage-points-vs-percentage-change';
 const title = 'Percentage Points vs Percentage Change';
 const description = 'Learn how percentage points differ from percentage increase or decrease, with clear formulas and everyday examples.';
-export const metadata: Metadata = { title: { absolute: `${title} | Zalea Studio` }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'article' }, twitter: { card: 'summary', title, description } };
+export const metadata: Metadata = { title: { absolute: `${title} | Zalea Studio` }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/guides/percentage-points-vs-percentage-change')], title, description, url: path, type: 'article' }, twitter: { card: 'summary_large_image', title, description } };
 
 export default function PercentagePointsGuidePage() {
   return <GuidePage title={title} description={description} path={path} eyebrow="Math in context guide" relatedLinks={[

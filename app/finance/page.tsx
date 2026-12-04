@@ -9,13 +9,14 @@ import { HubHero } from '@/components/hub-hero';
 import { shots } from '@/components/peek-shot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { moneyTools } from '@/lib/money-tools';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Everyday Finance Calculators and Decision Guide | Zalea Studio' },
+  title: { absolute: 'Everyday Finance Calculators | Zalea Studio' },
   description: 'Choose the right calculator for a discount, unit-price comparison, shared bill, savings timeline, fuel estimate, or cashback offer.',
   alternates: { canonical: '/finance' },
-  openGraph: {
-    title: 'Everyday Finance Calculators and Decision Guide | Zalea Studio',
+  openGraph: { images: [shareImageFor('/finance')],
+    title: 'Everyday Finance Calculators | Zalea Studio',
     description: 'Match an everyday money decision to the right calculator before comparing the result.',
     url: '/finance',
     type: 'website',

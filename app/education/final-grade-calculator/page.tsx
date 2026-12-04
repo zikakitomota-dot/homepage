@@ -9,12 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Final Grade Calculator – What Grade Do I Need? | Zalea Studio';
-const description = 'Find out what grade you need on your final exam to reach your target course grade. Enter your current grade, final exam weight and desired grade for an instant result.';
+const title = 'Final Grade Calculator – What Do I Need? | Zalea Studio';
+const description = 'Find the final exam score you need to reach your target course grade. Enter your current grade, the exam weight and your target.';
 const path = '/education/final-grade-calculator';
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/education/final-grade-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'What grade do I need on my final?', answer: 'Enter your current course grade, the final exam’s percentage weight and your target course grade. The calculator solves for the final exam score needed.' },

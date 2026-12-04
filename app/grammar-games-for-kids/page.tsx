@@ -4,11 +4,11 @@ import { EducationHubLayout } from '@/components/education-hub-layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { englishGames } from '@/lib/games/english-games';
-import { createEducationalMetadata } from '@/lib/seo';
+import { createEducationalMetadata, ENGLISH_GAMES_SOCIAL_IMAGE } from '@/lib/seo';
 import { GameIcon } from '@/components/games/game-icon';
 
-export const metadata = createEducationalMetadata({
-  title: 'Grammar Guide for Kids – Examples and Practice | Zalea Studio',
+export const metadata = createEducationalMetadata({ image: ENGLISH_GAMES_SOCIAL_IMAGE,
+  title: 'Grammar Guide for Kids – Examples & Practice | Zalea Studio',
   description: 'A practical guide to teaching early grammar through meaning, examples and low-pressure practice, with free games for reviewing each concept.',
   path: '/grammar-games-for-kids',
 });

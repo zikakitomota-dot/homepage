@@ -5,12 +5,13 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'About Zalea Studio' },
   description: 'Learn how Zalea Studio creates accessible educational games, practical calculators and family-friendly digital tools.',
   alternates: { canonical: '/about' },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/about')],
     title: 'About Zalea Studio',
     description: 'Educational games, practical calculators and accessible digital tools designed for everyday learning.',
     url: '/about',

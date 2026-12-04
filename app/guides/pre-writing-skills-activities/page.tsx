@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { GuidePage } from '@/components/guides/guide-page';
+import { shareImageFor } from '@/lib/share-images';
 
 const path = '/guides/pre-writing-skills-activities';
 const title = 'Pre-Writing Skills and Activities for Young Children';
 const description = 'Practical, low-pressure activities that support early mark-making, hand control and familiarity with the movements used in writing.';
-export const metadata: Metadata = { title: { absolute: `${title} | Zalea Studio` }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'article' }, twitter: { card: 'summary', title, description } };
+export const metadata: Metadata = { title: { absolute: 'Pre-Writing Skills & Activities for Kids | Zalea Studio' }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/guides/pre-writing-skills-activities')], title, description, url: path, type: 'article' }, twitter: { card: 'summary_large_image', title, description } };
 
 export default function PreWritingGuidePage() {
   return <GuidePage title={title} description={description} path={path} eyebrow="Parent and teacher guide" relatedLinks={[

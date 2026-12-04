@@ -4,12 +4,13 @@ import { BookCheck, CheckCircle2, ExternalLink, FileSearch, RefreshCw, Scale, Sh
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Editorial Standards | Zalea Studio' },
-  description: 'How Zalea Studio selects methods and sources, tests calculators and examples, reviews content, handles corrections and separates editorial resources from commercial products.',
+  description: 'How Zalea Studio picks methods and sources, tests calculators, reviews content, handles corrections and keeps editorial and commercial content apart.',
   alternates: { canonical: '/editorial-standards' },
-  openGraph: { title: 'Editorial Standards | Zalea Studio', description: 'A practical explanation of Zalea Studio’s research, testing, review, correction and commercial-independence standards.', url: '/editorial-standards', type: 'website' },
+  openGraph: { images: [shareImageFor('/editorial-standards')], title: 'Editorial Standards | Zalea Studio', description: 'A practical explanation of Zalea Studio’s research, testing, review, correction and commercial-independence standards.', url: '/editorial-standards', type: 'website' },
 };
 
 const standards = [

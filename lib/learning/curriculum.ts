@@ -58,3 +58,8 @@ export const learningPages = [
   { path: bahasaMelayuPath, title: 'Bahasa Melayu Tahun 1 (SK)', description: 'Terokai bunyi persekitaran, nama huruf, suku kata dan ujaran melalui dua aktiviti mendengar dan bertutur.', paragraphs: ['Misi mendengar menyemak pilihan jawapan secara interaktif. Misi bertutur merekod latihan yang telah dicuba; sebutan tidak dinilai secara automatik.', 'Gunakan bahan A4 bersama audio atau bunyi yang dihasilkan oleh pendamping. Padanan gambar sahaja tidak membuktikan kemahiran mendengar.'], next: detektifBunyiPath, nextLabel: 'Main Detektif Bunyi' },
 ] as const;
 export const curriculumRoutes = [...learningPages.map(page => page.path), ...curriculumActivities.map(activity=>activity.route)];
+/** In-between levels that only lead on to the same two activities. They stay as pages for visitors
+ *  and breadcrumbs but are kept out of search (noindex, follow) and the sitemap, so Google sees the
+ *  curriculum hub, the subject page and the activities instead of several near-identical pages. */
+export const curriculumNoindexPaths: readonly string[] = ['/learning', '/learning/malaysia', malaysiaCurriculumPath + '/primary', malaysiaCurriculumPath + '/primary/tahun-1'];
+export const indexedCurriculumRoutes = curriculumRoutes.filter(path => !curriculumNoindexPaths.includes(path));

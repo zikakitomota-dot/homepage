@@ -7,7 +7,7 @@ import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata = createEducationalMetadata({
-  title: 'Continent Explorer — Free World Map Game for Kids | Zalea Studio',
+  title: 'Continent Explorer – Free World Map Game | Zalea Studio',
   description: 'Learn the seven continents with an interactive world map, country challenges, helpful explanations and a fresh 10-question journey each time.',
   path: '/games/geography/continent-explorer',
 });

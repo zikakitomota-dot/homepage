@@ -11,6 +11,7 @@ import { publishedCategoryKeys, publishedFreebies } from '@/lib/freebies';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Zalea Freebies | Zalea Studio';
 const description = 'Choose free Zalea Studio printables by task, audience and format, with clear page lists for study, early learning and money planning.';
@@ -18,8 +19,8 @@ const path = '/freebies';
 
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
-  twitter: { card: 'summary', title, description },
+  openGraph: { images: [shareImageFor('/freebies')], title, description, url: path, type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 const breadcrumbJsonLd = {

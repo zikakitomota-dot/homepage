@@ -8,6 +8,7 @@ import { shots } from '@/components/peek-shot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { educationTools } from '@/lib/education-tools';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Free Education Calculators & Student Tools | Zalea Studio';
 const description = 'Free and easy-to-use education tools for students, parents and teachers. Calculate grades, exam scores, GPA and more without signing up.';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: '/education' },
-  openGraph: { title, description, url: '/education', type: 'website' },
+  openGraph: { images: [shareImageFor('/education')], title, description, url: '/education', type: 'website' },
 };
 
 const icons = { 'graduation-cap': GraduationCap, target: Target, scale: Scale, school: School, 'clipboard-check': ClipboardCheck };

@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/site';
 const path = '/games/math/number-sense';
 export const metadata = createEducationalMetadata({
   title: 'Number Sense — Level 1 | Free Numbers 0–20 Game',
-  description: 'Compare quantities, arrange numbers, fill counting gaps and explore number lines. Free ten-question Number Sense sessions for beginners, with Intro 0–10 and Full Level 1 0–20 modes.',
+  description: 'Compare quantities, order numbers, fill counting gaps and explore number lines. Free ten-question sessions with Intro 0–10 and Full Level 1 0–20 modes.',
   path,
 });
 const jsonLd = {'@context':'https://schema.org','@graph':[

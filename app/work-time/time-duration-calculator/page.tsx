@@ -9,8 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Time Duration Calculator – Hours Between Two Times | Zalea Studio';
+const title = 'Time Duration Calculator: Hours Between Times | Zalea Studio';
 const description = 'Calculate the time between two times, handle overnight durations, add or subtract time, and convert hours and minutes into decimal hours.';
 const path = '/work-time/time-duration-calculator';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/work-time/time-duration-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

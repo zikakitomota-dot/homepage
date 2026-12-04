@@ -25,7 +25,7 @@ test('original seven country routes remain within the expanded eight-route curri
  assert.equal(c.curriculumRoutes.length,8);assert.equal(new Set(c.curriculumRoutes).size,8);
  for(const route of c.curriculumRoutes){const source=readFileSync('app'+route+'/page.tsx','utf8');assert.ok(source.includes('createEducationalMetadata'));assert.equal(activeNavigationKey(route),'learning');}
  assert.ok(!existsSync('app/learning/malaysia-curriculum'));assert.ok(!existsSync('app/learning/singapore'));
- assert.ok(readFileSync('app/sitemap.ts','utf8').includes('...curriculumRoutes.map'));
+ assert.ok(readFileSync('app/sitemap.ts','utf8').includes('...indexedCurriculumRoutes.map'));assert.deepEqual(c.indexedCurriculumRoutes.length,4);
 });
 test('provisional SK Tahun 1 references do not invent exact official wording',()=>{
  const activity=c.detektifBunyi;

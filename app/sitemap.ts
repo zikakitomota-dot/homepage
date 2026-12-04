@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { curriculumRoutes } from '@/lib/learning/curriculum';
+import { indexedCurriculumRoutes } from '@/lib/learning/curriculum';
 import { englishGames } from '@/lib/games/english-games';
 import { SITE_URL } from '@/lib/site';
 import { publishedFreebies } from '@/lib/freebies';
@@ -7,7 +7,7 @@ import { publishedFreebies } from '@/lib/freebies';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   return [
-    ...curriculumRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...indexedCurriculumRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     {
       url: baseUrl,
       changeFrequency: "weekly",

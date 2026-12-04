@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Business Days Calculator – Count Working Days | Zalea Studio';
 const description = 'Calculate business days between dates or add and subtract working days with automatic public holidays by country and region.';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: 'website' },
+  openGraph: { images: [shareImageFor('/work-time/business-days-calculator')], title, description, url: path, type: 'website' },
 };
 
 const faqs = [

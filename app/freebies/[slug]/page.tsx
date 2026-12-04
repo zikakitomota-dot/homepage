@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { freebieCategories, getFreebie, publishedFreebies } from '@/lib/freebies';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: freebie.seoTitle }, description: freebie.seoDescription,
     alternates: { canonical: path },
-    openGraph: { title: freebie.seoTitle, description: freebie.seoDescription, url: path, type: 'website' },
-    twitter: { card: 'summary', title: freebie.seoTitle, description: freebie.seoDescription },
+    openGraph: { images: [shareImageFor('/freebies')], title: freebie.seoTitle, description: freebie.seoDescription, url: path, type: 'website' },
+    twitter: { card: 'summary_large_image', title: freebie.seoTitle, description: freebie.seoDescription },
   };
 }
 

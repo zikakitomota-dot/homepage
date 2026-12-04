@@ -7,15 +7,16 @@ import { searchResources } from '@/lib/resources/search';
 import { initialResourceFilters } from '@/lib/resources/types';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
 const title = 'Find Free Games, Worksheets, Calculators & Learning Resources';
 const description = 'Find a free Zalea Studio resource for learning or an everyday task. Search games, missions, worksheets, printables, guides and practical calculators by topic.';
 const resources = searchResources(resourceCatalogue, initialResourceFilters);
 export const metadata: Metadata = {
-  title: { absolute: `${title} | Zalea Studio` }, description,
+  title: { absolute: 'Find Free Games, Worksheets & Calculators | Zalea Studio' }, description,
   alternates: { canonical: '/resources' }, robots: { index: true, follow: true },
-  openGraph: { title, description, url: '/resources', type: 'website' },
-  twitter: { card: 'summary', title, description },
+  openGraph: { images: [shareImageFor('/resources')], title, description, url: '/resources', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 const jsonLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'CollectionPage', name: title, description, url: `${SITE_URL}/resources`, mainEntity: { '@type': 'ItemList', numberOfItems: resources.length, itemListElement: resources.map((resource, index) => ({ '@type': 'ListItem', position: index + 1, name: resource.title, url: resource.canonicalUrl })) } },

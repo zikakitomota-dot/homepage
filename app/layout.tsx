@@ -6,6 +6,7 @@ import { GoogleAnalytics } from '@/components/google-analytics';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { SITE_SHARE_IMAGE } from '@/lib/share-images';
 
 const displayFont = DynaPuff({ subsets: ['latin'], weight: ['500', '700'], variable: '--z-font-dynapuff', display: 'swap' });
 const bodyFont = Work_Sans({ subsets: ['latin'], variable: '--z-font-worksans', display: 'swap' });
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
       'Free online tools, educational games, printable resources, and practical digital products designed to make everyday decisions easier.',
     siteName: 'Zalea Studio',
     url: '/',
+    images: [SITE_SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',

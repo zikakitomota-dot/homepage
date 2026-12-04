@@ -8,11 +8,12 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Percentage Calculator – Calculate Percentages Easily | Zalea Studio';
-const description = 'Free percentage calculator to find percentages, percentage increase or decrease, percentage change and reverse percentages with formulas and step-by-step results.';
+const title = 'Percentage Calculator – With Formulas | Zalea Studio';
+const description = 'Free percentage calculator for percentages, increases and decreases, percentage change and reverse percentages, with formulas and steps.';
 const path = '/math/percentage-calculator';
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/math/percentage-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'How do I calculate a percentage?', answer: 'Divide the part by the whole and multiply by 100. To find a percentage of a number, divide the percentage by 100 and multiply by the number.' },

@@ -8,12 +8,13 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { shareImageFor } from '@/lib/share-images';
 
-const title = 'Standard Deviation Calculator – Sample & Population | Zalea Studio';
+const title = 'Standard Deviation Calculator – Sample & Population';
 const description = 'Free standard deviation calculator for sample and population data. Calculate standard deviation, variance, mean and more with clear step-by-step results.';
 const path = '/math/standard-deviation-calculator';
 
-export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { title, description, url: path, type: 'website' } };
+export const metadata: Metadata = { title: { absolute: title }, description, alternates: { canonical: path }, openGraph: { images: [shareImageFor('/math/standard-deviation-calculator')], title, description, url: path, type: 'website' } };
 
 const faqs = [
   { question: 'What is standard deviation?', answer: 'Standard deviation measures how far values typically spread from their mean. A larger result indicates greater spread.' },

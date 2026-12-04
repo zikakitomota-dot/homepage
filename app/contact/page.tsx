@@ -4,12 +4,13 @@ import { BriefcaseBusiness, Bug, Calculator, FileWarning, HeartPulse, Mail, Pack
 import { ContactForm } from '@/components/contact-form';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Contact Zalea Studio' },
   description: 'Contact Zalea Studio to report a bug, suggest a game, request a calculator, share feedback or discuss a business enquiry.',
   alternates: { canonical: '/contact' },
-  openGraph: {
+  openGraph: { images: [shareImageFor('/contact')],
     title: 'Contact Zalea Studio',
     description: 'Share feedback, report bugs or suggest new educational games and practical tools.',
     url: '/contact',
