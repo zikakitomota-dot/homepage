@@ -7,11 +7,11 @@
 
 /* Worlds */
 .gk-story{--gk-bg:#fbe9dc;--gk-paper:#fdf6ec;--gk-ink:#1b2a3a;--gk-muted:#55606b;--gk-line:#efdccb;--gk-accent:#b8392a;--gk-accent-edge:#82261a;--gk-gold:#f4b63f;--gk-gold-edge:#c98a00;--gk-soft:#fff3e2;--gk-soft-edge:#e6cdb2;--gk-focus:#1b2a3a}
-/* Logic puzzle box: a wooden lid with a jigsaw edge over a pale wood tray. Ink on every surface is
-   at least 4.5:1 (ink on lid 7:1, muted on tray 6.6:1, white on accent 7.6:1); the frame's colours
-   are fixed, so they hold in the Bright, Soft and Night site themes alike. */
-.gk-puzzle{--gk-bg:#f3e6d3;--gk-paper:#fbf4ea;--gk-card:#fffaf3;--gk-ink:#2a1f17;--gk-muted:#5e4a3a;--gk-line:#e2cfb6;--gk-accent:#6b3fa0;--gk-accent-edge:#47286e;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#f8eddd;--gk-soft-edge:#d6bd9a;--gk-lid:#d9a566;--gk-lid-dark:#b98445;--gk-focus:#2a1f17}
-.gk-puzzle .gk-top{position:relative;margin-bottom:10px;border-bottom:0;background:repeating-linear-gradient(97deg,transparent 0 22px,rgba(120,72,28,.13) 22px 24px,transparent 24px 41px),linear-gradient(var(--gk-lid),var(--gk-lid-dark));color:var(--gk-ink)}
+/* Logic puzzle box: a deep purple lid with a jigsaw edge over a lavender tray (the mockup's Logic colours).
+   White on the lid 9.9:1, ink on cards 16:1, muted on the tray 7:1, white on accent 9.9:1; colours are fixed,
+   so they hold in the Bright, Soft and Night site themes alike. */
+.gk-puzzle{--gk-bg:#ece3f3;--gk-paper:#f7f2fb;--gk-card:#fff;--gk-ink:#22173a;--gk-muted:#54476a;--gk-line:#d9c9eb;--gk-accent:#5b2d8a;--gk-accent-edge:#3e1c63;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#f3ecfa;--gk-soft-edge:#c7afe0;--gk-lid:#5b2d8a;--gk-lid-dark:#45216c;--gk-tray:#ddcdee;--gk-focus:#22173a}
+.gk-puzzle .gk-top{position:relative;margin-bottom:10px;border-bottom:0;background:repeating-linear-gradient(97deg,transparent 0 22px,rgba(255,255,255,.06) 22px 24px,transparent 24px 41px),linear-gradient(var(--gk-lid),var(--gk-lid-dark));color:#fff}
 .gk-puzzle .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 50% 0,var(--gk-lid-dark) 9px,transparent 9.5px) 0 0/40px 10px repeat-x}
 .gk-puzzle .gk-chip{background:#fff3cf}
 

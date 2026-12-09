@@ -1,15 +1,15 @@
 /* Logic puzzle-box world (built on the shared game kit). Classes are prefixed pb-.
-   Text colours: ink #2a1f17 and muted #5e4a3a on the tray and cards, white on the accent purple,
+   Text colours: ink #22173a and muted #54476a on the tray and cards, white on the purple lid and accent,
    dark ink on the yellow and cream signs: all at least 4.5:1, fixed across site themes. */
 .pb-intro,.pb-play{display:flex;flex-direction:column;gap:12px;padding:16px}
 .pb-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Intro: the box lid and the car park picker */
-.pb-lid{position:relative;align-self:center;width:min(100%,340px);min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;border-radius:14px;text-align:center;color:var(--gk-ink);
-  background:repeating-linear-gradient(97deg,transparent 0 22px,rgba(120,72,28,.13) 22px 24px,transparent 24px 41px),linear-gradient(var(--gk-lid),var(--gk-lid-dark));box-shadow:inset 0 0 0 4px rgba(255,255,255,.25),6px 8px 0 rgba(42,31,23,.18)}
+.pb-lid{position:relative;align-self:center;width:min(100%,340px);min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;border-radius:14px;text-align:center;color:#fff;
+  background:repeating-linear-gradient(97deg,transparent 0 22px,rgba(255,255,255,.06) 22px 24px,transparent 24px 41px),linear-gradient(var(--gk-lid),var(--gk-lid-dark));box-shadow:inset 0 0 0 4px rgba(255,255,255,.14),6px 8px 0 rgba(34,23,58,.2)}
 .pb-lid h2{margin:0;font:700 28px/1.1 var(--z-font-display),sans-serif}
 .pb-lid p{margin:0;font-weight:800;font-size:14px}
-.pb-lid-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--gk-accent);color:#fff;box-shadow:0 3px 0 var(--gk-accent-edge)}
+.pb-lid-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--gk-gold);color:var(--gk-ink);box-shadow:0 3px 0 var(--gk-gold-edge)}
 .pb-lid-icon svg{width:30px;height:30px}
 
 .pb-levels{border:0;margin:0;padding:0}
@@ -83,7 +83,7 @@
 
 /* Shared by Memory Match and Pattern Detective */
 .pb-heading{margin:0;font:700 26px/1.15 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
-.pb-lid .pb-heading{font-size:26px}
+.pb-lid .pb-heading{font-size:26px;color:#fff}
 .pb-three>div{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pb-three .pb-level span{font-size:18px}
 .pb-level[aria-pressed=true]{background:var(--gk-accent);color:#fff;box-shadow:0 4px 0 var(--gk-accent-edge)}
@@ -104,8 +104,8 @@ a.pb-link{text-decoration:none}
 .pb-steps{margin:0;padding:12px 14px 12px 34px;border-radius:14px;background:var(--gk-card);line-height:1.5;font-weight:600}
 .pb-sample{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:14px;background:var(--gk-paper);box-shadow:inset 0 0 0 2px var(--gk-line)}
 
-/* Memory Match: wooden puzzle tiles */
-.pb-tiles{list-style:none;margin:0;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:16px;background:linear-gradient(var(--gk-lid),var(--gk-lid-dark));box-shadow:inset 0 0 0 3px rgba(255,255,255,.2)}
+/* Memory Match: puzzle tiles in a lavender tray */
+.pb-tiles{list-style:none;margin:0;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:16px;background:var(--gk-tray);box-shadow:inset 0 0 0 3px var(--gk-soft-edge)}
 .pb-tile{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;min-height:64px;padding:4px;border:0;border-radius:12px;cursor:pointer;color:#fff;
   background:radial-gradient(circle at 50% 0,rgba(255,255,255,.18) 0 7px,transparent 7.5px),radial-gradient(circle at 0 50%,rgba(255,255,255,.18) 0 7px,transparent 7.5px),var(--gk-accent);box-shadow:0 4px 0 var(--gk-accent-edge)}
 .pb-tile:hover{filter:brightness(1.08)}
@@ -120,7 +120,7 @@ a.pb-link{text-decoration:none}
 .pb-memory-picture{width:72%;height:auto;max-width:64px}
 
 /* Pattern Detective: the puzzle card and loose puzzle pieces */
-.pb-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--gk-paper);box-shadow:inset 0 0 0 2px var(--gk-line),4px 6px 0 rgba(42,31,23,.12)}
+.pb-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--gk-paper);box-shadow:inset 0 0 0 2px var(--gk-line),4px 6px 0 rgba(34,23,58,.1)}
 .pb-kind{margin:0;font-weight:800;font-size:14px;color:var(--gk-accent)}
 .pb-question{margin:0;font:700 22px/1.25 var(--z-font-display),sans-serif;outline:none;scroll-margin-top:96px}
 .pb-instruction{margin:0;line-height:1.5}
@@ -155,8 +155,8 @@ a.pb-link{text-decoration:none}
 .pb-box-inner{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;padding:20px}
 .pb-box .pb-lid{width:100%;min-height:220px}
 .pb-box-lidtitle{margin:0;font:700 28px/1.1 var(--z-font-display),sans-serif}
-.pb-box-count{margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.4);font-weight:800;font-size:14px}
-.pb-tray{list-style:none;margin:0;padding:12px;display:grid;gap:12px;border-radius:16px;background:var(--gk-paper);box-shadow:inset 0 0 0 3px var(--gk-line)}
+.pb-box-count{margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:14px}
+.pb-tray{list-style:none;margin:0;padding:12px;display:grid;gap:12px;border-radius:16px;background:var(--gk-tray);box-shadow:inset 0 0 0 3px var(--gk-soft-edge)}
 .pb-traylink{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border-radius:16px 6px 16px 6px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge);color:var(--gk-ink);text-decoration:none}
 .pb-traylink:hover{box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
 .pb-traylink:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
