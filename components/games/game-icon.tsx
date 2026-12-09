@@ -1,5 +1,5 @@
 import {
-  Apple, ArrowLeftRight, Award, Backpack, Bird, BookOpen, Brain, CalendarDays, Cat, Clock3, CloudSun, Coins, Compass, Dumbbell, Ear,
+  Apple, ArrowLeftRight, Award, Backpack, Bird, BookOpen, Brain, CalendarDays, CarFront, Cat, Clock3, CloudSun, Coins, Compass, Dumbbell, Ear,
   Flag, Globe2, Hash, HelpCircle, House, Landmark, Layers, Leaf, Library, Link2, ListChecks, MessageCircle, Minus, Package, Palette,
   PawPrint, Pencil, Plus, Pointer, Puzzle, Search, Shapes, Shirt, Sparkles, Star, Trophy, User, Users, Utensils, Waves, Ban, Hand,
   Footprints, type LucideIcon,
@@ -22,7 +22,7 @@ const gameIcons: Record<string, LucideIcon> = {
   'addition-level-1': Plus, 'subtraction-level-1': Minus, 'shapes-and-geometry': Shapes, 'number-sense': Hash,
   'animal-habitats': PawPrint, 'living-or-non-living': Leaf, 'five-senses-explorer': Ear, 'weather-explorer': CloudSun,
   'continent-explorer': Globe2, 'ocean-explorer': Waves, 'flag-detective': Flag, 'landmark-explorer': Landmark,
-  'pattern-detective': Puzzle, 'memory-match': Layers, 'time-detective': Clock3, 'money-match': Coins,
+  'pattern-detective': Puzzle, 'memory-match': Layers, 'car-park-escape': CarFront, 'time-detective': Clock3, 'money-match': Coins,
   'daily-routine-builder': ListChecks, 'needs-vs-wants': Brain,
 };
 

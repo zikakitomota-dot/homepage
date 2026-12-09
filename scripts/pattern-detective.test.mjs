@@ -102,7 +102,7 @@ test('200 seeded sessions preserve meaning, distribution, novelty and shuffled p
   assert.equal(seen.size, 60); assert.equal(sequences.size, 200); assert.equal(correctPositions.size, 4);
 });
 test('Logic remains intact after the sixth subject and leaves four Missions unchanged', () => {
-  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 26);
+  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 27);
   assert.equal(gameRegistry.filter(g => !['logic', 'life-skills'].includes(g.subjectId)).length, 22);
   assert.deepEqual(subjectOrder, ['english', 'mathematics', 'science', 'geography', 'logic', 'life-skills']);
   assert.deepEqual(missions.map(m => m.id), ['maths-explorer', 'world-explorer', 'science-detective', 'english-adventurer']);
@@ -119,8 +119,8 @@ test('Logic scoring, personal bests, idempotency and old scores use the same Jou
     const item = j.readLearningJourney(storage).games[p.PATTERN_GAME_ID];
     assert.equal(item.personalBest.correct, i === 2 ? 10 : 8); assert.equal(item.completedSessionCount, i + 1);
   }
-  // Both currently available Logic games count toward Subject Explorer.
-  j.recordLearningSessionStart('memory-match', 'try-second-logic', storage);
+  // All currently available Logic games count toward Subject Explorer.
+  j.recordLearningSessionStart('memory-match', 'try-second-logic', storage); j.recordLearningSessionStart('car-park-escape', 'try-third-logic', storage);
   const progress = j.readLearningJourney(storage); const item = progress.games[p.PATTERN_GAME_ID];
   assert.equal(item.subjectId, 'logic'); assert.equal(item.sessionCount, 3); assert.equal(item.totalCorrectAnswers, 20); assert.equal(item.totalQuestionsAttempted, 30);
   assert.deepEqual(progress.games['a-or-an'], original);
@@ -144,7 +144,7 @@ test('old four-subject imports merge without erasing Logic or changing Mission e
   const roundTrip = j.parseLearningJourneyImport(j.exportLearningJourney(restored)); assert.deepEqual(roundTrip, restored);
 });
 test('Logic is searchable, has two static source routes and no ad expansion', () => {
-  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 78);
+  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 79);
   for (const query of ['pattern', 'puzzle', 'sequence', 'brain', 'reasoning', 'logic']) {
     const results = searchResources(resourceCatalogue, { query, type: 'game', category: 'logic', sort: 'relevance' });
     assert.ok(results.some(result => result.href === '/games/logic/pattern-detective'));

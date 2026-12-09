@@ -77,3 +77,12 @@ export function memoryCardLabel(round: MemoryRound, index: number) {
   const symbol = memorySymbols.find(s => s.id === round.board[index].symbolId)!;
   return `Card ${index + 1}, ${symbol.label}, ${matched ? 'matched' : 'revealed'}`;
 }
+
+/**
+ * Stars for a finished board. Early tries are guesses by nature, so stars count tries per pair rather
+ * than accuracy: up to 1.5 tries a pair earns three, up to 2.5 earns two, any finished board one.
+ */
+export function memoryStars(round: Pick<MemoryRound, 'attempts' | 'difficulty'>) {
+  const perPair = round.attempts / memoryDifficulties[round.difficulty].pairs;
+  return perPair <= 1.5 ? 3 : perPair <= 2.5 ? 2 : 1;
+}

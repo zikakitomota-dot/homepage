@@ -115,10 +115,10 @@ test('old exports merge without erasing either Logic game or original subjects',
   const result = j.readLearningJourney(storage); assert.equal(Object.keys(result.games).length, 3); assert.equal(result.games[m.MEMORY_GAME_ID].personalBest.percentage, 80);
   assert.deepEqual(j.parseLearningJourneyImport(j.exportLearningJourney(result)), result);
 });
-test('two Logic games remain intact with the sixth subject and registry-backed resources', () => {
-  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 26);
-  assert.deepEqual(gameRegistry.filter(g => g.subjectId === 'logic').map(g => g.gameId), ['pattern-detective', 'memory-match']);
-  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 78);
+test('three Logic games remain intact with the sixth subject and registry-backed resources', () => {
+  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 27);
+  assert.deepEqual(gameRegistry.filter(g => g.subjectId === 'logic').map(g => g.gameId), ['pattern-detective', 'memory-match', 'car-park-escape']);
+  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 79);
   for (const query of ['memory', 'matching', 'pairs', 'cards', 'recall']) assert.ok(searchResources(resourceCatalogue, { query, type: 'game', category: 'logic', sort: 'relevance' }).some(r => r.href === '/games/logic/memory-match'));
   assert.ok(existsSync('app/games/logic/memory-match/page.tsx')); assert.ok(readFileSync('app/sitemap.ts', 'utf8').includes("'/games/logic/memory-match'"));
   assert.ok(!readFileSync('lib/adsense.ts', 'utf8').includes('/games/logic'));
@@ -128,4 +128,10 @@ test('UI uses guarded local state, timer cleanup, descriptive controls and minim
   for (const text of ['clearTimeout(timer)', 'hide(id)', 'current.current', 'aria-disabled={disabled}', 'aria-label={memoryCardLabel(round, index)}', 'aria-live="polite"', "manual: null", 'userRequested', 'trackAchievementEvents: false', 'ArrowRight', 'Enter or Space', 'motion-safe:transition-colors']) assert.ok(source.includes(text), text);
   assert.ok(source.includes('const symbol = faceUp ?')); assert.equal((source.match(/trackEvent\(/g) ?? []).length, 2);
   for (const line of source.split('\n').filter(line => line.includes('trackEvent('))) assert.ok(!/score:|attempts:|symbolId:|board:|sessionId:/.test(line));
+});
+test('stars count tries per pair, so a careful board can earn three', () => {
+  assert.equal(m.memoryStars({ difficulty: 'easy', attempts: 4 }), 3);
+  assert.equal(m.memoryStars({ difficulty: 'easy', attempts: 6 }), 3);
+  assert.equal(m.memoryStars({ difficulty: 'easy', attempts: 10 }), 2);
+  assert.equal(m.memoryStars({ difficulty: 'easy', attempts: 27 }), 1);
 });

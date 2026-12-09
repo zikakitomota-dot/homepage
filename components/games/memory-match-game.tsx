@@ -2,16 +2,19 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
-import { Check, Layers, RotateCcw, Trophy } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, Brain, Check, Layers, RotateCcw } from 'lucide-react';
+import { Fox } from '@/components/games/kit/art';
+import { Chip, GameFrame, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
+import { recordSticker } from '@/lib/games/stickers';
+import './puzzle-box.css';
 import { useLearningSession } from '@/hooks/use-learning-session';
 import { trackEvent } from '@/lib/analytics';
 import { createSessionId } from '@/lib/games/learning-journey';
-import { createMemoryRound, hideMemoryMismatch, memoryCardLabel, memoryDifficulties, memoryScore, memorySymbols, MEMORY_GAME_ID, revealMemoryCard, type MemoryDifficulty, type MemoryRound, type MemorySymbol } from '@/lib/games/memory-match';
+import { createMemoryRound, hideMemoryMismatch, memoryCardLabel, memoryDifficulties, memoryScore, memoryStars, memorySymbols, MEMORY_GAME_ID, revealMemoryCard, type MemoryDifficulty, type MemoryRound, type MemorySymbol } from '@/lib/games/memory-match';
 
 type RevealMode = 'standard' | 'long' | 'manual';
 export const memoryRevealDelays: Record<RevealMode, number | null> = { standard: 4000, long: 8000, manual: null };
-const focusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700 focus-visible:ring-offset-2';
+export const MEMORY_STICKER_COLOUR = '#1f6f8b';
 function focusWithoutMotion(element: HTMLElement | null) {
   element?.focus({ preventScroll: true }); element?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
@@ -20,6 +23,7 @@ export function MemoryMatchGame() {
   const [revealMode, setRevealMode] = useState<RevealMode>('standard');
   const [round, setRound] = useState<MemoryRound | null>(null);
   const [message, setMessage] = useState('');
+  const [newSticker, setNewSticker] = useState(false);
   const current = useRef<MemoryRound | null>(null);
   const completion = useRef<string | null>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
@@ -73,6 +77,7 @@ export function MemoryMatchGame() {
       if (next.phase === 'complete' && completion.current !== next.id) {
         completion.current = next.id; const score = memoryScore(next);
         completeLearningSession(score.correct, score.questions);
+        setNewSticker(recordSticker('logic', MEMORY_GAME_ID, memoryStars(next)).isNew);
         trackEvent('game_completed', { game: MEMORY_GAME_ID, subject: 'logic', level: '1', difficulty: next.difficulty });
       }
     } else setMessage(`Card ${index + 1} revealed: ${symbol.label}. Choose another face-down card.`);
@@ -95,38 +100,57 @@ export function MemoryMatchGame() {
     event.preventDefault(); focusWithoutMotion(cards.current[next]);
   };
 
-  if (!round) return <section className="mx-auto max-w-3xl rounded-3xl border border-purple-200 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="memory-settings" data-memory-phase="settings" data-game-phase="intro">
-    <Layers className="h-12 w-12 text-purple-800" aria-hidden="true" /><h2 id="memory-settings" ref={settingsHeading} tabIndex={-1} className="mt-4 scroll-mt-24 text-3xl font-bold outline-none">Find the matching pairs</h2>
-    <p className="mt-4 text-lg leading-8">Turn over two cards. If their pictures match, they stay up. Find every pair at your own pace.</p>
-    <fieldset className="mt-6"><legend className="font-bold">Choose your Level 1 board</legend><div className="mt-3 grid gap-3 sm:grid-cols-3">{Object.entries(memoryDifficulties).map(([value, mode]) => <button key={value} type="button" aria-pressed={difficulty === value} onClick={() => setDifficulty(value as MemoryDifficulty)} className={`min-h-20 rounded-xl border-2 p-4 text-left ${focusClass} ${difficulty === value ? 'border-purple-700 bg-purple-50' : 'border-purple-200 bg-white'}`}><strong className="block">{mode.label}</strong><span className="mt-1 block text-sm">{mode.pairs} pairs · {mode.pairs * 2} cards</span></button>)}</div></fieldset>
-    <RevealSettings value={revealMode} onChange={changeRevealMode} />
-    <Button onClick={start} className="mt-6 min-h-12 w-full bg-purple-800 hover:bg-purple-900 sm:w-auto">Start matching</Button>
-    <p className="mt-4 text-sm leading-6 text-muted-foreground">No timer score or penalties. Use Tab or arrow keys to move between cards, then Enter or Space to reveal. You can keep unmatched cards up until you choose to continue.</p>
-  </section>;
+  const brainChip = <Link href="/games/logic" className="gk-chip"><Brain aria-hidden="true" />Puzzle Box</Link>;
+  if (!round) return <GameFrame world="puzzle" phase="intro" labelledBy="memory-settings" attrs={{ 'data-memory-phase': 'settings' }}>
+    <TopBar title="Memory Match">{brainChip}</TopBar>
+    <div className="pb-intro">
+      <div className="pb-lid"><span className="pb-lid-icon"><Layers aria-hidden="true" /></span><h2 id="memory-settings" ref={settingsHeading} tabIndex={-1} className="pb-heading">Find the matching pairs</h2><p>Picture tiles · no timer</p></div>
+      <div className="gk-guide"><Fox /><div className="gk-say"><p>Turn over two tiles. If their pictures match, they stay up. Find every pair at your own pace.</p></div></div>
+      <fieldset className="pb-levels pb-three"><legend>Choose your Level 1 board</legend><div>{Object.entries(memoryDifficulties).map(([value, mode]) => <button key={value} type="button" aria-pressed={difficulty === value} onClick={() => setDifficulty(value as MemoryDifficulty)} className="pb-level"><span>{mode.label}</span><small>{mode.pairs} pairs · {mode.pairs * 2} tiles</small></button>)}</div></fieldset>
+      <RevealSettings value={revealMode} onChange={changeRevealMode} />
+      <button type="button" onClick={start} className="gk-btn gk-go pb-start">Start matching<ArrowRight aria-hidden="true" /></button>
+      <p className="gk-muted pb-chosen">No timer score or penalties. Use Tab or arrow keys to move between tiles, then Enter or Space to reveal. You can keep unmatched tiles up until you choose to continue.</p>
+    </div>
+  </GameFrame>;
 
   const total = memoryDifficulties[round.difficulty].pairs, pairs = round.matched.length / 2, score = memoryScore(round);
-  return <section className="mx-auto max-w-3xl min-w-0 rounded-3xl border border-purple-200 bg-white p-3 shadow-sm sm:p-7" aria-labelledby={round.phase === 'complete' ? 'memory-results' : 'memory-board-heading'} data-memory-phase={round.phase}>
-    {round.phase === 'complete' ? <><Trophy className="h-10 w-10 text-purple-800" aria-hidden="true" /><h2 id="memory-results" ref={resultsHeading} tabIndex={-1} className="mt-3 scroll-mt-24 text-3xl font-bold outline-none">Every pair found!</h2><p className="mt-3 text-lg font-semibold">{pairs} pairs · {round.attempts} attempts · {memoryDifficulties[round.difficulty].label} · Level 1</p><p className="mt-2 leading-7">Match accuracy: {score.percentage}%. That means {score.correct} pairs found in {score.questions} two-card attempts. Finishing the board matters more than rushing.</p><p className="mt-2 text-sm leading-6 text-muted-foreground">Learning Journey records this accuracy, not a speed score. A board with mismatches does not automatically earn 100%.</p></>
-      : <><h2 id="memory-board-heading" ref={heading} tabIndex={-1} className="scroll-mt-24 text-2xl font-bold outline-none">{memoryDifficulties[round.difficulty].label} board · Level 1</h2><div className="mt-3 flex flex-wrap justify-between gap-2 font-semibold"><p>{pairs} of {total} pairs found</p><p>Attempts: {round.attempts}</p></div><p id="memory-keyboard-help" className="mt-2 text-sm leading-6 text-muted-foreground">Reveal two cards. Tab or arrow keys move; Enter or Space reveals. Matched cards stay up.</p><RevealSettings value={revealMode} onChange={changeRevealMode} /></>}
-    <ol className="mt-5 grid grid-cols-4 gap-2 sm:gap-3" aria-label={`Memory board: ${total} pairs`} aria-describedby={round.phase === 'complete' ? undefined : 'memory-keyboard-help'}>{round.board.map((card, index) => {
-      const matched = round.matched.includes(index), faceUp = matched || round.open.includes(index);
-      const disabled = round.phase !== 'playing' || matched || round.open.includes(index);
-      const symbol = faceUp ? memorySymbols.find(item => item.id === card.symbolId)! : null;
-      return <li key={card.id} className="min-w-0"><button ref={element => { cards.current[index] = element; }} type="button" data-card-index={index} aria-label={memoryCardLabel(round, index)} aria-pressed={faceUp} aria-disabled={disabled} onClick={() => choose(index)} onKeyDown={event => moveFocus(event, index)} className={`relative flex aspect-[4/5] min-h-16 w-full scroll-mt-24 flex-col items-center justify-center rounded-xl border-2 p-1 motion-safe:transition-colors ${focusClass} ${matched ? 'border-emerald-700 bg-emerald-50' : faceUp ? 'border-purple-700 bg-white' : 'border-purple-700 bg-purple-800 text-white hover:bg-purple-900'}`}>
-        <span className={`absolute left-1.5 top-1 text-[10px] font-bold ${faceUp ? 'text-slate-600' : 'text-purple-100'}`} aria-hidden="true">{index + 1}</span>
-        {symbol ? <MemoryPicture symbol={symbol} /> : <span className="text-3xl font-bold" aria-hidden="true">?</span>}
-        {matched && <Check className="absolute bottom-1 right-1 h-3.5 w-3.5 text-emerald-800" aria-hidden="true" />}
-      </button></li>;
-    })}</ol>
-    <p className="mt-4 min-h-12 rounded-xl bg-purple-50 p-3 text-sm font-semibold leading-6" role="status" aria-live="polite" aria-atomic="true">{message}</p>
-    {round.phase !== 'complete' && <Button aria-disabled={round.phase !== 'mismatch'} onClick={() => hide(round.id, true)} className={`mt-3 min-h-12 w-full bg-purple-800 hover:bg-purple-900 sm:w-auto ${round.phase !== 'mismatch' ? 'opacity-50' : ''}`}>Turn these cards back</Button>}
-    <div className="mt-5 flex flex-wrap gap-3">{round.phase === 'complete' && <Button onClick={start} className="min-h-12 bg-purple-800 hover:bg-purple-900"><RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />New board, same difficulty</Button>}<Button onClick={settings} variant="outline" className="h-auto min-h-12 whitespace-normal">{round.phase === 'complete' ? 'Change difficulty' : 'End board and choose again'}</Button></div>
-    {round.phase === 'complete' && <nav aria-label="Continue learning" className="mt-5 flex flex-wrap gap-4"><Link href="/games/my-learning-journey" className={`inline-flex min-h-12 items-center rounded text-purple-800 underline ${focusClass}`}>My Learning Journey</Link><Link href="/games/logic/pattern-detective" className={`inline-flex min-h-12 items-center rounded text-purple-800 underline ${focusClass}`}>Play Pattern Detective</Link><Link href="/games/logic" className={`inline-flex min-h-12 items-center rounded text-purple-800 underline ${focusClass}`}>Logic &amp; Brain Games</Link></nav>}
-  </section>;
+  const complete = round.phase === 'complete';
+  const stars = memoryStars(round);
+  return <GameFrame world="puzzle" phase={complete ? 'results' : 'playing'} labelledBy={complete ? 'memory-results' : 'memory-board-heading'} attrs={{ 'data-memory-phase': round.phase }}>
+    <TopBar title="Memory Match">{complete ? brainChip : <><Chip label={`${pairs} of ${total} pairs found`}>{pairs}/{total} pairs</Chip><Chip>{round.attempts} {round.attempts === 1 ? 'try' : 'tries'}</Chip></>}</TopBar>
+    <div className="pb-play">
+      {complete ? <div className="gk-center pb-done">
+        <Sticker colour={MEMORY_STICKER_COLOUR} size="big" label="Memory Match sticker"><Layers /></Sticker>
+        <p className="pb-sticker-note">{newSticker ? 'New sticker for your collection!' : 'Your sticker is in your collection.'}</p>
+        <h2 id="memory-results" ref={resultsHeading} tabIndex={-1} className="pb-heading">Every pair found!</h2>
+        <Stars count={stars} big />
+        <p className="pb-score"><strong>{pairs}</strong> pairs in {round.attempts} tries · {memoryDifficulties[round.difficulty].label}</p>
+        <p className="pb-message">Match accuracy: {score.percentage}%. That means {score.correct} pairs found in {score.questions} two-card attempts. Finishing the board matters more than rushing.</p>
+      </div> : <>
+        <h2 id="memory-board-heading" ref={heading} tabIndex={-1} className="pb-board-title">{memoryDifficulties[round.difficulty].label} board · Level 1</h2>
+        <p id="memory-keyboard-help" className="gk-muted pb-chosen">Reveal two tiles. Tab or arrow keys move; Enter or Space reveals. Matched tiles stay up.</p>
+      </>}
+      <ol className={`pb-tiles pb-tiles-${round.board.length}`} aria-label={`Memory board: ${total} pairs`} aria-describedby={complete ? undefined : 'memory-keyboard-help'}>{round.board.map((card, index) => {
+        const matched = round.matched.includes(index), faceUp = matched || round.open.includes(index);
+        const disabled = round.phase !== 'playing' || matched || round.open.includes(index);
+        const symbol = faceUp ? memorySymbols.find(item => item.id === card.symbolId)! : null;
+        return <li key={card.id}><button ref={element => { cards.current[index] = element; }} type="button" data-card-index={index} aria-label={memoryCardLabel(round, index)} aria-pressed={faceUp} aria-disabled={disabled} onClick={() => choose(index)} onKeyDown={event => moveFocus(event, index)} className={`pb-tile motion-safe:transition-colors ${matched ? 'pb-tile-matched' : faceUp ? 'pb-tile-up' : ''}`}>
+          <span className="pb-tile-num" aria-hidden="true">{index + 1}</span>
+          {symbol ? <MemoryPicture symbol={symbol} /> : <span className="pb-tile-back" aria-hidden="true">?</span>}
+          {matched && <Check className="pb-tile-check" aria-hidden="true" />}
+        </button></li>;
+      })}</ol>
+      <div className="gk-guide"><Fox /><p className="gk-say pb-status" role="status" aria-live="polite" aria-atomic="true">{message}</p></div>
+      {!complete && <><RevealSettings value={revealMode} onChange={changeRevealMode} /><button type="button" aria-disabled={round.phase !== 'mismatch'} onClick={() => hide(round.id, true)} className={`gk-btn gk-go ${round.phase !== 'mismatch' ? 'pb-quiet' : ''}`}>Turn these tiles back</button></>}
+      {complete && <div className="pb-actions"><button type="button" onClick={start} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />New board</button><button type="button" onClick={settings} className="gk-btn gk-soft">Change difficulty</button></div>}
+      {!complete && <button type="button" onClick={settings} className="pb-link">End board and choose again</button>}
+      {complete && <nav aria-label="Continue learning" className="pb-links"><Link href="/games/my-learning-journey" className="pb-link">My Learning Journey</Link><Link href="/games/logic/pattern-detective" className="pb-link">Play Pattern Detective</Link><Link href="/games/logic" className="pb-link">Puzzle Box</Link></nav>}
+    </div>
+  </GameFrame>;
 }
 function RevealSettings({ value, onChange }: { value: RevealMode; onChange: (value: RevealMode) => void }) {
-  return <div className="mt-5"><label htmlFor="memory-reveal-mode" className="block text-sm font-semibold">When cards do not match</label><select id="memory-reveal-mode" value={value} onChange={event => onChange(event.target.value as RevealMode)} className={`mt-2 min-h-12 w-full rounded-lg border border-purple-200 bg-white px-3 text-base sm:max-w-sm ${focusClass}`}><option value="standard">Turn back after 4 seconds</option><option value="long">Give me 8 seconds</option><option value="manual">Wait until I choose to continue</option></select></div>;
+  return <div className="pb-field"><label htmlFor="memory-reveal-mode">When tiles do not match</label><select id="memory-reveal-mode" value={value} onChange={event => onChange(event.target.value as RevealMode)} className="pb-select"><option value="standard">Turn back after 4 seconds</option><option value="long">Give me 8 seconds</option><option value="manual">Wait until I choose to continue</option></select></div>;
 }
 export function MemoryPicture({ symbol }: { symbol: MemorySymbol }) {
-  return <svg viewBox="0 0 48 48" className="h-10 w-10 max-w-full sm:h-14 sm:w-14" aria-hidden="true" focusable="false" fill="none" stroke={symbol.colour} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">{symbol.paths.map((path, index) => <path key={index} d={path} />)}</svg>;
+  return <svg viewBox="0 0 48 48" className="pb-memory-picture" aria-hidden="true" focusable="false" fill="none" stroke={symbol.colour} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">{symbol.paths.map((path, index) => <path key={index} d={path} />)}</svg>;
 }

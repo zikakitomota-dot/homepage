@@ -33,3 +33,16 @@ export function Owl() {
     <path d="M12 12l3 4M32 12l-3 4" stroke="#8a5a3b" strokeWidth="3" strokeLinecap="round" />
   </svg>;
 }
+
+/** The puzzle-box guide: a fox in a cap. */
+export function Fox() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#6b3fa0" />
+    <path d="M9 12l6 10M35 12l-6 10" stroke="#e8823e" strokeWidth="6" strokeLinecap="round" />
+    <path d="M10 22c0-7 5-11 12-11s12 4 12 11c0 5-6 13-12 13s-12-8-12-13z" fill="#e8823e" />
+    <path d="M14 27c3 0 6 2 8 6 2-4 5-6 8-6-1 4-4 8-8 8s-7-4-8-8z" fill="#fff4e6" />
+    <circle cx="17.5" cy="23" r="1.8" fill="#2a1f17" /><circle cx="26.5" cy="23" r="1.8" fill="#2a1f17" />
+    <circle cx="22" cy="30" r="1.8" fill="#2a1f17" />
+    <path d="M12 15c2-5 18-5 20 0z" fill="#ffd04f" /><path d="M12 15h24" stroke="#d4a017" strokeWidth="2.4" strokeLinecap="round" />
+  </svg>;
+}

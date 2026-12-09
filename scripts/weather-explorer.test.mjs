@@ -87,7 +87,7 @@ test('Five Senses remains available with its original 80-challenge bank and dete
 });
 
 test('actual inventory is 26 games, 76 free Finder resources and six subjects with useful Weather searches',()=>{
- assert.equal(gameRegistry.filter(g=>g.status==='available').length,26);assert.equal(gameRegistry.filter(g=>g.subjectId==='science'&&g.status==='available').length,4);assert.equal(subjectOrder.length,6);assert.equal(resourceCatalogue.length,78);assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);
+ assert.equal(gameRegistry.filter(g=>g.status==='available').length,27);assert.equal(gameRegistry.filter(g=>g.subjectId==='science'&&g.status==='available').length,4);assert.equal(subjectOrder.length,6);assert.equal(resourceCatalogue.length,79);assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);
  for(const query of ['weather','forecast','sunny','cloudy','rain','windy','snow','fog','storm','weather safety','science'])assert.ok(searchResources(resourceCatalogue,{query,type:'game',category:'science',sort:'relevance'}).some(r=>r.href==='/games/science/weather-explorer'),query);
  assert.equal(resourceCatalogue.filter(r=>r.href==='/games/science/weather-explorer').length,1);
  const sitemap=readFileSync('app/sitemap.ts','utf8');assert.equal((sitemap.match(/games\/science\/weather-explorer/g)||[]).length,1);assert.equal((sitemap.match(/games\/science\/five-senses-explorer/g)||[]).length,1);
