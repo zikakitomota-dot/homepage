@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Check, ChevronRight, Languages, Sparkles } from 'lucide-react';
-import { GameCard } from '@/components/games/game-card';
+import { StoryBookshelf } from '@/components/games/story-bookshelf';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -48,8 +48,8 @@ export default function EnglishGamesPage() {
       <div className="mt-7 flex flex-wrap gap-3"><Button asChild variant="outline"><Link href="#grammar-level-one">Free Games</Link></Button><Button asChild variant="outline"><Link href="/worksheets?subject=english">Create an English worksheet</Link></Button><Button asChild variant="outline"><Link href="/games/english/academy">Zalea English Academy</Link></Button></div>
     </div></section>
     <section className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20" aria-labelledby="grammar-level-one">
-      <div className="mb-9 flex items-start gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-6 w-6" aria-hidden="true" /></span><div><Badge className="mb-2 bg-green-100 text-green-800 hover:bg-green-100">FREE</Badge><h2 id="grammar-level-one" className="text-3xl font-bold tracking-tight">Grammar — Level 1</h2><p className="mt-2 text-muted-foreground">10 free games. No login required.</p></div></div>
-      <div className="grid gap-5 md:grid-cols-2">{englishGames.map((game) => <GameCard key={game.slug} game={game} />)}</div>
+      <div className="mb-9 flex items-start gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-6 w-6" aria-hidden="true" /></span><div><Badge className="mb-2 bg-green-100 text-green-800 hover:bg-green-100">FREE</Badge><h2 id="grammar-level-one" className="text-3xl font-bold tracking-tight">Grammar — Level 1</h2><p className="mt-2 text-muted-foreground">10 free picture-book games. Drag the right word into each sentence and collect a sticker for every story. No login required.</p></div></div>
+      <StoryBookshelf games={englishGames} />
     </section>
     <section className="border-y border-violet-200 bg-violet-50/70"><div className="mx-auto max-w-[900px] px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20">
       <Sparkles className="mx-auto h-10 w-10 text-violet-700" aria-hidden="true" /><Badge className="mt-4 bg-violet-100 text-violet-800 hover:bg-violet-100">ACADEMY</Badge><h2 className="mt-3 text-3xl font-bold tracking-tight text-violet-950 sm:text-4xl">Ready for the next level?</h2>

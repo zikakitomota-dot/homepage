@@ -1,0 +1,35 @@
+// Small drawn pieces shared by every game world (and by Pulau Nombor).
+const tones = ['#f2c29b', '#e0a57a', '#c98b5a', '#a86b42', '#7b4a2c'];
+const shirts = ['#e8503a', '#2f80ed', '#27ae60', '#9b51e0', '#f2994a', '#1aa6b7'];
+const hairs = ['#2c3338', '#3a2b20', '#5b3a22'];
+
+/** A child, varied by index (skin tone, shirt, hair or tudung). */
+export function Kid({ n }: { n: number }) {
+  const t = tones[n % 5], s = shirts[(n * 7) % 6], h = hairs[(n * 3) % 3], scarf = n % 4 === 1, sc = shirts[(n + 2) % 6];
+  return <svg viewBox="0 0 42 42" aria-hidden="true">
+    <path d="M7 42c0-9 28-9 28 0" fill={s} />
+    <circle cx="21" cy="20" r="10" fill={t} />
+    {scarf
+      ? <><path d="M8 22C8 10 34 10 34 22v8c-3-6-23-6-26 0z" fill={sc} /><path d="M9 24c0 8 24 8 24 0v6c0 4-24 4-24 0z" fill={sc} /></>
+      : <path d="M11 18c0-8 20-8 20 0-4-3-16-3-20 0z" fill={h} />}
+    <circle cx="17.5" cy="21" r="1.4" fill="#1d2b36" /><circle cx="24.5" cy="21" r="1.4" fill="#1d2b36" />
+    <path d="M18 25q3 2 6 0" stroke="#1d2b36" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+  </svg>;
+}
+
+export function Star({ on = true }: { on?: boolean }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill={on ? '#ffc727' : '#dbe7ec'} stroke={on ? '#e0a400' : '#c3d0d6'} strokeWidth="1.2" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>;
+}
+
+/** The storybook guide: a reading owl. */
+export function Owl() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#f4b63f" />
+    <path d="M11 30c0-14 4-20 11-20s11 6 11 20c0 5-5 8-11 8s-11-3-11-8z" fill="#8a5a3b" />
+    <path d="M15 31c0-5 3-8 7-8s7 3 7 8c0 3-3 5-7 5s-7-2-7-5z" fill="#f3dcc0" />
+    <circle cx="17.5" cy="19" r="4.6" fill="#fff" /><circle cx="26.5" cy="19" r="4.6" fill="#fff" />
+    <circle cx="17.8" cy="19.4" r="2" fill="#1d2b36" /><circle cx="26.2" cy="19.4" r="2" fill="#1d2b36" />
+    <path d="m20.5 23 1.5 2.4 1.5-2.4z" fill="#e0a400" />
+    <path d="M12 12l3 4M32 12l-3 4" stroke="#8a5a3b" strokeWidth="3" strokeLinecap="round" />
+  </svg>;
+}

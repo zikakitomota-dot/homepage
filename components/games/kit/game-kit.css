@@ -1,0 +1,58 @@
+/* Shared game kit. Colours are fixed per world (not the site theme), so the Night colour remap never
+   recolours the game pieces. A world sets the --gk-* variables; everything else reads them. */
+.gk{--gk-bg:#eef4f7;--gk-paper:#fff;--gk-card:#fff;--gk-ink:#1d2b36;--gk-muted:#4f5f69;--gk-line:#dfe7ec;--gk-accent:#c8402b;--gk-accent-edge:#8f2c1d;--gk-accent-ink:#fff;--gk-gold:#ffc727;--gk-gold-edge:#e0a400;--gk-soft:#eef3f6;--gk-soft-edge:#c9d6dd;--gk-ok:#7cc36b;--gk-ok-edge:#4f9a40;--gk-ok-text:#1f6b33;--gk-no:#ffd2c8;--gk-no-edge:#e8a091;--gk-focus:#1d2b36;
+  color:var(--gk-ink);font-family:var(--z-font-body),system-ui,sans-serif}
+.gk *{box-sizing:border-box;min-width:0}
+.gk-frame{max-width:760px;margin:0 auto;border-radius:28px;overflow:hidden;background:var(--gk-bg);box-shadow:6px 8px 0 var(--z-shadow,rgba(0,0,0,.12));display:flex;flex-direction:column}
+
+/* Worlds */
+.gk-story{--gk-bg:#fbe9dc;--gk-paper:#fdf6ec;--gk-ink:#1b2a3a;--gk-muted:#55606b;--gk-line:#efdccb;--gk-accent:#b8392a;--gk-accent-edge:#82261a;--gk-gold:#f4b63f;--gk-gold-edge:#c98a00;--gk-soft:#fff3e2;--gk-soft-edge:#e6cdb2;--gk-focus:#1b2a3a}
+
+.gk-top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--gk-card);border-bottom:2px solid var(--gk-line)}
+.gk-top strong{flex:1;font:700 20px/1.15 var(--z-font-display),sans-serif}
+.gk-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#fff3cf;font-weight:800;font-size:14px;white-space:nowrap;color:var(--gk-ink);text-decoration:none}
+a.gk-chip:hover{background:#ffe9a8}
+a.gk-chip:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px}
+.gk-chip svg{width:16px;height:16px}
+
+.gk-guide{display:flex;gap:10px;align-items:flex-start}
+.gk-guide>svg{width:46px;height:46px;flex:none}
+.gk-say{flex:1;background:var(--gk-card);border-radius:4px 16px 16px 16px;padding:9px 13px;font-weight:700;font-size:16px;line-height:1.45;box-shadow:2px 3px 0 var(--gk-line)}
+.gk-say b{color:var(--gk-accent)}
+.gk-say p{margin:0}.gk-say p+p{margin-top:6px;font-weight:600}
+
+.gk-stars{display:inline-flex;gap:2px;flex:none;vertical-align:middle}
+.gk-stars svg{width:18px;height:18px}
+.gk-stars-big{gap:8px}.gk-stars-big svg{width:52px;height:52px}
+
+.gk-progress{display:flex;gap:5px}
+.gk-progress i{flex:1;height:8px;border-radius:9px;background:var(--gk-line)}
+.gk-progress i.gk-on{background:var(--gk-gold)}.gk-progress i.gk-ok{background:var(--gk-ok)}.gk-progress i.gk-miss{background:var(--gk-no-edge)}
+
+.gk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 18px;border:0;border-radius:16px;background:var(--gk-gold);box-shadow:0 5px 0 var(--gk-gold-edge);font:700 20px var(--z-font-display),sans-serif;color:var(--gk-ink);cursor:pointer;text-decoration:none;text-align:center}
+.gk-btn:active{translate:0 3px;box-shadow:0 2px 0 var(--gk-gold-edge)}
+.gk-btn:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.gk-btn[disabled]{opacity:.45;cursor:default;translate:none}
+.gk-go{background:var(--gk-accent);color:var(--gk-accent-ink);box-shadow:0 5px 0 var(--gk-accent-edge)}
+.gk-go:active{box-shadow:0 2px 0 var(--gk-accent-edge)}
+.gk-soft{background:var(--gk-soft);box-shadow:0 5px 0 var(--gk-soft-edge);font-size:17px}
+.gk-soft:active{box-shadow:0 2px 0 var(--gk-soft-edge)}
+.gk-btn svg{width:20px;height:20px;flex:none}
+
+.gk-center{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px 26px;text-align:center}
+.gk-center h2{font:700 30px/1.1 var(--z-font-display),sans-serif;margin:4px 0 0}
+.gk-muted{color:var(--gk-muted);font-size:15px;margin:0}
+
+.gk-sticker{display:inline-grid;place-items:center;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.18);color:#fff;flex:none}
+.gk-sticker svg{width:52%;height:52%}
+.gk-sticker-shelf{width:42px;height:42px}
+.gk-sticker-big{width:132px;height:132px;border-width:6px;outline:4px dashed rgba(255,255,255,.85);outline-offset:-14px;animation:gk-pop .8s ease-out}
+.gk-sticker-empty{background:transparent;border:3px dashed rgba(27,42,58,.28);box-shadow:none;color:rgba(27,42,58,.3)}
+@keyframes gk-pop{from{transform:scale(.3) rotate(-20deg)}}
+
+.gk-ghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-50%) rotate(-4deg) scale(1.08)}
+.gk-shake{animation:gk-shake .4s}
+@keyframes gk-shake{25%{translate:-6px 0}75%{translate:6px 0}}
+
+@media (max-width:600px){.gk-frame{border-radius:22px}.gk-top strong{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.gk-sticker-big,.gk-shake{animation:none!important}}

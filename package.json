@@ -30,7 +30,8 @@
     "test:weather-explorer": "node --test scripts/weather-explorer.test.mjs",
     "test:five-senses": "node --test scripts/five-senses.test.mjs",
     "test:number-sense": "node --test scripts/number-sense.test.mjs",
-    "test:shapes-and-geometry": "node --test scripts/shapes-and-geometry.test.mjs"
+    "test:shapes-and-geometry": "node --test scripts/shapes-and-geometry.test.mjs",
+    "test:english-storybook": "node --test scripts/english-storybook.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
