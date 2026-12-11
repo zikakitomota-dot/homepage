@@ -15,6 +15,12 @@
 .gk-puzzle .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 50% 0,var(--gk-lid-dark) 9px,transparent 9.5px) 0 0/40px 10px repeat-x}
 .gk-puzzle .gk-chip{background:#fff3cf}
 
+/* Science field notebook: a forest-green cover with spiral rings over sage, cream ruled pages inside.
+   White on the cover and accent 6.9:1, ink on the pages 14:1, muted on the pages 7.2:1; fixed colours,
+   so they hold in the Bright, Soft and Night site themes alike. */
+.gk-notebook{--gk-bg:#e6ead9;--gk-paper:#fbf7ea;--gk-card:#fffdf6;--gk-ink:#1f2a22;--gk-muted:#4a574c;--gk-line:#d5dcc4;--gk-accent:#2f6b4f;--gk-accent-edge:#1f4a36;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#eef2e3;--gk-soft-edge:#bfcaa8;--gk-focus:#1f2a22}
+.gk-notebook .gk-top{position:relative;margin-bottom:12px;border-bottom:0;background:var(--gk-accent);color:#fff}
+.gk-notebook .gk-top::after{content:"";position:absolute;left:8px;right:8px;bottom:-9px;height:16px;background:radial-gradient(circle,#fbf7ea 0 3px,#8f9b84 3.5px 5.5px,transparent 6px) 0 0/28px 16px repeat-x}
 .gk-top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--gk-card);border-bottom:2px solid var(--gk-line)}
 .gk-top strong{flex:1;font:700 20px/1.15 var(--z-font-display),sans-serif}
 .gk-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#fff3cf;font-weight:800;font-size:14px;white-space:nowrap;color:var(--gk-ink);text-decoration:none}

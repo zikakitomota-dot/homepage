@@ -46,3 +46,17 @@ export function Fox() {
     <path d="M12 15c2-5 18-5 20 0z" fill="#ffd04f" /><path d="M12 15h24" stroke="#d4a017" strokeWidth="2.4" strokeLinecap="round" />
   </svg>;
 }
+
+/** The Science guide: a frog explorer with a sun hat and a magnifying glass. */
+export function Frog() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#2f6b4f" />
+    <ellipse cx="22" cy="29" rx="13" ry="10" fill="#7cc36b" />
+    <circle cx="15" cy="19" r="5.5" fill="#7cc36b" /><circle cx="29" cy="19" r="5.5" fill="#7cc36b" />
+    <circle cx="15" cy="19" r="3" fill="#fff" /><circle cx="29" cy="19" r="3" fill="#fff" />
+    <circle cx="15.6" cy="19.4" r="1.6" fill="#1f2a22" /><circle cx="29.6" cy="19.4" r="1.6" fill="#1f2a22" />
+    <path d="M16 30c3 3 9 3 12 0" stroke="#1f4a36" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <path d="M10 13c1-6 23-6 24 0z" fill="#e9c46a" /><path d="M7 13.5h30" stroke="#b9861a" strokeWidth="2.4" strokeLinecap="round" />
+    <circle cx="34" cy="31" r="4" fill="#dff3f7" stroke="#f4b63f" strokeWidth="2" /><path d="M31 34l-3 3" stroke="#f4b63f" strokeWidth="2.4" strokeLinecap="round" />
+  </svg>;
+}

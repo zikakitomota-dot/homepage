@@ -1,0 +1,127 @@
+/* Science field notebook world (built on the shared game kit). Classes are prefixed nb-.
+   Text colours: ink #1f2a22 and muted #4a574c on the cream pages and cards, white on the green cover
+   and accent, dark ink on the gold: all at least 4.5:1, fixed across site themes. */
+.nb-intro,.nb-play{display:flex;flex-direction:column;gap:12px;padding:16px}
+
+/* The notebook cover: green, with a gold elastic strap and a cream name label */
+.nb-cover{position:relative;align-self:center;width:min(100%,360px);min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 34px 18px 30px;border-radius:6px 16px 16px 6px;text-align:center;color:#fff;
+  background:linear-gradient(90deg,rgba(0,0,0,.2) 0 14px,transparent 14px),var(--gk-accent);box-shadow:inset 0 0 0 3px rgba(255,255,255,.1),6px 8px 0 rgba(31,42,34,.18)}
+.nb-cover::after{content:"";position:absolute;top:0;bottom:0;right:18px;width:9px;background:var(--gk-gold);box-shadow:inset -2px 0 0 var(--gk-gold-edge)}
+.nb-cover p{margin:0;font-weight:800;font-size:14px}
+.nb-label{display:block;padding:6px 14px;border-radius:6px;background:var(--gk-paper);color:var(--gk-ink);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.nb-label .nb-heading,.nb-label h2,.nb-label h3{margin:0;font:700 26px/1.1 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
+.nb-cover-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--gk-gold);color:var(--gk-ink);box-shadow:0 3px 0 var(--gk-gold-edge)}
+.nb-cover-icon svg{width:28px;height:28px}
+.nb-count{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:800;font-size:14px}
+
+/* A ruled notebook page with a margin line */
+.nb-page{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 14px 16px 32px;border-radius:6px 14px 14px 6px;
+  background:linear-gradient(90deg,transparent 20px,#e7aaa0 20px 22px,transparent 22px),repeating-linear-gradient(transparent 0 27px,#e1e6d2 27px 28px),var(--gk-paper);
+  box-shadow:inset 0 0 0 2px var(--gk-line),4px 6px 0 rgba(31,42,34,.1)}
+.nb-kind{margin:0;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gk-accent)}
+.nb-heading{margin:0;font:700 24px/1.2 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
+.nb-text{margin:0;line-height:1.55}
+.nb-small{margin:0;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+
+/* A picture taped into the notebook */
+.nb-photo{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,300px);margin:10px 0 4px;padding:14px 12px 10px;border-radius:4px;background:#fff;color:var(--gk-accent);box-shadow:0 3px 0 rgba(31,42,34,.14),inset 0 0 0 1px var(--gk-line);rotate:-1.5deg;text-align:center}
+.nb-photo::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:20px;translate:-50% 0;rotate:3deg;background:rgba(244,214,120,.78);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nb-photo-wide{width:100%;rotate:-.6deg}
+.nb-photo strong{font:700 22px var(--z-font-display),sans-serif;color:var(--gk-ink)}
+.nb-photo .nb-emoji{font-size:88px;line-height:1.1}
+.nb-quote{margin:0;padding:10px 12px;border-radius:10px;background:#fff6d8;color:#5a4416;font-weight:700;line-height:1.5}
+
+/* Answer cards */
+.nb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nb-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nb-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb-grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nb-list{display:grid;gap:10px}
+.nb-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:10px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:700;line-height:1.35;text-align:center;cursor:pointer}
+.nb-choice-row{flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:10px;text-align:left}
+.nb-choice:hover:not([disabled]){box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.nb-choice[aria-pressed=true],.nb-choice-on{background:var(--gk-soft);box-shadow:0 4px 0 var(--gk-accent-edge),inset 0 0 0 3px var(--gk-accent)}
+.nb-choice[disabled]{cursor:default}
+.nb-choice:not(.nb-right):not(.nb-wrong)[disabled]:not([aria-pressed=true]){opacity:.85}
+.nb-choice svg{flex:none}
+.nb-choice small{font-weight:600;font-size:13px;color:var(--gk-muted)}
+.nb-choice .nb-pic{width:44px;height:44px;color:var(--gk-accent)}
+.nb-choice .nb-pic-big{width:60px;height:60px;color:var(--gk-accent)}
+.nb-choice .nb-emoji{font-size:44px;line-height:1.1}
+.nb-right{background:#e6f3e0;box-shadow:0 4px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.nb-wrong{background:#fff0e4;box-shadow:0 4px 0 #e5ad85,inset 0 0 0 3px #b5642a}
+.nb-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800}
+.nb-right .nb-tag{color:#1f6b33}.nb-wrong .nb-tag{color:#8a3f12}
+.nb-tag svg{width:15px;height:15px}
+.nb-radio{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);font-weight:700;line-height:1.4;cursor:pointer}
+.nb-radio:has(input:checked){background:var(--gk-soft);box-shadow:0 4px 0 var(--gk-accent-edge),inset 0 0 0 3px var(--gk-accent)}
+.nb-radio input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--gk-accent)}
+.nb-radio small{display:block;font-weight:600;font-size:14px;color:var(--gk-muted)}
+.nb-fieldset{border:0;margin:0;padding:0}
+.nb-fieldset legend{font:700 16px var(--z-font-display),sans-serif;margin-bottom:8px;padding:0}
+
+/* Sorting zones and the packing tray */
+.nb-zone{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:88px;padding:12px 14px;border:3px dashed var(--gk-accent);border-radius:14px;background:var(--gk-card);color:var(--gk-ink);font:inherit;text-align:left;cursor:pointer}
+.nb-zone strong{display:flex;align-items:center;gap:8px;font:700 19px var(--z-font-display),sans-serif;color:var(--gk-accent-edge)}
+.nb-zone span{font-size:14px;color:var(--gk-muted)}
+.nb-zone[disabled]{cursor:not-allowed;opacity:.6}
+.nb-zone:not([disabled]):hover{background:var(--gk-soft)}
+.nb-tray{padding:12px 14px;border:3px dashed var(--gk-accent);border-radius:14px;background:var(--gk-card)}
+.nb-tray p{margin:0}
+.nb-tray .nb-tray-title{font:700 16px var(--z-font-display),sans-serif}
+
+.nb-safety{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border-radius:10px;background:var(--gk-soft);box-shadow:inset 4px 0 0 var(--gk-accent);font-size:14px;line-height:1.5}
+.nb-safety svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--gk-accent)}
+.nb-senses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.nb-senses div{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:10px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);text-align:center;font-size:12px;line-height:1.3;color:var(--gk-muted)}
+.nb-senses b{font-size:13px;color:var(--gk-ink)}
+.nb-senses svg{width:40px;height:40px;color:var(--gk-accent)}
+.nb-steps{margin:0;padding:12px 14px 12px 34px;border-radius:14px;background:var(--gk-card);line-height:1.5;font-weight:600}
+.nb-howto{border-radius:12px;background:var(--gk-card);padding:0 14px}
+.nb-howto summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.nb-howto ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55}
+.nb-row{display:flex;flex-wrap:wrap;gap:10px}
+.nb-row .gk-btn{font-size:17px}
+.nb-status{margin:0;font-weight:700;min-height:1.5em}
+.nb-start{align-self:center;width:min(100%,360px)}
+
+/* Results: the specimen card pasted into the notebook */
+.nb-specimen{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 18px 12px;border-radius:6px;background:#fff;box-shadow:0 4px 0 rgba(31,42,34,.14),inset 0 0 0 1px var(--gk-line);rotate:-2deg}
+.nb-specimen::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;translate:-50% 0;rotate:-3deg;background:rgba(244,214,120,.78)}
+.nb-specimen span.nb-specimen-name{font-weight:800;font-size:14px;color:var(--gk-muted)}
+.nb-sticker-note{margin:4px 0 0;font-weight:800;color:var(--gk-accent)}
+.nb-score{margin:6px 0 0;font-size:17px}.nb-score strong{font:700 28px var(--z-font-display),sans-serif}
+.nb-message{margin:0;font:700 18px/1.35 var(--z-font-display),sans-serif;max-width:440px}
+.nb-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.nb-chips li{padding:5px 10px;border-radius:99px;background:var(--gk-card);font-size:14px;font-weight:700}
+.nb-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px;margin-top:10px}
+.nb-actions .gk-btn{font-size:17px;padding:8px 10px}
+.nb-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+a.nb-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gk-accent-edge);text-decoration:underline}
+a.nb-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;border-radius:4px}
+
+.nb-focus:focus-visible,.nb-choice:focus-visible,.nb-zone:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+
+/* Science hub: the open field notebook */
+.nb-book{max-width:1000px;margin:0 auto}
+.nb-book-inner{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;padding:20px}
+.nb-book .nb-cover{width:100%;min-height:230px}
+.nb-entries{list-style:none;margin:0;padding:14px 14px 14px 32px;display:grid;gap:12px}
+.nb-entry{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border-radius:6px;background:#fff;box-shadow:0 3px 0 rgba(31,42,34,.12),inset 0 0 0 1px var(--gk-line);color:var(--gk-ink);text-decoration:none}
+.nb-entry:hover{box-shadow:0 3px 0 rgba(31,42,34,.12),inset 0 0 0 3px var(--gk-accent)}
+.nb-entry:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.nb-entry strong{display:block;font:700 18px/1.2 var(--z-font-display),sans-serif}
+.nb-entry .nb-desc{display:block;font-size:14px;line-height:1.4;color:var(--gk-muted)}
+.nb-entry .gk-sticker{width:50px;height:50px}
+.nb-entry .nb-meta{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--gk-muted)}
+.nb-entry .nb-play-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:800;color:var(--gk-accent)}
+.nb-entry .nb-play-tag svg{width:16px;height:16px}
+
+@media (max-width:760px){.nb-book-inner{grid-template-columns:1fr;padding:14px}.nb-book .nb-cover{min-height:160px}}
+@media (max-width:560px){.nb-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}.nb-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-senses{gap:4px}.nb-senses svg{width:32px;height:32px}.nb-actions{grid-template-columns:1fr}.nb-heading{font-size:21px}.nb-page{padding-left:28px}}
+@media (prefers-reduced-motion:reduce){.nb-photo,.nb-specimen{rotate:none}}
+/* Fixed colours for small pieces (Tailwind colour classes would be remapped by the Night theme) */
+.nb-ico{color:var(--gk-accent)}
+.nb-photo b,.nb-photo .nb-text{color:var(--gk-ink)}
+.nb-badge{display:inline-flex;padding:4px 12px;border-radius:99px;background:#fff6d8;color:#5a4416;font-size:14px;font-weight:800}
+.nb-photo-tile{width:100%;margin:10px 0 0}

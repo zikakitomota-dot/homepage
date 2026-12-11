@@ -29,7 +29,7 @@ export function PuzzleBoxHub({ games }: { games: readonly PuzzleBoxGame[] }) {
   }, []);
 
   const count = games.filter((game) => earned[game.slug]).length;
-  return <div className="gk gk-puzzle gk-frame pb-box">
+  return <div className="gk gk-puzzle gk-frame pb-box" data-theme-keep="">
     <div className="pb-box-inner">
       <div className="pb-lid">
         <span className="pb-lid-icon"><Brain aria-hidden="true" /></span>

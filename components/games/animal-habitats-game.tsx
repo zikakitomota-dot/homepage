@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Settings2, Sparkles, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, Check, Microscope, PawPrint, RotateCcw, Settings2, X } from 'lucide-react';
+import { Frog } from '@/components/games/kit/art';
+import { Chip, GameFrame, Stars, TopBar } from '@/components/games/kit/kit';
+import { NotebookCover, SpecimenCard } from '@/components/games/field-notebook';
+import { recordSticker, starsForScore } from '@/lib/games/stickers';
 import { trackEvent } from '@/lib/analytics';
-import { generateHabitatRound, type Animal, type Habitat, type HabitatDifficulty, type HabitatQuestion } from '@/lib/games/animal-habitats';
+import { generateHabitatRound, type Habitat, type HabitatDifficulty, type HabitatQuestion } from '@/lib/games/animal-habitats';
 import { useLearningSession } from '@/hooks/use-learning-session';
 
 type Phase = 'intro' | 'playing' | 'results';
@@ -20,6 +22,7 @@ const details: Record<HabitatDifficulty, { label: string; description: string; n
 const positiveMessages = ['Great job!', 'You got it!', 'That’s right!'];
 // Set to true only after the final WebP files listed in the artwork READMEs are supplied.
 const USE_FINAL_ARTWORK = false;
+const notebookChip = <Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Notebook</Link>;
 
 function Artwork({ src, alt, emoji, habitat = false }: { src: string; alt: string; emoji: string; habitat?: boolean }) {
   const [missing, setMissing] = useState(false);
@@ -42,6 +45,12 @@ export function AnimalHabitatsGame() {
   const [revealed, setRevealed] = useState(false);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [firstAttemptCorrect, setFirstAttemptCorrect] = useState(0);
+  const [newSpecimen, setNewSpecimen] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (phase !== 'intro') headingRef.current?.focus({ preventScroll: true });
+  }, [phase, questionIndex]);
 
   useEffect(() => {
     if (!USE_FINAL_ARTWORK || questions.length === 0) return;
@@ -100,6 +109,7 @@ export function AnimalHabitatsGame() {
     if (questionIndex === questions.length - 1) {
       completeLearningSession(correctAnswers, questions.length);
       setPhase('results');
+      setNewSpecimen(recordSticker('science', 'animal-habitats', starsForScore(firstAttemptCorrect, questions.length)).isNew);
       trackEvent('game_completed', { game: 'animal_habitats', difficulty, correct: String(correctAnswers), first_attempt_correct: String(firstAttemptCorrect), questions: String(questions.length) });
       return;
     }
@@ -110,79 +120,71 @@ export function AnimalHabitatsGame() {
   };
 
   if (phase === 'intro') return <Intro difficulty={difficulty} chooseDifficulty={chooseDifficulty} startGame={() => startGame()} />;
-  if (phase === 'results') return <Results difficulty={difficulty} score={correctAnswers} firstTry={firstAttemptCorrect} total={questions.length} playAgain={() => startGame('play_again')} changeDifficulty={() => setPhase('intro')} />;
+  if (phase === 'results') return <Results difficulty={difficulty} score={correctAnswers} firstTry={firstAttemptCorrect} total={questions.length} isNew={newSpecimen} headingRef={headingRef} playAgain={() => startGame('play_again')} changeDifficulty={() => setPhase('intro')} />;
 
   const question = questions[questionIndex];
-  const progress = ((questionIndex + 1) / questions.length) * 100;
   const answerWasCorrect = resolved && !revealed && attempts.at(-1) === question.animal.habitat;
 
-  return <Card className="mx-auto max-w-3xl overflow-hidden border-[#bdc8aa] bg-[#fffdf8] shadow-[0_16px_40px_rgba(64,81,56,0.12)]" data-game-phase="playing">
-    <CardContent className="p-3 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm font-bold text-[#52604f]">
-        <span>Question {questionIndex + 1} of {questions.length}</span>
-        <span>{details[difficulty].label} · {correctAnswers} correct</span>
-      </div>
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#e5eadc]" role="progressbar" aria-label="Game progress" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}>
-        <div className="h-full rounded-full bg-[#6f8b64] transition-[width] motion-reduce:transition-none" style={{ width: `${progress}%` }} />
-      </div>
-
-      <div className="py-5 text-center sm:py-6">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#728069]">Animal Habitats</p>
-        <h2 className="mt-2 text-balance text-2xl font-bold sm:text-3xl">{question.useClue ? 'Which habitat matches this clue?' : 'Where does this animal live?'}</h2>
-        {question.useClue && <p className="mx-auto mt-3 max-w-xl rounded-2xl bg-[#f8edcf] px-4 py-3 text-base font-medium leading-relaxed text-[#634d28]">“{question.animal.clue}”</p>}
+  return <GameFrame world="notebook" phase="playing" labelledBy="habitat-question">
+    <TopBar title="Where Do I Live?"><Chip label={`Question ${questionIndex + 1} of ${questions.length}`}>{questionIndex + 1}/{questions.length}</Chip><Chip>{details[difficulty].label} · {correctAnswers} correct</Chip></TopBar>
+    <div className="nb-play">
+      <div className="gk-progress" role="progressbar" aria-label="Game progress" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}>{Array.from({ length: questions.length }, (_, i) => <i key={i} className={i <= questionIndex ? 'gk-on' : ''} />)}</div>
+      <div className="nb-page">
+        <p className="nb-kind">Animal Habitats</p>
+        <h2 id="habitat-question" ref={headingRef} tabIndex={-1} className="nb-heading">{question.useClue ? 'Which habitat matches this clue?' : 'Where does this animal live?'}</h2>
+        {question.useClue && <p className="nb-quote">“{question.animal.clue}”</p>}
+        <div className="nb-photo"><Artwork src={question.animal.imagePath} alt={`${question.animal.name} illustration`} emoji={question.animal.emoji} /><strong>{question.animal.name}</strong></div>
       </div>
 
-      <div className="mx-auto max-w-sm rounded-[1.75rem] border border-[#d8d5c7] bg-[#f5f1e7] p-4 text-center shadow-sm">
-        <Artwork src={question.animal.imagePath} alt={`${question.animal.name} illustration`} emoji={question.animal.emoji} />
-        <p className="mt-2 text-2xl font-extrabold text-[#2f3b2d]">{question.animal.name}</p>
-      </div>
-
-      <div className={`mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 ${question.choices.length === 3 ? 'sm:grid-cols-3' : question.choices.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-2'}`} aria-label="Habitat choices">
+      <div className={`nb-grid ${question.choices.length === 3 ? 'nb-grid-3' : question.choices.length === 4 ? 'nb-grid-4' : ''}`} role="group" aria-label="Habitat choices">
         {question.choices.map((habitat) => {
           const tried = attempts.includes(habitat.id);
           const isCorrect = resolved && habitat.id === question.animal.habitat;
-          const state = isCorrect ? 'ring-4 ring-[#4b7d51] ring-offset-2' : tried ? 'ring-4 ring-[#bc754f] ring-offset-2' : 'hover:-translate-y-0.5 hover:shadow-md';
-          return <button key={habitat.id} type="button" disabled={resolved || tried} onClick={() => submitAnswer(habitat)} aria-label={`Choose ${habitat.name}${tried ? ', already tried' : ''}`} className={`relative min-h-40 overflow-hidden rounded-2xl border-2 p-2.5 font-bold transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#355d77] focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-100 sm:min-h-44 ${habitat.palette} ${state}`}>
-            <Artwork src={habitat.imagePath} alt={`${habitat.name} habitat`} emoji={habitat.emoji} habitat />
-            <span className="mt-1 flex items-center justify-center gap-1.5 text-base sm:text-lg">{isCorrect && <Check className="h-5 w-5" aria-hidden="true" />}{tried && !isCorrect && <X className="h-5 w-5" aria-hidden="true" />}{habitat.name}</span>
+          return <button key={habitat.id} type="button" disabled={resolved || tried} onClick={() => submitAnswer(habitat)} aria-label={`Choose ${habitat.name}${tried ? ', already tried' : ''}`} className={`nb-choice motion-safe:transition-shadow ${isCorrect ? 'nb-right' : tried ? 'nb-wrong' : ''}`}>
+            <span className={`block w-full overflow-hidden rounded-lg border-2 ${habitat.palette}`}><Artwork src={habitat.imagePath} alt={`${habitat.name} habitat`} emoji={habitat.emoji} habitat /></span>
+            <span className="flex items-center justify-center gap-1.5 text-base sm:text-lg">{isCorrect && <Check className="h-5 w-5" aria-hidden="true" />}{tried && !isCorrect && <X className="h-5 w-5" aria-hidden="true" />}{habitat.name}</span>
           </button>;
         })}
       </div>
 
-      {attempts.length > 0 && !resolved && <div className="mt-5 rounded-2xl border border-[#e4c38d] bg-[#fff7e8] p-4 text-center" role="status" aria-live="polite"><p className="text-lg font-bold text-[#765127]">Try again!</p><p className="mt-1 text-sm text-[#765127]">Choose another habitat.</p></div>}
-      {resolved && <div className={`mt-5 rounded-2xl border p-4 sm:p-5 ${answerWasCorrect ? 'border-[#a8c9a5] bg-[#edf6e9]' : 'border-[#e4c38d] bg-[#fff7e8]'}`} role="status" aria-live="polite">
-        <p className="text-lg font-extrabold">{answerWasCorrect ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `The answer is ${question.choices.find((item) => item.id === question.animal.habitat)?.name}.`}</p>
-        <p className="mt-2 leading-relaxed">{question.animal.fact}</p>
-        <Button onClick={nextQuestion} className="mt-4 min-h-12 w-full bg-[#52704d] text-base hover:bg-[#435e40] sm:w-auto">{questionIndex === questions.length - 1 ? 'See Results' : 'Next'}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
-      </div>}
-    </CardContent>
-  </Card>;
+      <div role="status" aria-live="polite" aria-atomic="true">
+        {attempts.length > 0 && !resolved && <div className="gk-guide"><Frog /><div className="gk-say"><p>Try again!</p><p>Choose another habitat.</p></div></div>}
+        {resolved && <div className="gk-guide"><Frog /><div className="gk-say"><p>{answerWasCorrect ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `The answer is ${question.choices.find((item) => item.id === question.animal.habitat)?.name}.`}</p><p>{question.animal.fact}</p></div></div>}
+      </div>
+      {resolved && <button type="button" onClick={nextQuestion} className="gk-btn gk-go">{questionIndex === questions.length - 1 ? 'See Results' : 'Next'}<ArrowRight aria-hidden="true" /></button>}
+    </div>
+  </GameFrame>;
 }
 
 function Intro({ difficulty, chooseDifficulty, startGame }: { difficulty: HabitatDifficulty; chooseDifficulty: (mode: HabitatDifficulty) => void; startGame: () => void }) {
-  return <Card className="mx-auto max-w-3xl overflow-hidden border-[#bdc8aa] bg-[#fffdf8] shadow-[0_16px_40px_rgba(64,81,56,0.12)]" data-game-phase="intro">
-    <CardContent className="px-4 py-9 text-center sm:px-9 sm:py-12">
-      <h2 className="sr-only">Where Do I Live?</h2>
-      <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-[#586355]">Match each animal to its habitat.</p>
-      <fieldset className="mx-auto mt-8 max-w-2xl"><legend className="sr-only">Choose difficulty</legend><div className="grid gap-3 sm:grid-cols-3">
-        {difficulties.map((mode) => { const selected = difficulty === mode; return <button key={mode} type="button" aria-pressed={selected} onClick={() => chooseDifficulty(mode)} className={`min-h-28 rounded-2xl border-2 px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#355d77] focus-visible:ring-offset-2 ${selected ? 'border-[#52704d] bg-[#eaf2e3] shadow-sm' : 'border-[#d8d5c7] bg-white hover:border-[#91aa79]'}`}><span className="block text-xl font-extrabold">{details[mode].label}</span><span className="mt-1 block text-sm font-semibold text-[#596454]">{details[mode].description}</span><span className="mt-2 block text-xs text-muted-foreground">{details[mode].note}</span></button>; })}
+  return <GameFrame world="notebook" phase="intro" labelledBy="habitat-welcome">
+    <TopBar title="Where Do I Live?">{notebookChip}</TopBar>
+    <div className="nb-intro">
+      <NotebookCover icon={<PawPrint aria-hidden="true" />} title="Where Do I Live?" titleId="habitat-welcome" detail="Animal expedition · no timer" />
+      <div className="gk-guide"><Frog /><div className="gk-say"><p>Match each animal to its habitat. Every habitat gives its animals food, shelter and the right conditions.</p></div></div>
+      <fieldset className="nb-fieldset"><legend>Choose difficulty</legend><div className="nb-grid nb-grid-3">
+        {difficulties.map((mode) => <button key={mode} type="button" aria-pressed={difficulty === mode} onClick={() => chooseDifficulty(mode)} className="nb-choice"><span className="text-lg">{details[mode].label}</span><small>{details[mode].description}</small><small>{details[mode].note}</small></button>)}
       </div></fieldset>
-      <Button onClick={startGame} size="lg" className="mt-7 min-h-12 w-full bg-[#52704d] text-base hover:bg-[#435e40] sm:w-auto sm:min-w-52">Start Game<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
-    </CardContent>
-  </Card>;
+      <button type="button" onClick={startGame} className="gk-btn gk-go nb-start">Start Game<ArrowRight aria-hidden="true" /></button>
+    </div>
+  </GameFrame>;
 }
 
-function Results({ difficulty, score, firstTry, total, playAgain, changeDifficulty }: { difficulty: HabitatDifficulty; score: number; firstTry: number; total: number; playAgain: () => void; changeDifficulty: () => void }) {
+function Results({ difficulty, score, firstTry, total, isNew, headingRef, playAgain, changeDifficulty }: { difficulty: HabitatDifficulty; score: number; firstTry: number; total: number; isNew: boolean; headingRef: React.Ref<HTMLHeadingElement>; playAgain: () => void; changeDifficulty: () => void }) {
   const percentage = Math.round((score / total) * 100);
   const message = percentage >= 90 ? 'Habitat Expert!' : percentage >= 70 ? 'Great Exploring!' : 'Nice Try — Let’s Explore Again!';
-  return <Card className="mx-auto max-w-2xl overflow-hidden border-[#bdc8aa] bg-[#fffdf8] shadow-[0_16px_40px_rgba(64,81,56,0.12)]" data-game-phase="results"><CardContent className="flex min-h-[470px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
-    <Sparkles className="h-12 w-12 text-[#c18a3d] motion-safe:animate-pulse" aria-hidden="true" />
-    <h2 className="mt-4 text-4xl font-extrabold text-[#2f3b2d]">{message}</h2>
-    <p className="mt-6 text-sm font-bold uppercase tracking-wider text-[#68785f]">Animals matched</p>
-    <p className="mt-1 text-6xl font-extrabold text-[#52704d]">{score} <span className="text-3xl text-[#6a7466]">/ {total}</span></p>
-    <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-bold"><span className="rounded-full bg-[#eaf2e3] px-4 py-2">{details[difficulty].label}</span><span className="rounded-full bg-[#f8edcf] px-4 py-2">First try: {firstTry}/{total}</span></div>
-    <p className="mt-5 max-w-md text-lg text-[#586355]">You completed every question. Each round mixes the animals and habitats again.</p>
-    <div className="mt-8 grid w-full gap-3 sm:grid-cols-2"><Button onClick={playAgain} size="lg" className="min-h-12 bg-[#52704d] hover:bg-[#435e40]"><RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />Play Again</Button><Button onClick={changeDifficulty} size="lg" variant="outline" className="min-h-12 border-[#91aa79]"><Settings2 className="mr-2 h-5 w-5" aria-hidden="true" />Change Difficulty</Button></div>
-    <Link href="/games" className="mt-6 inline-flex min-h-11 items-center font-semibold text-primary hover:underline"><ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />Back to Learning Games</Link>
-  </CardContent></Card>;
+  return <GameFrame world="notebook" phase="results" labelledBy="habitat-results">
+    <TopBar title="Where Do I Live?">{notebookChip}</TopBar>
+    <div className="gk-center">
+      <SpecimenCard slug="animal-habitats" isNew={isNew} />
+      <h2 id="habitat-results" ref={headingRef} tabIndex={-1} className="nb-heading">{message}</h2>
+      <Stars count={starsForScore(firstTry, total)} big label={`${starsForScore(firstTry, total)} of 3 stars for first-try answers`} />
+      <p className="nb-score">Animals matched: <strong>{score}</strong> of {total}</p>
+      <ul className="nb-chips"><li>{details[difficulty].label}</li><li>First try: {firstTry}/{total}</li></ul>
+      <p className="nb-message">You completed every question. Stars count the animals you matched on the first try.</p>
+      <p className="nb-small">Each round mixes the animals and habitats again.</p>
+      <div className="nb-actions"><button type="button" onClick={playAgain} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Play Again</button><button type="button" onClick={changeDifficulty} className="gk-btn gk-soft"><Settings2 aria-hidden="true" />Change Difficulty</button></div>
+      <nav aria-label="Continue learning" className="nb-links"><Link href="/games/science" className="nb-link">Science games</Link><Link href="/games/my-learning-journey" className="nb-link">My Learning Journey</Link></nav>
+    </div>
+  </GameFrame>;
 }
