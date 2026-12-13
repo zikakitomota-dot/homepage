@@ -125,3 +125,7 @@ a.nb-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .nb-photo b,.nb-photo .nb-text{color:var(--gk-ink)}
 .nb-badge{display:inline-flex;padding:4px 12px;border-radius:99px;background:#fff6d8;color:#5a4416;font-size:14px;font-weight:800}
 .nb-photo-tile{width:100%;margin:10px 0 0}
+
+/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
+@media (max-width:560px){.nb-entry{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.nb-entry .gk-sticker{width:42px;height:42px}.nb-entry>span:not(.gk-sticker):not(.nb-meta){flex:1 1 0}.nb-entry .nb-meta{flex-basis:100%;margin-left:0;padding-left:54px}}
+@media (max-width:560px){.nb-entries{padding-left:26px}}

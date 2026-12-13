@@ -167,3 +167,6 @@ a.pb-link{text-decoration:none}
 .pb-traylink .pb-play-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:800;color:var(--gk-accent)}
 .pb-traylink .pb-play-tag svg{width:16px;height:16px}
 @media (max-width:760px){.pb-box-inner{grid-template-columns:1fr;padding:14px}.pb-box .pb-lid{min-height:160px}}
+
+/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
+@media (max-width:560px){.pb-traylink{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.pb-traylink .gk-sticker{width:42px;height:42px}.pb-traylink>span:not(.gk-sticker):not(.pb-meta){flex:1 1 0}.pb-traylink .pb-meta{flex-basis:100%;margin-left:0;padding-left:54px}}

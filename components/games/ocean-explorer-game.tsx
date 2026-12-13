@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, Check, Compass, Globe2, RotateCcw, Waves, X } from 'lucide-react';
+import { Penguin } from '@/components/games/kit/art';
+import { Chip, GameFrame, Progress, Stars, TopBar } from '@/components/games/kit/kit';
+import { PassportCover, PassportStamp } from '@/components/games/passport';
+import { recordSticker, starsForScore } from '@/lib/games/stickers';
 import { trackEvent } from '@/lib/analytics';
 import { continentMapPaths } from '@/lib/games/continent-map-paths';
 import { generateOceanRound, getOcean, oceans, type OceanId, type OceanQuestion } from '@/lib/games/ocean-explorer';
@@ -14,6 +16,7 @@ type Phase = 'intro' | 'playing' | 'results';
 
 const GAME_ID = 'ocean_explorer';
 const positiveMessages = ['Wonderful navigating!', 'You found it!', 'Great ocean knowledge!'];
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
 const markerLocations: Record<OceanId, readonly { x: number; y: number; label: string }[]> = {
   pacific: [{ x: 72, y: 225, label: 'western map edge' }, { x: 792, y: 225, label: 'eastern map edge' }],
   atlantic: [{ x: 368, y: 215, label: 'between the Americas and Europe and Africa' }],
@@ -26,7 +29,7 @@ function OceanMap({ target, selected, resolved, interactive, onSelect }: { targe
   const titleId = useId();
   const descriptionId = useId();
   const answer = target;
-  return <div className="overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-b from-sky-50 to-sky-100 p-1 sm:p-4">
+  return <div className="pp-postcard pp-postcard-plain">
     <div className="relative" role={interactive ? 'group' : undefined} aria-labelledby={`${titleId} ${descriptionId}`}>
     <svg viewBox="0 0 864 432" role="img" aria-hidden={interactive ? 'true' : undefined} aria-labelledby={!interactive ? `${titleId} ${descriptionId}` : undefined} className="h-auto w-full drop-shadow-sm">
       <title id={titleId}>World map with five labelled ocean markers</title>
@@ -50,8 +53,8 @@ function OceanMap({ target, selected, resolved, interactive, onSelect }: { targe
         </button>;
       }))}
     </div>
-    <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-700" aria-hidden="true"><span>Pac · Pacific</span><span>Atl · Atlantic</span><span>Ind · Indian</span><span>Sth · Southern</span><span>Arc · Arctic</span></div>
-    <p className="mt-1 text-center text-xs text-slate-600">Markers show approximate ocean locations · Both Pacific markers choose the same ocean</p>
+    <div className="pp-small mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] font-semibold" aria-hidden="true"><span>Pac · Pacific</span><span>Atl · Atlantic</span><span>Ind · Indian</span><span>Sth · Southern</span><span>Arc · Arctic</span></div>
+    <p className="pp-small mt-1 text-center text-xs">Markers show approximate ocean locations · Both Pacific markers choose the same ocean</p>
   </div>;
 }
 
@@ -62,12 +65,14 @@ export function OceanExplorerGame() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<OceanId | null>(null);
   const [score, setScore] = useState(0);
+  const [history, setHistory] = useState<boolean[]>([]);
+  const [newStamp, setNewStamp] = useState(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (phase === 'playing') questionHeading.current?.focus();
-    if (phase === 'results') resultsHeading.current?.focus();
+    if (phase === 'playing') questionHeading.current?.focus({ preventScroll: true });
+    if (phase === 'results') resultsHeading.current?.focus({ preventScroll: true });
   }, [phase, questionIndex]);
 
   const startGame = (eventName: 'game_started' | 'play_again' = 'game_started') => {
@@ -75,7 +80,7 @@ export function OceanExplorerGame() {
     setQuestions(round);
     setQuestionIndex(0);
     setSelected(null);
-    setScore(0);
+    setScore(0); setHistory([]);
     setPhase('playing');
     startLearningSession();
     trackEvent(eventName, { game: GAME_ID, difficulty: 'level_1', questions: String(round.length) });
@@ -86,6 +91,7 @@ export function OceanExplorerGame() {
     const question = questions[questionIndex];
     const correct = answer === question.correctAnswer;
     setSelected(answer);
+    setHistory((current) => [...current, correct]);
     if (correct) setScore((current) => current + 1);
     trackEvent('answer_submitted', { game: GAME_ID, question: question.id, question_type: question.type, correct: String(correct) });
   };
@@ -94,6 +100,7 @@ export function OceanExplorerGame() {
     if (questionIndex === questions.length - 1) {
       completeLearningSession(score, questions.length);
       setPhase('results');
+      setNewStamp(recordSticker('geography', 'ocean-explorer', starsForScore(score, questions.length)).isNew);
       trackEvent('game_completed', { game: GAME_ID, difficulty: 'level_1', correct: String(score), questions: String(questions.length) });
       return;
     }
@@ -101,29 +108,49 @@ export function OceanExplorerGame() {
     setSelected(null);
   };
 
-  if (phase === 'intro') return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(8,145,178,0.14)]" data-game-phase="intro"><CardContent className="px-4 py-8 sm:px-8 sm:py-10">
-    <div className="mx-auto max-w-2xl text-center"><h2 className="sr-only">Ocean Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Navigate the five named oceans, notice the continents around them, and learn why one global ocean matters.</p></div>
-    <div className="mt-7"><OceanMap /></div>
-    <div className="mx-auto mt-7 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3 zalea-mini-facts"><div className="rounded-xl bg-sky-50 p-4"><strong className="block">10 challenges</strong><span className="text-sm text-muted-foreground">A fresh mix each voyage</span></div><div className="rounded-xl bg-sky-50 p-4"><strong className="block">Choose markers</strong><span className="text-sm text-muted-foreground">Tap, click, or use a keyboard</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">Learn as you go</strong><span className="text-sm text-muted-foreground">Read a fact after every answer</span></div></div>
-    <div className="text-center"><Button onClick={() => startGame()} size="lg" className="mt-7 min-h-12 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto sm:min-w-52">Start Exploring<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>
-  </CardContent></Card>;
+  if (phase === 'intro') return <GameFrame world="passport" phase="intro" labelledBy="ocean-welcome">
+    <TopBar title="Ocean Explorer">{passportChip}</TopBar>
+    <div className="pp-intro">
+      <PassportCover icon={<Waves aria-hidden="true" />} title="Ocean Explorer" titleId="ocean-welcome" detail="10 challenges · no timer" />
+      <div className="gk-guide"><Penguin /><div className="gk-say"><p>Navigate the five named oceans, notice the continents around them, and learn why one global ocean matters.</p></div></div>
+      <OceanMap />
+      <div className="pp-facts"><div><strong>10 challenges</strong>A fresh mix each voyage</div><div><strong>Choose markers</strong>Tap, click, or use a keyboard</div><div><strong>Learn as you go</strong>Read a fact after every answer</div></div>
+      <button type="button" onClick={() => startGame()} className="gk-btn gk-go pp-start">Start Exploring<ArrowRight aria-hidden="true" /></button>
+    </div>
+  </GameFrame>;
 
   if (phase === 'results') {
     const message = score === questions.length ? 'Ocean Master!' : score >= 8 ? 'Brilliant Navigator!' : score >= 6 ? 'Great Voyage!' : 'A Strong Start!';
-    return <Card className="mx-auto max-w-2xl border-sky-200 bg-white shadow-lg" data-game-phase="results"><CardContent className="flex min-h-[470px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10"><Sparkles className="h-12 w-12 text-amber-500 motion-safe:animate-pulse" aria-hidden="true" /><h2 ref={resultsHeading} tabIndex={-1} className="mt-4 text-4xl font-extrabold outline-none">{message}</h2><p className="mt-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Your score</p><p className="mt-1 text-6xl font-extrabold text-sky-700">{score} <span className="text-3xl text-muted-foreground">/ {questions.length}</span></p><p className="mt-5 max-w-md text-lg text-muted-foreground">You completed all four challenge types. Replay for a reshuffled voyage from the 40-question bank.</p><Button onClick={() => startGame('play_again')} size="lg" className="mt-8 min-h-12 w-full bg-sky-700 hover:bg-sky-800 sm:w-auto sm:min-w-52"><RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />Explore Again</Button><Link href="/games/geography" className="mt-6 inline-flex min-h-11 items-center font-semibold text-primary hover:underline"><ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />Back to Geography</Link></CardContent></Card>;
+    return <GameFrame world="passport" phase="results" labelledBy="ocean-results">
+      <TopBar title="Ocean Explorer">{passportChip}</TopBar>
+      <div className="gk-center">
+        <PassportStamp slug="ocean-explorer" isNew={newStamp} />
+        <h2 id="ocean-results" ref={resultsHeading} tabIndex={-1} className="pp-heading">{message}</h2>
+        <Stars count={starsForScore(score, questions.length)} big />
+        <p className="pp-score">Your score: <strong>{score}</strong> / {questions.length}</p>
+        <p className="pp-message">You completed all four challenge types. Replay for a reshuffled voyage from the 40-question bank.</p>
+        <div className="pp-actions"><button type="button" onClick={() => startGame('play_again')} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Explore Again</button><Link href="/games/geography" className="gk-btn gk-soft">Back to Geography</Link></div>
+        <nav aria-label="Continue learning" className="pp-links"><Link href="/games/my-learning-journey" className="pp-link">My Learning Journey</Link></nav>
+      </div>
+    </GameFrame>;
   }
 
   const question = questions[questionIndex];
   const correct = selected === question.correctAnswer;
   const isMapQuestion = question.type === 'map';
-  const progress = ((questionIndex + 1) / questions.length) * 100;
-  return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(8,145,178,0.14)]" data-game-phase="playing"><CardContent className="p-2.5 sm:p-8">
-    <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-muted-foreground"><span>Challenge {questionIndex + 1} of {questions.length}</span><span>Level 1 · Score: {score}</span></div>
-    <div className="mt-3 h-3 overflow-hidden rounded-full bg-sky-100" role="progressbar" aria-label="Game progress" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}><div className="h-full rounded-full bg-sky-600 transition-[width] motion-reduce:transition-none" style={{ width: `${progress}%` }} /></div>
-    <div className="py-5 text-center"><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-700">{question.type === 'map' ? 'Map discovery' : question.type === 'identify' ? 'Name the ocean' : question.type === 'relationship' ? 'Ocean and continent' : 'Ocean fact'}</p><h2 ref={questionHeading} tabIndex={-1} className="mt-2 text-balance text-2xl font-extrabold outline-none sm:text-3xl">{question.prompt}</h2></div>
-    {(isMapQuestion || question.type === 'identify') && <OceanMap target={question.correctAnswer} selected={selected} resolved={selected !== null} interactive={isMapQuestion} onSelect={submitAnswer} />}
-    {!isMapQuestion && <div className={`mt-6 grid gap-3 ${question.options && question.options.length > 4 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`} aria-label="Answer choices">{question.options?.map((option) => { const optionCorrect = selected !== null && option === question.correctAnswer; const optionWrong = selected === option && option !== question.correctAnswer; return <button key={option} type="button" disabled={selected !== null} onClick={() => submitAnswer(option)} className={`min-h-14 rounded-xl border-2 px-4 py-3 text-base font-bold transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-100 ${optionCorrect ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : optionWrong ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-border bg-white hover:border-sky-600 hover:bg-sky-50'}`}>{optionCorrect && <Check className="mr-2 inline h-5 w-5" aria-hidden="true" />}{optionWrong && <X className="mr-2 inline h-5 w-5" aria-hidden="true" />}{getOcean(option).name}</button>; })}</div>}
-    {selected !== null && <div className={`mt-5 rounded-2xl border p-4 sm:p-5 ${correct ? 'border-emerald-200 bg-emerald-50' : 'border-orange-200 bg-orange-50'}`} role="status" aria-live="polite"><p className="text-lg font-extrabold">{correct ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `Good try. The answer is ${getOcean(question.correctAnswer).name}.`}</p><p className="mt-2 leading-relaxed">{question.explanation}</p><Button onClick={nextQuestion} className="mt-4 min-h-[44px] shrink-0 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Challenge'}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>}
-    {isMapQuestion && selected === null && <p className="mt-3 flex items-center justify-center gap-2 text-center text-sm font-medium text-muted-foreground"><Compass className="h-4 w-4" aria-hidden="true" />Choose a labelled marker. Use Tab and Enter or Space with a keyboard.</p>}
-  </CardContent></Card>;
+  return <GameFrame world="passport" phase="playing" labelledBy="ocean-question">
+    <TopBar title="Ocean Explorer"><Chip label={`Challenge ${questionIndex + 1} of ${questions.length}`}>{questionIndex + 1}/{questions.length}</Chip><Chip>Score {score}</Chip></TopBar>
+    <div className="pp-play">
+      <Progress results={history} current={questionIndex} total={questions.length} />
+      <div className="pp-page">
+        <p className="pp-kind">{question.type === 'map' ? 'Map discovery' : question.type === 'identify' ? 'Name the ocean' : question.type === 'relationship' ? 'Ocean and continent' : 'Ocean fact'} · Level 1</p>
+        <h2 id="ocean-question" ref={questionHeading} tabIndex={-1} className="pp-heading">{question.prompt}</h2>
+      </div>
+      {(isMapQuestion || question.type === 'identify') && <OceanMap target={question.correctAnswer} selected={selected} resolved={selected !== null} interactive={isMapQuestion} onSelect={submitAnswer} />}
+      {isMapQuestion && selected === null && <p className="pp-hint"><Compass aria-hidden="true" />Choose a labelled marker. Use Tab and Enter or Space with a keyboard.</p>}
+      {!isMapQuestion && <div className={`pp-grid ${question.options && question.options.length > 4 ? 'pp-grid-3' : ''}`} role="group" aria-label="Answer choices">{question.options?.map((option) => { const optionCorrect = selected !== null && option === question.correctAnswer; const optionWrong = selected === option && option !== question.correctAnswer; return <button key={option} type="button" disabled={selected !== null} onClick={() => submitAnswer(option)} className={`pp-choice motion-safe:transition-shadow ${optionCorrect ? 'pp-right' : optionWrong ? 'pp-wrong' : ''}`}><span>{getOcean(option).name}</span>{optionCorrect && <span className="pp-tag"><Check aria-hidden="true" />Correct</span>}{optionWrong && <span className="pp-tag"><X aria-hidden="true" />Your choice</span>}</button>; })}</div>}
+      <div role="status" aria-live="polite" aria-atomic="true">{selected !== null && <div className="gk-guide"><Penguin /><div className="gk-say"><p>{correct ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `Good try. The answer is ${getOcean(question.correctAnswer).name}.`}</p><p>{question.explanation}</p></div></div>}</div>
+      {selected !== null && <button type="button" onClick={nextQuestion} className="gk-btn gk-go">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Challenge'}<ArrowRight aria-hidden="true" /></button>}
+    </div>
+  </GameFrame>;
 }

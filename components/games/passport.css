@@ -1,0 +1,94 @@
+/* Geography passport world (built on the shared game kit). Classes are prefixed pp-.
+   Text colours: ink #13293d and muted #44576a on the cream pages and white cards, white and gold
+   #f4cf6a on the navy cover, white on the accent blue: all at least 4.5:1, fixed across site themes. */
+.pp-intro,.pp-play{display:flex;flex-direction:column;gap:12px;padding:16px}
+
+/* The passport cover: navy, gold lettering and a gold globe emblem */
+.pp-cover{position:relative;align-self:center;width:min(100%,340px);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-radius:8px 18px 18px 8px;text-align:center;color:#fff;
+  background:linear-gradient(90deg,rgba(0,0,0,.22) 0 12px,transparent 12px),var(--gk-cover);box-shadow:inset 0 0 0 3px rgba(244,207,106,.35),6px 8px 0 rgba(19,41,61,.2)}
+.pp-cover-word{font-weight:800;font-size:13px;letter-spacing:.32em;color:var(--gk-cover-gold)}
+.pp-cover .pp-heading,.pp-cover h2,.pp-cover h3{margin:0;font:700 27px/1.1 var(--z-font-display),sans-serif;color:var(--gk-cover-gold);outline:none;scroll-margin-top:96px}
+.pp-cover p{margin:0;font-weight:800;font-size:14px}
+.pp-emblem{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--gk-cover-gold);color:var(--gk-cover-gold)}
+.pp-emblem svg{width:30px;height:30px}
+.pp-count{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:800;font-size:14px}
+
+/* A passport page: cream with a faint security pattern */
+.pp-page{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;
+  background:repeating-radial-gradient(circle at 100% 0,transparent 0 14px,rgba(31,95,138,.05) 14px 15px),var(--gk-paper);box-shadow:inset 0 0 0 2px var(--gk-line),4px 6px 0 rgba(19,41,61,.08)}
+.pp-kind{margin:0;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gk-accent)}
+.pp-heading{margin:0;font:700 24px/1.2 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
+.pp-text{margin:0;line-height:1.55}
+.pp-small{margin:0;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+
+/* A postcard: white card with a stamp box and postmark lines in the corner */
+.pp-postcard{position:relative;align-self:center;width:100%;padding:12px;border-radius:6px;background:#fff;box-shadow:0 3px 0 rgba(19,41,61,.14),inset 0 0 0 1px var(--gk-line);rotate:-.6deg}
+.pp-postcard::before{content:"";position:absolute;top:8px;right:8px;width:34px;height:40px;border:2px dashed var(--gk-soft-edge);border-radius:3px;z-index:1;background:rgba(255,255,255,.7)}
+.pp-postcard::after{content:"";position:absolute;top:22px;right:34px;width:44px;height:16px;z-index:1;background:repeating-linear-gradient(transparent 0 4px,rgba(31,95,138,.35) 4px 5.5px);border-radius:50%}
+.pp-postcard-narrow{width:min(100%,420px)}
+.pp-postcard figcaption,.pp-caption{margin:8px 0 0;text-align:center;font-weight:800;font-size:14px;color:var(--gk-ink)}
+.pp-clue{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:#fff6d8;color:#5a4416;font-weight:700;line-height:1.5}
+.pp-clue svg{width:26px;height:26px;flex:none}
+.pp-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pp-trio .pp-postcard::before,.pp-trio .pp-postcard::after{display:none}
+.pp-trio .pp-postcard:nth-child(2){rotate:1deg}
+
+/* Answer cards */
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pp-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:56px;padding:10px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-align:center;cursor:pointer}
+.pp-choice:hover:not([disabled]){box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.pp-choice:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.pp-choice[disabled]{cursor:default}
+.pp-right{background:#e6f3e0;box-shadow:0 4px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.pp-wrong{background:#fff0e4;box-shadow:0 4px 0 #e5ad85,inset 0 0 0 3px #b5642a}
+.pp-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800}
+.pp-right .pp-tag{color:#1f6b33}.pp-wrong .pp-tag{color:#8a3f12}
+.pp-tag svg{width:15px;height:15px}
+.pp-hint{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:14px;font-weight:700;color:var(--gk-muted);text-align:center}
+.pp-hint svg{width:16px;height:16px;flex:none}
+.pp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pp-facts div{padding:10px;border-radius:12px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);font-size:13px;line-height:1.4;color:var(--gk-muted)}
+.pp-facts strong{display:block;font-size:15px;color:var(--gk-ink)}
+.pp-start{align-self:center;width:min(100%,360px)}
+
+/* Results: the stamp pressed into the passport */
+.pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 20px 12px;background:#fff;rotate:-4deg;outline:7px dotted var(--gk-bg);outline-offset:-3px;box-shadow:0 4px 0 rgba(19,41,61,.12)}
+.pp-stamp-name{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gk-muted)}
+.pp-sticker-note{margin:4px 0 0;font-weight:800;color:var(--gk-accent)}
+.pp-score{margin:6px 0 0;font-size:17px}.pp-score strong{font:700 28px var(--z-font-display),sans-serif}
+.pp-message{margin:0;font:700 18px/1.35 var(--z-font-display),sans-serif;max-width:440px}
+.pp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px;margin-top:10px}
+.pp-actions .gk-btn{font-size:17px;padding:8px 10px}
+.pp-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+a.pp-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gk-accent-edge);text-decoration:underline}
+a.pp-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;border-radius:4px}
+
+/* Geography hub: the open passport */
+.pp-book{max-width:1000px;margin:0 auto}
+.pp-book-inner{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;padding:20px}
+.pp-book .pp-cover{width:100%;min-height:240px}
+.pp-trips{list-style:none;margin:0;display:grid;gap:12px}
+.pp-trip{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(19,41,61,.1),inset 0 0 0 1px var(--gk-line);color:var(--gk-ink);text-decoration:none}
+.pp-trip:hover{box-shadow:0 3px 0 rgba(19,41,61,.1),inset 0 0 0 3px var(--gk-accent)}
+.pp-trip:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.pp-trip strong{display:block;font:700 18px/1.2 var(--z-font-display),sans-serif}
+.pp-trip .pp-desc{display:block;font-size:14px;line-height:1.4;color:var(--gk-muted)}
+.pp-trip .gk-sticker{width:50px;height:50px}
+.pp-trip .pp-meta{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--gk-muted)}
+.pp-trip .pp-play-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:800;color:var(--gk-accent)}
+.pp-trip .pp-play-tag svg{width:16px;height:16px}
+
+@media (max-width:760px){.pp-book-inner{grid-template-columns:1fr;padding:14px}.pp-book .pp-cover{min-height:170px}}
+@media (max-width:560px){.pp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-actions{grid-template-columns:1fr}.pp-heading{font-size:21px}.pp-facts{grid-template-columns:1fr}.pp-postcard::before,.pp-postcard::after{display:none}}
+@media (prefers-reduced-motion:reduce){.pp-postcard,.pp-stamp,.pp-trio .pp-postcard:nth-child(2){rotate:none}}
+/* Postcards keep a header strip for the stamp box, so it never covers the picture; maps use the plain card. */
+.pp-postcard{padding-top:54px}
+.pp-postcard .pp-postcard-from{position:absolute;top:16px;left:14px;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gk-muted)}
+.pp-postcard-plain{padding:8px;rotate:none}
+.pp-postcard-plain::before,.pp-postcard-plain::after,.pp-trio .pp-postcard .pp-postcard-from{display:none}
+.pp-trio .pp-postcard{padding-top:12px}
+@media (max-width:560px){.pp-postcard{padding-top:12px}.pp-postcard .pp-postcard-from{display:none}}
+
+/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
+@media (max-width:560px){.pp-trip{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.pp-trip .gk-sticker{width:42px;height:42px}.pp-trip>span:not(.gk-sticker):not(.pp-meta){flex:1 1 0}.pp-trip .pp-meta{flex-basis:100%;margin-left:0;padding-left:54px}}

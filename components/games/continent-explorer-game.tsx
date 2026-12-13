@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, Compass, RotateCcw, Sparkles, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, Check, Compass, Globe2, RotateCcw, X } from 'lucide-react';
+import { Penguin } from '@/components/games/kit/art';
+import { Chip, GameFrame, Progress, Stars, TopBar } from '@/components/games/kit/kit';
+import { PassportCover, PassportStamp } from '@/components/games/passport';
+import { recordSticker, starsForScore } from '@/lib/games/stickers';
 import { trackEvent } from '@/lib/analytics';
 import { continentMapPaths } from '@/lib/games/continent-map-paths';
 import { continents, generateContinentRound, getContinent, type ContinentId, type ContinentQuestion } from '@/lib/games/continent-explorer';
@@ -14,10 +16,11 @@ type Phase = 'intro' | 'playing' | 'results';
 
 const GAME_ID = 'continent_explorer';
 const positiveMessages = ['Brilliant exploring!', 'You found it!', 'Great geography!'];
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
 
 function WorldMap({ target, selected, resolved, interactive, onSelect }: { target?: ContinentId; selected?: ContinentId | null; resolved?: boolean; interactive?: boolean; onSelect?: (id: ContinentId) => void }) {
   const answer = target;
-  return <div className="overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-b from-sky-50 to-sky-100 p-1 sm:p-4">
+  return <div className="pp-postcard pp-postcard-plain">
     <svg viewBox="0 0 864 432" role={interactive ? 'group' : 'img'} aria-labelledby="world-map-title world-map-description" className="h-auto w-full drop-shadow-sm">
       <title id="world-map-title">Interactive world map showing the seven continents</title>
       <desc id="world-map-description">A proportioned world map based on Natural Earth geographic data. {interactive ? 'Choose a continent.' : target ? `${getContinent(target).name} is highlighted.` : 'Each continent has a different colour.'}</desc>
@@ -38,7 +41,7 @@ function WorldMap({ target, selected, resolved, interactive, onSelect }: { targe
         </g>;
       })}
     </svg>
-    <p className="mt-2 text-center text-xs text-slate-600">Map made with public-domain Natural Earth data · Simplified at 1:110m scale</p>
+    <p className="pp-small mt-1 text-center text-xs">Map made with public-domain Natural Earth data · Simplified at 1:110m scale</p>
   </div>;
 }
 
@@ -49,12 +52,14 @@ export function ContinentExplorerGame() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<ContinentId | null>(null);
   const [score, setScore] = useState(0);
+  const [history, setHistory] = useState<boolean[]>([]);
+  const [newStamp, setNewStamp] = useState(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (phase === 'playing') questionHeading.current?.focus();
-    if (phase === 'results') resultsHeading.current?.focus();
+    if (phase === 'playing') questionHeading.current?.focus({ preventScroll: true });
+    if (phase === 'results') resultsHeading.current?.focus({ preventScroll: true });
   }, [phase, questionIndex]);
 
   const startGame = (eventName: 'game_started' | 'play_again' = 'game_started') => {
@@ -62,7 +67,7 @@ export function ContinentExplorerGame() {
     setQuestions(round);
     setQuestionIndex(0);
     setSelected(null);
-    setScore(0);
+    setScore(0); setHistory([]);
     setPhase('playing');
     startLearningSession();
     trackEvent(eventName, { game: GAME_ID, difficulty: 'level_1', questions: String(round.length) });
@@ -73,6 +78,7 @@ export function ContinentExplorerGame() {
     const question = questions[questionIndex];
     const correct = answer === question.correctAnswer;
     setSelected(answer);
+    setHistory((current) => [...current, correct]);
     if (correct) setScore((current) => current + 1);
     trackEvent('answer_submitted', { game: GAME_ID, question: question.id, question_type: question.type, correct: String(correct) });
   };
@@ -82,6 +88,7 @@ export function ContinentExplorerGame() {
       const finalScore = score;
       completeLearningSession(finalScore, questions.length);
       setPhase('results');
+      setNewStamp(recordSticker('geography', 'continent-explorer', starsForScore(finalScore, questions.length)).isNew);
       trackEvent('game_completed', { game: GAME_ID, difficulty: 'level_1', correct: String(finalScore), questions: String(questions.length) });
       return;
     }
@@ -89,29 +96,49 @@ export function ContinentExplorerGame() {
     setSelected(null);
   };
 
-  if (phase === 'intro') return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(14,116,144,0.12)]" data-game-phase="intro"><CardContent className="px-4 py-8 sm:px-8 sm:py-10">
-    <div className="mx-auto max-w-2xl text-center"><h2 className="sr-only">Continent Explorer</h2><p className="mt-4 text-lg leading-relaxed text-muted-foreground">Travel around the map, recognise all seven continents, and connect familiar countries with their part of the world.</p></div>
-    <div className="mt-7"><WorldMap /></div>
-    <div className="mx-auto mt-7 grid max-w-2xl grid-cols-3 gap-2 sm:gap-3 zalea-mini-facts"><div className="rounded-xl bg-sky-50 p-4"><strong className="block">10 challenges</strong><span className="text-sm text-muted-foreground">A fresh mix each round</span></div><div className="rounded-xl bg-amber-50 p-4"><strong className="block">Use the map</strong><span className="text-sm text-muted-foreground">Click, tap, or use a keyboard</span></div><div className="rounded-xl bg-emerald-50 p-4"><strong className="block">Learn as you go</strong><span className="text-sm text-muted-foreground">Read a fact after every answer</span></div></div>
-    <div className="text-center"><Button onClick={() => startGame()} size="lg" className="mt-7 min-h-12 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto sm:min-w-52">Start Exploring<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>
-  </CardContent></Card>;
+  if (phase === 'intro') return <GameFrame world="passport" phase="intro" labelledBy="continent-welcome">
+    <TopBar title="Continent Explorer">{passportChip}</TopBar>
+    <div className="pp-intro">
+      <PassportCover icon={<Globe2 aria-hidden="true" />} title="Continent Explorer" titleId="continent-welcome" detail="10 challenges · no timer" />
+      <div className="gk-guide"><Penguin /><div className="gk-say"><p>Travel around the map, recognise all seven continents, and connect familiar countries with their part of the world.</p></div></div>
+      <WorldMap />
+      <div className="pp-facts"><div><strong>10 challenges</strong>A fresh mix each round</div><div><strong>Use the map</strong>Click, tap, or use a keyboard</div><div><strong>Learn as you go</strong>Read a fact after every answer</div></div>
+      <button type="button" onClick={() => startGame()} className="gk-btn gk-go pp-start">Start Exploring<ArrowRight aria-hidden="true" /></button>
+    </div>
+  </GameFrame>;
 
   if (phase === 'results') {
     const message = score === questions.length ? 'World Map Master!' : score >= 8 ? 'Brilliant Explorer!' : score >= 6 ? 'Great Journey!' : 'A Strong Start!';
-    return <Card className="mx-auto max-w-2xl border-sky-200 bg-white shadow-lg" data-game-phase="results"><CardContent className="flex min-h-[470px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10"><Sparkles className="h-12 w-12 text-amber-500 motion-safe:animate-pulse" aria-hidden="true" /><h2 ref={resultsHeading} tabIndex={-1} className="mt-4 text-4xl font-extrabold outline-none">{message}</h2><p className="mt-6 text-sm font-bold uppercase tracking-wider text-muted-foreground">Your score</p><p className="mt-1 text-6xl font-extrabold text-sky-700">{score} <span className="text-3xl text-muted-foreground">/ {questions.length}</span></p><p className="mt-5 max-w-md text-lg text-muted-foreground">You completed the journey across all four challenge types. Replay for a new mix from the 42-question bank.</p><Button onClick={() => startGame('play_again')} size="lg" className="mt-8 min-h-12 w-full bg-sky-700 hover:bg-sky-800 sm:w-auto sm:min-w-52"><RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />Explore Again</Button><Link href="/games/geography" className="mt-6 inline-flex min-h-11 items-center font-semibold text-primary hover:underline"><ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />Back to Geography</Link></CardContent></Card>;
+    return <GameFrame world="passport" phase="results" labelledBy="continent-results">
+      <TopBar title="Continent Explorer">{passportChip}</TopBar>
+      <div className="gk-center">
+        <PassportStamp slug="continent-explorer" isNew={newStamp} />
+        <h2 id="continent-results" ref={resultsHeading} tabIndex={-1} className="pp-heading">{message}</h2>
+        <Stars count={starsForScore(score, questions.length)} big />
+        <p className="pp-score">Your score: <strong>{score}</strong> / {questions.length}</p>
+        <p className="pp-message">You completed the journey across all four challenge types. Replay for a new mix from the 42-question bank.</p>
+        <div className="pp-actions"><button type="button" onClick={() => startGame('play_again')} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Explore Again</button><Link href="/games/geography" className="gk-btn gk-soft">Back to Geography</Link></div>
+        <nav aria-label="Continue learning" className="pp-links"><Link href="/games/my-learning-journey" className="pp-link">My Learning Journey</Link></nav>
+      </div>
+    </GameFrame>;
   }
 
   const question = questions[questionIndex];
   const correct = selected === question.correctAnswer;
   const isMapQuestion = question.type === 'map';
-  const progress = ((questionIndex + 1) / questions.length) * 100;
-  return <Card className="mx-auto max-w-4xl overflow-hidden border-sky-200 bg-white shadow-[0_18px_48px_rgba(14,116,144,0.12)]" data-game-phase="playing"><CardContent className="p-2.5 sm:p-8">
-    <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-muted-foreground"><span>Challenge {questionIndex + 1} of {questions.length}</span><span>Level 1 · Score: {score}</span></div>
-    <div className="mt-3 h-3 overflow-hidden rounded-full bg-sky-100" role="progressbar" aria-label="Game progress" aria-valuemin={1} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}><div className="h-full rounded-full bg-sky-600 transition-[width] motion-reduce:transition-none" style={{ width: `${progress}%` }} /></div>
-    <div className="py-5 text-center"><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sky-700">{question.type === 'map' ? 'Map discovery' : question.type === 'identify' ? 'Name the continent' : question.type === 'country' ? 'Country connection' : 'Geography fact'}</p><h2 ref={questionHeading} tabIndex={-1} className="mt-2 text-balance text-2xl font-extrabold outline-none sm:text-3xl">{question.prompt}</h2></div>
-    {(isMapQuestion || question.type === 'identify') && <WorldMap target={question.correctAnswer} selected={selected} resolved={selected !== null} interactive={isMapQuestion} onSelect={submitAnswer} />}
-    {!isMapQuestion && <div className={`mt-6 grid gap-3 ${question.options && question.options.length > 4 ? 'sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-2'}`} aria-label="Answer choices">{question.options?.map((option) => { const optionCorrect = selected !== null && option === question.correctAnswer; const optionWrong = selected === option && option !== question.correctAnswer; return <button key={option} type="button" disabled={selected !== null} onClick={() => submitAnswer(option)} className={`min-h-14 rounded-xl border-2 px-4 py-3 text-base font-bold transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-100 ${optionCorrect ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : optionWrong ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-border bg-white hover:border-sky-600 hover:bg-sky-50'}`}>{optionCorrect && <Check className="mr-2 inline h-5 w-5" aria-hidden="true" />}{optionWrong && <X className="mr-2 inline h-5 w-5" aria-hidden="true" />}{getContinent(option).name}</button>; })}</div>}
-    {selected !== null && <div className={`mt-5 rounded-2xl border p-4 sm:p-5 ${correct ? 'border-emerald-200 bg-emerald-50' : 'border-orange-200 bg-orange-50'}`} role="status" aria-live="polite"><p className="text-lg font-extrabold">{correct ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `Good try. The answer is ${getContinent(question.correctAnswer).name}.`}</p><p className="mt-2 leading-relaxed">{question.explanation}</p><Button onClick={nextQuestion} className="mt-4 min-h-[44px] shrink-0 w-full bg-sky-700 text-base hover:bg-sky-800 sm:w-auto">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Challenge'}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button></div>}
-    {isMapQuestion && selected === null && <p className="mt-3 flex items-center justify-center gap-2 text-center text-sm font-medium text-muted-foreground"><Compass className="h-4 w-4" aria-hidden="true" />Choose directly on the map. Use Tab and Enter or Space with a keyboard.</p>}
-  </CardContent></Card>;
+  return <GameFrame world="passport" phase="playing" labelledBy="continent-question">
+    <TopBar title="Continent Explorer"><Chip label={`Challenge ${questionIndex + 1} of ${questions.length}`}>{questionIndex + 1}/{questions.length}</Chip><Chip>Score {score}</Chip></TopBar>
+    <div className="pp-play">
+      <Progress results={history} current={questionIndex} total={questions.length} />
+      <div className="pp-page">
+        <p className="pp-kind">{question.type === 'map' ? 'Map discovery' : question.type === 'identify' ? 'Name the continent' : question.type === 'country' ? 'Country connection' : 'Geography fact'} · Level 1</p>
+        <h2 id="continent-question" ref={questionHeading} tabIndex={-1} className="pp-heading">{question.prompt}</h2>
+      </div>
+      {(isMapQuestion || question.type === 'identify') && <WorldMap target={question.correctAnswer} selected={selected} resolved={selected !== null} interactive={isMapQuestion} onSelect={submitAnswer} />}
+      {isMapQuestion && selected === null && <p className="pp-hint"><Compass aria-hidden="true" />Choose directly on the map. Use Tab and Enter or Space with a keyboard.</p>}
+      {!isMapQuestion && <div className={`pp-grid ${question.options && question.options.length > 4 ? 'pp-grid-3' : ''}`} role="group" aria-label="Answer choices">{question.options?.map((option) => { const optionCorrect = selected !== null && option === question.correctAnswer; const optionWrong = selected === option && option !== question.correctAnswer; return <button key={option} type="button" disabled={selected !== null} onClick={() => submitAnswer(option)} className={`pp-choice motion-safe:transition-shadow ${optionCorrect ? 'pp-right' : optionWrong ? 'pp-wrong' : ''}`}><span>{getContinent(option).name}</span>{optionCorrect && <span className="pp-tag"><Check aria-hidden="true" />Correct</span>}{optionWrong && <span className="pp-tag"><X aria-hidden="true" />Your choice</span>}</button>; })}</div>}
+      <div role="status" aria-live="polite" aria-atomic="true">{selected !== null && <div className="gk-guide"><Penguin /><div className="gk-say"><p>{correct ? `✓ ${positiveMessages[questionIndex % positiveMessages.length]}` : `Good try. The answer is ${getContinent(question.correctAnswer).name}.`}</p><p>{question.explanation}</p></div></div>}</div>
+      {selected !== null && <button type="button" onClick={nextQuestion} className="gk-btn gk-go">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Challenge'}<ArrowRight aria-hidden="true" /></button>}
+    </div>
+  </GameFrame>;
 }

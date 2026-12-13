@@ -60,3 +60,17 @@ export function Frog() {
     <circle cx="34" cy="31" r="4" fill="#dff3f7" stroke="#f4b63f" strokeWidth="2" /><path d="M31 34l-3 3" stroke="#f4b63f" strokeWidth="2.4" strokeLinecap="round" />
   </svg>;
 }
+
+/** The Geography guide: a penguin traveller with a red scarf and a sun hat. */
+export function Penguin() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#1f5f8a" />
+    <ellipse cx="22" cy="27" rx="12" ry="13" fill="#13293d" />
+    <ellipse cx="22" cy="29" rx="8" ry="10" fill="#fff" />
+    <circle cx="18.5" cy="21" r="3" fill="#fff" /><circle cx="25.5" cy="21" r="3" fill="#fff" />
+    <circle cx="19" cy="21.4" r="1.6" fill="#13293d" /><circle cx="26" cy="21.4" r="1.6" fill="#13293d" />
+    <path d="M20 25l2 3 2-3z" fill="#f4b63f" />
+    <path d="M14 31c3 2 13 2 16 0l-1 3c-4 1.6-10 1.6-14 0z" fill="#d64545" />
+    <path d="M11 15c1-6 21-6 22 0z" fill="#f4cf6a" /><path d="M8 15.5h28" stroke="#b9861a" strokeWidth="2.4" strokeLinecap="round" />
+  </svg>;
+}
