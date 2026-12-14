@@ -1,0 +1,133 @@
+/* Life Skills town world (built on the shared game kit). Classes are prefixed tw-.
+   Text colours: ink #1b2a3a and muted #55606b on cream and white, cream #fff6e6 on the wooden sign,
+   white on the terracotta accent: all at least 4.5:1, fixed across site themes. */
+.tw-intro,.tw-play{display:flex;flex-direction:column;gap:12px;padding:16px}
+
+/* The wooden sign over the door */
+.tw-sign{position:relative;align-self:center;width:min(100%,360px);margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 20px;border-radius:12px;text-align:center;color:#fff6e6;
+  background:repeating-linear-gradient(0deg,#8a5a24 0 15px,#7d501f 15px 17px);box-shadow:inset 0 0 0 3px #5f3c15,4px 6px 0 rgba(27,42,58,.18)}
+.tw-sign::before,.tw-sign::after{content:"";position:absolute;top:-18px;width:4px;height:18px;border-radius:2px;background:#5f3c15}
+.tw-sign::before{left:22%}.tw-sign::after{right:22%}
+.tw-sign-title{margin:0;font:700 27px/1.1 var(--z-font-display),sans-serif;color:#fff6e6;outline:none;scroll-margin-top:96px}
+.tw-sign p{margin:0;font-weight:800;font-size:14px}
+.tw-emblem{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff6e6;color:var(--gk-accent)}
+.tw-emblem svg{width:30px;height:30px}
+
+/* White shop cards */
+.tw-panel{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line),3px 4px 0 rgba(27,42,58,.1)}
+.tw-kind{margin:0;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gk-accent)}
+.tw-heading{margin:0;font:700 24px/1.2 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
+.tw-text{margin:0;line-height:1.55}
+.tw-small{margin:0;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+.tw-legend{padding:0;margin:0 0 8px;font-weight:800}
+.tw-fieldset{margin:0;padding:0;border:0;min-width:0}
+.tw-two{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.tw-two ul{margin:6px 0 0;padding-left:18px;line-height:1.5;font-size:15px}
+
+/* Buttons for answers and settings */
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tw-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tw-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-align:center;cursor:pointer}
+.tw-choice:hover:not([disabled]){box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.tw-choice:focus-visible,.tw-mini:focus-visible,.tw-money:focus-visible,.tw-range:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.tw-choice[disabled]{cursor:default}
+.tw-option{align-items:flex-start;text-align:left;min-height:88px}
+.tw-option span{font-weight:600;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+.tw-option[aria-pressed="true"]{background:var(--gk-soft);box-shadow:0 4px 0 var(--gk-accent-edge),inset 0 0 0 3px var(--gk-accent)}
+.tw-big{font:700 24px/1.1 var(--z-font-display),sans-serif}
+.tw-right{background:#e6f3e0;box-shadow:0 4px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.tw-wrong{background:#fff0e4;box-shadow:0 4px 0 #e5ad85,inset 0 0 0 3px #b5642a}
+.tw-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800}
+.tw-right .tw-tag{color:#1f6b33}.tw-wrong .tw-tag{color:#8a3f12}
+.tw-tag svg{width:15px;height:15px}
+.tw-status{margin:0;min-height:22px;font-size:14px;font-weight:800;color:var(--gk-accent)}
+
+/* The clock tower: a purple brick tower with a pointed roof holding the clock face */
+.tw-tower{align-self:center;display:flex;flex-direction:column;align-items:center;width:min(100%,260px)}
+.tw-tower::before{content:"";width:86%;height:44px;background:#4a2c7a;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tw-tower-face{width:100%;padding:16px;border-radius:0 0 10px 10px;background:repeating-linear-gradient(0deg,#6b45a8 0 18px,#62409b 18px 20px);box-shadow:4px 6px 0 rgba(27,42,58,.15)}
+.tw-tower-face svg{background:#fff;border-radius:50%}
+.tw-tower-small{width:min(100%,150px)}
+.tw-tower-small::before{height:26px}
+.tw-tower-small .tw-tower-face{padding:9px}
+.tw-fieldset .tw-tower{margin:0 auto 14px}
+.tw-setter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tw-control label{display:block;font-weight:800}
+.tw-range{display:block;width:100%;height:44px;margin-top:4px;accent-color:var(--gk-accent)}
+.tw-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tw-mini{min-height:48px;padding:6px 12px;border:0;border-radius:12px;background:var(--gk-soft);box-shadow:0 4px 0 var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.tw-mini[disabled]{opacity:.5;cursor:default}
+.tw-readout{margin:0;text-align:center;font:700 22px var(--z-font-display),sans-serif}
+
+/* The shop: an item with its price, the counter you pay onto, and the wooden till */
+.tw-panel.tw-item{flex-direction:row;align-items:center;gap:12px}
+/* Money labels stay on one line inside the coins and notes (the kit lets flex text shrink). */
+.gk-town [data-money-piece]>span{white-space:nowrap}
+.tw-item-icon{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:12px;background:var(--gk-soft);color:var(--gk-accent)}
+.tw-item-icon svg{width:32px;height:32px}
+.tw-item strong{display:block;font-size:17px;text-transform:capitalize}
+.tw-price{display:block;font:700 26px/1.1 var(--z-font-display),sans-serif;color:var(--gk-accent)}
+.tw-counter{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:12px;border:3px dashed var(--gk-accent);border-radius:14px;background:#fff7ec}
+.tw-counter-over{background:#ffe6c7;border-style:solid}
+.tw-counter-empty{margin:0;font-weight:700;color:var(--gk-muted);text-align:center}
+.tw-counter-label{margin:0 0 -4px;font-weight:800;font-size:14px;color:var(--gk-ink)}
+.tw-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+.tw-total strong{font:700 24px var(--z-font-display),sans-serif}
+.tw-till{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border-radius:14px;background:var(--gk-wood);box-shadow:inset 0 -6px 0 var(--gk-wood-edge)}
+.tw-money{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:108px;padding:8px 4px;border:0;border-radius:10px;background:#fff7ec;box-shadow:0 3px 0 var(--gk-wood-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:12px;cursor:grab;touch-action:none}
+.tw-money:hover:not([disabled]){background:#fff}
+.tw-money[disabled]{opacity:.55;cursor:default}
+.tw-ghost{position:fixed;z-index:60;pointer-events:none;translate:-50% -50%;rotate:-4deg;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tw-picked{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.tw-picked li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:var(--gk-soft);font-weight:800;font-size:14px}
+.tw-picked .tw-mini{min-height:44px;font-size:14px;background:#fff}
+.tw-sample{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:var(--gk-wood);box-shadow:inset 0 -6px 0 var(--gk-wood-edge)}
+.tw-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tw-start{align-self:center;width:min(100%,360px)}
+
+/* Results: the building's window lights up */
+.tw-light{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 22px 10px;border-radius:14px 14px 6px 6px;background:radial-gradient(circle at 50% 40%,#fff8cf,#ffe27a 70%);box-shadow:0 0 0 7px var(--tw-building),0 0 34px 10px rgba(255,214,77,.55)}
+.tw-light-name{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#3b2a10}
+.tw-note{margin:10px 0 0;font-weight:800;color:var(--gk-accent)}
+.tw-score{margin:6px 0 0;font-size:17px}.tw-score strong{font:700 28px var(--z-font-display),sans-serif}
+.tw-message{margin:0;font:700 18px/1.35 var(--z-font-display),sans-serif;max-width:460px}
+.tw-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.tw-skills li{padding:5px 12px;border-radius:99px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);font-weight:700;font-size:14px}
+.tw-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+a.tw-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gk-accent);text-decoration:underline}
+a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;border-radius:4px}
+
+/* Hub: the street with its buildings, then one shop card per place */
+.tw-town{max-width:1000px}
+.tw-street{position:relative;margin-top:-12px;padding-top:14px;background:linear-gradient(#cfe9f4,#eaf6fb)}
+.tw-street-art{display:block;width:100%;height:auto}
+.tw-soon{opacity:.45}
+.tw-glow{filter:drop-shadow(0 0 5px #ffd84d)}
+.tw-hit{position:absolute;border-radius:10px}
+.tw-hit:hover{background:rgba(255,255,255,.18);outline:3px solid rgba(255,255,255,.8)}
+.tw-label{position:absolute;bottom:3%;translate:-50% 0;padding:3px 10px;border-radius:99px;background:#fff;color:var(--gk-ink);font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 rgba(27,42,58,.2)}
+.tw-label-soon{background:#fff3cf}
+.tw-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:16px;list-style:none}
+.tw-place{display:flex;align-items:center;gap:12px;height:100%;padding:14px;border-radius:14px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line),3px 4px 0 rgba(27,42,58,.1);color:var(--gk-ink);text-decoration:none}
+.tw-place:hover{box-shadow:inset 0 0 0 3px var(--gk-accent),3px 4px 0 rgba(27,42,58,.1)}
+.tw-place:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.tw-place>span:not(.gk-sticker):not(.tw-meta){flex:1 1 0;display:flex;flex-direction:column;gap:3px}
+.tw-place strong{font:700 20px/1.15 var(--z-font-display),sans-serif}
+.tw-place-where{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gk-accent)}
+.tw-desc{font-size:14px;line-height:1.45;color:var(--gk-muted)}
+.tw-visit{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-weight:800;font-size:15px;color:var(--gk-accent)}
+.tw-visit svg{width:16px;height:16px}
+.tw-meta{flex:none;align-self:flex-start}
+.tw-new{font-weight:800;font-size:13px;color:var(--gk-muted)}
+
+@media (max-width:640px){
+  .tw-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tw-places{grid-template-columns:1fr}
+  .tw-two{grid-template-columns:1fr}
+  .tw-setter,.tw-picked{grid-template-columns:1fr}
+  .tw-till{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tw-label{font-size:11px;padding:2px 7px}
+}
+/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
+@media (max-width:560px){.tw-place{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.tw-place .gk-sticker{width:42px;height:42px}.tw-place .tw-meta{flex-basis:100%;margin-left:0;padding-left:54px}}
+@media (prefers-reduced-motion:reduce){.tw-ghost{rotate:none}}

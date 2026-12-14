@@ -27,6 +27,12 @@
 .gk-passport{--gk-bg:#dceaf3;--gk-paper:#f8f4e8;--gk-card:#fff;--gk-ink:#13293d;--gk-muted:#44576a;--gk-line:#c9d9e5;--gk-accent:#1f5f8a;--gk-accent-edge:#143f5e;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#eaf2f8;--gk-soft-edge:#a9c3d6;--gk-cover:#1c3a5e;--gk-cover-gold:#f4cf6a;--gk-focus:#13293d}
 .gk-passport .gk-top{position:relative;margin-bottom:10px;border-bottom:0;background:var(--gk-cover);color:#fff}
 .gk-passport .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(90deg,var(--gk-cover) 0 10px,transparent 10px 16px)}
+/* Life Skills town: a terracotta shop awning over a warm cream street, white shop cards inside.
+   White on the awning and accent 6.6:1+, ink on cream 13:1, muted on cream 6:1; fixed colours,
+   so they hold in the Bright, Soft and Night site themes alike. */
+.gk-town{--gk-bg:#fbf1e3;--gk-paper:#fffaf2;--gk-card:#fff;--gk-ink:#1b2a3a;--gk-muted:#55606b;--gk-line:#efdcc4;--gk-accent:#a3361a;--gk-accent-edge:#74240f;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#fff3e2;--gk-soft-edge:#e2c3a0;--gk-wood:#a8742a;--gk-wood-edge:#7d531c;--gk-focus:#1b2a3a}
+.gk-town .gk-top{position:relative;z-index:1;margin-bottom:12px;border-bottom:0;background:repeating-linear-gradient(90deg,var(--gk-accent) 0 26px,#8f2e15 26px 52px);color:#fff}
+.gk-town .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 13px 0,var(--gk-accent) 12px,transparent 12.5px) 0 0/52px 12px repeat-x,radial-gradient(circle at 39px 0,#8f2e15 12px,transparent 12.5px) 0 0/52px 12px repeat-x}
 .gk-top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--gk-card);border-bottom:2px solid var(--gk-line)}
 .gk-top strong{flex:1;font:700 20px/1.15 var(--z-font-display),sans-serif}
 .gk-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#fff3cf;font-weight:800;font-size:14px;white-space:nowrap;color:var(--gk-ink);text-decoration:none}

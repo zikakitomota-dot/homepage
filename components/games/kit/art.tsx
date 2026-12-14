@@ -74,3 +74,20 @@ export function Penguin() {
     <path d="M11 15c1-6 21-6 22 0z" fill="#f4cf6a" /><path d="M8 15.5h28" stroke="#b9861a" strokeWidth="2.4" strokeLinecap="round" />
   </svg>;
 }
+
+/** The Life Skills guide: a ginger cat shopkeeper in a striped apron. */
+export function Cat() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#a3361a" />
+    <path d="M10 13l3 10h18l3-10-8 5h-8z" fill="#f0a04b" />
+    <path d="M12 15.5l2 5.5 3.5-2.3zM32 15.5l-2 5.5-3.5-2.3z" fill="#f7c9a0" />
+    <ellipse cx="22" cy="25" rx="11" ry="9.5" fill="#f0a04b" />
+    <path d="M17 18.5c1.4 1.2 3 1.2 5 0 2 1.2 3.6 1.2 5 0" stroke="#c46f22" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    <circle cx="18" cy="24" r="1.9" fill="#1b2a3a" /><circle cx="26" cy="24" r="1.9" fill="#1b2a3a" />
+    <path d="M20.6 27.2h2.8l-1.4 1.6z" fill="#d64545" />
+    <path d="M22 28.8c-.8 1.4-2.4 1.6-3.4.8M22 28.8c.8 1.4 2.4 1.6 3.4.8" stroke="#1b2a3a" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+    <path d="M10.5 26.5l5 .5M10.5 29.5l5-.4M33.5 26.5l-5 .5M33.5 29.5l-5-.4" stroke="#fff" strokeWidth=".9" strokeLinecap="round" />
+    <path d="M13 34.5c2-1.6 16-1.6 18 0l-1.4 6.6c-4 1.6-11.2 1.6-15.2 0z" fill="#fff6e6" />
+    <path d="M16 33.8v7.6M20.5 33.4v8.4M25 33.4v8.4M29.5 33.8v7.6" stroke="#a3361a" strokeWidth="1.6" />
+  </svg>;
+}
