@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { trackEvent } from '@/lib/analytics';
 import { gameRegistry, subjectOrder } from '@/lib/games/registry';
 import { AchievementIcon, GameIcon } from '@/components/games/game-icon';
+import '@/components/games/subject-page.css';
 import {
   achievementDefinitions,
   clearLearningJourney,
@@ -22,12 +23,12 @@ import {
 } from '@/lib/games/learning-journey';
 
 const subjectStyles = {
-  logic: { label: 'Logic & Brain Games', bar: 'bg-purple-600', panel: 'border-purple-200 bg-purple-50/50' },
-  english: { label: 'English', bar: 'bg-blue-600', panel: 'border-blue-200 bg-blue-50/50' },
-  mathematics: { label: 'Mathematics', bar: 'bg-rose-600', panel: 'border-rose-200 bg-rose-50/50' },
-  science: { label: 'Science', bar: 'bg-emerald-600', panel: 'border-emerald-200 bg-emerald-50/50' },
-  geography: { label: 'Geography', bar: 'bg-sky-600', panel: 'border-sky-200 bg-sky-50/50' },
-  'life-skills': { label: 'Life Skills', bar: 'bg-orange-600', panel: 'border-orange-200 bg-orange-50/50' },
+  logic: { label: 'Logic & Brain Games', colour: 'logic' },
+  english: { label: 'English', colour: 'english' },
+  mathematics: { label: 'Mathematics', colour: 'maths' },
+  science: { label: 'Science', colour: 'science' },
+  geography: { label: 'Geography', colour: 'geography' },
+  'life-skills': { label: 'Life Skills', colour: 'life-skills' },
 } as const;
 
 const availableGames = gameRegistry.filter((game) => game.status === 'available' && game.route);
@@ -129,7 +130,7 @@ export function LearningJourneyDashboard() {
           const tried = games.filter((game) => progress.games[game.gameId]?.sessionCount > 0).length;
           const percentage = Math.round((tried / games.length) * 100);
           const style = subjectStyles[subjectId];
-          return <Card key={subjectId} className={style.panel}><CardHeader><CardTitle className="flex items-center justify-between gap-3"><span>{style.label}</span><span className="text-base font-semibold text-muted-foreground">{tried} of {games.length} tried</span></CardTitle></CardHeader><CardContent><div className="h-3 overflow-hidden rounded-full bg-white" role="progressbar" aria-label={`${style.label}: ${tried} of ${games.length} available games tried`} aria-valuemin={0} aria-valuemax={games.length} aria-valuenow={tried}><div className={`h-full rounded-full ${style.bar}`} style={{ width: `${percentage}%` }} /></div></CardContent></Card>;
+          return <article key={subjectId} className="sp sp-progress" data-subject={style.colour}><div className="sp-progress-top"><h3>{style.label}</h3><span>{tried} of {games.length} tried</span></div><div className="sp-progress-track" role="progressbar" aria-label={`${style.label}: ${tried} of ${games.length} available games tried`} aria-valuemin={0} aria-valuemax={games.length} aria-valuenow={tried}><div className="sp-progress-fill" style={{ width: `${percentage}%` }} /></div></article>;
         })}
       </div></section>
 

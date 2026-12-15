@@ -143,3 +143,12 @@
 .sp a.sp-pick-go:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 3px; box-shadow: none; }
 /* A small solid tile in the subject colour (roadmap headers). */
 .sp.sp-swatch { background: var(--sp-band); color: var(--sp-ink); }
+
+/* Subject progress cards (My Learning Journey): the whole card in the subject colour; the bar uses the
+   band's own text colour so it stays clear on yellow and orange as well as the darker colours. */
+.sp.sp-progress { padding: 20px 24px 24px; border-radius: 20px; background: var(--sp-band); color: var(--sp-ink); box-shadow: var(--sp-card-edge); }
+.sp-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sp-progress-top h3 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--sp-ink); }
+.sp-progress-top span { font-weight: 600; color: var(--sp-ink); }
+.sp-progress-track { height: 12px; margin-top: 18px; overflow: hidden; border-radius: 999px; background: var(--sp-chip); }
+.sp-progress-fill { height: 100%; border-radius: 999px; background: var(--sp-ink); }
