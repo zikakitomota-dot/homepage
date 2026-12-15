@@ -10,72 +10,72 @@
 @layer base {
   /* Tailwind tokens follow the visitor's theme (data-theme on <html>); see components/zalea-themes.css. */
   :root {
-    --background: 35 63% 90%;
-    --foreground: 211 36% 17%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 211 36% 17%;
+    --card-foreground: 0 0% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 211 36% 17%;
+    --popover-foreground: 0 0% 10%;
     --primary: 12 72% 37%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 36 65% 95%;
-    --secondary-foreground: 211 36% 17%;
-    --muted: 35 53% 87%;
-    --muted-foreground: 211 14% 32%;
-    --accent: 35 53% 87%;
+    --secondary: 60 9% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 30%;
+    --accent: 0 0% 95%;
     --accent-foreground: 12 72% 37%;
     --sage: 145 14% 57%;
     --sage-foreground: 145 24% 29%;
     --sage-soft: 140 25% 93%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 34 47% 82%;
-    --input: 34 47% 82%;
-    --ring: 211 36% 17%;
+    --border: 0 0% 89%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 10%;
     --radius: 0.75rem;
   }
   :root[data-theme='soft'] {
-    --background: 20 60% 96%;
-    --foreground: 251 21% 21%;
+    --background: 40 23% 98%;
+    --foreground: 247 10% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 251 21% 21%;
+    --card-foreground: 247 10% 18%;
     --popover: 0 0% 100%;
-    --popover-foreground: 251 21% 21%;
+    --popover-foreground: 247 10% 18%;
     --primary: 338 44% 44%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 18 49% 93%;
-    --secondary-foreground: 251 21% 21%;
-    --muted: 14 43% 90%;
-    --muted-foreground: 249 13% 39%;
-    --accent: 14 43% 90%;
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 247 10% 18%;
+    --muted: 40 12% 92%;
+    --muted-foreground: 250 5% 35%;
+    --accent: 40 12% 92%;
     --accent-foreground: 338 44% 44%;
-    --border: 10 41% 89%;
-    --input: 10 41% 85%;
-    --ring: 251 21% 21%;
+    --border: 37 14% 88%;
+    --input: 37 12% 82%;
+    --ring: 247 10% 18%;
   }
   :root[data-theme='night'] {
-    --background: 213 30% 13%;
-    --foreground: 38 48% 91%;
-    --card: 213 31% 19%;
-    --card-foreground: 38 48% 91%;
-    --popover: 213 31% 19%;
-    --popover-foreground: 38 48% 91%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 14%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 14%;
+    --popover-foreground: 0 0% 95%;
     --primary: 17 100% 68%;
-    --primary-foreground: 213 30% 13%;
-    --secondary: 213 30% 16%;
-    --secondary-foreground: 38 48% 91%;
-    --muted: 214 29% 23%;
-    --muted-foreground: 214 15% 80%;
-    --accent: 214 29% 23%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 77%;
+    --accent: 0 0% 18%;
     --accent-foreground: 17 100% 68%;
     --sage: 145 22% 38%;
     --sage-foreground: 145 32% 72%;
-    --sage-soft: 145 20% 18%;
+    --sage-soft: 145 15% 14%;
     --destructive: 0 84% 70%;
-    --destructive-foreground: 213 30% 13%;
-    --border: 213 25% 27%;
-    --input: 213 25% 32%;
-    --ring: 38 48% 91%;
+    --destructive-foreground: 0 0% 7%;
+    --border: 0 0% 29%;
+    --input: 0 0% 35%;
+    --ring: 0 0% 95%;
   }
 }
 
