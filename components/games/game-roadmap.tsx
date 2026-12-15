@@ -3,14 +3,15 @@ import { ArrowRight, BookOpen, Calculator, FlaskConical, Globe2, Brain, Clock3 }
 import { Badge } from '@/components/ui/badge';
 import { getRoadmapBySubject, type GameStatus } from '@/lib/games/registry';
 import { GameIcon } from '@/components/games/game-icon';
+import '@/components/games/subject-page.css';
 
 const subjectStyles = {
-  english: { icon: BookOpen, panel: 'border-blue-200 bg-blue-50/45', iconBox: 'bg-blue-100 text-blue-700' },
-  mathematics: { icon: Calculator, panel: 'border-rose-200 bg-rose-50/45', iconBox: 'bg-rose-100 text-rose-800' },
-  science: { icon: FlaskConical, panel: 'border-emerald-200 bg-emerald-50/45', iconBox: 'bg-emerald-100 text-emerald-800' },
-  geography: { icon: Globe2, panel: 'border-sky-200 bg-sky-50/45', iconBox: 'bg-sky-100 text-sky-700' },
-  logic: { icon: Brain, panel: 'border-purple-200 bg-purple-50/45', iconBox: 'bg-purple-100 text-purple-800' },
-  'life-skills': { icon: Clock3, panel: 'border-orange-200 bg-orange-50/45', iconBox: 'bg-orange-100 text-orange-800' },
+  english: { icon: BookOpen, panel: 'border-blue-200 bg-blue-50/45', colour: 'english' },
+  mathematics: { icon: Calculator, panel: 'border-rose-200 bg-rose-50/45', colour: 'maths' },
+  science: { icon: FlaskConical, panel: 'border-emerald-200 bg-emerald-50/45', colour: 'science' },
+  geography: { icon: Globe2, panel: 'border-sky-200 bg-sky-50/45', colour: 'geography' },
+  logic: { icon: Brain, panel: 'border-purple-200 bg-purple-50/45', colour: 'logic' },
+  'life-skills': { icon: Clock3, panel: 'border-orange-200 bg-orange-50/45', colour: 'life-skills' },
 } as const;
 
 const statusLabel: Record<GameStatus, string> = { available: 'Available', 'coming-soon': 'Coming Soon', planned: 'Planned' };
@@ -34,7 +35,7 @@ export function GameRoadmap() {
               <section key={subjectId} className={`rounded-3xl border p-4 sm:p-6 ${styles.panel}`} aria-labelledby={`roadmap-${subjectId}`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${styles.iconBox}`}><SubjectIcon className="h-6 w-6" aria-hidden="true" /></span>
+                    <span className="sp sp-swatch flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" data-subject={styles.colour}><SubjectIcon className="h-6 w-6" aria-hidden="true" /></span>
                     <div><h3 id={`roadmap-${subjectId}`} className="text-2xl font-bold">{subjectName}</h3><p className="text-sm text-muted-foreground">Level 1 · {available} {available === 1 ? 'game' : 'games'} ready</p></div>
                   </div>
                   {subjectId === 'geography' && <p className="rounded-full bg-white/80 px-3 py-1.5 text-sm font-semibold text-sky-800">4 of 4 games ready</p>}

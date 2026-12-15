@@ -7,15 +7,15 @@ import { HEALTH_TOOLS_URL } from '@/lib/site';
 import './whos-visiting.css';
 
 type Visitor = 'kid' | 'grown';
-type Tile = { title: string; line: string; href: string; icon: React.ReactNode };
+type Tile = { subject?: string; title: string; line: string; href: string; icon: React.ReactNode };
 
 const kidTiles: Tile[] = [
-  { title: 'English', line: 'A or an, is, am, are and more', href: '/games/english', icon: <svg viewBox="0 0 52 52"><rect x="2" y="6" width="48" height="40" rx="12" fill="var(--z-shape-3)" /><path d="M12 36l7-20 7 20M14.5 30h9M31 24c2-3 9-3 9 2v10M40 30c-6-2-10 0-10 3s5 4 10 0" fill="none" stroke="var(--z-card)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg> },
-  { title: 'Maths', line: 'Adding, taking away, shapes', href: '/games/math', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="var(--z-shape-2)" /><path d="M17 26h18M26 17v18" stroke="var(--z-card)" strokeWidth="4" strokeLinecap="round" /></svg> },
-  { title: 'Science', line: 'Habitats and living things', href: '/games/science', icon: <svg viewBox="0 0 52 52"><path d="M26 48c0-14 0-22 14-36-20 0-30 10-26 26" fill="var(--z-shape-2)" /><path d="M26 48V30" stroke="var(--z-ink)" strokeWidth="3" strokeLinecap="round" /><path d="M26 34c-8 0-16-6-18-16 10 0 18 6 18 16z" fill="var(--z-shape-1)" /></svg> },
-  { title: 'Geography', line: 'Continents, oceans, flags', href: '/games/geography', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="var(--z-shape-4)" /><path d="M14 18c6 0 8 4 6 8s2 8 6 6M30 10c-2 4 0 8 6 8s6 6 4 10M32 40c2-4 6-4 8-8" fill="none" stroke="var(--z-card)" strokeWidth="3" strokeLinecap="round" /></svg> },
-  { title: 'Logic & brain', line: 'Patterns and memory', href: '/games/logic', icon: <svg viewBox="0 0 52 52"><rect x="3" y="3" width="21" height="21" rx="5" fill="var(--z-shape-3)" /><rect x="28" y="3" width="21" height="21" rx="5" fill="var(--z-shape-1)" /><rect x="3" y="28" width="21" height="21" rx="5" fill="var(--z-shape-1)" /><rect x="28" y="28" width="21" height="21" rx="5" fill="none" stroke="var(--z-ink)" strokeWidth="3" strokeDasharray="5 4" /></svg> },
-  { title: 'Life skills', line: 'Telling time, using money', href: '/games/life-skills', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="var(--z-shape-1)" /><circle cx="26" cy="26" r="16" fill="var(--z-card)" /><path d="M26 16v10l7 5" fill="none" stroke="var(--z-ink)" strokeWidth="3" strokeLinecap="round" /></svg> },
+  { subject: 'english', title: 'English', line: 'A or an, is, am, are and more', href: '/games/english', icon: <svg viewBox="0 0 52 52"><rect x="2" y="6" width="48" height="40" rx="12" fill="var(--zv-a)" /><path d="M12 36l7-20 7 20M14.5 30h9M31 24c2-3 9-3 9 2v10M40 30c-6-2-10 0-10 3s5 4 10 0" fill="none" stroke="var(--zv-on)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg> },
+  { subject: 'maths', title: 'Maths', line: 'Adding, taking away, shapes', href: '/games/math', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="var(--zv-a)" /><path d="M17 26h18M26 17v18" stroke="var(--zv-on)" strokeWidth="4" strokeLinecap="round" /></svg> },
+  { subject: 'science', title: 'Science', line: 'Habitats and living things', href: '/games/science', icon: <svg viewBox="0 0 52 52"><path d="M26 48c0-14 0-22 14-36-20 0-30 10-26 26" fill="var(--zv-a)" /><path d="M26 48V30" stroke="var(--z-ink)" strokeWidth="3" strokeLinecap="round" /><path d="M26 34c-8 0-16-6-18-16 10 0 18 6 18 16z" fill="var(--zv-b)" /></svg> },
+  { subject: 'geography', title: 'Geography', line: 'Continents, oceans, flags', href: '/games/geography', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="var(--zv-a)" /><path d="M14 18c6 0 8 4 6 8s2 8 6 6M30 10c-2 4 0 8 6 8s6 6 4 10M32 40c2-4 6-4 8-8" fill="none" stroke="var(--zv-on)" strokeWidth="3" strokeLinecap="round" /></svg> },
+  { subject: 'logic', title: 'Logic & brain', line: 'Patterns and memory', href: '/games/logic', icon: <svg viewBox="0 0 52 52"><rect x="3" y="3" width="21" height="21" rx="5" fill="var(--zv-a)" /><rect x="28" y="3" width="21" height="21" rx="5" fill="var(--zv-b)" /><rect x="3" y="28" width="21" height="21" rx="5" fill="var(--zv-b)" /><rect x="28" y="28" width="21" height="21" rx="5" fill="none" stroke="var(--z-ink)" strokeWidth="3" strokeDasharray="5 4" /></svg> },
+  { subject: 'life-skills', title: 'Life skills', line: 'Telling time, using money', href: '/games/life-skills', icon: <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="var(--zv-a)" /><circle cx="26" cy="26" r="16" fill="var(--z-card)" /><path d="M26 16v10l7 5" fill="none" stroke="var(--z-ink)" strokeWidth="3" strokeLinecap="round" /></svg> },
 ];
 
 const grownTiles: Tile[] = [
@@ -30,7 +30,7 @@ const grownTiles: Tile[] = [
 function Tiles({ tiles, motion, group }: { tiles: Tile[]; motion: 'rise' | 'slide'; group: Visitor }) {
   return <ul className="zv-tiles">
     {tiles.map((tile, index) => <li key={tile.href} className={`zv-tile-wrap zv-${motion}`} style={{ animationDelay: `${0.1 + index * 0.08}s` }}>
-      <Link href={tile.href} className="zv-tile" data-ga-event="cta_click" data-ga-label={`home_visitor_${group}_${tile.href.replace(/\W+/g, '_')}`}>
+      <Link href={tile.href} className="zv-tile" data-subject={tile.subject} data-ga-event="cta_click" data-ga-label={`home_visitor_${group}_${tile.href.replace(/\W+/g, '_')}`}>
         <span className="zv-icon" aria-hidden="true">{tile.icon}</span>
         <span className="zv-tile-text"><span className="zv-tile-title">{tile.title}</span><span className="zv-tile-line">{tile.line}</span></span>
       </Link>

@@ -113,3 +113,24 @@
   .zv-panel, .zv-rise, .zv-slide, .zv-scissors { animation: none; }
   .zv-tile, .zv-switch-button { transition: none; }
 }
+
+/* Kid tiles use the same subject colours as the subject pages (components/games/subject-page.css). */
+.zv-tile[data-subject] { --zv-on: #ffffff; }
+.zv-tile[data-subject='maths'], .zv-tile[data-subject='life-skills'] { --zv-on: #1a1a1a; }
+.zv-tile[data-subject='english'] { --zv-a: #d7263d; --zv-b: #6e0f1d; }
+.zv-tile[data-subject='maths'] { --zv-a: #ffce00; --zv-b: #1a1a1a; }
+.zv-tile[data-subject='science'] { --zv-a: #02873e; --zv-b: #0b3d20; }
+.zv-tile[data-subject='geography'] { --zv-a: #0061ef; --zv-b: #0a2a66; }
+.zv-tile[data-subject='logic'] { --zv-a: #6c2bd9; --zv-b: #3d1785; }
+.zv-tile[data-subject='life-skills'] { --zv-a: #ff7a1a; --zv-b: #1a1a1a; }
+:root[data-theme='soft'] .zv-tile[data-subject='english'] { --zv-a: #b04656; --zv-b: #5e2430; }
+:root[data-theme='soft'] .zv-tile[data-subject='maths'] { --zv-a: #f2d16b; }
+:root[data-theme='soft'] .zv-tile[data-subject='science'] { --zv-a: #3f7d55; --zv-b: #1f402c; }
+:root[data-theme='soft'] .zv-tile[data-subject='geography'] { --zv-a: #3a66a8; --zv-b: #213f6e; }
+:root[data-theme='soft'] .zv-tile[data-subject='logic'] { --zv-a: #7352b0; --zv-b: #4a2f80; }
+:root[data-theme='soft'] .zv-tile[data-subject='life-skills'] { --zv-a: #f0a46e; }
+/* Night cards are dark, so the second colour uses a lighter tint instead of the deep cover colour. */
+:root[data-theme='night'] .zv-tile[data-subject='english'] { --zv-a: #b3122f; }
+:root[data-theme='night'] .zv-tile[data-subject='science'] { --zv-a: #00733a; --zv-b: #5fc98a; }
+:root[data-theme='night'] .zv-tile[data-subject='geography'] { --zv-a: #0050cc; }
+:root[data-theme='night'] .zv-tile[data-subject='logic'] { --zv-a: #5521b5; --zv-b: #a684ec; }

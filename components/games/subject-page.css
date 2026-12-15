@@ -130,3 +130,16 @@
 .sp-game .sp-skill-icon { margin-bottom: 6px; }
 .sp-game > a { margin-top: 12px !important; }
 .sp-games-body .sp-game .sp-skill-icon { background: var(--z-ink); color: var(--z-paper); }
+
+/* Subject picker cards on /games: the subject colour on top, neutral body, same ink button as the subject pages. */
+.sp-pick { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--z-card); box-shadow: inset 0 0 0 1px var(--z-line); }
+:root[data-theme='night'] .sp-pick { box-shadow: var(--sp-card-edge); }
+.sp-pick-head { display: flex; align-items: center; gap: 14px; padding: 20px 24px; background: var(--sp-band); color: var(--sp-ink); }
+.sp-pick-head h3 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--sp-ink); }
+.sp-pick-icon { display: flex; height: 48px; width: 48px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px; background: var(--sp-chip); color: var(--sp-ink); }
+.sp-pick-body { display: flex; flex: 1; flex-direction: column; padding: 20px 24px 24px; }
+.sp-pick-body p { margin: 0; line-height: 1.65; color: var(--z-body); }
+:root .sp a.sp-pick-go.sp-pick-go, :root[data-theme] .sp a.sp-pick-go.sp-pick-go { background: var(--z-ink) !important; color: var(--z-paper) !important; }
+.sp a.sp-pick-go:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 3px; box-shadow: none; }
+/* A small solid tile in the subject colour (roadmap headers). */
+.sp.sp-swatch { background: var(--sp-band); color: var(--sp-ink); }
