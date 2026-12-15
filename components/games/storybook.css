@@ -3,6 +3,9 @@
 .sb-cover{position:relative;align-self:center;width:min(100%,340px);min-height:180px;border-radius:10px 18px 18px 10px;box-shadow:inset 14px 0 0 rgba(0,0,0,.2),6px 8px 0 rgba(27,42,58,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 18px 18px 30px;color:#fff;text-align:center}
 .sb-cover h2,.sb-cover-title{margin:0;font:700 28px/1.1 var(--z-font-display),sans-serif;color:#fff}
 .sb-cover p{margin:0;font-weight:700;font-size:14px;color:#fff;opacity:.92}
+/* Story colours are bright; a 30% shade keeps the white title and line readable on every one (5.4:1 or more). */
+.sb-cover-shade{background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3))}
+.sb-cover-shade p{opacity:1}
 .sb-cover-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.22)}
 .sb-cover-icon svg{width:30px;height:30px;color:#fff}
 

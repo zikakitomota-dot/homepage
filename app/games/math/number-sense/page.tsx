@@ -18,7 +18,7 @@ const jsonLd = {'@context':'https://schema.org','@graph':[
 ]};
 
 export default function NumberSensePage() {
-  return <div className="min-h-screen bg-background"><SiteHeader /><main style={{'--primary':'347 77% 40%','--ring':'347 77% 40%'} as React.CSSProperties}>
+  return <div className="min-h-screen bg-background"><SiteHeader /><main data-subject-tone="maths">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(jsonLd)}} />
     <section className="border-b border-rose-100 bg-gradient-to-br from-rose-50 to-rose-50/40"><div className="mx-auto max-w-[1000px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14"><nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Link href="/">Home</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games">Games</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games/math">Mathematics</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><span aria-current="page">Number Sense</span></nav><p className="mt-7 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-rose-800"><Hash className="h-5 w-5" aria-hidden="true" />Free Mathematics Game · Level 1</p><h1 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Number Sense — Level 1</h1><p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">Build a feel for what numbers mean before working out sums. Compare two quantities, put numbers in order, follow a counting sequence and find a place on the number line.</p></div></section>
     <section className="bg-rose-50/35 px-3 py-8 sm:px-6 sm:py-12"><NumberSenseGame /></section>

@@ -136,7 +136,7 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
     return <GameFrame world="story" phase="intro" label={game.title}>
       <TopBar title={game.title}><Link href="/games/english" className="gk-chip"><BookOpen aria-hidden="true" />Story Book</Link></TopBar>
       <div className="sb-intro">
-        <div className="sb-cover" style={{ background: colour }}>
+        <div className="sb-cover sb-cover-shade" style={{ backgroundColor: colour }}>
           <span className="sb-cover-icon"><GameIcon id={game.slug} /></span>
           <h2>{game.title}</h2>
           <p>A story in 10 pages</p>

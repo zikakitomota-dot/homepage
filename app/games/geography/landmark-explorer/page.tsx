@@ -43,7 +43,7 @@ const pageJsonLd = {
 export default function LandmarkExplorerPage() {
   const built = landmarks.filter(({ kind }) => kind === 'built').length;
   const natural = landmarks.length - built;
-  return <div className="min-h-screen bg-background"><SiteHeader /><main style={{ '--primary': '201 96% 32%', '--ring': '201 96% 32%' } as React.CSSProperties}>
+  return <div className="min-h-screen bg-background"><SiteHeader /><main data-subject-tone="geography">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
     <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-sky-50/50 to-sky-50/60"><div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games">Games</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games/geography">Geography</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><span aria-current="page">Landmark Explorer</span></nav>

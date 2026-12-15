@@ -2,6 +2,7 @@
 @import '../components/zalea-night-remap.css';
 @import '../components/zalea-brand-remap.css';
 @import '../components/zalea-pages.css';
+@import '../components/zalea-tone-remap.css';
 
 @tailwind base;
 @tailwind components;

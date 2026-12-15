@@ -13,7 +13,7 @@ const pageJsonLd = { '@context': 'https://schema.org', '@graph': [
 ] };
 
 export default function FlagDetectivePage() {
-  return <div className="min-h-screen bg-background"><SiteHeader /><main style={{ '--primary': '201 96% 32%', '--ring': '201 96% 32%' } as React.CSSProperties}>
+  return <div className="min-h-screen bg-background"><SiteHeader /><main data-subject-tone="geography">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
     <section className="border-b border-sky-100 bg-gradient-to-br from-sky-50 via-sky-50/70 to-sky-50/40"><div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14"><nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games">Games</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games/geography">Geography</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><span aria-current="page">Flag Detective</span></nav><p className="mt-7 text-sm font-bold uppercase tracking-wider text-sky-800">Free Geography Game · Level 1</p><h1 className="mt-2 text-balance text-3xl font-bold tracking-tight sm:text-5xl">Flag Detective</h1><p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">Investigate colours, shapes and symbols to recognise national flags and connect them with countries across six world regions.</p></div></section>
     <section className="bg-sky-50/30 px-2 py-10 sm:px-6 lg:px-8 lg:py-14" aria-label="Flag Detective game"><FlagDetectiveGame /></section>

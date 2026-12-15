@@ -36,7 +36,7 @@ const jsonLd = {
 };
 
 export default function AnimalHabitatsPage() {
-  return <div className="min-h-screen bg-background"><SiteHeader /><main>
+  return <div className="min-h-screen bg-background"><SiteHeader /><main data-subject-tone="science">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
     <section className="border-b border-[#d8decf] bg-[#edf3e7]"><div className="mx-auto max-w-[1000px] px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
       <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" aria-label="Breadcrumb"><Link href="/" className="hover:text-foreground">Home</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><Link href="/games" className="hover:text-foreground">Learning Games</Link><ChevronRight className="h-4 w-4" aria-hidden="true" /><span aria-current="page">Where Do I Live?</span></nav>
