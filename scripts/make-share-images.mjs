@@ -42,6 +42,7 @@ const cards = [
   { out: 'public/images/share/guides.png', title: 'Practical guides', sub: 'Savings goals, fair bill splits, percentages and early writing', icon: 'book-open', color: '#a3361a', alt: 'Practical guides from Zalea Studio' },
   { out: 'public/images/share/resources.png', title: 'Find a game, worksheet or calculator', sub: 'Search everything free on Zalea Studio', icon: 'search', color: '#1d6e6a', alt: 'Zalea Studio Resource Finder' },
   { out: 'public/images/share/learning.png', title: 'Bahasa Melayu Tahun 1', sub: 'Aktiviti mendengar dan bertutur, percuma dan tanpa akaun', icon: 'ear', color: '#a3361a', lang: 'ms', alt: 'Aktiviti Bahasa Melayu Tahun 1 daripada Zalea Studio' },
+  { out: 'public/images/share/learning-matematik.png', title: 'Matematik Tahun 1', sub: 'Pulau Nombor: tambah dan tolak hingga 30 sambil bermain, percuma', icon: 'bus', color: '#e0a400', lang: 'ms', alt: 'Pulau Nombor: Matematik Tahun 1 daripada Zalea Studio' },
   { out: 'public/images/share/health.png', title: 'Health &amp; fitness calculators', sub: 'BMI, BMR, TDEE and more, worked out on your device', shot: 'public/images/previews/bmi-calculator.webp', alt: null },
 ];
 

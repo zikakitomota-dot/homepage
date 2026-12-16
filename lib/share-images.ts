@@ -28,6 +28,7 @@ const sections: ReadonlyArray<[prefix: string, share: ShareImage]> = [
   ['/worksheets', image('worksheets', 'Zalea Studio Worksheet Studio')],
   ['/guides', image('guides', 'Practical guides from Zalea Studio')],
   ['/resources', image('resources', 'Zalea Studio Resource Finder')],
+  ['/learning/malaysia/curriculum/primary/tahun-1/matematik', image('learning-matematik', 'Pulau Nombor: Matematik Tahun 1 daripada Zalea Studio')],
   ['/learning', image('learning', 'Aktiviti Bahasa Melayu Tahun 1 daripada Zalea Studio')],
 ];
 
