@@ -1,0 +1,144 @@
+/* Maths toy workshop world (built on the shared game kit). Classes are prefixed ws-.
+   Text colours: ink #1a1a1a and muted #4b5560 on white and the pegboard, blueprint blue #1f4f8a and
+   brown #6b4a00 on white, white on the dark accent and on each toy colour: all at least 4.5:1,
+   fixed across site themes. */
+.ws-intro,.ws-play{display:flex;flex-direction:column;gap:14px;padding:18px}
+
+/* The blueprint card pinned to the pegboard */
+.ws-sign{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background-color:#e3eefb;
+  background-image:linear-gradient(#c7dbf3 1px,transparent 1px),linear-gradient(90deg,#c7dbf3 1px,transparent 1px);background-size:12px 12px;box-shadow:inset 0 0 0 2px #a9c4e6,3px 4px 0 rgba(26,26,26,.1)}
+.ws-sign-art{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:12px;background:rgba(255,255,255,.7)}
+.ws-sign-text{display:flex;flex-direction:column;gap:3px}
+.ws-sign-title{margin:0;font:700 27px/1.1 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
+.ws-sign-detail{font-weight:800;font-size:14px;color:#1f4f8a}
+.ws-kind{margin:0;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b4a00}
+.ws-sign .ws-kind{color:#1f4f8a}
+
+/* White workbench cards */
+.ws-panel{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line),0 4px 0 var(--gk-soft-edge)}
+.ws-bench{overflow:hidden;padding-bottom:0}
+.ws-bench::after{content:"";display:block;height:14px;margin:6px -16px 0;background:repeating-linear-gradient(0deg,var(--gk-wood) 0 9px,#9c6a24 9px 10px)}
+.ws-heading{margin:0;font:700 24px/1.25 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px;text-wrap:balance}
+.ws-heading-big{font-size:40px;text-align:center}
+.ws-text{margin:0;line-height:1.55}
+.ws-small{margin:0;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+.ws-legend{padding:0;margin:0 0 8px;font-weight:800}
+.ws-fieldset{margin:0;padding:0;border:0;min-width:0}
+
+/* Answer and setting buttons: chunky toy keys */
+.ws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ws-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ws-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ws-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;padding:10px;border:0;border-radius:14px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-align:center;cursor:pointer}
+.ws-choice:hover:not([disabled]){box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-ink)}
+.ws-choice:active:not([disabled]){translate:0 3px;box-shadow:0 2px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-ink)}
+.ws-choice:focus-visible,.ws-tick:focus-visible,.ws-select:focus-visible,.ws-line:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.ws-choice[disabled]{cursor:default}
+.ws-option{align-items:flex-start;text-align:left;min-height:84px}
+.ws-option span{font-weight:600;font-size:14px;line-height:1.5;color:var(--gk-muted)}
+.ws-option[aria-pressed="true"],.ws-option[aria-checked="true"],.ws-option:has(input:checked){background:#fff7cc;box-shadow:0 5px 0 var(--gk-gold-edge),inset 0 0 0 3px var(--gk-ink)}
+.ws-option input{position:absolute;opacity:0;pointer-events:none}
+.ws-option:has(input:focus-visible){outline:3px solid var(--gk-focus);outline-offset:3px}
+.ws-big{font:700 30px/1.1 var(--z-font-display),sans-serif}
+.ws-right{background:#e6f3e0;box-shadow:0 5px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.ws-wrong{background:#fff0e4;box-shadow:0 5px 0 #e5ad85,inset 0 0 0 3px #b5642a}
+.ws-placed{background:#fff7cc}
+.ws-used{opacity:.35}
+.ws-tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800}
+.ws-right .ws-tag{color:#1f6b33}.ws-wrong .ws-tag{color:#8a3f12}
+.ws-tag svg{width:15px;height:15px}
+.ws-status{margin:0;min-height:22px;font-size:14px;font-weight:800}
+.ws-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ws-start{align-self:center;width:min(100%,360px)}
+.ws-next{align-self:flex-end}
+
+/* Blocks and counters drawn for a question */
+.ws-piles{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;padding:8px 0 4px}
+.ws-pile{display:grid;grid-template-columns:repeat(5,22px);gap:4px;align-content:end}
+.ws-pile i{width:22px;height:22px;border-radius:4px;background:var(--ws-block);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ws-op{font:700 38px var(--z-font-display),sans-serif}
+.ws-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ws-group{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:14px;background:var(--gk-soft);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.ws-group-number{margin:0;padding:12px 0;font:700 52px/1 var(--z-font-display),sans-serif}
+
+/* Crossing out objects (subtraction pictures) */
+.ws-objects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px;width:100%;margin:0 auto}
+.ws-object{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);font-size:30px;cursor:pointer}
+.ws-object[aria-pressed="true"]{background:#eef1f3;filter:grayscale(1)}
+.ws-object[aria-pressed="true"]::after{content:"";position:absolute;width:44px;height:4px;border-radius:2px;background:#c2412d;rotate:-35deg}
+.ws-object:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+
+/* Number lines and counting sequences */
+.ws-line{overflow-x:auto;padding-bottom:6px;border-radius:12px;background:var(--gk-soft);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.ws-ticks{display:grid;gap:4px;padding:28px 10px 10px;min-width:max-content}
+.ws-tick{position:relative;min-width:40px;min-height:48px;border:0;border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.ws-tick[disabled]{cursor:default}
+.ws-tick-start{background:#fff7cc;box-shadow:0 3px 0 var(--gk-gold-edge),inset 0 0 0 3px var(--gk-ink)}
+.ws-tick-path{background:#ffe9a8}
+.ws-tick-land{background:#e6f3e0;box-shadow:0 3px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.ws-hop{position:absolute;top:-24px;left:50%;translate:-50% 0;font-size:16px;color:#6b4a00}
+.ws-seq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.ws-seq li{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:56px;padding:6px;border-radius:12px;background:#fff7cc;box-shadow:inset 0 0 0 2px var(--gk-gold-edge);font:700 26px var(--z-font-display),sans-serif}
+.ws-seq li.ws-gap{background:#fff;box-shadow:inset 0 0 0 3px var(--gk-ink);border:0}
+.ws-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.ws-slot{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-muted);font-weight:700;border:2px dashed var(--gk-soft-edge)}
+.ws-select{min-height:48px;flex:1;min-width:0;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--gk-soft-edge);padding:0 12px;font:inherit;font-weight:700;color:var(--gk-ink)}
+.ws-row{display:flex;flex-wrap:wrap;gap:10px}
+.ws-shape-card{align-self:center;width:min(100%,280px);padding:16px;border-radius:14px;background:var(--gk-soft);box-shadow:inset 0 0 0 2px var(--gk-line)}
+
+/* Results: the toy on its shelf */
+.ws-built{display:flex;flex-direction:column;align-items:center;width:min(100%,260px);animation:gk-pop .8s ease-out}
+.ws-plank{align-self:stretch;height:16px;border-radius:4px;background:repeating-linear-gradient(0deg,#a8742a 0 9px,#9c6a24 9px 10px);box-shadow:0 5px 0 #7d531c}
+.ws-note{margin:12px 0 0;font-weight:800}
+.ws-score{margin:4px 0 0;font-size:17px}.ws-score strong{font:700 28px var(--z-font-display),sans-serif}
+.ws-message{margin:0;font:700 18px/1.35 var(--z-font-display),sans-serif;max-width:480px}
+.ws-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.ws-skills li{padding:5px 12px;border-radius:99px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);font-weight:700;font-size:14px}
+.ws-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+a.ws-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gk-ink);text-decoration:underline}
+a.ws-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;border-radius:4px}
+.gk-workshop .gk-center{gap:10px}
+.ws-heading-results{margin:4px 0 0;font:700 32px/1.15 var(--z-font-display),sans-serif;outline:none;scroll-margin-top:96px}
+
+/* Hub: the toy shelf, Bolt's tip, then one card per game */
+.ws-hub{max-width:1000px}
+.ws-body{display:flex;flex-direction:column;gap:16px;padding:22px 24px 26px}
+.ws-h{margin:0;font:700 22px/1.2 var(--z-font-display),sans-serif}
+.ws-shelf{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0 14px;list-style:none}
+.ws-shelf::before{content:"";position:absolute;left:0;right:0;top:112px;height:18px;border-radius:4px;background:repeating-linear-gradient(0deg,#a8742a 0 9px,#9c6a24 9px 10px);box-shadow:0 6px 0 #7d531c}
+.ws-shelf li{display:flex;flex-direction:column;align-items:center}
+.ws-toy{display:grid;place-items:end center;width:100%;height:112px;border-radius:10px 10px 0 0}
+.ws-toy svg{max-width:100%;height:112px}
+.ws-toy-plan{background-color:#e3eefb;background-image:linear-gradient(#c7dbf3 1px,transparent 1px),linear-gradient(90deg,#c7dbf3 1px,transparent 1px);background-size:12px 12px}
+.ws-toy-name{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:32px;text-align:center}
+.ws-toy-name strong{font-size:15px}
+.ws-done,.ws-plan{font-weight:800;font-size:13px}
+.ws-done{color:#1d6b3c}.ws-plan{color:#1f4f8a}
+.ws-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ws-game{display:flex;align-items:center;gap:14px;height:100%;padding:16px;border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line),0 4px 0 var(--gk-soft-edge);color:var(--gk-ink);text-decoration:none}
+.ws-game:hover{box-shadow:inset 0 0 0 3px var(--gk-ink),0 4px 0 var(--gk-soft-edge)}
+.ws-game:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.ws-mark{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;color:#fff;font:700 22px var(--z-font-display),sans-serif;outline:3px dashed rgba(255,255,255,.7);outline-offset:-7px}
+.ws-game-text{flex:1 1 0;display:flex;flex-direction:column;gap:3px}
+.ws-game strong{font:700 20px/1.15 var(--z-font-display),sans-serif}
+.ws-desc{font-size:14px;line-height:1.45;color:var(--gk-muted)}
+.ws-go{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-weight:800;font-size:15px}
+.ws-go svg{width:16px;height:16px}
+.ws-meta{flex:none;align-self:flex-start}
+.ws-new{display:inline-block;padding:4px 10px;border-radius:99px;background:#e3eefb;font-weight:800;font-size:13px;color:#1f4f8a}
+
+@media (max-width:640px){
+  .ws-intro,.ws-play{padding:14px}
+  .ws-body{padding:18px 14px 20px}
+  .ws-grid-3,.ws-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-games{grid-template-columns:1fr}
+  .ws-shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;padding:0}
+  .ws-shelf::before{display:none}
+  .ws-shelf li{background:linear-gradient(transparent 112px,#a8742a 112px 128px,transparent 128px)}
+  .ws-toy-name{margin-top:24px}
+  .ws-heading-big{font-size:32px}
+  .ws-sign{flex-direction:column;text-align:center}
+}
+/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
+@media (max-width:560px){.ws-game{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.ws-mark{width:46px;height:46px;font-size:19px}.ws-game .ws-meta{flex-basis:100%;padding-left:58px}}
+@media (prefers-reduced-motion:reduce){.ws-built{animation:none}}

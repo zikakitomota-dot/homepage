@@ -91,3 +91,16 @@ export function Cat() {
     <path d="M16 33.8v7.6M20.5 33.4v8.4M25 33.4v8.4M29.5 33.8v7.6" stroke="#a3361a" strokeWidth="1.6" />
   </svg>;
 }
+
+/** The Maths guide: Bolt, a little workshop robot with a yellow antenna light. */
+export function Bolt() {
+  return <svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="21" fill="#ffce00" />
+    <path d="M22 5v6" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" /><circle cx="22" cy="5.5" r="2.6" fill="#fff" stroke="#1a1a1a" strokeWidth="1.4" />
+    <rect x="10" y="11" width="24" height="17" rx="5.5" fill="#9fb3c4" stroke="#1a1a1a" strokeWidth="1.4" />
+    <circle cx="17" cy="19" r="2.6" fill="#1a1a1a" /><circle cx="27" cy="19" r="2.6" fill="#1a1a1a" />
+    <path d="M18 23.4q4 2.6 8 0" stroke="#1a1a1a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+    <rect x="13" y="29.5" width="18" height="12" rx="3.5" fill="#7f95a8" stroke="#1a1a1a" strokeWidth="1.4" />
+    <rect x="19" y="32.5" width="6" height="4.5" rx="1" fill="#ffce00" />
+  </svg>;
+}

@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, RotateCcw, Settings2, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, Check, RotateCcw, Settings2, X } from 'lucide-react';
+import { Chip, GameFrame, Progress, Stars, TopBar } from '@/components/games/kit/kit';
+import { BoltSays, WorkshopBuilt, WorkshopSign } from '@/components/games/workshop';
 import { generateAdditionRound, type AdditionDifficulty, type AdditionQuestion } from '@/lib/games/addition-level-one';
 import { getDifficultyProgress, readPreferredDifficulty, readProgress, recordGameResult, writePreferredDifficulty } from '@/lib/games/progress';
 import { useLearningSession } from '@/hooks/use-learning-session';
+import { recordSticker, starsForScore } from '@/lib/games/stickers';
 
 type Phase = 'intro' | 'playing' | 'results';
 
@@ -29,6 +30,8 @@ export function AdditionGameEngine() {
   const [score, setScore] = useState(0);
   const [difficulty, setDifficulty] = useState<AdditionDifficulty>('easy');
   const [bestScores, setBestScores] = useState<Record<AdditionDifficulty, number>>({ easy: 0, normal: 0, challenge: 0 });
+  const [answers, setAnswers] = useState<boolean[]>([]);
+  const [newToy, setNewToy] = useState(false);
 
   useEffect(() => {
     const preferred = readPreferredDifficulty() as AdditionDifficulty;
@@ -48,6 +51,7 @@ export function AdditionGameEngine() {
     setQuestionIndex(0);
     setSelectedAnswer(null);
     setScore(0);
+    setAnswers([]);
     setPhase('playing');
     startLearningSession();
   };
@@ -55,13 +59,16 @@ export function AdditionGameEngine() {
   const selectAnswer = (answer: number) => {
     if (selectedAnswer !== null) return;
     setSelectedAnswer(answer);
-    if (answer === questions[questionIndex].correctAnswer) setScore((current) => current + 1);
+    const right = answer === questions[questionIndex].correctAnswer;
+    setAnswers((current) => [...current, right]);
+    if (right) setScore((current) => current + 1);
   };
 
   const nextQuestion = () => {
     if (questionIndex === questions.length - 1) {
       recordGameResult(GAME_SLUG, difficulty, score);
       completeLearningSession(score, questions.length);
+      setNewToy(recordSticker('maths', GAME_SLUG, starsForScore(score, questions.length)).isNew);
       setBestScores((current) => ({ ...current, [difficulty]: Math.max(current[difficulty], score) }));
       setPhase('results');
       return;
@@ -70,89 +77,84 @@ export function AdditionGameEngine() {
     setSelectedAnswer(null);
   };
 
+  const shelfChip = <Link href="/games/math" className="gk-chip">← Workshop</Link>;
+
   if (phase === 'intro') {
-    return <Card className="mx-auto max-w-2xl overflow-hidden border-rose-200 bg-white shadow-lg" data-game-phase="intro">
-      <CardContent className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-10 sm:py-10">
-        <h2 className="sr-only">Addition Level 1</h2>
-        <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">Choose a difficulty, then solve 10 friendly addition questions.</p>
-        <fieldset className="mt-7 w-full max-w-lg">
-          <legend className="mb-3 text-sm font-bold text-foreground">Choose difficulty</legend>
-          <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-3" role="radiogroup" aria-label="Choose difficulty">
+    return <GameFrame world="workshop" phase="intro" labelledBy="addition-title">
+      <TopBar title="Addition Level 1">{shelfChip}</TopBar>
+      <div className="ws-intro">
+        <WorkshopSign slug={GAME_SLUG} title="Addition Level 1" titleId="addition-title" detail="Build a block tower · 10 questions · no timer" />
+        <BoltSays><p>Let&apos;s build a block tower! Choose a difficulty, then solve 10 friendly addition questions.</p></BoltSays>
+        <fieldset className="ws-fieldset">
+          <legend className="ws-legend">Choose difficulty</legend>
+          <div className="ws-grid ws-grid-3" role="radiogroup" aria-label="Choose difficulty">
             {difficulties.map((mode) => {
-              const selected = difficulty === mode;
               const detail = difficultyDetails[mode];
-              return <button key={mode} type="button" role="radio" aria-checked={selected} onClick={() => chooseDifficulty(mode)} className={`min-h-[72px] rounded-xl border-2 px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${selected ? 'border-primary bg-rose-50 text-primary' : 'border-border bg-white hover:border-primary/60'}`}>
-                <span className="block font-bold">{detail.label}</span>
-                <span className="mt-1 block text-xs font-medium text-muted-foreground">{detail.description}</span>
+              return <button key={mode} type="button" role="radio" aria-checked={difficulty === mode} onClick={() => chooseDifficulty(mode)} className="ws-choice ws-option">
+                <strong>{detail.label}</strong>
+                <span>{detail.description}</span>
               </button>;
             })}
           </div>
         </fieldset>
-        {bestScores[difficulty] > 0 && <p className="mt-4 rounded-full bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">{difficultyDetails[difficulty].label} best: {bestScores[difficulty]}/10</p>}
-        <Button onClick={startGame} size="lg" className="mt-8 min-h-[44px] shrink-0 w-full text-base sm:w-auto sm:min-w-48">Start Game<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
-      </CardContent>
-    </Card>;
+        {bestScores[difficulty] > 0 && <p className="ws-status">{difficultyDetails[difficulty].label} best: {bestScores[difficulty]}/10</p>}
+        <button type="button" onClick={startGame} className="gk-btn gk-go ws-start">Start Game<ArrowRight aria-hidden="true" /></button>
+      </div>
+    </GameFrame>;
   }
 
   if (phase === 'results') {
-    const percentage = score * 10;
     const message = score === 10 ? 'Amazing work!' : score >= 8 ? 'Great job!' : score >= 6 ? 'Nice work — keep practising!' : 'Good try! Play again and see if you can improve.';
-    return <Card className="mx-auto max-w-2xl overflow-hidden border-rose-200 bg-white shadow-lg" data-game-phase="results">
-      <CardContent className="flex min-h-[440px] flex-col items-center justify-center px-5 py-10 text-center sm:px-10">
-        <Sparkles className="h-12 w-12 text-amber-500 motion-safe:animate-pulse" aria-hidden="true" />
-        <h2 className="mt-4 text-4xl font-bold">Well Done!</h2>
-        <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Your Score</p>
-        <p className="mt-1 text-6xl font-bold text-primary">{score} <span className="text-3xl text-muted-foreground">/ 10</span></p>
-        <p className="mt-2 text-lg font-semibold">{percentage}%</p>
-        <p className="mt-3 rounded-full bg-rose-50 px-4 py-2 text-sm font-bold text-primary">Difficulty: {difficultyDetails[difficulty].label}</p>
-        <p className="mt-5 text-xl font-semibold">{message}</p>
-        <div className="mt-6 grid w-full grid-cols-1 gap-2 min-[360px]:grid-cols-3" aria-label="Best scores by difficulty">
-          {difficulties.map((mode) => <div key={mode} className="rounded-xl border border-border bg-secondary/30 px-3 py-2 text-sm"><span className="font-semibold">{difficultyDetails[mode].label}</span><br />Best: {bestScores[mode]}/10</div>)}
+    return <GameFrame world="workshop" phase="results" labelledBy="addition-results">
+      <TopBar title="Addition Level 1">{shelfChip}</TopBar>
+      <div className="gk-center">
+        <h2 id="addition-results" className="ws-heading-results">Well Done! You built a block tower!</h2>
+        <p className="ws-score">You got <strong>{score}</strong> of 10 right · {difficultyDetails[difficulty].label}</p>
+        <Stars count={starsForScore(score, 10)} big />
+        <WorkshopBuilt slug={GAME_SLUG} isNew={newToy} />
+        <BoltSays><p>{message}</p><p>Best scores: {difficulties.map((mode) => `${difficultyDetails[mode].label} ${bestScores[mode]}/10`).join(' · ')}</p></BoltSays>
+        <div className="ws-actions">
+          <button type="button" onClick={startGame} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Play Again</button>
+          <button type="button" onClick={() => setPhase('intro')} className="gk-btn gk-soft"><Settings2 aria-hidden="true" />Change Difficulty</button>
         </div>
-        <div className="mt-8 grid w-full gap-3 sm:grid-cols-2">
-          <Button onClick={startGame} size="lg" className="min-h-[44px] shrink-0"><RotateCcw className="mr-2 h-5 w-5" aria-hidden="true" />Play Again</Button>
-          <Button onClick={() => setPhase('intro')} size="lg" variant="outline" className="min-h-12"><Settings2 className="mr-2 h-5 w-5" aria-hidden="true" />Change Difficulty</Button>
-        </div>
-        <Link href="/games" className="mt-6 inline-flex min-h-11 items-center font-semibold text-primary hover:underline"><ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />Back to Learning Games</Link>
-      </CardContent>
-    </Card>;
+        <nav aria-label="Continue learning" className="ws-links"><Link href="/games/math/subtraction-level-1" className="ws-link">Build the toy train next</Link><Link href="/games/math" className="ws-link">Back to the workshop</Link></nav>
+      </div>
+    </GameFrame>;
   }
 
   const question = questions[questionIndex];
   const answeredCorrectly = selectedAnswer === question.correctAnswer;
-  const progress = ((questionIndex + 1) / questions.length) * 100;
+  const [first, second] = question.operands;
+  const showBlocks = question.kind === 'equation' && first + second <= 20;
 
-  return <Card className="mx-auto max-w-2xl overflow-hidden border-rose-200 bg-white shadow-lg" data-game-phase="playing">
-    <CardContent className="p-4 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-muted-foreground">
-        <span>Question {questionIndex + 1} of {questions.length}</span>
-        <span>{difficultyDetails[difficulty].label} · Score: {score}</span>
+  return <GameFrame world="workshop" phase="playing" labelledBy="addition-question">
+    <TopBar title="Addition Level 1"><Chip label={`Question ${questionIndex + 1} of ${questions.length}`}>{questionIndex + 1}/{questions.length}</Chip><Chip>Score {score}</Chip></TopBar>
+    <div className="ws-play">
+      <Progress results={answers} current={questionIndex} total={questions.length} />
+      <BoltSays><p>{question.kind === 'wordProblem' ? 'Word problem! Read it carefully, then pick the answer.' : 'Put the two piles of blocks together. How many blocks altogether?'}</p></BoltSays>
+      <div className="ws-panel ws-bench">
+        {question.kind === 'wordProblem' && <p className="ws-kind">Word problem · {difficultyDetails[difficulty].label}</p>}
+        {showBlocks && <div className="ws-piles" role="img" aria-label={`${first} red blocks and ${second} blue blocks`}><Pile count={first} colour="#e8503a" /><span className="ws-op" aria-hidden="true">+</span><Pile count={second} colour="#2f80ed" /></div>}
+        <h2 id="addition-question" className={`ws-heading${question.kind === 'equation' ? ' ws-heading-big' : ''}`}>{question.prompt}</h2>
       </div>
-      <div className="mt-3 h-3 overflow-hidden rounded-full bg-rose-100" role="progressbar" aria-label="Game progress" aria-valuemin={0} aria-valuemax={10} aria-valuenow={questionIndex + 1}>
-        <div className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none" style={{ width: `${progress}%` }} />
-      </div>
-
-      <div className="flex min-h-48 flex-col items-center justify-center py-6 text-center sm:min-h-52 sm:py-7">
-        {question.kind === 'wordProblem' && <p className="mb-3 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">Word problem</p>}
-        <h2 className="text-balance text-2xl font-bold leading-relaxed sm:text-3xl">{question.prompt}</h2>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3" aria-label="Answer choices">
+      <div className="ws-grid ws-grid-4" aria-label="Answer choices">
         {question.choices.map((choice) => {
           const isSelected = selectedAnswer === choice;
           const isCorrectChoice = selectedAnswer !== null && choice === question.correctAnswer;
-          const stateClass = isCorrectChoice ? 'border-green-600 bg-green-50 text-green-800' : isSelected ? 'border-orange-500 bg-orange-50 text-orange-900' : 'border-border bg-white hover:border-primary hover:bg-rose-50';
-          return <button key={choice} type="button" disabled={selectedAnswer !== null} onClick={() => selectAnswer(choice)} className={`min-h-14 rounded-xl border-2 px-4 py-3 text-xl font-bold transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-100 ${stateClass}`}>
-            {choice}{isCorrectChoice ? ' ✓' : isSelected ? ' ✗' : ''}
+          return <button key={choice} type="button" disabled={selectedAnswer !== null} onClick={() => selectAnswer(choice)} className={`ws-choice ${isCorrectChoice ? 'ws-right' : isSelected ? 'ws-wrong' : ''}`}>
+            <span className="ws-big">{choice}</span>
+            {isCorrectChoice && <span className="ws-tag"><Check aria-hidden="true" />Right</span>}
+            {isSelected && !isCorrectChoice && <span className="ws-tag"><X aria-hidden="true" />Your choice</span>}
           </button>;
         })}
       </div>
+      <div role="status" aria-live="polite">{selectedAnswer !== null && <BoltSays><p>{answeredCorrectly ? `✓ ${correctMessages[questionIndex % correctMessages.length]}` : `Almost! The answer is ${question.correctAnswer}.`}</p><p>{question.explanation}</p></BoltSays>}</div>
+      {selectedAnswer !== null && <button type="button" onClick={nextQuestion} className="gk-btn gk-go ws-next">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Question'}<ArrowRight aria-hidden="true" /></button>}
+    </div>
+  </GameFrame>;
+}
 
-      {selectedAnswer !== null && <div className={`mt-5 rounded-xl border p-4 ${answeredCorrectly ? 'border-green-200 bg-green-50' : 'border-orange-200 bg-orange-50'}`} role="status" aria-live="polite">
-        <p className="text-lg font-bold">{answeredCorrectly ? `✓ ${correctMessages[questionIndex % correctMessages.length]}` : `Almost! The answer is ${question.correctAnswer}.`}</p>
-        <p className="mt-2 text-sm leading-relaxed">{question.explanation}</p>
-        <Button onClick={nextQuestion} className="mt-4 min-h-[44px] shrink-0 w-full text-base sm:w-auto">{questionIndex === questions.length - 1 ? 'See Results' : 'Next Question'}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></Button>
-      </div>}
-    </CardContent>
-  </Card>;
+/** A pile of toy blocks, five to a row. */
+function Pile({ count, colour }: { count: number; colour: string }) {
+  return <span className="ws-pile" style={{ ['--ws-block' as string]: colour, gridTemplateColumns: `repeat(${Math.min(5, Math.max(count, 1))},22px)` }} aria-hidden="true">{Array.from({ length: count }, (_, i) => <i key={i} />)}</span>;
 }

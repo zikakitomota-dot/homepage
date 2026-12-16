@@ -33,6 +33,16 @@
 .gk-town{--gk-bg:#fbf1e3;--gk-paper:#fffaf2;--gk-card:#fff;--gk-ink:#1b2a3a;--gk-muted:#55606b;--gk-line:#efdcc4;--gk-accent:#a3361a;--gk-accent-edge:#74240f;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#fff3e2;--gk-soft-edge:#e2c3a0;--gk-wood:#a8742a;--gk-wood-edge:#7d531c;--gk-focus:#1b2a3a}
 .gk-town .gk-top{position:relative;z-index:1;margin-bottom:12px;border-bottom:0;background:repeating-linear-gradient(90deg,var(--gk-accent) 0 26px,#8f2e15 26px 52px);color:#fff}
 .gk-town .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 13px 0,var(--gk-accent) 12px,transparent 12.5px) 0 0/52px 12px repeat-x,radial-gradient(circle at 39px 0,#8f2e15 12px,transparent 12.5px) 0 0/52px 12px repeat-x}
+/* Maths toy workshop: a yellow ruler bar over a grey pegboard wall, white workbench cards inside.
+   Ink on the ruler 13:1, ink on the pegboard 14:1, muted on white 7.5:1, white on the dark accent 17:1;
+   fixed colours, so they hold in the Bright, Soft and Night site themes alike. */
+.gk-workshop{--gk-bg:#e9eef2;--gk-paper:#f5f8fa;--gk-card:#fff;--gk-ink:#1a1a1a;--gk-muted:#4b5560;--gk-line:#d5dde3;--gk-accent:#1a1a1a;--gk-accent-edge:#000;--gk-accent-ink:#fff;--gk-gold:#ffce00;--gk-gold-edge:#b98f00;--gk-soft:#f1f4f6;--gk-soft-edge:#c3ccd4;--gk-wood:#a8742a;--gk-wood-edge:#7d531c;--gk-focus:#1a1a1a;
+  background-color:var(--gk-bg);background-image:radial-gradient(circle,#ccd5dc 0 2.5px,transparent 3px);background-size:22px 22px}
+.gk-workshop .gk-top{padding-bottom:24px;border-bottom:0;background-color:#ffce00;color:#1a1a1a;
+  background-image:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 60px);background-size:auto 7px,auto 13px;background-repeat:repeat-x;background-position:0 100%,0 100%}
+.gk-workshop.gk-frame{box-shadow:0 0 0 3px #1a1a1a,6px 8px 0 rgba(0,0,0,.16)}
+.gk-workshop .gk-chip{background:#fff}
+.gk-workshop .gk-say{box-shadow:inset 0 0 0 2px var(--gk-line)}
 .gk-top{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--gk-card);border-bottom:2px solid var(--gk-line)}
 .gk-top strong{flex:1;font:700 20px/1.15 var(--z-font-display),sans-serif}
 .gk-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#fff3cf;font-weight:800;font-size:14px;white-space:nowrap;color:var(--gk-ink);text-decoration:none}
