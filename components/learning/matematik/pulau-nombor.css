@@ -89,10 +89,10 @@
 .pn-muted{color:var(--pn-muted);font-size:15px}
 
 /* Parent corner */
-.pn-parent{display:grid;gap:12px}
-.pn-std{background:var(--z-card,#fff);border-radius:16px;padding:12px 14px;box-shadow:3px 4px 0 var(--z-shadow,rgba(0,0,0,.1))}
+.pn-parent{display:grid;gap:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:3px 4px 0 rgba(0,0,0,.12)}
+.pn-std{background:#f1f8f9;border:1px solid var(--pn-line);border-radius:14px;padding:12px 14px}
 .pn-std h3{margin:0;font-size:16px}
-.pn-std p{margin:2px 0 0;font-size:14px;color:var(--z-body,#45505c)}
+.pn-std p{margin:2px 0 0;font-size:14px;color:#45505c}
 .pn-meter{height:10px;border-radius:9px;background:var(--z-line,#e4edf1);overflow:hidden;margin-top:8px}
 .pn-meter i{display:block;height:100%;background:#2f8f4e}
 

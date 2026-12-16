@@ -17,47 +17,48 @@ export const dokumenKurikulum = {
   kpmUrl: 'https://www.moe.gov.my/kurikulum-persekolahan-2027',
 } as const;
 
-export type Standard = { code: string; title: string };
-export type Topic = { id: string; number: string; title: string; area: string; standards: Standard[]; scope: string };
+export type Standard = { code: string; title: string; titleEn: string };
+export type Topic = { id: string; number: string; title: string; titleEn: string; area: string; areaEn: string; standards: Standard[]; scope: string; scopeEn: string };
 export type PlaceId = 'bas' | 'guli' | 'pasar' | 'rumah' | 'jam' | 'ulat' | 'kebun';
-export type Place = { id: PlaceId; name: string; topicId: string; route?: string; x: number; y: number };
+export type Place = { id: PlaceId; name: string; nameEn: string; topicId: string; route?: string; x: number; y: number };
 
+// Titles are the official Malay; the English is our own translation for the BM / EN switch.
 export const topics: readonly Topic[] = [
-  { id: 'nombor', number: '1.0', title: 'Nombor Bulat hingga 100', area: 'Nombor dan Operasi', scope: 'Nombor 0 hingga 100; menulis dalam perkataan bagi 0 hingga 20 sahaja; ikatan nombor satu digit dalam lingkungan 18.',
-    standards: [{ code: '1.1.1', title: 'Menamakan nombor hingga 100' }, { code: '1.1.2', title: 'Membandingkan nilai nombor hingga 100' }, { code: '1.1.3', title: 'Mengenal susunan nombor' }, { code: '1.1.4', title: 'Mengenal pasti kedudukan nombor' }, { code: '1.2.1', title: 'Menyatakan ikatan nombor satu digit' }] },
-  { id: 'operasi', number: '2.0', title: 'Operasi Asas', area: 'Nombor dan Operasi', scope: 'Tambah hingga 30 dan tolak dalam lingkungan 30, tanpa dan dengan mengumpul semula; penyelesaian masalah satu langkah sahaja.',
-    standards: [{ code: '2.1.1', title: 'Memahami operasi tambah' }, { code: '2.1.2', title: 'Menambah dua nombor dan hasil tambah hingga 30' }, { code: '2.1.3', title: 'Menyelesaikan masalah operasi tambah hingga 30' }, { code: '2.2.1', title: 'Memahami operasi tolak' }, { code: '2.2.2', title: 'Menolak dua nombor dalam lingkungan 30' }, { code: '2.2.3', title: 'Menyelesaikan masalah operasi tolak dalam lingkungan 30' }] },
-  { id: 'wang', number: '3.0', title: 'Wang', area: 'Nombor dan Operasi', scope: 'Wang kertas RM1, RM5 dan RM10; duit syiling 5, 10, 20 dan 50 sen. Tukar dan banding: kertas dengan kertas, syiling dengan syiling.',
-    standards: [{ code: '3.1.1', title: 'Mengenal wang kertas dan duit syiling' }, { code: '3.2.1', title: 'Menentukan nilai wang' }, { code: '3.2.2', title: 'Menukar wang' }, { code: '3.2.3', title: 'Membandingkan nilai wang' }] },
-  { id: 'ruang', number: '4.0', title: 'Ruang', area: 'Sukatan dan Geometri', scope: 'Bentuk dua dimensi sahaja: segi empat sama, segi empat tepat, segi tiga dan bulatan.',
-    standards: [{ code: '4.1.1', title: 'Mengenal bentuk dua dimensi serta ciri-cirinya' }, { code: '4.1.2', title: 'Menyusun bentuk dua dimensi mengikut pola' }, { code: '4.1.3', title: 'Mengenal pasti bentuk asas daripada gabungan bentuk' }] },
-  { id: 'masa', number: '5.0', title: 'Masa', area: 'Sukatan dan Geometri', scope: 'Masa dalam jam sahaja, tanpa minit; urutan masa dalam sehari; kalendar.',
-    standards: [{ code: '5.1.1', title: 'Menyatakan masa dalam jam' }, { code: '5.1.2', title: 'Mengenal pasti urutan masa dalam sehari' }, { code: '5.2.1', title: 'Membaca dan memahami maklumat dalam kalendar Masihi' }] },
-  { id: 'panjang', number: '6.0', title: 'Ukuran Panjang', area: 'Sukatan dan Geometri', scope: 'Unit bukan piawai, kemudian sentimeter (cm); banding hingga tiga objek.',
-    standards: [{ code: '6.1.1', title: 'Mengukur panjang menggunakan unit bukan piawai' }, { code: '6.1.2', title: 'Membanding ukuran panjang menggunakan objek bukan piawai' }, { code: '6.2.1', title: 'Mengenal unit panjang' }, { code: '6.2.2', title: 'Mengukur unit panjang' }, { code: '6.2.3', title: 'Membandingkan ukuran panjang hingga tiga objek' }] },
-  { id: 'data', number: '7.0', title: 'Pengurusan Data', area: 'Statistik dan Kebarangkalian', scope: 'Piktograf: satu simbol mewakili satu unit atau sepuluh unit.',
-    standards: [{ code: '7.1.1', title: 'Mengumpul maklumat berdasarkan situasi harian' }, { code: '7.1.2', title: 'Memahami piktograf' }, { code: '7.1.3', title: 'Membaca dan mendapatkan maklumat daripada piktograf' }, { code: '7.1.4', title: 'Menyelesaikan masalah yang melibatkan situasi harian' }] },
+  { id: 'nombor', number: '1.0', title: 'Nombor Bulat hingga 100', titleEn: 'Whole Numbers to 100', area: 'Nombor dan Operasi', areaEn: 'Numbers and Operations', scope: 'Nombor 0 hingga 100; menulis dalam perkataan bagi 0 hingga 20 sahaja; ikatan nombor satu digit dalam lingkungan 18.', scopeEn: 'Numbers 0 to 100; writing numbers in words for 0 to 20 only; one-digit number bonds within 18.',
+    standards: [{ code: '1.1.1', title: 'Menamakan nombor hingga 100', titleEn: 'Naming numbers to 100' }, { code: '1.1.2', title: 'Membandingkan nilai nombor hingga 100', titleEn: 'Comparing numbers to 100' }, { code: '1.1.3', title: 'Mengenal susunan nombor', titleEn: 'Knowing number order' }, { code: '1.1.4', title: 'Mengenal pasti kedudukan nombor', titleEn: 'Finding the position of numbers' }, { code: '1.2.1', title: 'Menyatakan ikatan nombor satu digit', titleEn: 'Stating one-digit number bonds' }] },
+  { id: 'operasi', number: '2.0', title: 'Operasi Asas', titleEn: 'Basic Operations', area: 'Nombor dan Operasi', areaEn: 'Numbers and Operations', scope: 'Tambah hingga 30 dan tolak dalam lingkungan 30, tanpa dan dengan mengumpul semula; penyelesaian masalah satu langkah sahaja.', scopeEn: 'Adding to 30 and subtracting within 30, without and with regrouping; one-step problem solving only.',
+    standards: [{ code: '2.1.1', title: 'Memahami operasi tambah', titleEn: 'Understanding addition' }, { code: '2.1.2', title: 'Menambah dua nombor dan hasil tambah hingga 30', titleEn: 'Adding two numbers with sums to 30' }, { code: '2.1.3', title: 'Menyelesaikan masalah operasi tambah hingga 30', titleEn: 'Solving addition problems to 30' }, { code: '2.2.1', title: 'Memahami operasi tolak', titleEn: 'Understanding subtraction' }, { code: '2.2.2', title: 'Menolak dua nombor dalam lingkungan 30', titleEn: 'Subtracting two numbers within 30' }, { code: '2.2.3', title: 'Menyelesaikan masalah operasi tolak dalam lingkungan 30', titleEn: 'Solving subtraction problems within 30' }] },
+  { id: 'wang', number: '3.0', title: 'Wang', titleEn: 'Money', area: 'Nombor dan Operasi', areaEn: 'Numbers and Operations', scope: 'Wang kertas RM1, RM5 dan RM10; duit syiling 5, 10, 20 dan 50 sen. Tukar dan banding: kertas dengan kertas, syiling dengan syiling.', scopeEn: 'RM1, RM5 and RM10 notes; 5, 10, 20 and 50 sen coins. Exchange and compare: notes with notes, coins with coins.',
+    standards: [{ code: '3.1.1', title: 'Mengenal wang kertas dan duit syiling', titleEn: 'Knowing notes and coins' }, { code: '3.2.1', title: 'Menentukan nilai wang', titleEn: 'Finding the value of money' }, { code: '3.2.2', title: 'Menukar wang', titleEn: 'Exchanging money' }, { code: '3.2.3', title: 'Membandingkan nilai wang', titleEn: 'Comparing amounts of money' }] },
+  { id: 'ruang', number: '4.0', title: 'Ruang', titleEn: 'Space', area: 'Sukatan dan Geometri', areaEn: 'Measurement and Geometry', scope: 'Bentuk dua dimensi sahaja: segi empat sama, segi empat tepat, segi tiga dan bulatan.', scopeEn: 'Two-dimensional shapes only: square, rectangle, triangle and circle.',
+    standards: [{ code: '4.1.1', title: 'Mengenal bentuk dua dimensi serta ciri-cirinya', titleEn: 'Knowing 2D shapes and their features' }, { code: '4.1.2', title: 'Menyusun bentuk dua dimensi mengikut pola', titleEn: 'Arranging 2D shapes in patterns' }, { code: '4.1.3', title: 'Mengenal pasti bentuk asas daripada gabungan bentuk', titleEn: 'Finding basic shapes inside combined shapes' }] },
+  { id: 'masa', number: '5.0', title: 'Masa', titleEn: 'Time', area: 'Sukatan dan Geometri', areaEn: 'Measurement and Geometry', scope: 'Masa dalam jam sahaja, tanpa minit; urutan masa dalam sehari; kalendar.', scopeEn: 'Time in hours only, without minutes; the order of a day; the calendar.',
+    standards: [{ code: '5.1.1', title: 'Menyatakan masa dalam jam', titleEn: 'Telling the time in hours' }, { code: '5.1.2', title: 'Mengenal pasti urutan masa dalam sehari', titleEn: 'Ordering the times of a day' }, { code: '5.2.1', title: 'Membaca dan memahami maklumat dalam kalendar Masihi', titleEn: 'Reading and understanding a calendar' }] },
+  { id: 'panjang', number: '6.0', title: 'Ukuran Panjang', titleEn: 'Length', area: 'Sukatan dan Geometri', areaEn: 'Measurement and Geometry', scope: 'Unit bukan piawai, kemudian sentimeter (cm); banding hingga tiga objek.', scopeEn: 'Non-standard units, then centimetres (cm); comparing up to three objects.',
+    standards: [{ code: '6.1.1', title: 'Mengukur panjang menggunakan unit bukan piawai', titleEn: 'Measuring length with non-standard units' }, { code: '6.1.2', title: 'Membanding ukuran panjang menggunakan objek bukan piawai', titleEn: 'Comparing lengths with non-standard objects' }, { code: '6.2.1', title: 'Mengenal unit panjang', titleEn: 'Knowing units of length' }, { code: '6.2.2', title: 'Mengukur unit panjang', titleEn: 'Measuring in units of length' }, { code: '6.2.3', title: 'Membandingkan ukuran panjang hingga tiga objek', titleEn: 'Comparing the lengths of up to three objects' }] },
+  { id: 'data', number: '7.0', title: 'Pengurusan Data', titleEn: 'Data Handling', area: 'Statistik dan Kebarangkalian', areaEn: 'Statistics and Probability', scope: 'Piktograf: satu simbol mewakili satu unit atau sepuluh unit.', scopeEn: 'Pictographs: one symbol stands for one unit or ten units.',
+    standards: [{ code: '7.1.1', title: 'Mengumpul maklumat berdasarkan situasi harian', titleEn: 'Collecting information from everyday situations' }, { code: '7.1.2', title: 'Memahami piktograf', titleEn: 'Understanding pictographs' }, { code: '7.1.3', title: 'Membaca dan mendapatkan maklumat daripada piktograf', titleEn: 'Reading information from pictographs' }, { code: '7.1.4', title: 'Menyelesaikan masalah yang melibatkan situasi harian', titleEn: 'Solving everyday problems' }] },
 ];
 
 // Map positions are percentages of the island picture.
 export const places: readonly Place[] = [
-  { id: 'bas', name: 'Bas Sekolah', topicId: 'operasi', route: basSekolahPath, x: 47, y: 52 },
-  { id: 'guli', name: 'Kedai Guli', topicId: 'nombor', x: 30, y: 30 },
-  { id: 'pasar', name: 'Pasar Malam', topicId: 'wang', x: 68, y: 26 },
-  { id: 'rumah', name: 'Rumah Bentuk', topicId: 'ruang', x: 76, y: 50 },
-  { id: 'jam', name: 'Menara Jam', topicId: 'masa', x: 24, y: 58 },
-  { id: 'ulat', name: 'Taman Ulat', topicId: 'panjang', x: 64, y: 72 },
-  { id: 'kebun', name: 'Kebun Buah', topicId: 'data', x: 36, y: 80 },
+  { id: 'bas', name: 'Bas Sekolah', nameEn: 'School Bus', topicId: 'operasi', route: basSekolahPath, x: 47, y: 52 },
+  { id: 'guli', name: 'Kedai Guli', nameEn: 'Marble Shop', topicId: 'nombor', x: 30, y: 30 },
+  { id: 'pasar', name: 'Pasar Malam', nameEn: 'Night Market', topicId: 'wang', x: 68, y: 26 },
+  { id: 'rumah', name: 'Rumah Bentuk', nameEn: 'Shape House', topicId: 'ruang', x: 76, y: 50 },
+  { id: 'jam', name: 'Menara Jam', nameEn: 'Clock Tower', topicId: 'masa', x: 24, y: 58 },
+  { id: 'ulat', name: 'Taman Ulat', nameEn: 'Caterpillar Garden', topicId: 'panjang', x: 64, y: 72 },
+  { id: 'kebun', name: 'Kebun Buah', nameEn: 'Fruit Orchard', topicId: 'data', x: 36, y: 80 },
 ];
 
 // ---- Bas Sekolah: add and subtract with passengers on a 30-seat bus (rows of ten) ----
 export const BUS_SEATS = 30;
 export type BusLevel = 1 | 2 | 3;
 export type Access = 'free' | 'full';
-export const busLevels: readonly { level: BusLevel; title: string; detail: string; standards: string[]; access: Access }[] = [
-  { level: 1, title: 'Kenal tambah dan tolak', detail: 'Dalam lingkungan 10', standards: ['2.1.1', '2.2.1'], access: 'free' },
-  { level: 2, title: 'Hingga 30', detail: 'Tanpa dan dengan mengumpul semula', standards: ['2.1.2', '2.2.2'], access: 'free' },
-  { level: 3, title: 'Cerita bas', detail: 'Masalah satu langkah', standards: ['2.1.3', '2.2.3'], access: 'free' },
+export const busLevels: readonly { level: BusLevel; title: string; titleEn: string; detail: string; detailEn: string; standards: string[]; access: Access }[] = [
+  { level: 1, title: 'Kenal tambah dan tolak', titleEn: 'Meet adding and taking away', detail: 'Dalam lingkungan 10', detailEn: 'Within 10', standards: ['2.1.1', '2.2.1'], access: 'free' },
+  { level: 2, title: 'Hingga 30', titleEn: 'Up to 30', detail: 'Tanpa dan dengan mengumpul semula', detailEn: 'Without and with regrouping', standards: ['2.1.2', '2.2.2'], access: 'free' },
+  { level: 3, title: 'Cerita bas', titleEn: 'Bus stories', detail: 'Masalah satu langkah', detailEn: 'One-step problems', standards: ['2.1.3', '2.2.3'], access: 'free' },
 ];
 export type BusRound = { op: '+' | '-'; a: number; b: number; answer: number; story: boolean };
 export const ROUNDS_PER_TRIP = 5;
@@ -105,7 +106,18 @@ export function busChoices(answer: number, rand: Rand = Math.random): number[] {
 }
 
 const STORY_NAMES = ['Aina', 'Muthu', 'Mei Ling', 'Haziq', 'Sarah', 'Daniel'] as const;
-export function busPrompt(round: BusRound, index = 0): string {
+export function busPrompt(round: BusRound, index = 0, lang: 'ms' | 'en' = 'ms'): string {
+  if (lang === 'en') {
+    if (round.story) {
+      const name = STORY_NAMES[index % STORY_NAMES.length];
+      return round.op === '+'
+        ? `This morning there are ${round.a} children on ${name}’s bus. At the school stop, ${round.b} more get on. How many children are on the bus now?`
+        : `${name}’s bus is carrying ${round.a} children. At the park stop, ${round.b} children get off. How many children are still on the bus?`;
+    }
+    return round.op === '+'
+      ? `The bus has ${round.a} children. ${round.b} more want to get on. Tap each child to help them onto the bus!`
+      : `The bus has ${round.a} children. ${round.b} get off here. Tap ${round.b} children to help them off the bus!`;
+  }
   if (round.story) {
     const name = STORY_NAMES[index % STORY_NAMES.length];
     return round.op === '+'
@@ -118,8 +130,13 @@ export function busPrompt(round: BusRound, index = 0): string {
 }
 
 /** Plain explanation after a correct answer, using rows of ten. */
-export function tensExplanation(n: number): string {
+export function tensExplanation(n: number, lang: 'ms' | 'en' = 'ms'): string {
   const tens = Math.floor(n / 10), ones = n % 10;
+  if (lang === 'en') {
+    if (!tens) return `${ones} ${ones === 1 ? 'child' : 'children'}, not yet a full row of ten`;
+    if (!ones) return `exactly ${tens} full ${tens === 1 ? 'row' : 'rows'}`;
+    return `${tens} full ${tens === 1 ? 'row' : 'rows'} (${tens * 10}) and ${ones} more`;
+  }
   if (!tens) return `${ones} murid, belum cukup satu baris sepuluh`;
   if (!ones) return `tepat ${tens} baris penuh`;
   return `${tens} baris penuh (${tens * 10}) dan ${ones} lagi`;

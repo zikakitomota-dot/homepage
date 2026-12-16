@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { MATEMATIK_EVENT, places, readMatematikProgress, topics, type MatematikProgress } from '@/lib/learning/matematik';
 import { Star } from './art';
+import { useLang } from '../lang';
 import './pulau-nombor.css';
 
 // Fixed decoration, seeded so the server and browser draw the same trees.
@@ -27,11 +28,13 @@ function useProgress() {
 /** The island map: one place per topic. Open places link to their game; the rest say when they come. */
 export function PulauNomborMap() {
   const progress = useProgress();
+  const lang = useLang();
+  const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const [toast, setToast] = useState('');
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2200); return () => clearTimeout(t); }, [toast]);
   const totalStars = Object.values(progress?.stars ?? {}).reduce((sum, lv) => sum + Object.values(lv ?? {}).reduce((a, b) => a + (b ?? 0), 0), 0);
-  return <div className="pn pn-shell">
-    <div className="pn-top"><strong>Pulau Nombor</strong><span className="pn-chip" aria-label={`${totalStars} bintang`}><Star />{totalStars}</span></div>
+  return <div className="pn pn-shell" lang={lang}>
+    <div className="pn-top"><strong>{L('Pulau Nombor', 'Number Island')}</strong><span className="pn-chip" aria-label={L(`${totalStars} bintang`, `${totalStars} stars`)}><Star />{totalStars}</span></div>
     <div className="pn-map">
       <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g stroke="#fff" strokeOpacity=".45" strokeWidth="3" fill="none" strokeLinecap="round">{waves.map((d) => <path key={d} d={d} />)}</g>
@@ -45,34 +48,36 @@ export function PulauNomborMap() {
         const topic = topics.find((t) => t.id === p.topicId)!;
         const stars = Object.values(progress?.stars[p.id] ?? {}).reduce((a, b) => a + (b ?? 0), 0);
         const style = { left: `${p.x}%`, top: `${p.y}%` };
-        const inner = <><span className="pn-drop"><span>{p.route ? (stars ? '★' : '+−') : '?'}</span></span><em>{p.name}<small>{topic.title}</small></em></>;
+        const inner = <><span className="pn-drop"><span>{p.route ? (stars ? '★' : '+−') : '?'}</span></span><em>{L(p.name, p.nameEn)}<small>{L(topic.title, topic.titleEn)}</small></em></>;
         return p.route
-          ? <Link key={p.id} href={p.route} className={`pn-pin pn-open${stars ? ' pn-done' : ''}`} style={style} aria-label={`${p.name}: ${topic.title}${stars ? `, ${stars} bintang` : ''}`}>{inner}</Link>
-          : <button key={p.id} type="button" className="pn-pin" style={style} onClick={() => setToast(`${p.name} (${topic.title}) akan datang`)} aria-label={`${p.name}: ${topic.title}, akan datang`}>{inner}</button>;
+          ? <Link key={p.id} href={p.route} className={`pn-pin pn-open${stars ? ' pn-done' : ''}`} style={style} aria-label={L(`${p.name}: ${topic.title}${stars ? `, ${stars} bintang` : ''}`, `${p.nameEn}: ${topic.titleEn}${stars ? `, ${stars} stars` : ''}`)}>{inner}</Link>
+          : <button key={p.id} type="button" className="pn-pin" style={style} onClick={() => setToast(L(`${p.name} (${topic.title}) akan datang`, `${p.nameEn} (${topic.titleEn}) is coming soon`))} aria-label={L(`${p.name}: ${topic.title}, akan datang`, `${p.nameEn}: ${topic.titleEn}, coming soon`)}>{inner}</button>;
       })}
       {toast && <div className="pn-toast" role="status">{toast}</div>}
     </div>
-    <p className="pn-mapnote"><b>Tekan Bas Sekolah</b> untuk bermain. Enam tempat lain sedang dibina.</p>
+    <p className="pn-mapnote">{lang === 'en' ? <><b>Tap the School Bus</b> to play. Six more places are being built.</> : <><b>Tekan Bas Sekolah</b> untuk bermain. Enam tempat lain sedang dibina.</>}</p>
   </div>;
 }
 
 /** Parent corner: progress per learning standard, saved on this device only. */
 export function MatematikParentCorner() {
   const progress = useProgress();
+  const lang = useLang();
+  const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const operasi = topics.find((t) => t.id === 'operasi')!;
   const tallies = operasi.standards.map((s) => ({ ...s, t: progress?.standards[s.code] }));
   const tried = tallies.filter((x) => x.t?.tries);
   const weakest = [...tried].sort((a, b) => a.t!.correct / a.t!.tries - b.t!.correct / b.t!.tries)[0];
-  return <div className="pn pn-parent">
+  return <div className="pn pn-parent" lang={lang}>
     {tallies.map((x) => {
       const pct = x.t?.tries ? Math.round((x.t.correct / x.t.tries) * 100) : 0;
       return <div key={x.code} className="pn-std">
-        <h3>SP {x.code} · {x.title}</h3>
+        <h3>SP {x.code} · {L(x.title, x.titleEn)}</h3>
         <div className="pn-meter" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
-        <p>{x.t?.tries ? `${x.t.correct} daripada ${x.t.tries} jawapan betul (${pct}%)` : 'Belum dicuba.'}</p>
+        <p>{x.t?.tries ? L(`${x.t.correct} daripada ${x.t.tries} jawapan betul (${pct}%)`, `${x.t.correct} of ${x.t.tries} answers correct (${pct}%)`) : L('Belum dicuba.', 'Not tried yet.')}</p>
       </div>;
     })}
-    <div className="pn-std"><h3>Langkah seterusnya</h3><p>{!progress ? 'Memuatkan…' : !tried.length ? 'Mulakan dengan satu perjalanan Bas Sekolah, Tahap 1.' : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? `Ulang latihan untuk SP ${weakest.code}. Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".` : 'Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.'}</p></div>
-    <p className="pn-muted">Kemajuan disimpan pada peranti ini sahaja. Tiada akaun, nama atau data peribadi dihantar.</p>
+    <div className="pn-std"><h3>{L('Langkah seterusnya', 'Next step')}</h3><p>{!progress ? L('Memuatkan…', 'Loading…') : !tried.length ? L('Mulakan dengan satu perjalanan Bas Sekolah, Tahap 1.', 'Start with one School Bus trip, Level 1.') : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".`, `Practise SP ${weakest.code} again. Ask your child to say the number sentence out loud, for example "12 add 5 equals 17".`) : L('Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.', 'Well done. Try the next level, or use real objects at home for similar questions.')}</p></div>
+    <p className="pn-muted">{L('Kemajuan disimpan pada peranti ini sahaja. Tiada akaun, nama atau data peribadi dihantar.', 'Progress is kept on this device only. No account, name or personal data is sent.')}</p>
   </div>;
 }
