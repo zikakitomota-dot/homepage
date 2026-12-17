@@ -8,6 +8,8 @@ import { bi } from '@/lib/learning/lang';
 import { T, useLang } from '../lang';
 import { useBeritaProgress } from './bilik-berita-progress';
 import type { BeritaProgress } from '@/lib/learning/bilik-berita';
+import { posterPath, type PosterProgress } from '@/lib/learning/studio-poster';
+import { usePosterProgress } from './studio-poster-progress';
 import './radio-kata.css';
 
 function useCurriculumProgress() {
@@ -29,12 +31,18 @@ function sessionsFor(progress: CurriculumProgress | null, room: RadioRoom) {
 type RoomStatus = { title: string; route: string; codes: string; sessions: number; card: { ms: string; en: string }; parent: { ms: string; en: string } } | null;
 
 /** One shape for every open room, whichever progress store it uses. */
-function roomStatus(room: RadioRoom, progress: CurriculumProgress | null, berita: BeritaProgress | null): RoomStatus {
+function roomStatus(room: RadioRoom, progress: CurriculumProgress | null, berita: BeritaProgress | null, poster: PosterProgress | null): RoomStatus {
   if (room.activity) {
     const a = room.activity, done = sessionsFor(progress, room), latest = done.at(-1);
     return { title: a.title, route: a.route, codes: a.learningStandards.map((s) => s.code).join(', '), sessions: done.length,
       card: latest ? { ms: `★ ${done.length} sesi selesai · terkini ${latest.listeningCorrect}/${latest.listeningAttempted} betul`, en: `★ Played ${done.length} ${done.length === 1 ? 'time' : 'times'} · latest ${latest.listeningCorrect}/${latest.listeningAttempted} correct` } : { ms: 'Baharu untuk kamu', en: 'New for you' },
       parent: latest ? { ms: `${done.length} sesi; mendengar terkini ${latest.listeningCorrect}/${latest.listeningAttempted}, bertutur dilatih ${latest.speakingPractised}`, en: `${done.length} ${done.length === 1 ? 'session' : 'sessions'}; latest listening ${latest.listeningCorrect}/${latest.listeningAttempted}, speaking practised ${latest.speakingPractised}` } : { ms: 'Belum dicuba', en: 'Not tried yet' } };
+  }
+  if (room.game?.route === posterPath) {
+    const g = room.game, n = poster?.posters ?? 0, best = poster?.bestStars ?? 0;
+    return { title: g.title, route: g.route, codes: g.codes.join(', '), sessions: n,
+      card: n ? { ms: `★ ${n} poster siap · bintang terbaik ${best}`, en: `★ ${n} ${n === 1 ? 'poster' : 'posters'} · best ${best} ${best === 1 ? 'star' : 'stars'}` } : { ms: 'Baharu untuk kamu', en: 'New for you' },
+      parent: n ? { ms: `${n} poster; bintang terbaik ${best}; ${Object.keys(poster!.letters).length} huruf sudah ditekap`, en: `${n} ${n === 1 ? 'poster' : 'posters'}; best ${best} stars; ${Object.keys(poster!.letters).length} letters traced` } : { ms: 'Belum dicuba', en: 'Not tried yet' } };
   }
   if (room.game) {
     const g = room.game, n = berita?.sessions ?? 0;
@@ -62,6 +70,7 @@ function Dini() {
 export function RadioKataStation() {
   const progress = useCurriculumProgress();
   const berita = useBeritaProgress();
+  const poster = usePosterProgress();
   const lang = useLang();
   return <div className="rk">
     <div className="rk-dj"><Dini /><p className="rk-say" aria-live="polite"><T t={bi('Hai, saya DJ Dini! Masuk ke bilik yang lampunya menyala dan jom bersiaran.', 'Hi, I’m DJ Dini! Go into a room with its light on and let’s go on air.')} /></p></div>
@@ -71,7 +80,7 @@ export function RadioKataStation() {
         <div className="rk-sign"><span className="rk-name"><T t={bi('RADIO KATA · SIARAN KANAK-KANAK', 'RADIO KATA · KIDS’ RADIO')} /></span><span className="rk-count">{lang === 'en' ? `${openRadioRooms} of ${radioRooms.length} rooms open` : `${openRadioRooms} daripada ${radioRooms.length} bilik dibuka`}</span></div>
         <div className="rk-rooms">
           {radioRooms.map((room) => {
-            const st = roomStatus(room, progress, berita);
+            const st = roomStatus(room, progress, berita, poster);
             if (!st) return <section key={room.id} className="rk-room rk-shut" aria-labelledby={`rk-${room.id}`}>
               <p className="rk-tag"><T t={bi(`BILIK ${room.number}`, `ROOM ${room.number}`)} /> · <T t={room.area} /></p>
               <h2 id={`rk-${room.id}`}><T t={room.name} /></h2>
@@ -88,7 +97,7 @@ export function RadioKataStation() {
               <div className="rk-card">
                 <h3 lang="ms">{st.title}</h3>
                 <p className="rk-sp">{st.codes}</p>
-                <p className="rk-status">{!progress || !berita ? '…' : lang === 'en' ? st.card.en : st.card.ms}</p>
+                <p className="rk-status">{!progress || !berita || !poster ? '…' : lang === 'en' ? st.card.en : st.card.ms}</p>
                 <Link href={st.route} className="rk-go">{st.sessions ? <T t={bi('Main semula', 'Play again')} /> : <T t={bi('Mula', 'Start')} />} <span aria-hidden="true">→</span></Link>
               </div>
             </section>;
@@ -103,17 +112,18 @@ export function RadioKataStation() {
 export function RadioKataParentCorner() {
   const progress = useCurriculumProgress();
   const berita = useBeritaProgress();
+  const poster = usePosterProgress();
   const lang = useLang();
   return <div className="rk rk-parent">
     <table>
       <thead><tr><th scope="col"><T t={bi('Kemahiran', 'Skill area')} /></th><th scope="col"><T t={bi('Aktiviti dan SP', 'Activity and SP codes')} /></th><th scope="col"><T t={bi('Status', 'Status')} /></th></tr></thead>
       <tbody>
         {radioRooms.map((room) => {
-          const st = roomStatus(room, progress, berita);
+          const st = roomStatus(room, progress, berita, poster);
           return <tr key={room.id}>
             <th scope="row"><T t={room.area} /></th>
             <td>{st ? <><span lang="ms">{st.title}</span> ({st.codes})</> : <T t={bi('Akan datang', 'Coming soon')} />}</td>
-            <td>{!st ? '—' : !progress || !berita ? '…' : lang === 'en' ? st.parent.en : st.parent.ms}</td>
+            <td>{!st ? '—' : !progress || !berita || !poster ? '…' : lang === 'en' ? st.parent.en : st.parent.ms}</td>
           </tr>;
         })}
       </tbody>

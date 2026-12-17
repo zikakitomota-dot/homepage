@@ -5,6 +5,7 @@
 import { bi, type Bi } from './lang';
 import { dengarSebutPilih, detektifBunyi, type CurriculumActivity } from './curriculum';
 import { beritaPath, beritaStandards } from './bilik-berita';
+import { posterPath, posterStandards } from './studio-poster';
 
 export const dokumenKurikulumBM = {
   title: 'Dokumen Kurikulum Bahasa Melayu Sekolah Kebangsaan Tahun 1, Kurikulum Persekolahan 2027',
@@ -31,7 +32,7 @@ export const radioRooms: readonly RadioRoom[] = [
   { id: 'baca', number: 3, area: bi('3.0 Kemahiran Membaca', '3.0 Reading skills'), name: bi('Bilik Berita', 'Newsroom'),
     idea: bi('Kenal abjad, gabungkan suku kata menjadi perkataan (ba + ju = baju) dan baca berita pendek.', 'Know the letters, join syllables into words (ba + ju = baju) and read a short news item.'), game: { title: 'Bilik Berita', route: beritaPath, codes: beritaStandards } },
   { id: 'tulis', number: 4, area: bi('4.0 Kemahiran Menulis', '4.0 Writing skills'), name: bi('Studio Poster', 'Poster Studio'),
-    idea: bi('Lakar corak, tekap abjad, dan bina perkataan serta ayat untuk poster radio.', 'Draw patterns, trace letters, and build words and sentences for a radio poster.') },
+    idea: bi('Lakar corak, tekap abjad, dan bina perkataan serta ayat untuk poster radio.', 'Draw patterns, trace letters, and build words and sentences for a radio poster.'), game: { title: 'Studio Poster', route: posterPath, codes: posterStandards } },
   { id: 'seni', number: 5, area: bi('Aspek Seni Bahasa', 'Language arts'), name: bi('Pentas Konsert', 'Concert Stage'),
     idea: bi('Lagu, cerita dan lakonan kanak-kanak ciptaan kami sendiri yang mengandungi nilai murni.', 'Our own children’s songs, stories and plays with good values.') },
 ];

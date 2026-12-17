@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { indexedCurriculumRoutes } from '@/lib/learning/curriculum';
 import { matematikRoutes } from '@/lib/learning/matematik';
 import { beritaRoutes } from '@/lib/learning/bilik-berita';
+import { posterRoutes } from '@/lib/learning/studio-poster';
 import { englishGames } from '@/lib/games/english-games';
 import { SITE_URL } from '@/lib/site';
 import { publishedFreebies } from '@/lib/freebies';
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...indexedCurriculumRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...matematikRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...beritaRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...posterRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     {
       url: baseUrl,
       changeFrequency: "weekly",

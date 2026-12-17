@@ -3,6 +3,7 @@ import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { bahasaMelayuPath, curriculumActivities } from '@/lib/learning/curriculum';
 import { dokumenKurikulumBM, radioRooms } from '@/lib/learning/radio-kata';
 import { beritaPath } from '@/lib/learning/bilik-berita';
+import { posterPath } from '@/lib/learning/studio-poster';
 import { bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
@@ -13,7 +14,7 @@ const docRef = `${dokumenKurikulumBM.title} (${dokumenKurikulumBM.publisher}, ${
 
 /** Bahasa Melayu Tahun 1 (SK) as one world: the Radio Kata station, its parent corner and the notes. */
 export function RadioKataPage() {
-  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Radio Kata: Bahasa Melayu Tahun 1', url: SITE_URL + bahasaMelayuPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: radioRooms.map((r) => r.area.ms), hasPart: [...curriculumActivities.map((a) => ({ '@type': 'LearningResource', name: a.title, url: SITE_URL + a.route })), { '@type': 'LearningResource', name: 'Bilik Berita', url: SITE_URL + beritaPath }] };
+  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Radio Kata: Bahasa Melayu Tahun 1', url: SITE_URL + bahasaMelayuPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: radioRooms.map((r) => r.area.ms), hasPart: [...curriculumActivities.map((a) => ({ '@type': 'LearningResource', name: a.title, url: SITE_URL + a.route })), { '@type': 'LearningResource', name: 'Bilik Berita', url: SITE_URL + beritaPath }, { '@type': 'LearningResource', name: 'Studio Poster', url: SITE_URL + posterPath }] };
   return <CurriculumShell path={bahasaMelayuPath} title="Radio Kata"
     description={bi('Bahasa Melayu Tahun 1 (SK). Jadi DJ cilik di stesen radio kanak-kanak: setiap bilik melatih satu kemahiran bahasa. Percuma dan tanpa akaun.', 'Bahasa Melayu Year 1 (SK). Be a junior DJ at a children’s radio station: each room practises one language skill. Free, with no account.')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
