@@ -1,0 +1,62 @@
+/* Bilik Berita (Radio Kata room 3): a newsroom in fixed colours, so site themes never recolour it. Prefix bb-. */
+.bb{--bb-ink:#1d2b36;--bb-red:#a3361a;--bb-red2:#c2412d;--bb-cream:#fff6ec;--bb-muted:#4b4b4b;--bb-gold:#ffce00;--bb-gold2:#d9a900;--bb-green:#7cc36b;--bb-green2:#4f9a40;color:var(--bb-ink);font-family:var(--z-font-body),system-ui,sans-serif}
+.bb *{box-sizing:border-box;min-width:0}
+.bb-shell{max-width:760px;margin:0 auto;border-radius:28px;overflow:hidden;background:var(--bb-cream);border:4px solid var(--bb-red);box-shadow:6px 8px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;min-height:min(720px,92svh)}
+.bb-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bb-ink);color:#fff}
+.bb-top strong{flex:1;font:700 20px/1.1 var(--z-font-display),sans-serif}
+.bb-chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:var(--bb-gold);color:var(--bb-ink);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.bb-chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bb-bar{height:8px;background:#f0dccb}
+.bb-bar span{display:block;height:100%;background:var(--bb-red2);transition:width .3s ease}
+.bb-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px clamp(14px,4vw,28px) 24px}
+.bb-center{align-items:center;text-align:center}
+.bb-center h2{margin:8px 0 0;font:700 clamp(24px,4vw,32px)/1.15 var(--z-font-display),sans-serif}
+.bb-seg{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c2812}
+.bb-say{margin:0;background:#fff;border:2px solid var(--bb-ink);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.45}
+.bb-q{margin:4px 0 0;font-weight:800;font-size:20px;line-height:1.35;text-align:center}
+.bb-qline{display:block;margin-top:4px;color:#7c2812}
+.bb-muted{margin:0;color:var(--bb-muted)}
+.bb-card{align-self:center;display:grid;place-items:center;background:#fff;border:3px solid var(--bb-ink);border-radius:20px;box-shadow:4px 5px 0 rgba(0,0,0,.12)}
+.bb-letter{width:128px;height:128px;font:700 84px/1 var(--z-font-body),sans-serif}
+.bb-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bb-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bb-stack{grid-template-columns:minmax(0,1fr)}
+.bb-btn{min-height:64px;border:0;border-radius:16px;background:var(--bb-gold);box-shadow:0 5px 0 var(--bb-gold2);font:700 28px var(--z-font-body),sans-serif;color:var(--bb-ink);cursor:pointer}
+.bb-big{font-size:44px;min-height:84px}
+.bb-text{font-size:20px;min-height:56px;padding:8px 16px;text-align:left}
+.bb-btn:active{translate:0 3px;box-shadow:0 2px 0 var(--bb-gold2)}
+.bb-btn:focus-visible,.bb-go:focus-visible,.bb-ghost:focus-visible{outline:3px solid var(--bb-ink);outline-offset:3px}
+.bb-btn.bb-right{background:var(--bb-green);box-shadow:0 5px 0 var(--bb-green2)}
+.bb-btn.bb-wrong{background:#ffd2c8;box-shadow:0 5px 0 #e8a091}
+.bb-btn.bb-used,.bb-btn:disabled{background:#efe6da;box-shadow:none;color:#6b6b6b;cursor:default}
+.bb-go{align-self:center;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--bb-red);color:#fff;font:800 18px var(--z-font-body),sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bb-go:hover{background:#7c2812}
+.bb-ghost{min-height:52px;padding:0 18px;border:2px solid var(--bb-ink);border-radius:14px;background:#fff;color:var(--bb-ink);font:700 16px var(--z-font-body),sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bb-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.bb-plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bb-plan li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;border:2px solid #f0dccb}
+.bb-plan strong{display:block;font-size:18px}
+.bb-plan small{color:var(--bb-muted);font-weight:700}
+.bb-num{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bb-red);color:#fff;font-weight:800}
+.bb-word{display:flex;flex-direction:column;align-items:center;gap:12px}
+.bb-word svg{background:#fff;border:3px solid var(--bb-ink);border-radius:20px;padding:6px}
+.bb-slots{display:flex;gap:8px}
+.bb-slot{display:grid;place-items:center;min-width:84px;height:60px;padding:0 10px;border:3px dashed #b9a48f;border-radius:14px;font:700 30px var(--z-font-body),sans-serif;background:#fff}
+.bb-slot.bb-filled{border-style:solid;border-color:var(--bb-green2);background:#eaf7e6}
+.bb-prompter{background:var(--bb-ink);color:#fff;border-radius:18px;padding:16px 18px 18px}
+.bb-prompter h2{margin:4px 0 10px;font:700 24px/1.2 var(--z-font-display),sans-serif;color:var(--bb-gold)}
+.bb-prompter p{margin:6px 0;font-size:24px;line-height:1.4;font-weight:600}
+.bb-prompter .bb-now{color:#fff;background:rgba(255,255,255,.12);border-left:5px solid var(--bb-gold);padding:4px 10px;border-radius:6px}
+.bb-prompter .bb-read{color:#d6dde2;padding:0 15px}
+.bb-prompter .bb-later{visibility:hidden}
+.bb-prompter .bb-onair{display:inline-flex;align-items:center;gap:7px;margin:0;background:var(--bb-red2);color:#fff;font-size:13px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:8px}
+.bb-onair span{width:10px;height:10px;border-radius:50%;background:#ffe27a}
+.bb-check{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;min-height:44px}
+.bb-check input{width:24px;height:24px;accent-color:var(--bb-red)}
+.bb-recap{background:#fff;border-radius:12px;border:2px solid #f0dccb;padding:8px 14px}
+.bb-recap summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.bb-recap p{margin:4px 0;font-size:18px}
+.bb-stars{display:flex;gap:6px;justify-content:center}
+.bb-summary{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.bb-bar span{transition:none}}
+@media (max-width:420px){.bb-letter{width:112px;height:112px;font-size:72px}.bb-slot{min-width:72px;font-size:26px}.bb-prompter p{font-size:21px}.bb-btn{font-size:24px}.bb-big{font-size:38px}.bb-text{font-size:18px}}
