@@ -1,0 +1,56 @@
+/* Pentas Konsert (Radio Kata room 5): a concert stage in fixed colours, so site themes never recolour it. Prefix pk-. */
+.pk{--pk-ink:#1d2b36;--pk-curtain:#8e1f2f;--pk-curtain2:#6d1623;--pk-stage:#fff7ea;--pk-muted:#4b4b4b;--pk-gold:#ffce00;--pk-gold2:#d9a900;--pk-green:#7cc36b;--pk-green2:#4f9a40;color:var(--pk-ink);font-family:var(--z-font-body),system-ui,sans-serif}
+.pk *{box-sizing:border-box;min-width:0}
+.pk-shell{max-width:760px;margin:0 auto;border-radius:28px;overflow:hidden;background:var(--pk-stage);border:4px solid var(--pk-curtain);box-shadow:6px 8px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;min-height:min(720px,92svh);background-image:linear-gradient(90deg,var(--pk-curtain) 0 14px,transparent 14px calc(100% - 14px),var(--pk-curtain) calc(100% - 14px))}
+.pk-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--pk-curtain2);color:#fff}
+.pk-body>.pk-top{margin:-18px calc(-1 * clamp(14px,4vw,28px) - 14px) 0}
+.pk-top strong{flex:1;font:700 20px/1.1 var(--z-font-display),sans-serif}
+.pk-chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:var(--pk-gold);color:var(--pk-ink);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.pk-chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pk-bar{height:8px;background:#efd9c6;margin:0 calc(-1 * clamp(14px,4vw,28px) - 14px)}
+.pk-bar span{display:block;height:100%;background:var(--pk-curtain);transition:width .3s ease}
+.pk-body{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px calc(clamp(14px,4vw,28px) + 14px) 24px}
+.pk-center{align-items:center;text-align:center}
+.pk-center h2{margin:4px 0 0;font:700 clamp(24px,4vw,32px)/1.15 var(--z-font-display),sans-serif}
+.pk-seg{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pk-curtain)}
+.pk-say{margin:0;background:#fff;border:2px solid var(--pk-ink);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.45}
+.pk-muted{margin:0;color:var(--pk-muted)}
+.pk-value{margin:0;font-weight:700;color:#6d1623}
+.pk-plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pk-plan li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;border:2px solid #efd9c6}
+.pk-plan strong{display:block;font-size:18px}
+.pk-plan small{color:var(--pk-muted);font-weight:700}
+.pk-num{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pk-curtain);color:#fff;font-weight:800}
+.pk-lyrics{background:var(--pk-ink);color:#9fb0bd;border-radius:18px;padding:16px 18px}
+.pk-lyrics p{margin:6px 0;font:600 clamp(20px,3.4vw,26px)/1.45 var(--z-font-body),sans-serif}
+.pk-lyrics span{border-radius:6px;padding:0 1px;transition:background .1s}
+.pk-lyrics .pk-sung{color:#fff}
+.pk-lyrics .pk-now{color:var(--pk-ink);background:var(--pk-gold)}
+.pk-q{margin:4px 0 0;font-weight:800;font-size:20px;line-height:1.35;text-align:center}
+.pk-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pk-btn{min-height:56px;padding:8px 16px;border:0;border-radius:16px;background:var(--pk-gold);box-shadow:0 5px 0 var(--pk-gold2);font:700 20px var(--z-font-body),sans-serif;color:var(--pk-ink);cursor:pointer;text-align:left}
+.pk-btn:active,.pk-feel:active{translate:0 3px}
+.pk-btn:focus-visible,.pk-go:focus-visible,.pk-ghost:focus-visible,.pk-card:focus-visible,.pk-feel:focus-visible{outline:3px solid var(--pk-ink);outline-offset:3px}
+.pk-btn.pk-right,.pk-feel.pk-right{background:var(--pk-green);box-shadow:0 5px 0 var(--pk-green2)}
+.pk-btn.pk-wrong,.pk-feel.pk-wrong{background:#ffd2c8;box-shadow:0 5px 0 #e8a091}
+.pk-go{align-self:center;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--pk-curtain);color:#fff;font:800 18px var(--z-font-body),sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pk-go:hover{background:var(--pk-curtain2)}
+.pk-ghost{min-height:52px;padding:0 18px;border:2px solid var(--pk-ink);border-radius:14px;background:#fff;color:var(--pk-ink);font:700 16px var(--z-font-body),sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pk-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pk-panel{display:block;width:100%;height:auto}
+.pk-body>.pk-panel{max-width:520px;align-self:center}
+.pk-storytext{margin:0;font:600 clamp(20px,3.4vw,24px)/1.45 var(--z-font-body),sans-serif;text-align:center}
+.pk-order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pk-card{position:relative;padding:4px;border:3px solid transparent;border-radius:14px;background:#fff;cursor:pointer}
+.pk-card.pk-placed{border-color:var(--pk-green2);opacity:.75;cursor:default}
+.pk-badge{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pk-green2);color:#fff;font-weight:800;font-size:18px}
+.pk-script{background:#fff;border-left:6px solid var(--pk-curtain);border-radius:10px;padding:12px 16px;font:600 clamp(20px,3.4vw,24px)/1.45 var(--z-font-body),sans-serif}
+.pk-role{font-weight:800;color:var(--pk-curtain)}
+.pk-feelings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pk-feel{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:8px 4px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 #e2cdb9;font:700 16px var(--z-font-body),sans-serif;color:var(--pk-ink);cursor:pointer}
+.pk-check{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;min-height:44px}
+.pk-check input{width:24px;height:24px;accent-color:var(--pk-curtain)}
+.pk-stars{display:flex;gap:6px;justify-content:center}
+.pk-summary{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.pk-bar span,.pk-lyrics span{transition:none}}
+@media (max-width:480px){.pk-feelings{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-shell{background-image:linear-gradient(90deg,var(--pk-curtain) 0 8px,transparent 8px calc(100% - 8px),var(--pk-curtain) calc(100% - 8px))}.pk-body{padding:16px 22px 22px}.pk-body>.pk-top{margin:-16px -22px 0}.pk-bar{margin:0 -22px}}
