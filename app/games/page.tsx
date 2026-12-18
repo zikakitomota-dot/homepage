@@ -7,6 +7,7 @@ import { GameRoadmap } from '@/components/games/game-roadmap';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { GameLaunchLink } from '@/components/games/game-launch-link';
+import { InstallGamesApp } from '@/components/games/install-games-app';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { createEducationalMetadata } from '@/lib/seo';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
@@ -33,6 +34,7 @@ export default function GamesPage() {
       <Badge className="bg-green-100 text-green-800 hover:bg-green-100">No login required</Badge>
       <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">Free Learning Games for Kids</h1>
       <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">Choose a short English, Math, Science, Geography, Logic or Life Skills activity by what the learner is ready to recognise, recall or explain. The free games work on phones, tablets and computers.</p>
+      <InstallGamesApp />
     </div></section><ResourceFinderLink />
     <section className="mx-auto max-w-[1000px] px-4 pt-10 sm:px-6 lg:px-8" aria-label="Learning games by subject"><h2 className="text-3xl font-bold">Pick a subject</h2><p className="mt-3 leading-7 text-muted-foreground">Choose flexible subject practice below. These general collections do not automatically claim KP2027 alignment.</p></section>
     <section className="mx-auto max-w-[1000px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-20">

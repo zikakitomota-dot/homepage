@@ -1,0 +1,20 @@
+{
+  "id": "/games",
+  "name": "Zalea Games",
+  "short_name": "Zalea Games",
+  "description": "Free learning games for kids: English, Maths, Science, Geography, Logic and Life Skills. No login required.",
+  "lang": "en",
+  "start_url": "/games",
+  "scope": "/games",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F26B5B",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "/games/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/games/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/games/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/games/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
