@@ -60,7 +60,10 @@ export function SiteHeader() {
       }
     };
     const click = (event: MouseEvent) => { if ((event.target as Element).closest('a')) close(); };
+    // Close only when focus moves to something else. A tap on iPhone Safari does not focus links or
+    // summaries, so relatedTarget is null mid-tap; closing then would hide the link before it is clicked.
     const focus = (event: FocusEvent) => {
+      if (!event.relatedTarget) return;
       header.querySelectorAll('details[open]').forEach(details => {
         if (!details.contains(event.relatedTarget as Node)) setClosed(details);
       });
