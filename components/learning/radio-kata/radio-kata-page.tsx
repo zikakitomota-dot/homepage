@@ -5,6 +5,8 @@ import { dokumenKurikulumBM, radioRooms } from '@/lib/learning/radio-kata';
 import { beritaPath } from '@/lib/learning/bilik-berita';
 import { posterPath } from '@/lib/learning/studio-poster';
 import { konsertPath } from '@/lib/learning/pentas-konsert';
+import { laluanPath } from '@/lib/learning/laluan';
+import Link from 'next/link';
 import { bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
@@ -19,7 +21,8 @@ export function RadioKataPage() {
   return <CurriculumShell path={bahasaMelayuPath} title="Radio Kata"
     description={bi('Bahasa Melayu Tahun 1 (SK). Jadi DJ cilik di stesen radio kanak-kanak: setiap bilik melatih satu kemahiran bahasa. Percuma dan tanpa akaun.', 'Bahasa Melayu Year 1 (SK). Be a junior DJ at a children’s radio station: each room practises one language skill. Free, with no account.')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <section className="px-3 py-8 sm:px-6 sm:py-12" aria-label="Radio Kata"><RadioKataStation /></section>
+    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Laluan Tahun 1 train map')} /></Link></p>
+    <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Radio Kata"><RadioKataStation /></section>
 
     <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" aria-labelledby="rk-parent">
       <h2 id="rk-parent" className="text-3xl font-bold tracking-tight"><T t={bi('Sudut ibu bapa', 'Parent corner')} /></h2>

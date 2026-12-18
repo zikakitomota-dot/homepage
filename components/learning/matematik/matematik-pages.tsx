@@ -3,6 +3,7 @@ import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { basSekolahPath, busLevels, dokumenKurikulum, matematikPath, places, topics } from '@/lib/learning/matematik';
 import { bi } from '@/lib/learning/lang';
+import { laluanPath } from '@/lib/learning/laluan';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
@@ -32,7 +33,8 @@ export function MatematikSubjectPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pulau Nombor: Matematik Tahun 1', url: SITE_URL + matematikPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: topics.map((t) => t.title) };
   return <CurriculumShell path={matematikPath} title={bi('Matematik Tahun 1', 'Matematik Year 1')} description={bi('Pulau Nombor: belajar matematik sambil bermain. Satu tempat untuk setiap tajuk Matematik Tahun 1 (KP2027), percuma dan tanpa akaun.', 'Pulau Nombor (Number Island): learn maths through play. One place for each Year 1 Maths topic (KP2027), free and with no account.')} extraCrumbs={[crumb]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <section className="px-3 py-8 sm:px-6 sm:py-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
+    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Laluan Tahun 1 train map')} /></Link></p>
+    <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="topics">
       <h2 id="topics" className="text-3xl font-bold tracking-tight"><T t={bi('Tujuh tajuk, tujuh tempat', 'Seven topics, seven places')} /></h2>
       <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat di pulau mengikut satu tajuk Matematik Tahun 1 dan had kandungannya, contohnya tambah hingga 30 dan masa dalam jam sahaja. Bas Sekolah sudah dibuka; tempat lain sedang dibina.', 'Each place on the island follows one Year 1 Maths topic and its limits, for example adding to 30 and time in hours only. The School Bus is open; the other places are being built.')} /></p>

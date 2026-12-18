@@ -1,0 +1,49 @@
+/* Laluan Tahun 1: the train-map hub. Fixed colours, like the subject worlds, so site themes never recolour it. Prefix lt-. */
+.lt{--lt-ink:#1a1a1a;--lt-muted:#4b4b4b;color:var(--lt-ink);font-family:var(--z-font-body),system-ui,sans-serif;max-width:1060px;margin:0 auto}
+.lt *{box-sizing:border-box;min-width:0}
+.lt-map{position:relative;aspect-ratio:1000/560;border:2px solid var(--lt-ink);border-radius:24px;background:#f7f7f4;overflow:hidden}
+.lt-svg{position:absolute;inset:0;width:100%;height:100%}
+.lt-stations{list-style:none;margin:0;padding:0}
+.lt-pos{position:absolute;width:min(172px,17%)}
+.lt-top{transform:translate(-50%,calc(-100% - 22px))}
+.lt-bottom{transform:translate(-50%,22px)}
+.lt-right{transform:translate(calc(-100% - 26px),-50%)}
+.lt-sign{display:block;border-radius:12px;padding:7px 8px;text-align:center;line-height:1.2;text-decoration:none;color:var(--lt-ink)}
+.lt-sign b{display:block;font-size:15px}
+.lt-sign small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--lt-muted)}
+.lt-line{display:block;margin-bottom:4px;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
+.lt-open{background:#ffffff;border:3px solid var(--lt-ink);box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .15s}
+.lt-open b{font:700 17px var(--z-font-display),sans-serif}
+.lt-open:hover{transform:translateY(-3px)}
+.lt-open:focus-visible{outline:3px solid #1f4f8a;outline-offset:3px}
+.lt-soon{background:#f1f0ec;border:2px dashed #8f8f8f}
+.lt-ticket-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,40%)}
+.lt-ticket{border:2px dashed var(--lt-ink);border-radius:16px;background:#fff6d6;padding:14px 16px;text-align:center}
+.lt-ticket-head{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--lt-muted)}
+.lt-ticket-big{margin:4px 0 0;font:700 clamp(17px,2.2vw,22px)/1.2 var(--z-font-display),sans-serif}
+.lt-ticket-small{margin:8px 0 0;font-size:14px;color:#333333;min-height:1.4em}
+.lt-stamps{margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lt-stamp{width:22px;height:22px;border-radius:50%;border:3px dashed #9a9a9a}
+.lt-stamp-open{border:3px solid}
+.lt-stamp-on{border:2px solid var(--lt-ink)}
+.lt-either{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:90%;margin:0;font-size:12px;font-weight:600;color:var(--lt-muted);text-align:center}
+.lt-key{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#333333}
+.lt-key span{display:inline-flex;align-items:center;gap:8px}
+.lt-key i{width:18px;height:18px;border-radius:6px}
+.lt-key-open{background:#ffffff;border:3px solid var(--lt-ink)}
+.lt-key-soon{background:#f1f0ec;border:2px dashed #8f8f8f}
+.lt-phone{display:none}
+:root[data-theme='night'] .lt-key{color:#e6e6e6}
+:root[data-theme='night'] .lt-key-open{border-color:#e6e6e6}
+@media (prefers-reduced-motion:reduce){.lt-open{transition:none}.lt-open:hover{transform:none}}
+@media (max-width:760px){
+  .lt-map{display:none}
+  .lt-phone{display:block;border:2px solid var(--lt-ink);border-radius:20px;background:#f7f7f4;padding:16px}
+  .lt-vline{list-style:none;margin:18px 0 0;padding:0;position:relative}
+  .lt-vline::before{content:'';position:absolute;left:17px;top:10px;bottom:10px;width:10px;border-radius:5px;background:var(--lt-ink)}
+  .lt-vline li{position:relative;display:flex;align-items:center;gap:14px;padding:6px 0}
+  .lt-dot{flex:none;position:relative;z-index:1;width:44px;height:44px;margin-left:0;border-radius:50%;background:#ffffff;border:7px solid var(--c)}
+  .lt-v-soon .lt-dot{width:34px;height:34px;margin:0 5px;border-width:6px}
+  .lt-vline .lt-sign{flex:1;text-align:left}
+  .lt-phone .lt-either{position:static;transform:none;width:auto;max-width:none;margin-top:12px}
+}
