@@ -20,17 +20,18 @@ test('the map has the seven KP2027 Year 1 SK subjects, in loop order', () => {
   for (const s of lt.subjects) assert.ok(s.x >= 0 && s.x <= 1000 && s.y >= 0 && s.y <= 560, s.id);
 });
 
-test('open stations lead to the subject worlds: Radio Kata and Pulau Nombor', () => {
+test('open stations lead to the subject worlds: Radio Kata, Pulau Nombor and Kampung Adiwira', () => {
   assert.deepEqual(lt.openSubjects.map((s) => [s.id, s.world.name, s.world.route]), [
     ['bm', 'Radio Kata', '/learning/malaysia/curriculum/primary/tahun-1/bahasa-melayu'],
     ['mat', 'Pulau Nombor', '/learning/malaysia/curriculum/primary/tahun-1/matematik'],
+    ['adm', 'Kampung Adiwira', '/learning/malaysia/curriculum/primary/tahun-1/alam-dan-manusia'],
   ]);
   assert.equal(lt.laluanPath, '/learning/malaysia/curriculum/primary/tahun-1');
 });
 
 test('the ticket counts stamped subjects and stars', () => {
-  assert.deepEqual(lt.ticket({}), { stamped: 0, stars: 0, total: 7, open: 2 });
-  assert.deepEqual(lt.ticket({ bm: { played: true, stars: 7 }, mat: { played: false, stars: 0 } }), { stamped: 1, stars: 7, total: 7, open: 2 });
+  assert.deepEqual(lt.ticket({}), { stamped: 0, stars: 0, total: 7, open: 3 });
+  assert.deepEqual(lt.ticket({ bm: { played: true, stars: 7 }, mat: { played: false, stars: 0 } }), { stamped: 1, stars: 7, total: 7, open: 3 });
   assert.equal(lt.ticket({ bm: { played: true, stars: 3 }, mat: { played: true, stars: 4 } }).stamped, 2);
 });
 
