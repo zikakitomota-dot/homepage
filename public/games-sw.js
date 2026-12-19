@@ -9,7 +9,14 @@ const PAGES = `zalea-games-pages-${VERSION}`;
 const STATIC = `zalea-games-static-${VERSION}`;
 const MEDIA = `zalea-games-media-${VERSION}`;
 const KEEP = [PAGES, STATIC, MEDIA];
-const LIMITS = { [PAGES]: 80, [STATIC]: 400, [MEDIA]: 400 };
+// Build files are small and a cached page from an older deploy still needs the
+// exact files it was built with, so keep plenty of them. Entries are re-stamped
+// on use (see cacheFirst), so only files nobody has opened lately are dropped.
+const LIMITS = { [PAGES]: 80, [STATIC]: 1500, [MEDIA]: 400 };
+// Slow connections: show the saved page after this long, and keep loading the
+// fresh one in the background for next time.
+const PAGE_TIMEOUT_MS = 3000;
+const AUDIO_EXT = /\.(mp3|m4a|ogg|wav|webm|opus|aac)$/i;
 
 const PRECACHE = [
   '/games',
@@ -48,16 +55,21 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-  // Partial responses (audio seeking) can't be cached.
-  if (request.headers.has('range')) return;
 
   const url = new URL(request.url);
   // Ads, analytics and fonts from other sites go straight to the network.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
+  if (request.headers.has('range')) {
+    // Browsers ask for <audio> in byte ranges. Serve those from the saved full
+    // file so game sounds still play offline; other range requests pass through.
+    if (AUDIO_EXT.test(url.pathname)) event.respondWith(rangeFromCache(request, event));
+    return;
+  }
+
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(request, PAGES, true));
+    event.respondWith(networkFirst(request, PAGES, true, event));
   } else if (url.pathname.startsWith('/_next/static/')) {
     event.respondWith(cacheFirst(request, STATIC));
   } else if (MEDIA_EXT.test(url.pathname)) {
@@ -72,27 +84,98 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-async function networkFirst(request, cacheName, isPage) {
+async function networkFirst(request, cacheName, isPage, event) {
   const cache = await caches.open(cacheName);
-  try {
-    const response = await fetch(request);
+  const network = fetch(request).then(async (response) => {
     if (response.ok && response.type === 'basic') {
       await cache.put(request, response.clone());
       trim(cacheName);
     }
     return response;
+  });
+
+  if (isPage) {
+    // Don't leave a child staring at a blank screen on a slow connection: if a
+    // saved copy exists and the network is slow, show the saved copy.
+    const timedOut = new Promise((resolve) => setTimeout(() => resolve('timeout'), PAGE_TIMEOUT_MS));
+    try {
+      const first = await Promise.race([network, timedOut]);
+      if (first !== 'timeout') return first;
+      const cached = await cache.match(request, { ignoreVary: true });
+      if (cached) {
+        if (event) event.waitUntil(network.catch(() => undefined));
+        return cached;
+      }
+      return await network;
+    } catch (error) {
+      const cached = await cache.match(request, { ignoreVary: true });
+      return cached || offlinePage();
+    }
+  }
+
+  try {
+    return await network;
   } catch (error) {
     const cached = await cache.match(request, { ignoreVary: true });
     if (cached) return cached;
-    if (isPage) return offlinePage();
     throw error;
   }
+}
+
+async function rangeFromCache(request, event) {
+  const cache = await caches.open(MEDIA);
+  const fullRequest = new Request(request.url);
+  let full = await cache.match(fullRequest);
+  if (!full) {
+    try {
+      // Online and not saved yet: play straight from the network, and save the
+      // whole file in the background for next time.
+      event.waitUntil(
+        fetch(fullRequest)
+          .then(async (response) => {
+            if (response.ok && response.status === 200 && response.type === 'basic') {
+              await cache.put(fullRequest, response);
+              trim(MEDIA);
+            }
+          })
+          .catch(() => undefined),
+      );
+      return await fetch(request);
+    } catch (error) {
+      return Response.error();
+    }
+  }
+  const body = await full.arrayBuffer();
+  const size = body.byteLength;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  if (!match) return new Response(body, { status: 200, headers: full.headers });
+  let start = match[1] === '' ? NaN : Number(match[1]);
+  let end = match[2] === '' ? NaN : Number(match[2]);
+  if (Number.isNaN(start)) {
+    // "bytes=-500" means the last 500 bytes.
+    start = Math.max(0, size - (Number.isNaN(end) ? 0 : end));
+    end = size - 1;
+  } else if (Number.isNaN(end) || end >= size) {
+    end = size - 1;
+  }
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+  const headers = new Headers(full.headers);
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('Accept-Ranges', 'bytes');
+  return new Response(body.slice(start, end + 1), { status: 206, statusText: 'Partial Content', headers });
 }
 
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached) {
+    // Re-save so this file counts as recently used and survives trimming.
+    cache.put(request, cached.clone()).catch(() => undefined);
+    return cached;
+  }
   const response = await fetch(request);
   if (response.ok && response.type === 'basic') {
     await cache.put(request, response.clone());

@@ -43,11 +43,26 @@ export type MoneyCurrencyConfig = {
 const coin = (id: string, value: number, shortLabel: string, accessibleLabel: string, visual: MoneyVisual, educational = true): MoneyDenomination => ({ id, value, shortLabel, accessibleLabel, kind: 'coin', educational, visual });
 const note = (id: string, value: number, shortLabel: string, accessibleLabel: string, visual: MoneyVisual, educational: boolean): MoneyDenomination => ({ id, value, shortLabel, accessibleLabel, kind: 'banknote', educational, visual });
 
-const coinVisuals: readonly MoneyVisual[] = [
-  { shape: 'round', size: 'xs', background: '#e2e8f0', foreground: '#334155', pattern: 'rings' },
-  { shape: 'round', size: 'sm', background: '#fde68a', foreground: '#78350f', pattern: 'dots' },
-  { shape: 'scalloped', size: 'md', background: '#d9f99d', foreground: '#365314', pattern: 'lines' },
-  { shape: 'round', size: 'lg', background: '#fed7aa', foreground: '#7c2d12', pattern: 'waves' },
+// Coin colours and relative sizes follow the real coins, so a child who learns
+// them here recognises them in a purse. All current coins below are round.
+const silver = { background: '#e2e8f0', foreground: '#334155' } as const;
+const gold = { background: '#fde68a', foreground: '#78350f' } as const;
+const copper = { background: '#fdba74', foreground: '#7c2d12' } as const;
+// Malaysia (2011 series): 5, 10 and 50 sen are silver; 20 sen is gold-coloured.
+// Diameters 5 sen < 10 sen < 20 sen < 50 sen.
+const myrCoinVisuals: readonly MoneyVisual[] = [
+  { shape: 'round', size: 'xs', ...silver, pattern: 'rings' },
+  { shape: 'round', size: 'sm', ...silver, pattern: 'dots' },
+  { shape: 'round', size: 'md', ...gold, pattern: 'lines' },
+  { shape: 'round', size: 'lg', ...silver, pattern: 'waves' },
+] as const;
+// United States: penny copper; nickel, dime and quarter silver. The dime is the
+// smallest coin, then penny, nickel, quarter.
+const usdCoinVisuals: readonly MoneyVisual[] = [
+  { shape: 'round', size: 'sm', ...copper, pattern: 'rings' },
+  { shape: 'round', size: 'md', ...silver, pattern: 'dots' },
+  { shape: 'round', size: 'xs', ...silver, pattern: 'lines' },
+  { shape: 'round', size: 'lg', ...silver, pattern: 'waves' },
 ] as const;
 const noteVisuals: readonly MoneyVisual[] = [
   { shape: 'note', size: 'sm', background: '#dbeafe', foreground: '#1e3a8a', pattern: 'waves' },
@@ -65,10 +80,10 @@ export const moneyCurrencies: Readonly<Record<MoneyCurrencyCode, MoneyCurrencyCo
     smallestExerciseIncrement: 5,
     cashGuidance: 'Game amounts use valid five-sen increments. Malaysia applies a nearest-five-sen rounding mechanism to over-the-counter totals.',
     denominations: [
-      coin('myr-5', 5, '5 sen', '5 sen coin', coinVisuals[0]),
-      coin('myr-10', 10, '10 sen', '10 sen coin', coinVisuals[1]),
-      coin('myr-20', 20, '20 sen', '20 sen coin', coinVisuals[2]),
-      coin('myr-50', 50, '50 sen', '50 sen coin', coinVisuals[3]),
+      coin('myr-5', 5, '5 sen', '5 sen coin', myrCoinVisuals[0]),
+      coin('myr-10', 10, '10 sen', '10 sen coin', myrCoinVisuals[1]),
+      coin('myr-20', 20, '20 sen', '20 sen coin', myrCoinVisuals[2]),
+      coin('myr-50', 50, '50 sen', '50 sen coin', myrCoinVisuals[3]),
       note('myr-100', 100, 'RM1', '1 ringgit banknote', noteVisuals[0], true),
       note('myr-500', 500, 'RM5', '5 ringgit banknote', noteVisuals[1], true),
       note('myr-1000', 1000, 'RM10', '10 ringgit banknote', noteVisuals[2], true),
@@ -83,10 +98,10 @@ export const moneyCurrencies: Readonly<Record<MoneyCurrencyCode, MoneyCurrencyCo
     smallestExerciseIncrement: 5,
     cashGuidance: 'This game uses five-cent increments for consistent exact-payment practice. It does not claim that every US cash transaction must be rounded.',
     denominations: [
-      coin('usd-1', 1, '1¢', '1 cent penny', coinVisuals[0], false),
-      coin('usd-5', 5, '5¢', '5 cent nickel', coinVisuals[1]),
-      coin('usd-10', 10, '10¢', '10 cent dime', coinVisuals[2]),
-      coin('usd-25', 25, '25¢', '25 cent quarter', coinVisuals[3]),
+      coin('usd-1', 1, '1¢', '1 cent penny', usdCoinVisuals[0], false),
+      coin('usd-5', 5, '5¢', '5 cent nickel', usdCoinVisuals[1]),
+      coin('usd-10', 10, '10¢', '10 cent dime', usdCoinVisuals[2]),
+      coin('usd-25', 25, '25¢', '25 cent quarter', usdCoinVisuals[3]),
       note('usd-100', 100, '$1', '1 dollar banknote', noteVisuals[0], true),
       note('usd-500', 500, '$5', '5 dollar banknote', noteVisuals[1], true),
       note('usd-1000', 1000, '$10', '10 dollar banknote', noteVisuals[2], true),
@@ -234,7 +249,9 @@ export function makeMoneyCombination(amount: number, code: MoneyCurrencyCode, va
 
 function amountChoices(answer: number, code: MoneyCurrencyCode, seed: number) {
   const step = moneyCurrencies[code].smallestExerciseIncrement;
-  const offsets = [step, -step, step * 2, -step * 2, step * 5, -step * 5, step * 10];
+  // Mix the near misses so the right total is not always in the same place when
+  // the choices are put in order (it used to be the second smallest every time).
+  const offsets = shuffled([step, -step, step * 2, -step * 2, step * 5, -step * 5, step * 10], seededRandom(`${code}-${seed}-${answer}-offsets`));
   const amounts = [answer, ...offsets.map(offset => answer + offset)].filter((amount, index, all) => amount > 0 && all.indexOf(amount) === index).slice(0, 4);
   return shuffled(amounts.map((amount, index) => ({ id: `amount-${amount}`, amount, denominationIds: makeMoneyCombination(amount, code, seed + index) })), seededRandom(`${code}-${seed}-${answer}`));
 }

@@ -7,10 +7,10 @@ const q = (id: string, prompt: string, choices: readonly string[], correctAnswer
 
 const oneManyItems = [
   ['1 cat', 'one', '🐱'], ['2 cats', 'many', '🐱🐱'], ['1 apple', 'one', '🍎'], ['3 apples', 'many', '🍎🍎🍎'],
-  ['1 book', 'one', '📘'], ['4 books', 'many', '📚'], ['1 star', 'one', '⭐'], ['5 stars', 'many', '⭐⭐⭐'],
+  ['1 book', 'one', '📘'], ['4 books', 'many', '📘📘📘📘'], ['1 star', 'one', '⭐'], ['5 stars', 'many', '⭐⭐⭐⭐⭐'],
   ['1 dog', 'one', '🐶'], ['2 dogs', 'many', '🐶🐶'], ['1 ball', 'one', '⚽'], ['3 balls', 'many', '⚽⚽⚽'],
-  ['1 flower', 'one', '🌼'], ['4 flowers', 'many', '🌼🌼🌼'], ['1 pencil', 'one', '✏️'], ['2 pencils', 'many', '✏️✏️'],
-  ['1 bird', 'one', '🐦'], ['3 birds', 'many', '🐦🐦🐦'], ['1 cup', 'one', '🥤'], ['5 cups', 'many', '🥤🥤🥤'],
+  ['1 flower', 'one', '🌼'], ['4 flowers', 'many', '🌼🌼🌼🌼'], ['1 pencil', 'one', '✏️'], ['2 pencils', 'many', '✏️✏️'],
+  ['1 bird', 'one', '🐦'], ['3 birds', 'many', '🐦🐦🐦'], ['1 cup', 'one', '🥤'], ['5 cups', 'many', '🥤🥤🥤🥤🥤'],
 ] as const;
 
 const heSheIt = [
@@ -38,14 +38,14 @@ const canCant = [
 ] as const;
 
 const whoIsIt = [
-  ['I am holding a pencil. ___ can write with it.', 'I'], ['I tell Sam, “___ may choose a game.”', 'you'], ['Tom is my brother. ___ is kind.', 'he'],
+  ['I have a pencil. ___ am writing with it.', 'I'], ['I tell Sam, “It is your turn. ___ may choose a game.”', 'you'], ['Tom is my brother. ___ is kind.', 'he'],
   ['Mina is reading. ___ likes books.', 'she'], ['The robot is new. ___ can move.', 'it'], ['Sara and I are playing. ___ are a team.', 'we'],
-  ['Tom and Ali are friends. ___ play together.', 'they'], ['I am seven. ___ like drawing.', 'I'], ['Mum says to me, “___ are ready.”', 'you'],
+  ['Tom and Ali are friends. ___ play together.', 'they'], ['I am seven. ___ am good at drawing.', 'I'], ['Mum looks at me and says, “Your shoes are on. ___ are ready!”', 'you'],
   ['Ben has a kite. ___ flies it.', 'he'], ['Ava has a red bag. ___ carries it.', 'she'], ['The bus is here. ___ is yellow.', 'it'],
-  ['My sister and I cook. ___ help Dad.', 'we'], ['The cats are sleeping. ___ are quiet.', 'they'], ['I have a ball. ___ can throw it.', 'I'],
-  ['Dad asks Sam: “Can ___ help me?”', 'you'], ['Leo is swimming. ___ is fast.', 'he'], ['Nora is smiling. ___ is happy.', 'she'],
+  ['My sister and I cook. ___ help Dad.', 'we'], ['The cats are sleeping. ___ are quiet.', 'they'], ['I have a ball. ___ am throwing it.', 'I'],
+  ['Dad looks at Sam and asks, “Sam, can ___ help me?”', 'you'], ['Leo is swimming. ___ is fast.', 'he'], ['Nora is smiling. ___ is happy.', 'she'],
   ['The apple fell. ___ is on the floor.', 'it'], ['My friends and I read. ___ love stories.', 'we'], ['The children are outside. ___ are running.', 'they'],
-  ['I am at school. ___ have my lunch.', 'I'], ['The coach tells us: “___ played well.”', 'you'], ['Omar is drawing. ___ has a blue pencil.', 'he'],
+  ['I am at school. ___ am eating my lunch.', 'I'], ['The coach tells our team, “Well done, team! ___ played well.”', 'you'], ['Omar is drawing. ___ has a blue pencil.', 'he'],
   ['The birds are singing. ___ are in the tree.', 'they'],
 ] as const;
 
@@ -63,12 +63,12 @@ const whoseIsIt = [
 ] as const;
 
 const whereIsIt = [
-  ['The apple is ___ the bowl.', 'in'], ['The book is ___ the table.', 'on'], ['The shoes are ___ the bed.', 'under'],
-  ['The toy is ___ the box.', 'in'], ['The cup is ___ the tray.', 'on'], ['The ball is ___ the chair.', 'under'],
-  ['The fish is ___ the water.', 'in'], ['The cap is ___ the shelf.', 'on'], ['The puppy is ___ the table.', 'under'],
-  ['The pencils are ___ the bag.', 'in'], ['The bus is waiting ___ the school.', 'in front of'], ['The pencil is ___ the notebook.', 'next to'],
-  ['The toys are ___ the box.', 'in'], ['The picture hangs ___ the wall.', 'on'], ['The cat sleeps ___ the blanket.', 'under'],
-  ['The garden is ___ the house.', 'behind'], ['The speaker stands ___ the audience.', 'in front of'], ['The tree is ___ the playground.', 'next to'],
+  ['The apple is ___ the bowl.', 'in'], ['The book is ___ the table, lying on top.', 'on'], ['The shoes are ___ the bed, down on the floor.', 'under'],
+  ['The toy is ___ the box.', 'in'], ['The cup sits ___ the flat tray.', 'on'], ['The ball rolled ___ the chair, down on the floor.', 'under'],
+  ['The fish is ___ the water.', 'in'], ['The cap is ___ the shelf, on top.', 'on'], ['The puppy hides ___ the table, down on the floor.', 'under'],
+  ['The pencils are ___ the bag.', 'in'], ['The bus is waiting ___ the school, by the front gate.', 'in front of'], ['The pencil is ___ the notebook, at its side.', 'next to'],
+  ['The toys are ___ the box.', 'in'], ['The picture hangs ___ the wall.', 'on'], ['The cat sleeps ___ the blanket. Only its tail pokes out.', 'under'],
+  ['The garden is ___ the house, at the back.', 'behind'], ['The speaker stands ___ the audience.', 'in front of'], ['The tree grows ___ the playground, just at its side.', 'next to'],
   ['The milk is ___ the fridge.', 'in'], ['The hat is ___ his head.', 'on'],
 ] as const;
 
@@ -177,7 +177,7 @@ const challengeQuestions: Record<string, readonly GameQuestion[]> = {
     ['The calendar hangs ___ the classroom wall.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'on'],
     ['The school bag is ___ the desk, near my feet.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'under'],
     ['The bus stops ___ the school gate.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'in front of'],
-    ['The spoon is ___ the plate on the table.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'next to'],
+    ['The spoon lies ___ the plate, at its side.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'next to'],
     ['The toys are packed ___ a large box.', ['in', 'on', 'under', 'behind', 'in front of', 'next to'], 'in'],
   ]),
   'this-that-these-those': challengePool('demonstrative', [

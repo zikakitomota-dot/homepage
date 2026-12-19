@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { formatPercentageForGrade } from '@/lib/education-tools';
 import { calculateTestGrade, createTestGradeChart, targetGradeThresholds, targetScoreFor, type TargetGrade } from '@/lib/test-grade';
 
 type Mode = 'correct' | 'wrong';
@@ -38,4 +39,5 @@ function NumberField({ id, label, helper, value, onChange }: { id: string; label
 function ResultItem({ label, value }: { label: string; value: string }) { return <div className="rounded-xl bg-background p-4"><dt className="text-sm text-muted-foreground">{label}</dt><dd className="mt-1 text-lg font-bold">{value}</dd></div>; }
 function validateWholeNumber(text: string, label: string, positive = false) { if (text.trim() === '') return `Enter ${label.toLowerCase()}.`; const value = Number(text); if (!Number.isFinite(value)) return `Enter a valid number for ${label.toLowerCase()}.`; if (!Number.isInteger(value)) return 'Please enter a whole number of questions.'; if (positive ? value <= 0 : value < 0) return positive ? `${label} must be greater than zero.` : `${label} cannot be negative.`; if (value > maximumQuestions) return `${label} must be no more than ${maximumQuestions.toLocaleString()}.`; return null; }
 function validateInputs(totalText: string, answersText: string, mode: Mode) { const label = mode === 'correct' ? 'Correct answers' : 'Wrong answers'; const answerError = validateWholeNumber(answersText, label); if (answerError) return answerError; const totalError = validateWholeNumber(totalText, 'Total questions', true); if (totalError) return totalError; if (Number(answersText) > Number(totalText)) return `${label} cannot be greater than total questions.`; return null; }
-function format(value: number) { return value.toFixed(2); }
+// Percentages only: two decimals that never disagree with the letter grade.
+function format(value: number) { return formatPercentageForGrade(value); }

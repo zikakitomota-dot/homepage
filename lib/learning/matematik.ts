@@ -98,11 +98,26 @@ export function busTrip(level: BusLevel, rand: Rand = Math.random): BusRound[] {
   return trip;
 }
 
-/** Three answer choices: the answer plus near misses (off by one, or by ten), all from 0 to 30. */
+/**
+ * Three answer choices: the answer plus near misses (off by one, two or ten), all
+ * from 0 to 30. The misses are picked in a random order so the answer is not
+ * always the middle number (it used to be n-1, n, n+1 nearly every time).
+ */
 export function busChoices(answer: number, rand: Rand = Math.random): number[] {
   const set = new Set([answer]);
-  for (const d of [1, -1, 10, -10, 2, -2]) { if (set.size === 3) break; const v = answer + d; if (v >= 0 && v <= BUS_SEATS) set.add(v); }
-  return Array.from(set).sort(() => rand() - 0.5);
+  const up = shuffleWith([1, 2, 10], rand), down = shuffleWith([-1, -2, -10], rand);
+  // Pick where the answer sits once the choices are in order (lowest, middle,
+  // highest), each equally often; near 0 or 30 the remaining misses fill in.
+  const place = Math.floor(rand() * 3);
+  const misses = place === 0 ? [...up, ...down] : place === 2 ? [...down, ...up] : [up[0], down[0], ...up.slice(1), ...down.slice(1)];
+  for (const d of misses) { if (set.size === 3) break; const v = answer + d; if (v >= 0 && v <= BUS_SEATS) set.add(v); }
+  return shuffleWith(Array.from(set), rand);
+}
+
+function shuffleWith<T>(items: T[], rand: Rand): T[] {
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
 }
 
 const STORY_NAMES = ['Aina', 'Muthu', 'Mei Ling', 'Haziq', 'Sarah', 'Daniel'] as const;

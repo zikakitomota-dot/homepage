@@ -41,7 +41,29 @@ export type GradeResult = {
   isExtraCredit: boolean;
 };
 
-export function letterGradeFor(percentage: number): GradeLetter {
+/**
+ * Removes floating-point noise (e.g. 8.1 / 9 * 100 = 89.99999999999999) so a
+ * score that is exactly on a grade boundary gets that grade. Real fractions such
+ * as 86.995 are far larger than this and are left alone.
+ */
+export function cleanPercentage(percentage: number) {
+  return Math.round(percentage * 1e9) / 1e9;
+}
+
+/**
+ * Two decimals for display. Normally rounded; but when rounding up would show a
+ * percentage in a higher grade than the letter next to it, cut instead
+ * (86.995% shows as 86.99%, B, not 87.00%, B).
+ */
+export function formatPercentageForGrade(percentage: number) {
+  const clean = cleanPercentage(percentage);
+  const rounded = clean.toFixed(2);
+  if (letterGradeFor(Number(rounded)) === letterGradeFor(clean)) return rounded;
+  return (Math.floor(clean * 100) / 100).toFixed(2);
+}
+
+export function letterGradeFor(rawPercentage: number): GradeLetter {
+  const percentage = cleanPercentage(rawPercentage);
   if (percentage >= 97) return 'A+';
   if (percentage >= 93) return 'A';
   if (percentage >= 90) return 'A−';

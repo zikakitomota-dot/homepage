@@ -1,0 +1,28 @@
+# Cloudflare Workers static assets: headers for files served from public/.
+# Pages rendered by the app get their headers from next.config.js instead.
+# Keep the security headers in step with securityHeaders there.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# File names here are not fingerprinted, so cache for a day rather than forever.
+# Browsers reuse the copy for a day, then check for a newer one.
+/audio/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/flags/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/games/app/*
+  Cache-Control: public, max-age=86400
+
+# The service worker must always be checked for updates.
+/games-sw.js
+  Cache-Control: no-cache

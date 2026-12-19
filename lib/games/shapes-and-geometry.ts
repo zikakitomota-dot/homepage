@@ -43,7 +43,7 @@ export type GeometryObject = keyof typeof objectShapes;
 export const objectLabels: Record<GeometryObject, string> = {
   clock: 'wall clock', plate: 'round plate', 'pizza-slice': 'pizza slice', pennant: 'triangle pennant', window: 'window', door: 'door',
   tile: 'floor tile', 'sticky-note': 'sticky note', egg: 'egg', mirror: 'oval mirror', 'heart-card': 'heart card', 'heart-balloon': 'heart balloon',
-  kite: 'kite', 'road-sign': 'diamond road sign', 'star-badge': 'star badge',
+  kite: 'diamond kite', 'road-sign': 'diamond road sign', 'star-badge': 'star badge',
 };
 
 export type SymmetryMark = { shape: 'circle' | 'square' | 'triangle' | 'diamond'; side: 'left' | 'right'; y: number; size: number };
