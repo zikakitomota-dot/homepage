@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalList, LegalPage, LegalSection, legalLinkClass } from '@/components/legal-page';
-import { getLegalLastUpdated } from '@/lib/legal';
+import { getPrivacyLastUpdated } from '@/lib/legal';
 import { PAYHIP_PRODUCT_URL } from '@/lib/site';
 import { shareImageFor } from '@/lib/share-images';
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" description="This policy explains what information may be processed when you use Zalea Studio, why it is used, and the choices available to you." lastUpdated={getLegalLastUpdated()}>
+    <LegalPage title="Privacy Policy" description="This policy explains what information may be processed when you use Zalea Studio, why it is used, and the choices available to you." lastUpdated={getPrivacyLastUpdated()}>
       <LegalSection title="1. Introduction">
         <p>This Privacy Policy applies to zaleastudio.com and the calculators, educational games, Academy previews and digital-product links offered through it. Zalea Studio aims to collect as little personal information as reasonably necessary.</p>
         <p>External services, including Payhip checkout pages, operate under their own privacy policies. This policy does not replace the notices provided by those services.</p>
@@ -51,6 +51,7 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection title="6. Google Analytics">
         <p>Where Google Analytics is enabled, it may collect pseudonymous usage information such as pages visited, session statistics, approximate location, browser and device information, and a client identifier. This information helps identify general usage patterns and improve the site.</p>
+        <p>Google Analytics does not run on the pages made for children: the learning games (/games), the Malaysian curriculum activities (/learning) and the kids&apos; game landing pages. On those pages the Analytics script is not loaded, no Analytics cookies are set and no events are sent. If a visitor moves from another page into these pages, sending is switched off for as long as they stay there.</p>
         <p>Zalea Studio does not intentionally send names, email addresses, school information, birthdays or license keys to Google Analytics. Learn more in Google&apos;s <a className={legalLinkClass} href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noreferrer">data-collection explanation</a> and <a className={legalLinkClass} href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</p>
       </LegalSection>
 

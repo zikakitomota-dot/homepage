@@ -42,11 +42,29 @@ declare global {
   }
 }
 
+/**
+ * Pages made for children: no Google Analytics at all (no script, no cookies,
+ * no events). The games, the Malaysian curriculum worlds and the kids' game
+ * landing pages. Keep the privacy policy (section 6) in step with this list.
+ */
+const childDirectedPath = /^\/(?:games|learning|english-games-for-kids|grammar-games-for-kids|vocabulary-games-for-kids)(?:\/|$)/;
+
+export function isChildDirectedPath(pathname: string) {
+  return childDirectedPath.test(pathname);
+}
+
+/** Google's documented switch: while true, gtag sends nothing for this ID. */
+export function setAnalyticsDisabled(disabled: boolean) {
+  if (typeof window === 'undefined') return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = disabled;
+}
+
 export function trackEvent(
   eventName: AnalyticsEventName,
   parameters: Record<string, string> = {},
 ) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (isChildDirectedPath(window.location.pathname)) return;
 
   window.gtag('event', eventName, parameters);
 }

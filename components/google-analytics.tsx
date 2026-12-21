@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import {
   analyticsEventNames,
   GA_MEASUREMENT_ID,
+  isChildDirectedPath,
+  setAnalyticsDisabled,
   trackEvent,
   type AnalyticsEventName,
 } from '@/lib/analytics';
@@ -151,6 +153,19 @@ function AnalyticsEvents() {
 }
 
 export function GoogleAnalytics() {
+  const pathname = usePathname();
+  const childPage = isChildDirectedPath(pathname);
+  // Set during render, so it is already on before the browser address changes
+  // and before any page-view hit for a children's page could be sent.
+  setAnalyticsDisabled(childPage);
+  // Only load Google Analytics once a visitor reaches a page for grown-ups.
+  // Someone who only uses the games never downloads it or gets its cookies.
+  const [loaded, setLoaded] = useState(!childPage);
+  useEffect(() => {
+    if (!childPage) setLoaded(true);
+  }, [childPage]);
+
+  if (!loaded) return null;
   return (
     <>
       <Script
