@@ -1,0 +1,263 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/room-service/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-22",
+  "evidence": "Owner reply after being given a page with all 31 clips: \"All sound right\"",
+  "clips": [
+    {
+      "id": "bring-apple",
+      "text": "An apple, please.",
+      "path": "/audio/room-service/bring-apple.wav",
+      "duration": 1.29,
+      "sha256": "b869c4381c69f016c35e1396830cfa6f435a9d55085f34aa1c3e9f4d1443928b",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-banana",
+      "text": "A banana, please.",
+      "path": "/audio/room-service/bring-banana.wav",
+      "duration": 1.2,
+      "sha256": "1a3276fb05e2f0a52d0bbdd93332e44c77eda692da08402c824ef99c6859b511",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-egg",
+      "text": "An egg, please.",
+      "path": "/audio/room-service/bring-egg.wav",
+      "duration": 1.2,
+      "sha256": "46abbf14baa727c2a895853751914dfd8150db6a4539106b446c5bd67b92aa62",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-fish",
+      "text": "A fish, please.",
+      "path": "/audio/room-service/bring-fish.wav",
+      "duration": 1.17,
+      "sha256": "cb6828820b67ebdf963b53f102e2ce6f93be97922e9d4251cae66edd716e0c7e",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-umbrella",
+      "text": "An umbrella, please.",
+      "path": "/audio/room-service/bring-umbrella.wav",
+      "duration": 1.34,
+      "sha256": "90dcde5d28818927d78b5094388a670a56aab55386b3660ee8aa1122904fe00b",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-cup",
+      "text": "A cup, please.",
+      "path": "/audio/room-service/bring-cup.wav",
+      "duration": 1.2,
+      "sha256": "1cfe8cb53add8399e0af7a941adec3d80224b690db6061a69bca0bdab4b48a64",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-book",
+      "text": "A book, please.",
+      "path": "/audio/room-service/bring-book.wav",
+      "duration": 1.19,
+      "sha256": "3755f99944b30203fb4936160ff01ecba8024118f7cc7af13dbcd79c78243fa8",
+      "approval": "approved"
+    },
+    {
+      "id": "bring-ball",
+      "text": "A ball, please.",
+      "path": "/audio/room-service/bring-ball.wav",
+      "duration": 1.21,
+      "sha256": "9fd8390ee20c414f0d77e4e94e8b09f2e328fbc3ed8467feb251467c4e76ae32",
+      "approval": "approved"
+    },
+    {
+      "id": "question-hat",
+      "text": "I am cold. Where is my hat?",
+      "path": "/audio/room-service/question-hat.wav",
+      "duration": 2.18,
+      "sha256": "b4d7e47e53310ff7d23b3d90f07ac908bc2fbd2cf126ecfa0af492492c903a75",
+      "approval": "approved"
+    },
+    {
+      "id": "question-umbrella",
+      "text": "It is raining. Where is my umbrella?",
+      "path": "/audio/room-service/question-umbrella.wav",
+      "duration": 2.69,
+      "sha256": "ba4d609bdfa5c400a1007681dd7ae3cc20a6c2ec1501c5212f08d0b780264252",
+      "approval": "approved"
+    },
+    {
+      "id": "question-banana",
+      "text": "I am hungry. Where is my banana?",
+      "path": "/audio/room-service/question-banana.wav",
+      "duration": 2.59,
+      "sha256": "cd2f731f4c6eaf27b3d8d0b283da778950be4a439b6fbb9f402728f17cb45ab7",
+      "approval": "approved"
+    },
+    {
+      "id": "question-book",
+      "text": "It is bedtime. Where is my book?",
+      "path": "/audio/room-service/question-book.wav",
+      "duration": 2.15,
+      "sha256": "94797b3bb1ef8c81b42c84243d82b7a608965b8a02612662aafb9b41da338a30",
+      "approval": "approved"
+    },
+    {
+      "id": "action-window",
+      "text": "Open the window, please.",
+      "path": "/audio/room-service/action-window.wav",
+      "duration": 1.52,
+      "sha256": "60533722b2f1a6a0bc2cbeb4e3f4aa1164e068d8bf0b8792a592736960c019ea",
+      "approval": "approved"
+    },
+    {
+      "id": "action-lamp",
+      "text": "Turn off the lamp, please.",
+      "path": "/audio/room-service/action-lamp.wav",
+      "duration": 1.65,
+      "sha256": "d6e71701fdabb838bfcb0d4e138b2dce7bb7101d200721179c0bd94f66aa7192",
+      "approval": "approved"
+    },
+    {
+      "id": "action-box",
+      "text": "Open the box, please.",
+      "path": "/audio/room-service/action-box.wav",
+      "duration": 1.61,
+      "sha256": "da45b18875a816989641d79bcff84d22588af6e10831a7166954186a5b660de7",
+      "approval": "approved"
+    },
+    {
+      "id": "count-2-egg",
+      "text": "Two eggs, please.",
+      "path": "/audio/room-service/count-2-egg.wav",
+      "duration": 1.15,
+      "sha256": "732e75c43fab963b0870b01b9709e68eda18f3ce26372d9e7424d48e0dfc2976",
+      "approval": "approved"
+    },
+    {
+      "id": "count-3-apple",
+      "text": "Three apples, please.",
+      "path": "/audio/room-service/count-3-apple.wav",
+      "duration": 1.61,
+      "sha256": "0ba919d55c844f945e79cc645c1ded680a616a0a63df21c174cfa268db581a70",
+      "approval": "approved"
+    },
+    {
+      "id": "count-4-banana",
+      "text": "I need four bananas, please.",
+      "path": "/audio/room-service/count-4-banana.wav",
+      "duration": 1.84,
+      "sha256": "a8f3c4ea782c4e4861ed1279ed2ed07fdee91ce23260fde05e8f856670cb8bb0",
+      "approval": "approved"
+    },
+    {
+      "id": "count-2-sock",
+      "text": "Two socks, please.",
+      "path": "/audio/room-service/count-2-sock.wav",
+      "duration": 1.28,
+      "sha256": "fb3015331acfce4d1714323177517a0b6773a067cbb70c8ecfcaecb450378adc",
+      "approval": "approved"
+    },
+    {
+      "id": "count-3-ball",
+      "text": "Three balls, please.",
+      "path": "/audio/room-service/count-3-ball.wav",
+      "duration": 1.56,
+      "sha256": "88be082484782e6a20d4d2befc90137409e7d367ae6f18145d2f9a9e4140d289",
+      "approval": "approved"
+    },
+    {
+      "id": "count-4-egg",
+      "text": "I need four eggs, please.",
+      "path": "/audio/room-service/count-4-egg.wav",
+      "duration": 1.62,
+      "sha256": "eac97b899d1cecb5e44dd09107ad534b70213764bbb52cf23ca4ecf7ff527c97",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-red-hat",
+      "text": "The red hat, please.",
+      "path": "/audio/room-service/colour-red-hat.wav",
+      "duration": 1.15,
+      "sha256": "f006847227a092aa4eac33386b63a089e5819d1b03782c4e196ade8589044c5f",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-blue-cup",
+      "text": "I need the blue cup, please.",
+      "path": "/audio/room-service/colour-blue-cup.wav",
+      "duration": 1.66,
+      "sha256": "a54ace9cddeb7f050e67cbc802680eae6c555b370074e9624d604caa638dcdf9",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-green-book",
+      "text": "The green book, please.",
+      "path": "/audio/room-service/colour-green-book.wav",
+      "duration": 1.47,
+      "sha256": "320c13a3a2550f1051ae819669a19e3d2f0a35f1a308a7c3129d8d0d7475c59c",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-yellow-ball",
+      "text": "The yellow ball, please.",
+      "path": "/audio/room-service/colour-yellow-ball.wav",
+      "duration": 1.38,
+      "sha256": "76039576b2ffec1a7259680c22af27dfe2f61b685b9ae2b1fb764cf6ddb3e986",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-blue-sock",
+      "text": "The blue sock, please.",
+      "path": "/audio/room-service/colour-blue-sock.wav",
+      "duration": 1.25,
+      "sha256": "85e6dfbf0f8440070b0c6150820347ee0b4ae05f5ca5c4194ce5299a4fdfc2ac",
+      "approval": "approved"
+    },
+    {
+      "id": "colour-green-hat",
+      "text": "The green hat, please.",
+      "path": "/audio/room-service/colour-green-hat.wav",
+      "duration": 1.61,
+      "sha256": "9991ffb5ee55d6d141249500d1651546890d5c2913fee7425e0252fcdfabe60c",
+      "approval": "approved"
+    },
+    {
+      "id": "reply-thanks",
+      "text": "Oh, thank you!",
+      "path": "/audio/room-service/reply-thanks.wav",
+      "duration": 1.32,
+      "sha256": "b92ffd757f33468d0ef496f67c54305ab791b48965a4d38a62840d7c787e2e10",
+      "approval": "approved"
+    },
+    {
+      "id": "reply-hat",
+      "text": "Is this a hat?",
+      "path": "/audio/room-service/reply-hat.wav",
+      "duration": 1.07,
+      "sha256": "b848270ba38b40dd49a3ab1177e44aaeb3e2ff158d76ee8f9abe6fd7306189f3",
+      "approval": "approved"
+    },
+    {
+      "id": "reply-oops",
+      "text": "Oh no! Listen again.",
+      "path": "/audio/room-service/reply-oops.wav",
+      "duration": 2.03,
+      "sha256": "68e2c94b554e1a312e49f8605302d4e211b14c0f7c50949e4bd3740fef71eb5f",
+      "approval": "approved"
+    },
+    {
+      "id": "reply-night",
+      "text": "Good night!",
+      "path": "/audio/room-service/reply-night.wav",
+      "duration": 0.92,
+      "sha256": "f9eb96d7e8b9c32663740b92933f52afdbf2e814602042ba07713b397df8f898",
+      "approval": "approved"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { beritaRoutes } from '@/lib/learning/bilik-berita';
 import { posterRoutes } from '@/lib/learning/studio-poster';
 import { konsertRoutes } from '@/lib/learning/pentas-konsert';
 import { alamRoutes } from '@/lib/learning/alam-manusia';
+import { hotelRoutes } from '@/lib/learning/wobbly-hotel';
 import { englishGames } from '@/lib/games/english-games';
 import { SITE_URL } from '@/lib/site';
 import { publishedFreebies } from '@/lib/freebies';
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posterRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...konsertRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...alamRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...hotelRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     {
       url: baseUrl,
       changeFrequency: "weekly",

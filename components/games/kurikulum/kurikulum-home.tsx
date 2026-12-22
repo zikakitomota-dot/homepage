@@ -11,12 +11,14 @@ import './kurikulum-home.css';
 
 const worldStyle: Record<string, CSSProperties> = {
   bm: { '--sp-band': '#a3361a', '--sp-cover': '#5c1d0d', '--sp-ink': '#ffffff', '--sp-chip': 'rgba(0,0,0,0.18)' } as CSSProperties,
+  bi: { '--sp-band': '#1f4f8a', '--sp-cover': '#102c4f', '--sp-ink': '#ffffff', '--sp-chip': 'rgba(0,0,0,0.18)' } as CSSProperties,
   mat: { '--sp-band': '#ffce00', '--sp-cover': '#8a6a00', '--sp-ink': '#1a1a1a', '--sp-chip': 'rgba(255,255,255,0.4)' } as CSSProperties,
   adm: { '--sp-band': '#1d7a43', '--sp-cover': '#0b3d20', '--sp-ink': '#ffffff', '--sp-chip': 'rgba(0,0,0,0.18)' } as CSSProperties,
 };
 
 const worldText: Record<string, string> = {
   bm: 'Dengar, sebut dan baca',
+  bi: 'Dengar dan bantu tetamu hotel',
   mat: 'Tambah dan tolak',
   adm: 'Alam, seni dan kesihatan',
 };
