@@ -21,11 +21,20 @@ test('every curriculum page is also in the Zalea Games app, and nothing else is'
   assert.deepEqual(pages(app), pages(site));
 });
 
+// The curriculum's front door and the primary collection open on the app's own
+// game-style screen; every other page is the website page as it is.
+const frontDoors = ['page.tsx', 'primary/page.tsx'];
+
 test('each app copy re-exports its website page', () => {
   for (const page of pages(app)) {
     const text = readFileSync(path.join(app, page), 'utf8');
     const target = `@/app/learning/malaysia/curriculum/${page.replace(/\.tsx$/, '')}`;
-    assert.ok(text.includes(`export { default, metadata } from '${target}';`), `${page} should re-export ${target}`);
+    if (frontDoors.includes(page)) {
+      assert.ok(text.includes(`export { metadata } from '${target}';`), `${page} should keep the metadata of ${target}`);
+      assert.ok(text.includes('<KurikulumHome />'), `${page} should show the app's curriculum front door`);
+    } else {
+      assert.ok(text.includes(`export { default, metadata } from '${target}';`), `${page} should re-export ${target}`);
+    }
   }
 });
 

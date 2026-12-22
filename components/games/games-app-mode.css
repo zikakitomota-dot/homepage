@@ -15,6 +15,14 @@
 :root[data-zalea-app] .zga-bar { display: flex; }
 :root[data-zalea-app] .zga-notice[data-show='true'] { display: block; }
 
+/* Curriculum pages in the app: a short title row instead of the website's page intro. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  [data-curriculum-intro] > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  [data-curriculum-intro] h1 { margin-top: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+}
+:root[data-zalea-app] [data-curriculum-intro] > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+:root[data-zalea-app] [data-curriculum-intro] h1 { margin-top: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+
 .zga-bar {
   position: sticky;
   top: 0;

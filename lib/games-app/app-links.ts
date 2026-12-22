@@ -43,3 +43,9 @@ export function appLinkFor(href: string, page: string): AppLink {
   if (FILE.test(path)) return { kind: 'allow' };
   return { kind: 'block' };
 }
+
+/** A curriculum page's address inside the app (other paths are returned unchanged). */
+export function inApp(path: string) {
+  const link = appLinkFor(path, 'https://app.invalid/');
+  return link.kind === 'go' ? link.path : path;
+}
