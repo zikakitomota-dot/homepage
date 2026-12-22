@@ -16,10 +16,10 @@ test.after(() => rmSync(out, { recursive: true, force: true }));
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
 function memory() { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; }
 
-test('six rooms follow the areas of the document; only Room Service is open', () => {
+test('six rooms follow the areas of the document; Room Service and Breakfast Room are open', () => {
   assert.deepEqual(wh.rooms.map((r) => [r.name, r.area]), [['Room Service', '1.0 Listening Skill'], ['Front Desk', '2.0 Speaking Skill'], ['Breakfast Room', '3.0 Reading Skill'], ['Post Room', '4.0 Writing Skill'], ['Music Room', 'Language Arts'], ['Lost and Found', 'Language Awareness']]);
-  assert.deepEqual(wh.openRooms.map((r) => r.route), ['/learning/malaysia/curriculum/primary/tahun-1/bahasa-inggeris/room-service']);
-  assert.deepEqual([...wh.hotelRoutes], [wh.hotelPath, wh.roomServicePath]);
+  assert.deepEqual(wh.openRooms.map((r) => r.route), ['room-service', 'breakfast-room'].map((r) => '/learning/malaysia/curriculum/primary/tahun-1/bahasa-inggeris/' + r));
+  assert.deepEqual([...wh.hotelRoutes], [wh.hotelPath, wh.roomServicePath, wh.breakfastRoomPath]);
   assert.deepEqual(wh.serviceStandards, ['1.2.1', '1.3.1', '1.2.2', '1.2.3']);
 });
 
@@ -87,7 +87,7 @@ test('progress gives the key and survives bad data', () => {
 
 test('the world is in the sitemap, on the train map and in the app', () => {
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /\.\.\.hotelRoutes\.map/);
-  assert.match(readFileSync('components/learning/laluan/train-map.tsx', 'utf8'), /bi: \{ played: h\.shifts > 0/);
+  assert.match(readFileSync('components/learning/laluan/train-map.tsx', 'utf8'), /bi: \{ played: h\.visits > 0/);
   const home = readFileSync('components/games/kurikulum/kurikulum-home.tsx', 'utf8');
   assert.equal(home.match(/^ {2}bi: /gm).length, 2);
 });

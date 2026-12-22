@@ -1,0 +1,246 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/breakfast-room/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-22",
+  "clips": [
+    {
+      "id": "word-jam",
+      "text": "This is jam.",
+      "path": "/audio/breakfast-room/word-jam.wav",
+      "duration": 1.1,
+      "sha256": "0b879908d9fe168e93fcf9797166a6bd27200fde4379b93f29df53b04dbdf1b3",
+      "approval": "approved"
+    },
+    {
+      "id": "word-bun",
+      "text": "This is a bun.",
+      "path": "/audio/breakfast-room/word-bun.wav",
+      "duration": 1.07,
+      "sha256": "02da899e3c8aaa7eb22da7124b6cb6ea1f24323bc8ee92b4072e3a149856b8d0",
+      "approval": "approved"
+    },
+    {
+      "id": "word-nut",
+      "text": "This is a nut.",
+      "path": "/audio/breakfast-room/word-nut.wav",
+      "duration": 1.14,
+      "sha256": "d36089502f0e5d140208fb7c7e033708437b133ce20ede2ab083d4b67af42683",
+      "approval": "approved"
+    },
+    {
+      "id": "word-pan",
+      "text": "This is a pan.",
+      "path": "/audio/breakfast-room/word-pan.wav",
+      "duration": 1.07,
+      "sha256": "6f5dd438392f695438bbe23a22ecbe4aa5d44923b0a28f17b98a673183d3a8cf",
+      "approval": "approved"
+    },
+    {
+      "id": "word-jug",
+      "text": "This is a jug.",
+      "path": "/audio/breakfast-room/word-jug.wav",
+      "duration": 1.17,
+      "sha256": "5e7b5c36b445dd1d438a5ae62c143a902e960e0a1f36c726071d04a3c4ff0e12",
+      "approval": "approved"
+    },
+    {
+      "id": "word-cup",
+      "text": "This is a cup.",
+      "path": "/audio/breakfast-room/word-cup.wav",
+      "duration": 1.07,
+      "sha256": "48d531ae3189502649c92e263d4ab28bb78ab892a04ff51a2d049587cbaa8f1d",
+      "approval": "approved"
+    },
+    {
+      "id": "word-hat",
+      "text": "This is a hat.",
+      "path": "/audio/breakfast-room/word-hat.wav",
+      "duration": 1.11,
+      "sha256": "fb2d122762420471049c0aa7bab4de3634fd7105fe661eab7ab22b4b9cc40e78",
+      "approval": "approved"
+    },
+    {
+      "id": "word-bag",
+      "text": "This is a bag.",
+      "path": "/audio/breakfast-room/word-bag.wav",
+      "duration": 1.1,
+      "sha256": "8c61c5fe914896cc1b17028914a8cd02d2087c0bd58c7300a357350b4b60a1eb",
+      "approval": "approved"
+    },
+    {
+      "id": "word-plum",
+      "text": "This is a plum.",
+      "path": "/audio/breakfast-room/word-plum.wav",
+      "duration": 1.2,
+      "sha256": "a9ea885b5f287ae022f3d264bf8daa1c8880ce9b5aadd54344a4408110c4467d",
+      "approval": "approved"
+    },
+    {
+      "id": "word-crab",
+      "text": "This is a crab.",
+      "path": "/audio/breakfast-room/word-crab.wav",
+      "duration": 1.19,
+      "sha256": "fb894550b16cc0596bbe6042e2f04dcec81103d68d1cffa89935fd53f52fe1c8",
+      "approval": "approved"
+    },
+    {
+      "id": "word-drum",
+      "text": "This is a drum.",
+      "path": "/audio/breakfast-room/word-drum.wav",
+      "duration": 1.09,
+      "sha256": "e5804f7a8dc451848ffdcbb110bac256bed660d989af2fcc4c10a5aacf6828a2",
+      "approval": "approved"
+    },
+    {
+      "id": "word-flag",
+      "text": "This is a flag.",
+      "path": "/audio/breakfast-room/word-flag.wav",
+      "duration": 1.14,
+      "sha256": "5e4cdfabc3b4f280751a6beb03aff5515744a71d91bda59fe902c4508b8659c2",
+      "approval": "approved"
+    },
+    {
+      "id": "order-egg-bun",
+      "text": "An egg and a bun, please.",
+      "path": "/audio/breakfast-room/order-egg-bun.wav",
+      "duration": 1.7,
+      "sha256": "9bc639c368c5322168a3f0faeae1dbce1bbc9839c7ed7b803b5c8a7af9c41686",
+      "approval": "approved"
+    },
+    {
+      "id": "order-bun-jam",
+      "text": "A bun and jam, please.",
+      "path": "/audio/breakfast-room/order-bun-jam.wav",
+      "duration": 1.63,
+      "sha256": "6ec7ada68f3436be3a88bd35e3b7e775e9d520a01716fb92344475f63f71d14b",
+      "approval": "approved"
+    },
+    {
+      "id": "order-plum-fish",
+      "text": "A plum and a fish, please.",
+      "path": "/audio/breakfast-room/order-plum-fish.wav",
+      "duration": 1.6,
+      "sha256": "5484b66bb177fe0a0d924385f1c361e300e01afba64c406575196209e16f094e",
+      "approval": "approved"
+    },
+    {
+      "id": "order-apple-cup",
+      "text": "An apple and a cup, please.",
+      "path": "/audio/breakfast-room/order-apple-cup.wav",
+      "duration": 1.66,
+      "sha256": "744c37109890506bd49159bcfc44079cd04a7822fd66765306fa669c26fdbf4f",
+      "approval": "approved"
+    },
+    {
+      "id": "order-banana-egg",
+      "text": "A banana and an egg, please.",
+      "path": "/audio/breakfast-room/order-banana-egg.wav",
+      "duration": 2.02,
+      "sha256": "05f36850a95ee0b72956f3c163f842bfe21432e997f22ec220bd629049c042c3",
+      "approval": "approved"
+    },
+    {
+      "id": "order-nut-jug",
+      "text": "A nut and a jug, please.",
+      "path": "/audio/breakfast-room/order-nut-jug.wav",
+      "duration": 1.69,
+      "sha256": "b4a2d04f5106ea78201c27999d095f2db736aa3b246ff2a308731b6d151c3216",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-time",
+      "text": "What time is breakfast?",
+      "path": "/audio/breakfast-room/menu-time.wav",
+      "duration": 1.47,
+      "sha256": "2345f1ddd68badfa51b53cdea912666cd738b9f94b7fd676de76d8be1a274f0a",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-price-egg",
+      "text": "How much is the egg?",
+      "path": "/audio/breakfast-room/menu-price-egg.wav",
+      "duration": 1.13,
+      "sha256": "8d5c63a709b093433c207467017ef724ee83f42934f5296ecf47809acc50c1df",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-price-bun",
+      "text": "How much is the bun?",
+      "path": "/audio/breakfast-room/menu-price-bun.wav",
+      "duration": 1.16,
+      "sha256": "b93a3c33f91cf0d2d41e6dca9b702526b8bd66061fc4f161c6810234146f3153",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-price-fish",
+      "text": "How much is the fish?",
+      "path": "/audio/breakfast-room/menu-price-fish.wav",
+      "duration": 1.32,
+      "sha256": "4d3c98fffa62225b6183f26e613dd71643dfd1633e7f3f6e06586ecac0fef6b2",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-price-jam",
+      "text": "How much is the jam?",
+      "path": "/audio/breakfast-room/menu-price-jam.wav",
+      "duration": 1.26,
+      "sha256": "d4872b26844082bbd6a20ade6bd08edd8931dd98d09025fabcee89ac8fb6b2de",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-price-banana",
+      "text": "How much is the banana?",
+      "path": "/audio/breakfast-room/menu-price-banana.wav",
+      "duration": 1.41,
+      "sha256": "12bded8b496dfd41dfbe8f520233ca6fa610df79af4e26249518dfbd86056b18",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-food-1",
+      "text": "Which food is one ringgit?",
+      "path": "/audio/breakfast-room/menu-food-1.wav",
+      "duration": 1.7,
+      "sha256": "45f987f5a86e80ba31f2bf8eeff8b4d3e894b1587f3ed9d44373ebd08b4af3e1",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-food-2",
+      "text": "Which food is two ringgit?",
+      "path": "/audio/breakfast-room/menu-food-2.wav",
+      "duration": 1.7,
+      "sha256": "8cc3bd97b831189eae757268643e297364081f4d231ab23148c2cf32033b8c0a",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-food-3",
+      "text": "Which food is three ringgit?",
+      "path": "/audio/breakfast-room/menu-food-3.wav",
+      "duration": 1.73,
+      "sha256": "0d545dd4f6428f9b5ceaff6d88030d3a3ee32c4e1954e28a5b4441ae145b6cb5",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-food-4",
+      "text": "Which food is four ringgit?",
+      "path": "/audio/breakfast-room/menu-food-4.wav",
+      "duration": 1.78,
+      "sha256": "725b32c361083c93331605ac82d117930342f34122fecc6df75c39f997c1eb1c",
+      "approval": "approved"
+    },
+    {
+      "id": "menu-food-5",
+      "text": "Which food is five ringgit?",
+      "path": "/audio/breakfast-room/menu-food-5.wav",
+      "duration": 1.83,
+      "sha256": "fff3e25843255e7b5abcbeb031dd764772dca340de3336c07affe61dc66a98be",
+      "approval": "approved"
+    }
+  ]
+}

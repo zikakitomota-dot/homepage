@@ -9,7 +9,7 @@ import { POSTER_EVENT, readPosterProgress } from '@/lib/learning/studio-poster';
 import { KONSERT_EVENT, readKonsertProgress } from '@/lib/learning/pentas-konsert';
 import { MATEMATIK_EVENT, readMatematikProgress } from '@/lib/learning/matematik';
 import { ALAM_EVENT, alamTotals, readAlamProgress } from '@/lib/learning/alam-manusia';
-import { HOTEL_EVENT, readHotelProgress } from '@/lib/learning/wobbly-hotel';
+import { HOTEL_EVENT, hotelTotals, readHotelProgress } from '@/lib/learning/wobbly-hotel';
 import { useLang } from '../lang';
 import './laluan.css';
 
@@ -18,11 +18,11 @@ const EVENTS = [CURRICULUM_EVENT, BERITA_EVENT, POSTER_EVENT, KONSERT_EVENT, MAT
 /** Stamps for the ticket, read from each world's own progress on this device. */
 function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
   const c = readCurriculumProgress(), b = readBeritaProgress(), p = readPosterProgress(), k = readKonsertProgress(), m = readMatematikProgress(), a = alamTotals(readAlamProgress());
-  const h = readHotelProgress();
+  const h = hotelTotals(readHotelProgress());
   const matStars = Object.values(m.stars).reduce((n, levels) => n + Object.values(levels ?? {}).reduce((a, s) => a + (s ?? 0), 0), 0);
   return {
     bm: { played: c.sessions.length + b.sessions + p.posters + k.shows > 0, stars: b.bestStars + p.bestStars + k.bestStars },
-    bi: { played: h.shifts > 0, stars: h.bestStars },
+    bi: { played: h.visits > 0, stars: h.stars },
     mat: { played: m.trips > 0, stars: matStars },
     adm: { played: a.missions > 0, stars: a.stars },
   };

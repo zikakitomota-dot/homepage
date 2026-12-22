@@ -18,8 +18,8 @@ const worldStyle: Record<string, CSSProperties> = {
 
 const worldText: Record<string, string> = {
   bm: 'Dengar, sebut dan baca',
-  bi: 'Dengar dan bantu tetamu hotel',
-  mat: 'Tambah dan tolak',
+  bi: 'Dengar, baca dan bantu tetamu',
+  mat: 'Nombor, tambah dan tolak',
   adm: 'Alam, seni dan kesihatan',
 };
 

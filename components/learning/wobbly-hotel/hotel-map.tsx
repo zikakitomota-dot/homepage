@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { HOTEL_EVENT, readHotelProgress, rooms, serviceSegments, type HotelProgress, type Room, type RoomId } from '@/lib/learning/wobbly-hotel';
+import { HOTEL_EVENT, openRooms, readHotelProgress, roomReport, rooms, type HotelProgress, type Room, type RoomId } from '@/lib/learning/wobbly-hotel';
 import { useLang } from '../lang';
 import { INK, KeyArt, RED, StoreyArt, Tuppy, YELLOW } from './art';
 import './hotel.css';
@@ -42,11 +42,14 @@ export function HotelMap() {
   const sign = (r: Room, style?: React.CSSProperties) => {
     const label = <><b lang="en">{r.name}</b><span>{r.skill[lang]}</span></>;
     if (!r.route) return <div className="wh-sign wh-soon" style={style}>{label}<small>{L('Akan datang', 'Coming soon')}</small></div>;
-    return <Link href={r.route} className="wh-sign wh-open" style={style}>{label}{p?.keys.includes(r.id) && <small>★ {p.bestStars}/3</small>}<em>{L('Main', 'Play')}</em></Link>;
+    return <Link href={r.route} className="wh-sign wh-open" style={style}>{label}{p?.keys.includes(r.id) && <small>★ {roomReport(r.id, p)?.bestStars ?? 0}/3</small>}<em>{L('Main', 'Play')}</em></Link>;
   };
   const held = p?.keys.length ?? 0;
   const rack = <div className="wh-rack" aria-live="polite"><p>{p ? L(`${held} daripada ${rooms.length} kunci`, `${held} of ${rooms.length} keys`) : '…'}</p><div>{rooms.map((r) => <KeyArt key={r.id} on={!!p?.keys.includes(r.id)} />)}</div></div>;
-  const say = held ? L('Bagus! Ada tetamu baharu di Room Service.', 'Well done! New guests are at Room Service.') : L('Kring, kring! Ada tetamu panggil Room Service.', 'Ring, ring! A guest needs Room Service.');
+  const nextRoom = openRooms.find((r) => !p?.keys.includes(r.id));
+  const say = !held ? L('Kring, kring! Ada tetamu panggil Room Service.', 'Ring, ring! A guest needs Room Service.')
+    : nextRoom ? L(`Bagus! Sekarang cuba ${nextRoom.name}.`, `Well done! Now try ${nextRoom.name}.`)
+      : L('Bagus! Semua kunci yang ada sudah kamu dapat.', 'Well done! You have every key so far.');
 
   return <div className="wh" lang={lang}>
     <div className="wh-scene" role="group" aria-label="The Wobbly Hotel">
@@ -86,11 +89,11 @@ export function HotelParentCorner() {
   return <div className="wh-parent" lang={lang}>
     <table>
       <thead><tr><th scope="col">{L('Bilik', 'Room')}</th><th scope="col">SP</th><th scope="col">Status</th></tr></thead>
-      <tbody>{rooms.map((r) => <tr key={r.id}>
+      <tbody>{rooms.map((r) => { const report = r.route ? roomReport(r.id, p ?? undefined) : null; return <tr key={r.id}>
         <th scope="row"><span lang="en">{r.name}</span><small>{r.skill[lang]}</small></th>
-        <td>{r.route ? serviceSegments.flatMap((s) => s.standards).join(', ') : '—'}</td>
-        <td>{!r.route ? L('Akan datang', 'Coming soon') : !p ? '…' : p.shifts ? <>{L(`${p.shifts} syif; bintang terbaik ${p.bestStars}`, `${p.shifts} ${p.shifts === 1 ? 'shift' : 'shifts'}; best ${p.bestStars} ${p.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{serviceSegments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${p.service[s.id].correct}/${p.service[s.id].tries} betul pada cubaan pertama`, `${p.service[s.id].correct}/${p.service[s.id].tries} right first time`)}</li>)}</ul></> : L('Belum dicuba', 'Not tried yet')}</td>
-      </tr>)}</tbody>
+        <td>{report ? report.segments.flatMap((s) => s.standards).join(', ') : '—'}</td>
+        <td>{!report ? L('Akan datang', 'Coming soon') : !p ? '…' : report.visits ? <>{L(`${report.visits} syif; bintang terbaik ${report.bestStars}`, `${report.visits} ${report.visits === 1 ? 'shift' : 'shifts'}; best ${report.bestStars} ${report.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{report.segments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${s.tally.correct}/${s.tally.tries} betul pada cubaan pertama`, `${s.tally.correct}/${s.tally.tries} right first time`)}</li>)}</ul></> : L('Belum dicuba', 'Not tried yet')}</td>
+      </tr>; })}</tbody>
     </table>
     <p>{L('Kemajuan disimpan dalam pelayar pada peranti ini sahaja.', 'Progress is kept in this browser on this device only.')}</p>
   </div>;

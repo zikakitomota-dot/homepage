@@ -7,7 +7,8 @@ import { malaysiaCurriculumPath } from './curriculum';
 
 export const matematikPath = malaysiaCurriculumPath + '/primary/tahun-1/matematik';
 export const basSekolahPath = matematikPath + '/bas-sekolah';
-export const matematikRoutes = [matematikPath, basSekolahPath] as const;
+export const kedaiGuliPath = matematikPath + '/kedai-guli';
+export const matematikRoutes = [matematikPath, basSekolahPath, kedaiGuliPath] as const;
 
 export const dokumenKurikulum = {
   title: 'Dokumen Kurikulum Matematik Tahun 1, Kurikulum Persekolahan 2027',
@@ -20,7 +21,7 @@ export const dokumenKurikulum = {
 export type Standard = { code: string; title: string; titleEn: string };
 export type Topic = { id: string; number: string; title: string; titleEn: string; area: string; areaEn: string; standards: Standard[]; scope: string; scopeEn: string };
 export type PlaceId = 'bas' | 'guli' | 'pasar' | 'rumah' | 'jam' | 'ulat' | 'kebun';
-export type Place = { id: PlaceId; name: string; nameEn: string; topicId: string; route?: string; x: number; y: number };
+export type Place = { id: PlaceId; name: string; nameEn: string; topicId: string; route?: string; /** Shown on the map pin until the child has a star. */ sign?: string; x: number; y: number };
 
 // Titles are the official Malay; the English is our own translation for the BM / EN switch.
 export const topics: readonly Topic[] = [
@@ -42,14 +43,16 @@ export const topics: readonly Topic[] = [
 
 // Map positions are percentages of the island picture.
 export const places: readonly Place[] = [
-  { id: 'bas', name: 'Bas Sekolah', nameEn: 'School Bus', topicId: 'operasi', route: basSekolahPath, x: 47, y: 52 },
-  { id: 'guli', name: 'Kedai Guli', nameEn: 'Marble Shop', topicId: 'nombor', x: 30, y: 30 },
+  { id: 'bas', name: 'Bas Sekolah', nameEn: 'School Bus', topicId: 'operasi', route: basSekolahPath, sign: '+−', x: 47, y: 52 },
+  { id: 'guli', name: 'Kedai Guli', nameEn: 'Marble Shop', topicId: 'nombor', route: kedaiGuliPath, sign: '12', x: 30, y: 30 },
   { id: 'pasar', name: 'Pasar Malam', nameEn: 'Night Market', topicId: 'wang', x: 68, y: 26 },
   { id: 'rumah', name: 'Rumah Bentuk', nameEn: 'Shape House', topicId: 'ruang', x: 76, y: 50 },
   { id: 'jam', name: 'Menara Jam', nameEn: 'Clock Tower', topicId: 'masa', x: 24, y: 58 },
   { id: 'ulat', name: 'Taman Ulat', nameEn: 'Caterpillar Garden', topicId: 'panjang', x: 64, y: 72 },
   { id: 'kebun', name: 'Kebun Buah', nameEn: 'Fruit Orchard', topicId: 'data', x: 36, y: 80 },
 ];
+export type OpenPlace = Place & { route: string };
+export const openPlaces = places.filter((p): p is OpenPlace => !!p.route);
 
 // ---- Bas Sekolah: add and subtract with passengers on a 30-seat bus (rows of ten) ----
 export const BUS_SEATS = 30;
@@ -199,18 +202,19 @@ function area(target?: StorageLike): StorageLike | null {
 export function readMatematikProgress(target?: StorageLike): MatematikProgress {
   try { const text = area(target)?.getItem(MATEMATIK_STORAGE_KEY); return text ? parseMatematikProgress(text) : emptyMatematikProgress(); } catch { return emptyMatematikProgress(); }
 }
-/** Records one finished trip: best stars for the level, answers per learning standard, a sticker. */
-export function recordBusTrip(level: BusLevel, stars: number, answers: { code: string; correct: boolean }[], target?: StorageLike): MatematikProgress {
+/** Records one finished game at a place: best stars for the level, answers per learning standard, a sticker. */
+export function recordTrip(place: PlaceId, level: BusLevel, stars: number, answers: { code: string; correct: boolean }[], target?: StorageLike): MatematikProgress {
   const p = readMatematikProgress(target);
-  const bas = p.stars.bas ?? {};
-  bas[level] = Math.max(bas[level] ?? 0, stars);
-  p.stars.bas = bas;
+  const best = p.stars[place] ?? {};
+  best[level] = Math.max(best[level] ?? 0, stars);
+  p.stars[place] = best;
   for (const a of answers) { if (!allCodes.has(a.code)) continue; const t = p.standards[a.code] ?? { correct: 0, tries: 0 }; t.tries++; if (a.correct) t.correct++; p.standards[a.code] = t; }
-  if (!p.stickers.includes('bas')) p.stickers.push('bas');
+  if (!p.stickers.includes(place)) p.stickers.push(place);
   p.trips++;
   try { area(target)?.setItem(MATEMATIK_STORAGE_KEY, JSON.stringify(p)); if (typeof window !== 'undefined') window.dispatchEvent(new Event(MATEMATIK_EVENT)); } catch { /* progress is a convenience */ }
   return p;
 }
+export const recordBusTrip = (level: BusLevel, stars: number, answers: { code: string; correct: boolean }[], target?: StorageLike) => recordTrip('bas', level, stars, answers, target);
 /** Which standard a bus answer practises, by level and operation. */
 export function busStandard(level: BusLevel, op: '+' | '-'): string {
   const add = level === 1 ? '2.1.1' : level === 2 ? '2.1.2' : '2.1.3';
