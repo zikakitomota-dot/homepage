@@ -19,6 +19,7 @@ const PAGE_TIMEOUT_MS = 3000;
 const AUDIO_EXT = /\.(mp3|m4a|ogg|wav|webm|opus|aac)$/i;
 
 const PRECACHE = [
+  '/games/play',
   '/games',
   '/games/app/manifest.webmanifest',
   '/games/app/icon-192.png',
@@ -212,6 +213,6 @@ async function trim(cacheName) {
 }
 
 function offlinePage() {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F26B5B"><title>Offline | Zalea Games</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#fff7f5;color:#3b2420;text-align:center;padding:24px;box-sizing:border-box}main{max-width:420px}img{width:96px;height:96px;border-radius:22px}h1{font-size:1.6rem;margin:20px 0 8px}p{line-height:1.6;margin:0 0 20px}a,button{display:inline-block;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:#F26B5B;color:#fff;font:600 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:4px;white-space:nowrap}</style></head><body><main><img src="/games/app/icon-192.png" alt=""><h1>You're offline</h1><p>This game hasn't been opened on this device yet. Games you've played before still work without internet.</p><a href="/games">Go to my games</a><button onclick="location.reload()">Try again</button></main></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F26B5B"><title>Offline | Zalea Games</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#fff7f5;color:#3b2420;text-align:center;padding:24px;box-sizing:border-box}main{max-width:420px}img{width:96px;height:96px;border-radius:22px}h1{font-size:1.6rem;margin:20px 0 8px}p{line-height:1.6;margin:0 0 20px}a,button{display:inline-block;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:#F26B5B;color:#fff;font:600 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:4px;white-space:nowrap}</style></head><body><main><img src="/games/app/icon-192.png" alt=""><h1>You're offline</h1><p>This game hasn't been opened on this device yet. Games you've played before still work without internet.</p><a href="/games/play">Go to my games</a><button onclick="location.reload()">Try again</button></main></body></html>`;
   return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

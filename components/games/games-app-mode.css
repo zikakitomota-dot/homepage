@@ -1,0 +1,62 @@
+/*
+ * Installed Zalea Games app. `display-mode: standalone` applies before any script
+ * runs, so the website's menus never flash; data-zalea-app (set by GamesAppMode)
+ * covers iPhone and iPad home-screen apps.
+ */
+.zga-bar, .zga-notice { display: none; }
+
+/* Loaded only by app/games/layout.tsx, so these apply to /games pages only. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :is(.zalea-header, footer#contact, [data-app-hide]) { display: none !important; }
+  .zga-bar { display: flex; }
+  .zga-notice[data-show='true'] { display: block; }
+}
+:root[data-zalea-app] :is(.zalea-header, footer#contact, [data-app-hide]) { display: none !important; }
+:root[data-zalea-app] .zga-bar { display: flex; }
+:root[data-zalea-app] .zga-notice[data-show='true'] { display: block; }
+
+.zga-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  background: #f26b5b;
+  color: #ffffff;
+}
+.zga-title { font-family: var(--z-font-dynapuff), system-ui, sans-serif; font-size: 1.1rem; font-weight: 700; }
+.zga-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0 16px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+}
+.zga-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.32); }
+.zga-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.zga-btn:disabled { visibility: hidden; }
+
+.zga-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: min(92vw, 420px);
+  transform: translateX(-50%);
+  border-radius: 16px;
+  background: #3b2420;
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { GamesAppMode } from '@/components/games/games-app-mode';
 import { GamesAppSetup } from '@/components/games/games-app-setup';
 
 // Makes everything under /games installable as the "Zalea Games" home-screen app.
@@ -23,6 +24,7 @@ export default function GamesLayout({ children }: { children: React.ReactNode })
   return (
     <>
       <GamesAppSetup />
+      <GamesAppMode />
       {children}
     </>
   );

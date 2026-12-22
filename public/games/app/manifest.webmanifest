@@ -4,7 +4,7 @@
   "short_name": "Zalea Games",
   "description": "Free learning games for kids: English, Maths, Science, Geography, Logic and Life Skills. No login required.",
   "lang": "en",
-  "start_url": "/games",
+  "start_url": "/games/play",
   "scope": "/games",
   "display": "standalone",
   "orientation": "any",

@@ -33,7 +33,8 @@
     "test:shapes-and-geometry": "node --test scripts/shapes-and-geometry.test.mjs",
     "test:matematik-tahun-1": "node --test scripts/matematik-tahun-1.test.mjs",
     "test:english-storybook": "node --test scripts/english-storybook.test.mjs",
-    "test:car-park-escape": "node --test scripts/car-park-escape.test.mjs"
+    "test:car-park-escape": "node --test scripts/car-park-escape.test.mjs",
+    "test:games-app": "node --test scripts/games-app.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
