@@ -25,6 +25,8 @@ function useProgress() {
   return p;
 }
 
+const list = (names: string[], and: string) => `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
+
 /** The island map: one place per topic. Open places link to their game; the rest say when they come. */
 export function PulauNomborMap() {
   const progress = useProgress();
@@ -55,7 +57,7 @@ export function PulauNomborMap() {
       })}
       {toast && <div className="pn-toast" role="status">{toast}</div>}
     </div>
-    <p className="pn-mapnote">{lang === 'en' ? <><b>Tap {openPlaces.map((p) => p.nameEn).join(' or ')}</b> to play.</> : <><b>Tekan {openPlaces.map((p) => p.name).join(' atau ')}</b> untuk bermain.</>}</p>
+    <p className="pn-mapnote">{lang === 'en' ? <><b>Tap {list(openPlaces.map((p) => p.nameEn), 'or')}</b> to play.</> : <><b>Tekan {list(openPlaces.map((p) => p.name), 'atau')}</b> untuk bermain.</>}</p>
   </div>;
 }
 
@@ -77,7 +79,7 @@ export function MatematikParentCorner() {
         <p>{x.t?.tries ? L(`${x.t.correct} daripada ${x.t.tries} jawapan betul (${pct}%)`, `${x.t.correct} of ${x.t.tries} answers correct (${pct}%)`) : L('Belum dicuba.', 'Not tried yet.')}</p>
       </div>;
     })}
-    <div className="pn-std"><h3>{L('Langkah seterusnya', 'Next step')}</h3><p>{!progress ? L('Memuatkan…', 'Loading…') : !tried.length ? L('Mulakan dengan Kedai Guli, Tahap 1.', 'Start with the Marble Shop, Level 1.') : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? (weakest.code.startsWith('1.') ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak kira benda sebenar dalam kumpulan sepuluh.`, `Practise SP ${weakest.code} again. Ask your child to count real things in groups of ten.`) : L(`Ulang latihan untuk SP ${weakest.code}. Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".`, `Practise SP ${weakest.code} again. Ask your child to say the number sentence out loud, for example "12 add 5 equals 17".`)) : L('Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.', 'Well done. Try the next level, or use real objects at home for similar questions.')}</p></div>
+    <div className="pn-std"><h3>{L('Langkah seterusnya', 'Next step')}</h3><p>{!progress ? L('Memuatkan…', 'Loading…') : !tried.length ? L('Mulakan dengan Kedai Guli, Tahap 1.', 'Start with the Marble Shop, Level 1.') : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? (weakest.code.startsWith('3.') ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak kira syiling atau wang kertas sebenar bersama anda.`, `Practise SP ${weakest.code} again. Count real coins or notes together.`) : weakest.code.startsWith('1.') ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak kira benda sebenar dalam kumpulan sepuluh.`, `Practise SP ${weakest.code} again. Ask your child to count real things in groups of ten.`) : L(`Ulang latihan untuk SP ${weakest.code}. Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".`, `Practise SP ${weakest.code} again. Ask your child to say the number sentence out loud, for example "12 add 5 equals 17".`)) : L('Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.', 'Well done. Try the next level, or use real objects at home for similar questions.')}</p></div>
     <p className="pn-muted">{L('Kemajuan disimpan pada peranti ini sahaja. Tiada akaun, nama atau data peribadi dihantar.', 'Progress is kept on this device only. No account, name or personal data is sent.')}</p>
   </div>;
 }

@@ -1,0 +1,294 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/front-desk/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-22",
+  "clips": [
+    {
+      "id": "guest-morning",
+      "text": "Hello! Good morning!",
+      "path": "/audio/front-desk/guest-morning.wav",
+      "duration": 1.52,
+      "sha256": "233c0afe8ca9396f6fc07bf1ec30749dd4a949a2794e01cbae6281e572ea992a",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-night",
+      "text": "I am going to bed. Good night!",
+      "path": "/audio/front-desk/guest-night.wav",
+      "duration": 1.87,
+      "sha256": "775cba239d232184b2529f34940aa64ffaf16e1234098af646ee204d70b4db7f",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-key",
+      "text": "Thank you for the key.",
+      "path": "/audio/front-desk/guest-key.wav",
+      "duration": 1.12,
+      "sha256": "f9ae239b33eb3581e909afe227c0605eac8d9ec4df7990e5241851b52f782b06",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-gift",
+      "text": "This apple is for you.",
+      "path": "/audio/front-desk/guest-gift.wav",
+      "duration": 1.62,
+      "sha256": "c7b27d1482ca244930b652ad93735c28c4d81f9daf82b808687b2dd59bcaba28",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-offer",
+      "text": "Would you like a banana?",
+      "path": "/audio/front-desk/guest-offer.wav",
+      "duration": 1.38,
+      "sha256": "e9558794ee9e061561f7b84e7563a033f7d933d1bc19e31552d42f5c24b68700",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-leave",
+      "text": "I am going home now. Goodbye!",
+      "path": "/audio/front-desk/guest-leave.wav",
+      "duration": 2.14,
+      "sha256": "ab094421162666217a87ff1d859a83d277e3d6609a7d9137ca8ce94f37b9fcbe",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-bag",
+      "text": "Oh no! You dropped my bag.",
+      "path": "/audio/front-desk/guest-bag.wav",
+      "duration": 2.6,
+      "sha256": "80a0ad2be910b902b97dfe22d7bf3df936c063b5f4e50ca1dc954c78b394ed5b",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-how",
+      "text": "How are you?",
+      "path": "/audio/front-desk/guest-how.wav",
+      "duration": 1.0,
+      "sha256": "ce510288596c9d4f000ca3cae919ceb289dc1bbf2a91ea2ac97a743c3c0fe0a3",
+      "approval": "approved"
+    },
+    {
+      "id": "say-morning",
+      "text": "Good morning!",
+      "path": "/audio/front-desk/say-morning.wav",
+      "duration": 0.97,
+      "sha256": "702ca4d944754672484b9d1cc0e054a09baa34d0dd9bafd173d44b711399cc53",
+      "approval": "approved"
+    },
+    {
+      "id": "say-night",
+      "text": "Good night!",
+      "path": "/audio/front-desk/say-night.wav",
+      "duration": 0.94,
+      "sha256": "249ac767e88d8918bcc75b77133316f9aadfd0a6f2a2a99939b60eafb493c46a",
+      "approval": "approved"
+    },
+    {
+      "id": "say-welcome",
+      "text": "You’re welcome.",
+      "path": "/audio/front-desk/say-welcome.wav",
+      "duration": 1.06,
+      "sha256": "bb2f006e6d6c424ea558b94df80441ebf48e597f161056da7a721b2b74e73105",
+      "approval": "approved"
+    },
+    {
+      "id": "say-thanks",
+      "text": "Thank you!",
+      "path": "/audio/front-desk/say-thanks.wav",
+      "duration": 0.8,
+      "sha256": "600717c960276552bc9bf57627034d96ae10293d070d2ded64e69649e1106acf",
+      "approval": "approved"
+    },
+    {
+      "id": "say-yes",
+      "text": "Yes, please.",
+      "path": "/audio/front-desk/say-yes.wav",
+      "duration": 1.06,
+      "sha256": "9405fa3ec8707dcfb3fd06e92cd24bee91b48a5cb0f61e237d06f059dc32af6d",
+      "approval": "approved"
+    },
+    {
+      "id": "say-bye",
+      "text": "Goodbye!",
+      "path": "/audio/front-desk/say-bye.wav",
+      "duration": 0.69,
+      "sha256": "15dfcb3e6cb2ed6985c351bf2267cde2a1e263da3e87a76c7e52785801e2336b",
+      "approval": "approved"
+    },
+    {
+      "id": "say-sorry",
+      "text": "I am sorry.",
+      "path": "/audio/front-desk/say-sorry.wav",
+      "duration": 1.16,
+      "sha256": "1eb2f77f1b63f6de2d70ba8d85c8c88bd2bfb5d22b6b7f6c91968c8e4673f092",
+      "approval": "approved"
+    },
+    {
+      "id": "say-fine",
+      "text": "I am very well, thank you.",
+      "path": "/audio/front-desk/say-fine.wav",
+      "duration": 2.1,
+      "sha256": "157c5bc6223834ebe3e38f083e7ca2e943b52d05013ff125840a88eed6683da6",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-name",
+      "text": "What is your name?",
+      "path": "/audio/front-desk/ask-name.wav",
+      "duration": 1.1,
+      "sha256": "9aab2db5935536e740b106c9d2c62d9e3d9dad8d7b62ab7fa85d5c33c2252db4",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-age",
+      "text": "How old are you?",
+      "path": "/audio/front-desk/ask-age.wav",
+      "duration": 1.08,
+      "sha256": "3b8d8bf5c76ea7934e47da396a6fb92b12991780829ea7b34314d79e17af3043",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-wake",
+      "text": "What time do you wake up?",
+      "path": "/audio/front-desk/ask-wake.wav",
+      "duration": 1.34,
+      "sha256": "369a4af999502c29c719e9ab6cde88273a25eb2404c9e6d0301c4aba68df7c16",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-breakfast",
+      "text": "What do you eat for breakfast?",
+      "path": "/audio/front-desk/ask-breakfast.wav",
+      "duration": 1.61,
+      "sha256": "2b11c79da76b9334d034e7fbe704f30c199e9bbae466344366463aacc008db38",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-school",
+      "text": "How do you go to school?",
+      "path": "/audio/front-desk/ask-school.wav",
+      "duration": 1.31,
+      "sha256": "3eff303f42b542222e600178f475e951cfbfe5748234423e621f81031bc6e947",
+      "approval": "approved"
+    },
+    {
+      "id": "ask-food",
+      "text": "What food do you like?",
+      "path": "/audio/front-desk/ask-food.wav",
+      "duration": 1.25,
+      "sha256": "6acbb075f9046c072e7d85d12e0559c95fde2d28ea459c10567e8eb8fd021fca",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-name",
+      "text": "My name is Tuppy.",
+      "path": "/audio/front-desk/tuppy-name.wav",
+      "duration": 1.12,
+      "sha256": "d5b10a49522cc60c251135a3d9910115cbc6e996dc3f319a480fac7d10799857",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-age",
+      "text": "I am six years old.",
+      "path": "/audio/front-desk/tuppy-age.wav",
+      "duration": 1.6,
+      "sha256": "dbd48a5f2b5340d23608df9aeed73e5f323d6dcc2767b25bedd2ce77a5bad1f9",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-wake",
+      "text": "I wake up at six o’clock.",
+      "path": "/audio/front-desk/tuppy-wake.wav",
+      "duration": 1.57,
+      "sha256": "05fa3bec07274226efb80b3dce70fa29a68eea153fe1f6ac2730f9c396466244",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-breakfast",
+      "text": "I eat bread and jam.",
+      "path": "/audio/front-desk/tuppy-breakfast.wav",
+      "duration": 1.53,
+      "sha256": "94f1d661d7e78cead24450e0a7fa87f2edf9d3b167e022815fe115e60bd7b57f",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-school",
+      "text": "I go to school by bus.",
+      "path": "/audio/front-desk/tuppy-school.wav",
+      "duration": 1.61,
+      "sha256": "4ba0691cced894b144be7eb48c726992d4600ebdf7c599f23e2a5412e289d9e7",
+      "approval": "approved"
+    },
+    {
+      "id": "tuppy-food",
+      "text": "I like bananas.",
+      "path": "/audio/front-desk/tuppy-food.wav",
+      "duration": 1.37,
+      "sha256": "519ef63c781d5496d744be43e2f09ef2adcec8193f7e98c23c5bf0bf564d485e",
+      "approval": "approved"
+    },
+    {
+      "id": "card-name",
+      "text": "My name is Sam.",
+      "path": "/audio/front-desk/card-name.wav",
+      "duration": 1.24,
+      "sha256": "3c4968393b6a34b66c71177ce269b5ec8163ce5bd0516a8c74a89f3f61d7d7e1",
+      "approval": "approved"
+    },
+    {
+      "id": "card-age",
+      "text": "I am seven years old.",
+      "path": "/audio/front-desk/card-age.wav",
+      "duration": 1.65,
+      "sha256": "0f309bad13485b4908c74647de25768a034cb3256efa175bfb078a2ad0796357",
+      "approval": "approved"
+    },
+    {
+      "id": "card-wake",
+      "text": "I wake up at seven o’clock.",
+      "path": "/audio/front-desk/card-wake.wav",
+      "duration": 1.62,
+      "sha256": "8c3e29cb047a081f079d1fe23701b0c28a8a3d3cb5ba575999f27295956c3234",
+      "approval": "approved"
+    },
+    {
+      "id": "card-food",
+      "text": "I like fish.",
+      "path": "/audio/front-desk/card-food.wav",
+      "duration": 1.19,
+      "sha256": "77263ab53fdc86868774f470b1b54f46d0760a55cd3e7fcb8626e920b1716f70",
+      "approval": "approved"
+    },
+    {
+      "id": "say-understand",
+      "text": "Sorry, I don’t understand.",
+      "path": "/audio/front-desk/say-understand.wav",
+      "duration": 1.9,
+      "sha256": "7675c0b20048924796cc9fc1ca7c6cced04156cce39e4c9eff4a576de73e36a9",
+      "approval": "approved"
+    },
+    {
+      "id": "say-again",
+      "text": "Please say that again.",
+      "path": "/audio/front-desk/say-again.wav",
+      "duration": 1.46,
+      "sha256": "02919e1e49429831c4c97b5171992ba55c841ca408aa7097c64a069fbc7a1cd7",
+      "approval": "approved"
+    },
+    {
+      "id": "guest-where",
+      "text": "Where is my key?",
+      "path": "/audio/front-desk/guest-where.wav",
+      "duration": 1.22,
+      "sha256": "61afcec22f8debfb18d80ad6c94d4c0ee7eb41248226910e1b50ecda70a42a9e",
+      "approval": "approved"
+    }
+  ]
+}

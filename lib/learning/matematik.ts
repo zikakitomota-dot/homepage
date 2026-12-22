@@ -8,7 +8,8 @@ import { malaysiaCurriculumPath } from './curriculum';
 export const matematikPath = malaysiaCurriculumPath + '/primary/tahun-1/matematik';
 export const basSekolahPath = matematikPath + '/bas-sekolah';
 export const kedaiGuliPath = matematikPath + '/kedai-guli';
-export const matematikRoutes = [matematikPath, basSekolahPath, kedaiGuliPath] as const;
+export const pasarMalamPath = matematikPath + '/pasar-malam';
+export const matematikRoutes = [matematikPath, basSekolahPath, kedaiGuliPath, pasarMalamPath] as const;
 
 export const dokumenKurikulum = {
   title: 'Dokumen Kurikulum Matematik Tahun 1, Kurikulum Persekolahan 2027',
@@ -45,7 +46,7 @@ export const topics: readonly Topic[] = [
 export const places: readonly Place[] = [
   { id: 'bas', name: 'Bas Sekolah', nameEn: 'School Bus', topicId: 'operasi', route: basSekolahPath, sign: '+−', x: 47, y: 52 },
   { id: 'guli', name: 'Kedai Guli', nameEn: 'Marble Shop', topicId: 'nombor', route: kedaiGuliPath, sign: '12', x: 30, y: 30 },
-  { id: 'pasar', name: 'Pasar Malam', nameEn: 'Night Market', topicId: 'wang', x: 68, y: 26 },
+  { id: 'pasar', name: 'Pasar Malam', nameEn: 'Night Market', topicId: 'wang', route: pasarMalamPath, sign: 'RM', x: 68, y: 26 },
   { id: 'rumah', name: 'Rumah Bentuk', nameEn: 'Shape House', topicId: 'ruang', x: 76, y: 50 },
   { id: 'jam', name: 'Menara Jam', nameEn: 'Clock Tower', topicId: 'masa', x: 24, y: 58 },
   { id: 'ulat', name: 'Taman Ulat', nameEn: 'Caterpillar Garden', topicId: 'panjang', x: 64, y: 72 },

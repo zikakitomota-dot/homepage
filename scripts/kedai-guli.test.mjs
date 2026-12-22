@@ -17,7 +17,7 @@ function memory() { const d = new Map(); return { getItem: (k) => d.get(k) ?? nu
 
 test('the shop covers every standard of topic 1.0 and nothing else', () => {
   assert.deepEqual(g.guliLevels.flatMap((l) => l.standards), m.topics.find((t) => t.id === 'nombor').standards.map((s) => s.code));
-  assert.deepEqual(m.openPlaces.map((p) => p.route), [m.basSekolahPath, m.kedaiGuliPath]);
+  assert.deepEqual(m.openPlaces.map((p) => p.route), [m.basSekolahPath, m.kedaiGuliPath, m.pasarMalamPath]);
 });
 
 test('every round is fair and within the KP2027 limits', () => {

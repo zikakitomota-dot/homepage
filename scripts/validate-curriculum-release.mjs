@@ -9,7 +9,7 @@ for(const[game,file]of [['detektif-bunyi','lib/learning/sounds.json'],['dengar-s
  for(const clip of clips){const key=game+':'+clip.id;assert.ok(!keys.has(key));keys.add(key);assert.equal(clip.approval,'approved',key);assert.equal(clip.reviewer,approval.reviewer,key);assert.equal(clip.reviewedAt,approval.reviewedAt,key);const record=approval.approvedAudio.find(r=>r.game===game&&r.id===clip.id);assert.ok(record,key);assert.equal(record.path,clip.path,key);assert.equal(crypto.createHash('sha256').update(await fs.readFile('public'+clip.path)).digest('hex'),record.sha256,key+' changed since owner approval');}
 }assert.equal(keys.size,73);console.log('Curriculum release gate: 73 owner-approved recordings; all hashes match the reviewed files.');
 // Each Wobbly Hotel room (Bahasa Inggeris) keeps its approval in its own list; every clip must be approved as it is now.
-for(const [room,file] of [['Room Service','room-service'],['Breakfast Room','breakfast-room']]){
+for(const [room,file] of [['Room Service','room-service'],['Front Desk','front-desk'],['Breakfast Room','breakfast-room']]){
 const service=JSON.parse(await fs.readFile(`lib/learning/${file}-audio.json`,'utf8'));
 assert.ok(service.reviewer&&service.reviewedAt,room+' clips have not been approved by the owner yet');
 for(const clip of service.clips){assert.equal(clip.approval,'approved',clip.id);assert.equal(crypto.createHash('sha256').update(await fs.readFile('public'+clip.path)).digest('hex'),clip.sha256,clip.id+' changed since owner approval');}

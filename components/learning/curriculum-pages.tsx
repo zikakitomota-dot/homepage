@@ -5,13 +5,13 @@ import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { alignmentDisclosure, alignmentDisclosureEn, curriculumActivities, detektifBunyi, detektifBunyiPath, learningPages } from '@/lib/learning/curriculum';
 import { sounds } from '@/lib/learning/detektif-bunyi';
-import { basSekolahPath, kedaiGuliPath } from '@/lib/learning/matematik';
+import { basSekolahPath, kedaiGuliPath, pasarMalamPath } from '@/lib/learning/matematik';
 import { beritaPath } from '@/lib/learning/bilik-berita';
 import { posterPath } from '@/lib/learning/studio-poster';
 import { konsertPath } from '@/lib/learning/pentas-konsert';
 import { laluanPath } from '@/lib/learning/laluan';
 import { klinikCeriaPath, tamanAlamPath } from '@/lib/learning/alam-manusia';
-import { breakfastRoomPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
+import { breakfastRoomPath, frontDeskPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { Fold } from '@/components/good-to-know';
 import { DetektifBunyiGame } from './detektif-bunyi-game';
@@ -54,8 +54,8 @@ export function DetektifBunyiPage() {
 export function CurriculumActivityList(){
   const groups:{subject:string;world:string;items:{title:string;href:string}[]}[]=[
     {subject:'Bahasa Melayu',world:'Radio Kata',items:[...curriculumActivities.map(activity=>({title:activity.title as string,href:activity.route as string})),{title:'Bilik Berita',href:beritaPath},{title:'Studio Poster',href:posterPath},{title:'Pentas Konsert',href:konsertPath}]},
-    {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Breakfast Room',href:breakfastRoomPath}]},
-    {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath}]},
+    {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Front Desk',href:frontDeskPath},{title:'Breakfast Room',href:breakfastRoomPath}]},
+    {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath}]},
     {subject:'Alam dan Manusia',world:'Kampung Adiwira',items:[{title:'Taman Alam',href:tamanAlamPath},{title:'Klinik Ceria',href:klinikCeriaPath}]},
   ];
   return <div className="grid gap-5 sm:grid-cols-2" lang="ms">{groups.map(group=><div key={group.subject}><h4 className="font-bold text-foreground">{group.subject}</h4><p className="text-sm">{group.world}</p><ul className="mt-1">{group.items.map(item=><li key={item.href}><Link href={item.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{item.title}</Link></li>)}</ul></div>)}</div>;

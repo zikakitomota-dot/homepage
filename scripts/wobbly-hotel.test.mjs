@@ -16,10 +16,10 @@ test.after(() => rmSync(out, { recursive: true, force: true }));
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
 function memory() { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; }
 
-test('six rooms follow the areas of the document; Room Service and Breakfast Room are open', () => {
+test('six rooms follow the areas of the document; Room Service, Front Desk and Breakfast Room are open', () => {
   assert.deepEqual(wh.rooms.map((r) => [r.name, r.area]), [['Room Service', '1.0 Listening Skill'], ['Front Desk', '2.0 Speaking Skill'], ['Breakfast Room', '3.0 Reading Skill'], ['Post Room', '4.0 Writing Skill'], ['Music Room', 'Language Arts'], ['Lost and Found', 'Language Awareness']]);
-  assert.deepEqual(wh.openRooms.map((r) => r.route), ['room-service', 'breakfast-room'].map((r) => '/learning/malaysia/curriculum/primary/tahun-1/bahasa-inggeris/' + r));
-  assert.deepEqual([...wh.hotelRoutes], [wh.hotelPath, wh.roomServicePath, wh.breakfastRoomPath]);
+  assert.deepEqual(wh.openRooms.map((r) => r.route), ['room-service', 'front-desk', 'breakfast-room'].map((r) => '/learning/malaysia/curriculum/primary/tahun-1/bahasa-inggeris/' + r));
+  assert.deepEqual([...wh.hotelRoutes], [wh.hotelPath, wh.roomServicePath, wh.frontDeskPath, wh.breakfastRoomPath]);
   assert.deepEqual(wh.serviceStandards, ['1.2.1', '1.3.1', '1.2.2', '1.2.3']);
 });
 

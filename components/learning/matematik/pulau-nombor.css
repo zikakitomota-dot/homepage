@@ -126,6 +126,38 @@ button.pn-tile{box-shadow:0 5px 0 var(--pn-ink)}
 .pn-half .pn-marble{width:34px;height:34px}
 .pn-half .pn-lid{width:110px;height:96px}
 
+/* Pasar Malam */
+.pn-night{background:linear-gradient(#26335c 0 62%,#7a4a2a 62% 64%,#a8693a 64%)}
+.pn-bulbs{display:flex;justify-content:space-between;margin:0 -4px auto;padding-top:16px;border-top:4px solid var(--pn-ink)}
+.pn-bulbs i{width:16px;height:16px;border-radius:50%;background:#ffd766;box-shadow:0 0 12px 3px rgba(255,199,39,.55)}
+.pn-bulbs i:nth-child(even){margin-top:10px;background:#ff9d7e}
+.pn-cash{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pn-piece{display:block;padding:2px;border:0;border-radius:12px;background:none}
+button.pn-piece{cursor:pointer}
+button.pn-piece:focus-visible,.pn-purse:focus-visible{outline:3px solid var(--pn-ink);outline-offset:2px}
+.pn-note,.pn-coin{display:block;pointer-events:none}
+.pn-note{width:112px;height:auto}
+.pn-coin{width:74px;height:74px}
+.pn-piece.pn-wrong,.pn-purse.pn-wrong{background:#ffd2c8}
+.pn-piece.pn-yes,.pn-purse.pn-yes{background:#d9f2cf}
+.pn-tag{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px}
+.pn-tag b{padding:4px 14px;border-radius:10px;background:#fff1b8;font:700 28px var(--z-font-display),sans-serif}
+.pn-goods{width:64px;height:64px}
+.pn-mat{width:100%;min-height:96px;padding:10px;border:3px dashed #8a97a0;border-radius:14px}
+.pn-mat p{margin:0;font-weight:700;color:var(--pn-muted)}
+.pn-mat .pn-note{width:84px}.pn-mat .pn-coin{width:56px;height:56px}
+.pn-wallet{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;max-width:520px;margin:12px auto 0}
+.pn-wallet .pn-btn{display:grid;place-items:center;min-height:76px;padding:6px 4px;background:#fff;border:3px solid var(--pn-ink);box-shadow:0 4px 0 var(--pn-ink)}
+.pn-wallet .pn-btn:disabled{opacity:.45}
+.pn-wallet .pn-note{width:100%;max-width:104px}.pn-wallet .pn-coin{width:60px;height:60px}
+.pn-purses{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.pn-purse{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:170px;padding:10px 6px;border:3px solid var(--pn-ink);border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--pn-ink);color:var(--pn-ink);cursor:pointer}
+.pn-purse b{font:700 20px var(--z-font-display),sans-serif}
+.pn-purse em{margin-top:auto;font:700 22px var(--z-font-display),sans-serif}
+.pn-purse .pn-note{width:82px}.pn-purse .pn-coin{width:52px;height:52px}
+.pn-same{display:block;width:100%;max-width:340px;margin:12px auto 0}
+.pn-longsum{font-size:20px;line-height:1.35}
+
 /* Parent corner */
 .pn-parent{display:grid;gap:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:3px 4px 0 rgba(0,0,0,.12)}
 .pn-std{background:#f1f8f9;border:1px solid var(--pn-line);border-radius:14px;padding:12px 14px}
@@ -136,5 +168,5 @@ button.pn-tile{box-shadow:0 5px 0 var(--pn-ink)}
 
 @media (max-width:600px){.pn-game{min-height:0}.pn-scene{min-height:0;flex:none;padding-top:40px}.pn-hills{top:0;height:70%}.pn-shell{border-radius:22px}}
 @media (max-width:520px){.pn-pin{width:86px;font-size:12px}.pn-pin small{display:none}.pn-pin .pn-drop{width:42px;height:42px}}
-@media (max-width:420px){.pn-shop{padding:0 8px 12px}.pn-counter{padding:10px 6px}.pn-tile{font-size:22px;min-height:60px}.pn-row{gap:5px}.pn-jars{gap:8px}.pn-shop{min-height:250px}.pn-counter{min-height:170px}.pn-bag{width:50px;height:57px}.pn-bus{padding-left:40px}.pn-driver{width:28px;left:6px}.pn-say{font-size:16px}}
+@media (max-width:420px){.pn-shop{padding:0 8px 12px}.pn-counter{padding:10px 6px}.pn-tile{font-size:22px;min-height:60px}.pn-row{gap:5px}.pn-jars{gap:8px}.pn-shop{min-height:250px}.pn-night{padding-top:0}.pn-purse .pn-note{width:62px}.pn-purse .pn-coin{width:46px;height:46px}.pn-purse .pn-cash{gap:4px}.pn-longsum{font-size:18px}.pn-note{width:96px}.pn-counter{min-height:170px}.pn-bag{width:50px;height:57px}.pn-bus{padding-left:40px}.pn-driver{width:28px;left:6px}.pn-say{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.pn-pin .pn-drop,.pn-hop,.pn-sticker{animation:none!important}}

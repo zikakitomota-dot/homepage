@@ -1,6 +1,6 @@
 // The Wobbly Hotel: the Bahasa Inggeris Tahun 1 (SK) world. One room per area of the KP2027 Dokumen Kurikulum:
 // the four skills, Language Arts and Language Awareness. Open so far: Room Service (1.0 Listening; its content is in
-// this file) and Breakfast Room (3.0 Reading; its content is in breakfast-room.ts). Progress for every room lives here.
+// this file), Front Desk (2.0 Speaking; front-desk.ts) and Breakfast Room (3.0 Reading; breakfast-room.ts). Progress for every room lives here.
 // The activity is in English, because that is the skill being taught; text for grown-ups switches between BM and EN.
 import { bi, type Bi } from './lang';
 import { malaysiaCurriculumPath } from './curriculum';
@@ -8,8 +8,9 @@ import audioData from './room-service-audio.json';
 
 export const hotelPath = malaysiaCurriculumPath + '/primary/tahun-1/bahasa-inggeris';
 export const roomServicePath = hotelPath + '/room-service';
+export const frontDeskPath = hotelPath + '/front-desk';
 export const breakfastRoomPath = hotelPath + '/breakfast-room';
-export const hotelRoutes = [hotelPath, roomServicePath, breakfastRoomPath] as const;
+export const hotelRoutes = [hotelPath, roomServicePath, frontDeskPath, breakfastRoomPath] as const;
 
 export const dokumenInggeris = { title: 'Dokumen Kurikulum Bahasa Inggeris Sekolah Kebangsaan Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
@@ -20,7 +21,7 @@ export type Room = { id: RoomId; name: string; storey: Storey; skill: Bi; area: 
 /** Six rooms, in the order of the curriculum document. Room names stay in English in both languages. */
 export const rooms: readonly Room[] = [
   { id: 'service', name: 'Room Service', storey: 'teapot', skill: bi('Mendengar', 'Listening'), area: '1.0 Listening Skill', route: roomServicePath },
-  { id: 'desk', name: 'Front Desk', storey: 'suitcase', skill: bi('Bertutur', 'Speaking'), area: '2.0 Speaking Skill' },
+  { id: 'desk', name: 'Front Desk', storey: 'suitcase', skill: bi('Bertutur', 'Speaking'), area: '2.0 Speaking Skill', route: frontDeskPath },
   { id: 'breakfast', name: 'Breakfast Room', storey: 'toaster', skill: bi('Membaca', 'Reading'), area: '3.0 Reading Skill', route: breakfastRoomPath },
   { id: 'post', name: 'Post Room', storey: 'postbox', skill: bi('Menulis', 'Writing'), area: '4.0 Writing Skill' },
   { id: 'music', name: 'Music Room', storey: 'drum', skill: bi('Lagu dan cerita', 'Songs and stories'), area: 'Language Arts' },
@@ -42,6 +43,13 @@ export const breakfastSegments: readonly Segment<BreakfastSegmentId>[] = [
   { id: 'words', name: bi('Bina perkataan', 'Build a word'), standards: ['3.1.2', '3.1.3', '3.1.4'] },
   { id: 'orders', name: bi('Baca pesanan', 'Read an order'), standards: ['3.3.1'] },
   { id: 'menu', name: bi('Baca menu', 'Read the menu'), standards: ['3.2.1', '3.2.2'] },
+];
+export type DeskSegmentId = 'polite' | 'me' | 'ask' | 'help';
+export const deskSegments: readonly Segment<DeskSegmentId>[] = [
+  { id: 'polite', name: bi('Sapaan dan kata sopan', 'Greetings and polite words'), standards: ['2.2.1'] },
+  { id: 'me', name: bi('Cerita tentang diri', 'Talk about yourself'), standards: ['2.1.1'] },
+  { id: 'ask', name: bi('Tanya tetamu', 'Ask the guest'), standards: ['2.2.2'] },
+  { id: 'help', name: bi('Apabila tidak faham', 'When you don’t understand'), standards: ['2.4.1'] },
 ];
 
 export type Colour = 'red' | 'blue' | 'yellow' | 'green';
@@ -148,14 +156,17 @@ export const shiftStars = (mistakes: number): 1 | 2 | 3 => (mistakes === 0 ? 3 :
 export const HOTEL_STORAGE_KEY = 'zalea-wobbly-hotel-v1';
 export const HOTEL_EVENT = 'zalea-wobbly-hotel-changed';
 export type Tally = { correct: number; tries: number };
-export type BreakfastProgress = { visits: number; bestStars: number; segments: Record<BreakfastSegmentId, Tally> };
+export type RoomProgress<Id extends string> = { visits: number; bestStars: number; segments: Record<Id, Tally> };
+export type DeskProgress = RoomProgress<DeskSegmentId>;
+export type BreakfastProgress = RoomProgress<BreakfastSegmentId>;
 /** The top-level shifts, bestStars and service tallies are Room Service's: it was the only room when version 1 was first
  * saved. Rooms opened later keep theirs under their own key, so older progress still reads as it did. */
-export type HotelProgress = { version: 1; keys: RoomId[]; shifts: number; bestStars: number; lastGuest: GuestId | null; service: Record<SegmentId, Tally>; breakfast: BreakfastProgress };
+export type HotelProgress = { version: 1; keys: RoomId[]; shifts: number; bestStars: number; lastGuest: GuestId | null; service: Record<SegmentId, Tally>; desk: DeskProgress; breakfast: BreakfastProgress };
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 export const emptyTally = (): Record<SegmentId, Tally> => ({ words: { correct: 0, tries: 0 }, instructions: { correct: 0, tries: 0 }, questions: { correct: 0, tries: 0 } });
 export const emptyBreakfastTally = (): Record<BreakfastSegmentId, Tally> => ({ words: { correct: 0, tries: 0 }, orders: { correct: 0, tries: 0 }, menu: { correct: 0, tries: 0 } });
-export const emptyHotelProgress = (): HotelProgress => ({ version: 1, keys: [], shifts: 0, bestStars: 0, lastGuest: null, service: emptyTally(), breakfast: { visits: 0, bestStars: 0, segments: emptyBreakfastTally() } });
+export const emptyDeskTally = (): Record<DeskSegmentId, Tally> => ({ polite: { correct: 0, tries: 0 }, me: { correct: 0, tries: 0 }, ask: { correct: 0, tries: 0 }, help: { correct: 0, tries: 0 } });
+export const emptyHotelProgress = (): HotelProgress => ({ version: 1, keys: [], shifts: 0, bestStars: 0, lastGuest: null, service: emptyTally(), desk: { visits: 0, bestStars: 0, segments: emptyDeskTally() }, breakfast: { visits: 0, bestStars: 0, segments: emptyBreakfastTally() } });
 const whole = (n: unknown, max = 100000) => (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max ? n : 0);
 const roomIds = rooms.map((r) => r.id);
 
@@ -169,9 +180,13 @@ export function parseHotelProgress(text: string): HotelProgress {
   p.lastGuest = guests.find((g) => g.id === raw.lastGuest)?.id ?? null;
   const tally = (t: Partial<Tally> | undefined): Tally => { const tries = whole(t?.tries), correct = whole(t?.correct); return correct <= tries ? { correct, tries } : { correct: 0, tries: 0 }; };
   for (const s of serviceSegments) p.service[s.id] = tally(raw.service?.[s.id]);
-  p.breakfast.visits = whole(raw.breakfast?.visits);
-  p.breakfast.bestStars = whole(raw.breakfast?.bestStars, 3);
-  for (const s of breakfastSegments) p.breakfast.segments[s.id] = tally(raw.breakfast?.segments?.[s.id]);
+  const room = <Id extends string>(to: RoomProgress<Id>, from: Partial<RoomProgress<Id>> | undefined, parts: readonly Segment<Id>[]) => {
+    to.visits = whole(from?.visits);
+    to.bestStars = whole(from?.bestStars, 3);
+    for (const s of parts) to.segments[s.id] = tally(from?.segments?.[s.id]);
+  };
+  room(p.desk, raw.desk, deskSegments);
+  room(p.breakfast, raw.breakfast, breakfastSegments);
   return p;
 }
 function area(target?: StorageLike): StorageLike | null {
@@ -196,12 +211,21 @@ export function recordShift(result: { stars: number; lastGuest: GuestId; segment
   for (const s of serviceSegments) p.service[s.id] = addTally(p.service[s.id], result.segments[s.id]);
   return finish(p, 'service', target);
 }
-export function recordBreakfast(result: { stars: number; lastGuest: GuestId; segments: Record<BreakfastSegmentId, Tally> }, target?: StorageLike): HotelProgress {
-  const p = readHotelProgress(target), b = p.breakfast;
-  b.visits += 1;
-  b.bestStars = Math.max(b.bestStars, Math.min(3, result.stars));
+type RoomResult<Id extends string> = { stars: number; lastGuest: GuestId; segments: Record<Id, Tally> };
+function addVisit<Id extends string>(p: HotelProgress, to: RoomProgress<Id>, parts: readonly Segment<Id>[], result: RoomResult<Id>) {
+  to.visits += 1;
+  to.bestStars = Math.max(to.bestStars, Math.min(3, result.stars));
   p.lastGuest = result.lastGuest;
-  for (const s of breakfastSegments) b.segments[s.id] = addTally(b.segments[s.id], result.segments[s.id]);
+  for (const s of parts) to.segments[s.id] = addTally(to.segments[s.id], result.segments[s.id]);
+}
+export function recordDesk(result: RoomResult<DeskSegmentId>, target?: StorageLike): HotelProgress {
+  const p = readHotelProgress(target);
+  addVisit(p, p.desk, deskSegments, result);
+  return finish(p, 'desk', target);
+}
+export function recordBreakfast(result: RoomResult<BreakfastSegmentId>, target?: StorageLike): HotelProgress {
+  const p = readHotelProgress(target);
+  addVisit(p, p.breakfast, breakfastSegments, result);
   return finish(p, 'breakfast', target);
 }
 
@@ -209,8 +233,10 @@ export type RoomReport = { visits: number; bestStars: number; segments: (Segment
 /** One open room's parts, SP codes and progress; null while the room is still being built. */
 export function roomReport(id: RoomId, p: HotelProgress = emptyHotelProgress()): RoomReport | null {
   if (id === 'service') return { visits: p.shifts, bestStars: p.bestStars, segments: serviceSegments.map((s) => ({ ...s, tally: p.service[s.id] })) };
-  if (id === 'breakfast') return { visits: p.breakfast.visits, bestStars: p.breakfast.bestStars, segments: breakfastSegments.map((s) => ({ ...s, tally: p.breakfast.segments[s.id] })) };
+  const report = <Id extends string>(room: RoomProgress<Id>, parts: readonly Segment<Id>[]): RoomReport => ({ visits: room.visits, bestStars: room.bestStars, segments: parts.map((s) => ({ ...s, tally: room.segments[s.id] })) });
+  if (id === 'desk') return report(p.desk, deskSegments);
+  if (id === 'breakfast') return report(p.breakfast, breakfastSegments);
   return null;
 }
 /** The whole hotel, for the subject's stamp on the Laluan Tahun 1 ticket. */
-export const hotelTotals = (p: HotelProgress): { visits: number; stars: number } => ({ visits: p.shifts + p.breakfast.visits, stars: p.bestStars + p.breakfast.bestStars });
+export const hotelTotals = (p: HotelProgress): { visits: number; stars: number } => ({ visits: p.shifts + p.desk.visits + p.breakfast.visits, stars: p.bestStars + p.desk.bestStars + p.breakfast.bestStars });

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
-import { breakfastRoomPath, breakfastSegments, dokumenInggeris, hotelPath, openRooms, rooms, roomServicePath, serviceSegments } from '@/lib/learning/wobbly-hotel';
+import { breakfastRoomPath, breakfastSegments, deskSegments, dokumenInggeris, frontDeskPath, hotelPath, openRooms, rooms, roomServicePath, serviceSegments } from '@/lib/learning/wobbly-hotel';
 import { laluanPath } from '@/lib/learning/laluan';
 import { bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
@@ -9,6 +9,7 @@ import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
 import { HotelMap, HotelParentCorner } from './hotel-map';
 import { BreakfastRoomGame } from './breakfast-room-game';
+import { FrontDeskGame } from './front-desk-game';
 import { RoomServiceGame } from './room-service-game';
 
 const crumb = { path: hotelPath, title: bi('Bahasa Inggeris', 'English') };
@@ -26,6 +27,10 @@ const spText: Record<string, { ms: string; en: string }> = {
   '1.2.1': { ms: 'Mengenal perkataan dan nombor yang sudah biasa didengar.', en: 'Recognising familiar words and numbers.' },
   '1.3.1': { ms: 'Meneka maksud perkataan dengan bantuan gambar.', en: 'Working out a word with the help of a picture.' },
   '1.2.2': { ms: 'Memahami arahan yang pendek dan mudah.', en: 'Understanding short, simple instructions.' },
+  '2.2.1': { ms: 'Memberi salam, berterima kasih, meminta maaf dan mengucapkan selamat tinggal.', en: 'Greeting, thanking, saying sorry and saying goodbye.' },
+  '2.1.1': { ms: 'Bercerita tentang diri dengan ayat pendek.', en: 'Talking about yourself in short phrases.' },
+  '2.2.2': { ms: 'Bertanya dan menjawab soalan mudah tentang diri dan rutin harian.', en: 'Asking and answering simple questions about yourself and your day.' },
+  '2.4.1': { ms: 'Memberitahu dengan sopan apabila tidak faham.', en: 'Saying politely that you don’t understand.' },
   '3.1.2': { ms: 'Mengenal huruf di awal, tengah dan akhir perkataan.', en: 'Recognising the letters at the start, middle and end of a word.' },
   '3.1.3': { ms: 'Menggabungkan bunyi menjadi perkataan, contohnya j-a-m dan p-l-u-m.', en: 'Blending sounds into words such as j-a-m and p-l-u-m.' },
   '3.1.4': { ms: 'Mencerakinkan perkataan kepada bunyinya.', en: 'Splitting a word into its sounds.' },
@@ -44,7 +49,7 @@ export function HotelPage() {
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="The Wobbly Hotel"><HotelMap /></section>
     {parentCorner}
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
-      <Fold title={<T t={bi('Apakah enam bilik ini?', 'What are the six rooms?')} />}><p><T t={bi('Empat bilik untuk mendengar, bertutur, membaca dan menulis, serta dua bilik untuk seni bahasa dan tatabahasa, mengikut susunan dokumen kurikulum. Room Service dan Breakfast Room sudah dibuka; bilik lain sedang dibina.', 'Four rooms for listening, speaking, reading and writing, and two for language arts and grammar, as the curriculum document sets them out. Room Service and Breakfast Room are open; the other rooms are being built.')} /></p></Fold>
+      <Fold title={<T t={bi('Apakah enam bilik ini?', 'What are the six rooms?')} />}><p><T t={bi('Empat bilik untuk mendengar, bertutur, membaca dan menulis, serta dua bilik untuk seni bahasa dan tatabahasa, mengikut susunan dokumen kurikulum. Room Service, Front Desk dan Breakfast Room sudah dibuka; bilik lain sedang dibina.', 'Four rooms for listening, speaking, reading and writing, and two for language arts and grammar, as the curriculum document sets them out. Room Service, Front Desk and Breakfast Room are open; the other rooms are being built.')} /></p></Fold>
       {dataFold}
     </GoodToKnow>
     {disclaimer('The Wobbly Hotel')}
@@ -83,5 +88,23 @@ export function BreakfastRoomPage() {
       {dataFold}
     </GoodToKnow>
     {disclaimer('Breakfast Room')}
+  </CurriculumShell>;
+}
+
+/** Front Desk (2.0 Speaking Skill). */
+export function FrontDeskPage() {
+  const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Front Desk', url: SITE_URL + frontDeskPath, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: 'English speaking: greetings, polite words, talking about yourself and asking simple questions' };
+  return <CurriculumShell path={frontDeskPath} title="Front Desk" extraCrumbs={[crumb, { path: frontDeskPath, title: 'Front Desk' }]} description={bi('Pilih ayat yang sesuai untuk tetamu, kemudian sebut dengan kuat.', 'Pick the right thing to say to each guest, then say it out loud.')}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+    <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Front Desk"><FrontDeskGame /></section>
+    {parentCorner}
+    <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
+      <Fold title={<T t={bi('Bagaimana anak bermain?', 'How does my child play?')} />}><p><T t={bi('Anak dengar tetamu, pilih jawapan, kemudian sebut ayat itu dengan kuat. Tekan pembesar suara merah untuk dengar setiap pilihan. Ada sebelas perbualan pendek.', 'Your child listens to the guest, picks a reply, then says it out loud. Press a red speaker to hear each choice. There are eleven short talks.')} /></p></Fold>
+      <Fold title={<T t={bi('Adakah halaman ini mendengar anak saya?', 'Does this page listen to my child?')} />}><p><T t={bi('Tidak. Mikrofon tidak digunakan dan tiada suara dirakam. Halaman ini tidak boleh menyemak sebutan, jadi duduklah bersama dan dengar anak bercakap. Bintang adalah untuk pilihan jawapan sahaja.', 'No. The microphone is never used and no voice is recorded. The page cannot check pronunciation, so sit together and listen to your child speak. The stars are only for picking the right words.')} /></p></Fold>
+      <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}><ul>{deskSegments.flatMap((s) => s.standards).map((code) => <li key={code}><b>{code}</b> <T t={bi(spText[code].ms, spText[code].en)} /></li>)}</ul></Fold>
+      <Fold title={<T t={bi('Suara siapa ini?', 'Whose voice is it?')} />}><p><T t={bi('Suara dijana oleh komputer dengan model Chatterbox (lesen MIT), bukan rakaman orang sebenar.', 'The voice is computer-generated with the Chatterbox model (MIT licence), not a recording of a real person.')} /></p></Fold>
+      {dataFold}
+    </GoodToKnow>
+    {disclaimer('Front Desk')}
   </CurriculumShell>;
 }

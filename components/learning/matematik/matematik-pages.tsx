@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
-import { basSekolahPath, busLevels, dokumenKurikulum, kedaiGuliPath, matematikPath, places, topics } from '@/lib/learning/matematik';
+import { basSekolahPath, busLevels, dokumenKurikulum, kedaiGuliPath, matematikPath, pasarMalamPath, places, topics } from '@/lib/learning/matematik';
 import { guliLevels } from '@/lib/learning/kedai-guli';
+import { pasarLevels } from '@/lib/learning/pasar-malam';
 import { bi } from '@/lib/learning/lang';
 import { laluanPath } from '@/lib/learning/laluan';
 import { safeJsonLd } from '@/lib/seo';
@@ -10,6 +11,7 @@ import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
 import { BasSekolahGame } from './bas-sekolah-game';
 import { KedaiGuliGame } from './kedai-guli-game';
+import { PasarMalamGame } from './pasar-malam-game';
 import { MatematikParentCorner, PulauNomborMap } from './pulau-nombor-map';
 
 const docRef = `${dokumenKurikulum.title} (${dokumenKurikulum.publisher}, ${dokumenKurikulum.edition}, ISBN ${dokumenKurikulum.isbn})`;
@@ -39,7 +41,7 @@ export function MatematikSubjectPage() {
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="topics">
       <h2 id="topics" className="text-3xl font-bold tracking-tight"><T t={bi('Tujuh tajuk, tujuh tempat', 'Seven topics, seven places')} /></h2>
-      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat di pulau mengikut satu tajuk Matematik Tahun 1 dan had kandungannya, contohnya tambah hingga 30 dan masa dalam jam sahaja. Kedai Guli dan Bas Sekolah sudah dibuka; tempat lain sedang dibina.', 'Each place on the island follows one Year 1 Maths topic and its limits, for example adding to 30 and time in hours only. The Marble Shop and the School Bus are open; the other places are being built.')} /></p>
+      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat di pulau mengikut satu tajuk Matematik Tahun 1 dan had kandungannya, contohnya tambah hingga 30 dan masa dalam jam sahaja. Kedai Guli, Bas Sekolah dan Pasar Malam sudah dibuka; tempat lain sedang dibina.', 'Each place on the island follows one Year 1 Maths topic and its limits, for example adding to 30 and time in hours only. The Marble Shop, the School Bus and the Night Market are open; the other places are being built.')} /></p>
       <div className="mt-6"><StandardsList topicIds={topics.map((t) => t.id)} /></div>
     </section>
     <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="parent">
@@ -84,6 +86,21 @@ export function KedaiGuliPage() {
       <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}><ul>{guliLevels.map((l) => <li key={l.level}><b><T t={bi(`Tahap ${l.level}: ${l.name.ms}`, `Level ${l.level}: ${l.name.en}`)} /></b> · SP {l.standards.join(', ')}</li>)}</ul></Fold>
       <Fold title={<T t={bi('Kenapa guli dalam beg sepuluh?', 'Why are the marbles in bags of ten?')} />}><p><T t={bi('Supaya anak nampak puluh dan sa. 34 ialah 3 beg sepuluh dan 4 guli lagi. Apabila ada 10 guli, semuanya masuk ke dalam satu beg.', 'So your child can see tens and ones. 34 is 3 bags of ten and 4 more marbles. When there are 10 single marbles, they go into a bag.')} /></p></Fold>
       <Fold title={<T t={bi('Bagaimana membantu di rumah?', 'How can I help at home?')} />}><p><T t={bi('Kira benda sebenar seperti butang atau klip kertas dalam kumpulan sepuluh. Kemudian sorok sebahagian dan tanya berapa yang tersembunyi.', 'Count real things like buttons or paper clips in groups of ten. Then hide some and ask how many are hidden.')} /></p></Fold>
+      <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p></Fold>
+    </GoodToKnow>
+  </CurriculumShell>;
+}
+
+export function PasarMalamPage() {
+  const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Pasar Malam', url: SITE_URL + pasarMalamPath, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: 'Wang kertas hingga RM10 dan duit syiling hingga RM1' };
+  return <CurriculumShell path={pasarMalamPath} title={bi('Pasar Malam', 'Pasar Malam (Night Market)')} description={bi('Ringgit dan sen · Matematik Tahun 1 (KP2027)', 'Ringgit and sen · Matematik Year 1 (KP2027)')} extraCrumbs={[crumb, { path: pasarMalamPath, title: bi('Pasar Malam', 'Night Market') }]}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+    <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Pasar Malam"><PasarMalamGame /></section>
+    <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
+      <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}><ul>{pasarLevels.map((l) => <li key={l.level}><b><T t={bi(`Tahap ${l.level}: ${l.name.ms}`, `Level ${l.level}: ${l.name.en}`)} /></b> · SP {l.standards.join(', ')}</li>)}</ul></Fold>
+      <Fold title={<T t={bi('Adakah ini gambar wang sebenar?', 'Are these pictures of real money?')} />}><p><T t={bi('Tidak. Wang di sini ialah lukisan kami sendiri. Warna, nilai dan susunan saiz syiling mengikut wang Malaysia supaya anak mudah mengenalnya di dalam dompet.', 'No. The money here is our own drawing. The colours, values and order of coin sizes follow Malaysian money, so your child can recognise it in a purse.')} /></p></Fold>
+      <Fold title={<T t={bi('Kenapa ringgit dan sen tidak dicampur?', 'Why are ringgit and sen kept apart?')} />}><p><T t={bi('Tahun 1 mengira, menukar dan membanding wang kertas dengan wang kertas, dan syiling dengan syiling sahaja.', 'Year 1 counts, swaps and compares notes with notes, and coins with coins only.')} /></p></Fold>
+      <Fold title={<T t={bi('Bagaimana membantu di rumah?', 'How can I help at home?')} />}><p><T t={bi('Kumpulkan beberapa syiling dan minta anak buat 50 sen dengan dua cara. Semasa membeli-belah, biar anak bayar barang yang harganya tepat.', 'Gather a few coins and ask your child to make 50 sen in two ways. When you shop, let your child pay for something with the exact money.')} /></p></Fold>
       <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p></Fold>
     </GoodToKnow>
   </CurriculumShell>;
