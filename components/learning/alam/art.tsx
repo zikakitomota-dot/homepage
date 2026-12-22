@@ -82,6 +82,11 @@ export function FeelingFace({ feeling, size = 52 }: { feeling: Feeling; size?: n
   return <svg viewBox="-24 -24 48 48" width={size} height={size} aria-hidden="true"><circle r="20" fill={feeling === 'marah' ? '#f4a07e' : '#ffd66b'} stroke={ink} strokeWidth="2.5" />{face}</svg>;
 }
 
+/** One to three stars at the end of a mission. */
+export function Stars({ stars, label }: { stars: number; label: string }) {
+  return <div className="ka-stars" role="img" aria-label={label}>{[1, 2, 3].map((n) => <svg key={n} viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.4 4.6L18.2 22 12 18.1 5.8 22l1.6-7.8L2 9.6 9 9z" fill={n <= stars ? '#ffce00' : '#e2e2e2'} stroke={ink} strokeWidth="1.5" strokeLinejoin="round" /></svg>)}</div>;
+}
+
 /** The badge for one place, shown on the cape. */
 export function Badge({ id, on, size = 30 }: { id: PlaceId; on: boolean; size?: number }) {
   const colour: Record<PlaceId, string> = { rumah: '#a3361a', klinik: '#e2664f', balai: '#1f4f8a', taman: '#1d6b3c', menara: '#e0a400', markas: '#6b2fb3' };

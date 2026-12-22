@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ALAM_EVENT, places, readAlamProgress, tamanSegments, type AlamProgress, type Place } from '@/lib/learning/alam-manusia';
+import { ALAM_EVENT, openPlaces, placeReport, places, readAlamProgress, type AlamProgress, type Place } from '@/lib/learning/alam-manusia';
 import { useLang } from '../lang';
 import { Adi, Badge, Building } from './art';
 import './alam.css';
@@ -39,9 +39,13 @@ export function KampungMap() {
   const status = (pl: Place) => {
     if (!pl.route) return pl.id === 'markas' ? L('Tema 6.0 · buka selepas 5 lencana', 'Theme 6.0 · opens after 5 badges') : L(`Tema ${pl.theme} · akan datang`, `Theme ${pl.theme} · coming soon`);
     if (!p) return '…';
-    return p.badges.includes(pl.id) ? L(`Lencana diperoleh · ★ ${p.bestStars}`, `Badge earned · ★ ${p.bestStars}`) : L('Mula di sini!', 'Start here!');
+    return p.badges.includes(pl.id) ? L(`Lencana diperoleh · ★ ${placeReport(pl.id, p)?.bestStars ?? 0}`, `Badge earned · ★ ${placeReport(pl.id, p)?.bestStars ?? 0}`) : L('Jom main!', 'Let’s play!');
   };
   const badgeCount = p?.badges.length ?? 0;
+  const nextPlace = openPlaces.find((pl) => !p?.badges.includes(pl.id));
+  const adiSays = !badgeCount ? L('Hai, saya Adi! Pilih satu tempat yang dibuka. Setiap tempat ada satu misi dan satu lencana.', 'Hi, I’m Adi! Pick an open place. Each one has a mission and a badge.')
+    : nextPlace ? L(`Hebat! Jom ke ${nextPlace.name} untuk lencana seterusnya.`, `Great! Go to the ${nextPlace.nameEn} for your next badge.`)
+      : L('Hebat! Semua lencana yang ada sudah di jubah kamu. Tempat baharu akan datang!', 'Great! Every badge so far is on your cape. New places are coming!');
   const sign = (pl: Place, phone = false) => {
     const inner = <>{pl.route && <span className="ka-theme">{L(`Tema ${pl.theme} · ${pl.themeName}`, `Theme ${pl.theme} · ${pl.themeNameEn}`)}</span>}<b>{name(pl)}</b><small>{status(pl)}</small></>;
     const style = phone ? undefined : { left: `${signs[pl.id].left}%`, top: `${signs[pl.id].top}%`, transform: signs[pl.id].anchor };
@@ -54,7 +58,7 @@ export function KampungMap() {
   </div>;
 
   return <div className="ka">
-    <div className="ka-dj"><Adi /><p className="ka-say">{badgeCount ? L('Hebat! Lencana pertama sudah di jubah kamu. Tempat lain sedang dibina, jadi datang lagi nanti!', 'Great! Your first badge is on your cape. The other places are being built, so come back soon!') : L('Hai, saya Adi! Jom mula di Taman Alam. Setiap tempat ada satu misi dan satu lencana untuk jubah adiwira kamu.', 'Hi, I’m Adi! Let’s start at the Nature Park. Each place has a mission and a badge for your superhero cape.')}</p></div>
+    <div className="ka-dj"><Adi /><p className="ka-say">{adiSays}</p></div>
     <div className="ka-map" role="group" aria-label={L('Peta Kampung Adiwira', 'Kampung Adiwira map')}>
       <svg viewBox="0 0 1052 640" className="ka-svg" aria-hidden="true">
         <path d="M0 150Q260 110 520 140T1052 120V640H0Z" fill="#cfe8b9" />
@@ -86,11 +90,11 @@ export function KampungParentCorner() {
   return <div className="ka ka-parent" lang={lang}>
     <table>
       <thead><tr><th scope="col">{L('Tempat dan tema', 'Place and theme')}</th><th scope="col">SP</th><th scope="col">{L('Status', 'Status')}</th></tr></thead>
-      <tbody>{places.map((pl) => <tr key={pl.id}>
+      <tbody>{places.map((pl) => { const r = pl.route ? placeReport(pl.id, p ?? undefined) : null; return <tr key={pl.id}>
         <th scope="row">{lang === 'en' ? pl.nameEn : pl.name}<small>{L(`Tema ${pl.theme} ${pl.themeName}`, `Theme ${pl.theme} ${pl.themeNameEn}`)}</small></th>
-        <td>{pl.route ? tamanSegments.flatMap((s) => s.standards).join(', ') : '—'}</td>
-        <td>{!pl.route ? L('Akan datang', 'Coming soon') : !p ? '…' : p.missions ? <>{L(`${p.missions} misi; bintang terbaik ${p.bestStars}`, `${p.missions} ${p.missions === 1 ? 'mission' : 'missions'}; best ${p.bestStars} stars`)}<ul>{tamanSegments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${p.taman[s.id].correct}/${p.taman[s.id].tries} betul pada cubaan pertama`, `${p.taman[s.id].correct}/${p.taman[s.id].tries} right first time`)}</li>)}</ul></> : L('Belum dicuba', 'Not tried yet')}</td>
-      </tr>)}</tbody>
+        <td>{r ? r.segments.flatMap((s) => s.standards).join(', ') : '—'}</td>
+        <td>{!r ? L('Akan datang', 'Coming soon') : !p ? '…' : r.missions ? <>{L(`${r.missions} misi; bintang terbaik ${r.bestStars}`, `${r.missions} ${r.missions === 1 ? 'mission' : 'missions'}; best ${r.bestStars} ${r.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{r.segments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${s.tally.correct}/${s.tally.tries} betul pada cubaan pertama`, `${s.tally.correct}/${s.tally.tries} right first time`)}</li>)}</ul></> : L('Belum dicuba', 'Not tried yet')}</td>
+      </tr>; })}</tbody>
     </table>
     <p className="ka-note">{L('Kemajuan disimpan dalam pelayar pada peranti ini sahaja.', 'Progress is kept in this browser on this device only.')}</p>
   </div>;

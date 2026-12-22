@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
-import { alamPath, dokumenAlam, places, tamanAlamPath, tamanSegments } from '@/lib/learning/alam-manusia';
+import { alamPath, dokumenAlam, klinikCeriaPath, klinikSegments, openPlaces, places, tamanAlamPath, tamanSegments, type Segment } from '@/lib/learning/alam-manusia';
 import { laluanPath } from '@/lib/learning/laluan';
 import { bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
 import { KampungMap, KampungParentCorner } from './kampung-map';
+import { KlinikCeriaGame } from './klinik-ceria-game';
 import { TamanAlamGame } from './taman-alam-game';
 
 const crumb = { path: alamPath, title: bi('Alam dan Manusia', 'Alam dan Manusia (Nature and People)') };
@@ -17,6 +18,14 @@ const disclaimer = (name: string) => <footer className="mx-auto max-w-5xl px-4 p
 </footer>;
 
 const spText: Record<string, { ms: string; en: string }> = {
+  'SP 2.1.1': { ms: 'Menyatakan cara menjaga kesihatan diri.', en: 'Naming ways to stay healthy.' },
+  'SP 2.1.2': { ms: 'Mengaitkan gosok gigi, potong kuku dan mandi dengan kepentingannya.', en: 'Linking brushing teeth, cutting nails and bathing to why they matter.' },
+  'SP 2.1.3': { ms: 'Menunjuk cara menjaga kebersihan diri, di sini mencuci tangan.', en: 'Showing how to keep clean, here by washing hands.' },
+  'SP 2.1.7': { ms: 'Menyatakan tiga hidangan makan utama.', en: 'Naming the three main meals.' },
+  'SP 2.1.8': { ms: 'Menyatakan kepentingan hidangan makan utama.', en: 'Saying why main meals matter.' },
+  'SP 2.1.9': { ms: 'Merancang menu untuk sehari.', en: 'Planning a menu for the day.' },
+  'SP 2.1.13': { ms: 'Memilih postur yang betul semasa menulis, menyanyi Negaraku dan mengambil barang.', en: 'Choosing good posture for writing, singing Negaraku and picking things up.' },
+  'SP 2.1.14': { ms: 'Menyatakan kepentingan tidur dan rehat yang cukup.', en: 'Saying why enough sleep and rest matter.' },
   'SP 4.1.1': { ms: 'Mengenal pasti benda hidup dan benda bukan hidup.', en: 'Telling living and non-living things apart.' },
   'SP 4.1.2': { ms: 'Membandingkan ciri benda hidup dan benda bukan hidup, contohnya bernafas dan membesar.', en: 'Comparing the features of living and non-living things, such as breathing and growing.' },
   'SP 4.1.3': { ms: 'Mengenal pasti keperluan asas manusia, haiwan dan tumbuhan.', en: 'Naming the basic needs of people, animals and plants.' },
@@ -27,9 +36,21 @@ const spText: Record<string, { ms: string; en: string }> = {
   'SP 4.1.16': { ms: 'Memilih cara mengurus perasaan dalam situasi itu.', en: 'Choosing a way to manage the feeling in that situation.' },
 };
 
+/** "A", "A dan B", "A, B dan C". */
+const list = (names: string[], and: string) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`);
+const openNow = bi(`Sudah dibuka: ${list(openPlaces.map((p) => p.name), 'dan')}. Tempat lain sedang dibina.`, `Open now: ${list(openPlaces.map((p) => p.nameEn), 'and')}. The other places are being built.`);
+
+const Skills = ({ segments }: { segments: readonly Segment[] }) => <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="ka-skills">
+  <h2 id="ka-skills" className="text-3xl font-bold tracking-tight"><T t={bi('Apa yang dilatih', 'What it practises')} /></h2>
+  <div className="mt-6 grid gap-4 sm:grid-cols-3">{segments.map((s) => <article key={s.id} className="rounded-2xl bg-card p-5">
+    <h3 className="text-xl font-bold"><T t={s.name} /></h3>
+    <ul className="mt-3 space-y-2 text-sm leading-6">{s.standards.map((code) => <li key={code}><b>{code}</b> <T t={bi(spText[code].ms, spText[code].en)} /></li>)}</ul>
+  </article>)}</div>
+</section>;
+
 /** Alam dan Manusia Tahun 1: the Kampung Adiwira world. */
 export function KampungPage() {
-  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Kampung Adiwira: Alam dan Manusia Tahun 1', url: SITE_URL + alamPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: places.map((p) => p.themeName), hasPart: [{ '@type': 'LearningResource', name: 'Taman Alam', url: SITE_URL + tamanAlamPath }] };
+  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Kampung Adiwira: Alam dan Manusia Tahun 1', url: SITE_URL + alamPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: places.map((p) => p.themeName), hasPart: openPlaces.map((p) => ({ '@type': 'LearningResource', name: p.name, url: SITE_URL + p.route })) };
   return <CurriculumShell path={alamPath} title="Kampung Adiwira" extraCrumbs={[crumb]}
     description={bi('Alam dan Manusia: Pembelajaran Bersepadu Tahun 1 (SK). Jalan-jalan di kampung, singgah di enam tempat dan kumpul lencana untuk jadi adiwira cilik. Percuma dan tanpa akaun.', 'Alam dan Manusia (Nature and People), integrated learning for Year 1 (SK). Walk round the village, stop at six places and collect badges to become a little superhero. Free, with no account.')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
@@ -38,7 +59,7 @@ export function KampungPage() {
 
     <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="ka-places">
       <h2 id="ka-places" className="text-3xl font-bold tracking-tight"><T t={bi('Enam tempat, enam tema', 'Six places, six themes')} /></h2>
-      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat mengikut satu tema Alam dan Manusia Tahun 1. Taman Alam sudah dibuka; tempat lain sedang dibina.', 'Each place follows one Alam dan Manusia Year 1 theme. The Nature Park is open; the other places are being built.')} /></p>
+      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat mengikut satu tema Alam dan Manusia Tahun 1.', 'Each place follows one Alam dan Manusia Year 1 theme.')} /> <T t={openNow} /></p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{places.map((p) => <article key={p.id} className="flex flex-col rounded-2xl bg-card p-5">
         <p className="text-sm font-semibold text-muted-foreground"><T t={bi(`Tema ${p.theme} · ${p.themeName}`, `Theme ${p.theme} · ${p.themeNameEn}`)} /></p>
         <h3 className="mt-1 text-xl font-bold"><T t={bi(p.name, p.nameEn)} /></h3>
@@ -71,13 +92,7 @@ export function TamanAlamPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Taman Alam"><TamanAlamGame /></section>
 
-    <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="ka-skills">
-      <h2 id="ka-skills" className="text-3xl font-bold tracking-tight"><T t={bi('Apa yang dilatih', 'What it practises')} /></h2>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">{tamanSegments.map((s) => <article key={s.id} className="rounded-2xl bg-card p-5">
-        <h3 className="text-xl font-bold"><T t={s.name} /></h3>
-        <ul className="mt-3 space-y-2 text-sm leading-6">{s.standards.map((code) => <li key={code}><b>{code}</b> <T t={bi(spText[code].ms, spText[code].en)} /></li>)}</ul>
-      </article>)}</div>
-    </section>
+    <Skills segments={tamanSegments} />
 
     <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" aria-labelledby="ka-parent">
       <h2 id="ka-parent" className="text-3xl font-bold tracking-tight"><T t={bi('Sudut ibu bapa', 'Parent corner')} /></h2>
@@ -91,5 +106,31 @@ export function TamanAlamPage() {
       <Fold title={<T t={bi('Apakah data yang disimpan?', 'What data is kept?')} />}><p><T t={bi('Lencana, bintang terbaik dan kiraan jawapan disimpan dalam pelayar pada peranti ini sahaja. Tiada akaun dan tiada iklan pada halaman ini.', 'Badges, best stars and answer counts are kept in this browser on this device only. No account and no ads on this page.')} /></p></Fold>
     </GoodToKnow>
     {disclaimer('Taman Alam')}
+  </CurriculumShell>;
+}
+
+/** Kampung Adiwira place 2: Klinik Ceria (Tema 2.0 Saya Sihat, Saya Gembira). */
+export function KlinikCeriaPage() {
+  const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Klinik Ceria', url: SITE_URL + klinikCeriaPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: 'Kebersihan diri, hidangan makan utama, postur yang betul, tidur dan rehat' };
+  return <CurriculumShell path={klinikCeriaPath} title={bi('Klinik Ceria', 'Klinik Ceria (Cheerful Clinic)')} extraCrumbs={[crumb, { path: klinikCeriaPath, title: bi('Klinik Ceria', 'Cheerful Clinic') }]}
+    description={bi('Kampung Adiwira · Tema 2.0 Saya Sihat, Saya Gembira. Jaga kebersihan, rancang menu dan pilih postur yang betul.', 'Kampung Adiwira · Theme 2.0 I Am Healthy, I Am Happy. Keep clean, plan a menu and choose good posture.')}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+    <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Klinik Ceria"><KlinikCeriaGame /></section>
+
+    <Skills segments={klinikSegments} />
+
+    <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" aria-labelledby="ka-parent">
+      <h2 id="ka-parent" className="text-3xl font-bold tracking-tight"><T t={bi('Sudut ibu bapa', 'Parent corner')} /></h2>
+      <div className="mt-6"><KampungParentCorner /></div>
+    </section>
+
+    <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
+      <Fold title={<T t={bi('Bagaimana anak bermain?', 'How does my child play?')} />}><p><T t={bi('Satu misi ada tiga bahagian pendek: kebersihan diri dan cuci tangan, tiga hidangan makan utama, kemudian postur dan tidur. Siapkan misi untuk mendapat lencana Klinik Ceria.', 'One mission has three short parts: keeping clean and washing hands, the three main meals, then posture and sleep. Finishing earns the Cheerful Clinic badge.')} /></p></Fold>
+      <Fold title={<T t={bi('Menu tidak ada jawapan salah', 'The menu has no wrong answer')} />}><p><T t={bi('Semua hidangan yang dipilih diterima. Permainan ini melatih anak merancang makan utama; ia bukan nasihat pemakanan. Ikut keperluan dan alahan anak anda.', 'Any dish your child picks is accepted. The game practises planning main meals; it is not dietary advice. Follow your own child’s needs and allergies.')} /></p></Fold>
+      <Fold title={<T t={bi('Teruskan di luar skrin', 'Carry on off screen')} />}><p><T t={bi('Tajuk ini juga ada nyanyian, alat perkusi, poster dan model makanan (SP 2.1.4 hingga 2.1.6 dan 2.1.10 hingga 2.1.12). Bahagian itu lebih sesuai dibuat bersama di rumah atau di kelas, jadi ia tiada dalam misi.', 'This topic also has singing, percussion, posters and food models (SP 2.1.4 to 2.1.6 and 2.1.10 to 2.1.12). Those are better done together at home or in class, so they are not in the mission.')} /></p></Fold>
+      <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p><T t={bi(`Tajuk 2.1 Segar dan Ceria dalam ${docRef}. Fakta kesihatan mengikut dokumen itu. Dokumen itu menyebut cuci tangan tetapi tidak menyenaraikan langkahnya; lima langkah di sini, hidangan, gambar dan ayat ialah hasil Zalea Studio sendiri.`, `Topic 2.1 Segar dan Ceria in the ${docRef}. The health facts follow that document. It names hand washing but does not list the steps; the five steps here, the dishes, pictures and wording are Zalea Studio’s own.`)} /></p></Fold>
+      <Fold title={<T t={bi('Apakah data yang disimpan?', 'What data is kept?')} />}><p><T t={bi('Lencana, bintang terbaik dan kiraan jawapan disimpan dalam pelayar pada peranti ini sahaja. Tiada akaun dan tiada iklan pada halaman ini.', 'Badges, best stars and answer counts are kept in this browser on this device only. No account and no ads on this page.')} /></p></Fold>
+    </GoodToKnow>
+    {disclaimer('Klinik Ceria')}
   </CurriculumShell>;
 }
