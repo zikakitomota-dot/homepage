@@ -47,7 +47,7 @@ export function WhosVisiting() {
     <span className="zv-shape zv-shape-c" aria-hidden="true" />
     <div className="zv-inner">
       <h1 id="zv-heading" className="zv-title">Games for kids. Tools for <span className="zv-title-accent">grown-ups.</span></h1>
-      <p className="zv-intro">One friendly, free place for the whole family: learning games and worksheets for little ones, and calculators and planners for the grown-ups.</p>
+      <p className="zv-intro">Free, for the whole family.</p>
       <p className="zv-question" id="zv-question">Who’s visiting today?</p>
       <div className="zv-switch" role="group" aria-labelledby="zv-question">
         <button type="button" className="zv-switch-button" data-visitor="kid" aria-pressed={visitor === 'kid'} aria-controls="zv-panel-kid" onClick={() => setVisitor('kid')} data-ga-event="visitor_switch" data-ga-label="kid">I’m a kid</button>

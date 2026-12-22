@@ -105,7 +105,7 @@ test('page, route, sitemap, Radio Kata and the Tahun 1 list all include Pentas K
   assert.match(readFileSync(route, 'utf8'), /createEducationalMetadata/);
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /konsertRoutes\.map/);
   assert.match(readFileSync('lib/learning/radio-kata.ts', 'utf8'), /game: \{ title: 'Pentas Konsert', route: konsertPath/);
-  assert.match(readFileSync('components/learning/curriculum-pages.tsx', 'utf8'), /href=\{konsertPath\}/);
+  assert.match(readFileSync('components/learning/curriculum-pages.tsx', 'utf8'), /href:konsertPath/);
   const game = readFileSync('components/learning/radio-kata/pentas-konsert-game.tsx', 'utf8');
   assert.match(game, /lang="ms"/);
   assert.doesNotMatch(game, /getUserMedia|MediaRecorder/, 'no microphone or camera');
