@@ -1,10 +1,11 @@
 // Laluan Tahun 1: the train-map hub. One station per KP2027 Year 1 SK core subject; each open station leads to
-// that subject's world (Radio Kata, Pulau Nombor, Kampung Adiwira). The subject list follows the KP2027 Tahun 1 SK structure:
+// that subject's world (Radio Kata, The Wobbly Hotel, Pulau Nombor, Kampung Adiwira). The subject list follows the KP2027 Tahun 1 SK structure:
 // Sains, Seni and Kesihatan sit inside Alam dan Manusia (Pembelajaran Bersepadu) in Tahap I.
 import { bi, type Bi } from './lang';
 import { bahasaMelayuPath, malaysiaCurriculumPath } from './curriculum';
 import { matematikPath } from './matematik';
 import { alamPath } from './alam-manusia';
+import { hotelPath } from './wobbly-hotel';
 
 export const laluanPath = malaysiaCurriculumPath + '/primary/tahun-1';
 
@@ -22,7 +23,7 @@ export type Subject = {
 
 export const subjects: readonly Subject[] = [
   { id: 'bm', name: 'Bahasa Melayu', nameEn: 'Malay language', world: { name: 'Radio Kata', nameEn: 'Radio Kata', route: bahasaMelayuPath }, colour: '#a3361a', x: 220, y: 140, side: 'top' },
-  { id: 'bi', name: 'Bahasa Inggeris', nameEn: 'English', colour: '#1f4f8a', x: 500, y: 140, side: 'top' },
+  { id: 'bi', name: 'Bahasa Inggeris', nameEn: 'English', world: { name: 'The Wobbly Hotel', nameEn: 'The Wobbly Hotel', route: hotelPath }, colour: '#1f4f8a', x: 500, y: 140, side: 'top' },
   { id: 'mat', name: 'Matematik', nameEn: 'Mathematics', world: { name: 'Pulau Nombor', nameEn: 'Number Island', route: matematikPath }, colour: '#e0a400', x: 780, y: 140, side: 'top' },
   { id: 'adm', name: 'Alam dan Manusia', nameEn: 'Nature and People', world: { name: 'Kampung Adiwira', nameEn: 'Superhero Village', route: alamPath }, colour: '#1d7a43', x: 880, y: 280, side: 'right', note: bi('Pembelajaran Bersepadu', 'Integrated learning') },
   { id: 'pi', name: 'Pendidikan Islam', nameEn: 'Islamic Education', colour: '#0f6b5c', x: 780, y: 420, side: 'bottom' },
