@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { alamPath, checkNeeds, createTamanMission, feelingNames, needs, readAlamProgress, recordTamanMission, tamanSegments, tamanStars, things, type Creature, type Feeling, type NeedId, type SegmentId, type TamanMission, type Tally } from '@/lib/learning/alam-manusia';
+import { alamPath, checkNeeds, createTamanMission, feelingNames, missionStars, needs, readAlamProgress, recordTamanMission, tamanSegments, things, type Creature, type Feeling, type NeedId, type SegmentId, type TamanMission, type Tally } from '@/lib/learning/alam-manusia';
 import type { Bi } from '@/lib/learning/lang';
 import { useLang } from '../lang';
-import { Adi, Badge, FeelingFace, NeedArt, Thing } from './art';
+import { Adi, Badge, FeelingFace, NeedArt, Stars, Thing } from './art';
 import { useAlamProgress } from './kampung-map';
 import './alam.css';
 
@@ -149,7 +149,7 @@ export function TamanAlamGame() {
       <p className="ka-q">{L('Apa yang patut kamu buat?', 'What should you do?')}</p>
       {choose('perasaan', f.choices, f.situation.manage, { ms: 'Betul! Itu cara yang baik.', en: 'Right! That’s a good way.' }, { ms: 'Hampir! Pilih cara yang selamat dan baik untuk semua.', en: 'Nearly! Choose the way that is safe and kind to everyone.' }, () => {
         if (!last) { setI(i + 1); setStage('feel'); setSay({ ms: 'Situasi seterusnya. Apakah perasaan kamu?', en: 'Next situation. How would you feel?' }); return; }
-        const s = tamanStars(mistakes); setStars(s);
+        const s = missionStars(mistakes); setStars(s);
         recordTamanMission({ stars: s, creature: m.creature, segments: tally });
         setStage('results');
       }, last)}
@@ -160,7 +160,7 @@ export function TamanAlamGame() {
     <div className="ka-center">
       <Badge id="taman" on size={84} />
       <h2>{L('Lencana Taman Alam diperoleh!', 'Nature Park badge earned!')}</h2>
-      <div className="ka-stars" role="img" aria-label={L(`${stars} bintang`, `${stars} stars`)}>{[1, 2, 3].map((n) => <svg key={n} viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.4 4.6L18.2 22 12 18.1 5.8 22l1.6-7.8L2 9.6 9 9z" fill={n <= stars ? '#ffce00' : '#e2e2e2'} stroke="#1a1a1a" strokeWidth="1.5" strokeLinejoin="round" /></svg>)}</div>
+      <Stars stars={stars} label={L(`${stars} bintang`, `${stars} stars`)} />
       <ul className="ka-summary">{tamanSegments.map((s) => <li key={s.id}><strong>{tx(s.name)}</strong> {L(`${tally[s.id].correct}/${tally[s.id].tries} betul pada cubaan pertama`, `${tally[s.id].correct}/${tally[s.id].tries} right first time`)}</li>)}</ul>
       <p className="ka-muted">{L('Cuba di luar skrin: jalan-jalan di taman atau halaman, kemudian kira benda hidup dan benda bukan hidup yang kamu nampak.', 'Try it off screen: walk round a park or garden and count the living and non-living things you see.')}</p>
       <div className="ka-row"><button type="button" className="ka-go" onClick={begin}>{L('Misi baharu', 'New mission')}</button><Link href={alamPath} className="ka-ghost">{L('Kembali ke kampung', 'Back to the village')}</Link></div>
