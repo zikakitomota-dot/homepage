@@ -120,6 +120,54 @@ a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .tw-meta{flex:none;align-self:flex-start}
 .tw-new{font-weight:800;font-size:13px;color:var(--gk-muted)}
 
+/* Pictures and pegged step cards for Daily Routine Builder */
+.tw-picture{display:block;width:56px;height:56px;flex:none}
+.tw-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.tw-parts .tw-choice{min-height:112px;font-size:17px}
+.tw-line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;margin:0;padding:18px 10px 14px;list-style:none;border-radius:14px;background:linear-gradient(#5f3c15,#5f3c15) 0 24px/100% 3px no-repeat,#eaf6fb;box-shadow:inset 0 0 0 2px var(--gk-line)}
+.tw-line-over{background-color:#ffe6c7}
+.tw-peg{position:relative;display:flex;min-height:128px}
+.tw-peg>button,.tw-peg>div{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;padding:14px 4px 8px;border:0;border-radius:10px;background:#fff;box-shadow:0 3px 0 rgba(27,42,58,.18),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:14px;line-height:1.2;text-align:center}
+.tw-peg>button{cursor:pointer}
+.tw-peg>button:focus-visible,.tw-card:focus-visible,.tw-good:focus-visible,.tw-again:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px}
+.tw-peg b{position:absolute;top:-10px;left:50%;translate:-50% 0;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--gk-gold);color:var(--gk-ink);font-size:14px}
+.tw-peg-empty{border:2px dashed #7d8b96;border-radius:10px;background:rgba(255,255,255,.55)}
+.tw-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tw-cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tw-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:10px 6px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;font-weight:800;font-size:15px;line-height:1.25;text-align:center;cursor:grab;touch-action:manipulation}
+.tw-card:hover:not([disabled]){box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.tw-card[disabled]{cursor:default}
+.tw-cards-3 .tw-card{cursor:pointer}
+.tw-card.tw-right{background:#e6f3e0;box-shadow:0 4px 0 #9cc98c,inset 0 0 0 3px #2f7d3c}
+.tw-tried{opacity:.45}
+.tw-ghost.tw-card{width:120px}
+.tw-again{align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border:0;border-radius:8px;background:none;color:var(--gk-accent);font:inherit;font-weight:800;font-size:15px;text-decoration:underline;cursor:pointer}
+.tw-again svg{width:16px;height:16px}
+
+/* The market stall for Needs vs Wants */
+.tw-purse{display:flex;flex-wrap:wrap;gap:4px;padding:10px 12px;border-radius:14px;background:#fff7ec;box-shadow:inset 0 0 0 2px var(--gk-line)}
+.tw-gamecoin{display:block;width:26px;height:26px;flex:none}
+.tw-stall{border-radius:14px;overflow:hidden;background:var(--gk-wood);box-shadow:inset 0 -8px 0 var(--gk-wood-edge)}
+.tw-awning{height:26px;background:repeating-linear-gradient(90deg,#1f6f8b 0 30px,#fff 30px 60px);border-bottom:3px solid #15506a}
+.tw-goods{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 12px 20px}
+.tw-good{position:relative;display:flex;flex:0 1 calc(33.33% - 7px);flex-direction:column;align-items:center;gap:4px;min-height:124px;padding:10px 4px;border:0;border-radius:12px;background:#fffaf2;box-shadow:0 3px 0 var(--gk-wood-edge);color:var(--gk-ink);font:inherit;font-size:15px;line-height:1.2;text-align:center;cursor:pointer}
+.tw-good:hover:not([disabled]){background:#fff}
+.tw-good[disabled]{cursor:default}
+.tw-good[aria-pressed="true"]{background:#e6f3e0;box-shadow:0 3px 0 var(--gk-wood-edge),inset 0 0 0 4px #2f7d3c}
+.tw-cost{display:inline-flex;align-items:center;gap:4px;margin-top:auto;font:700 20px var(--z-font-display),sans-serif}
+.tw-cost .tw-gamecoin{width:20px;height:20px}
+.tw-good-tag{margin-top:auto;padding:2px 10px;border-radius:99px;background:#fff3cf;font-weight:800;font-size:13px}
+.tw-in{position:absolute;top:-6px;right:-4px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f7d3c;color:#fff;box-shadow:0 0 0 3px #fff}
+.tw-in svg{width:18px;height:18px}
+@media (max-width:560px){
+  .tw-picture{width:46px;height:46px}
+  .tw-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tw-cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tw-line{gap:5px;padding-inline:6px}
+  .tw-peg>button,.tw-peg>div{padding-inline:2px;font-size:12.5px}
+  .tw-parts .tw-choice{font-size:15px;padding-inline:4px}
+}
+
 @media (max-width:640px){
   .tw-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tw-places{grid-template-columns:1fr}

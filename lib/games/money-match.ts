@@ -48,13 +48,13 @@ const note = (id: string, value: number, shortLabel: string, accessibleLabel: st
 const silver = { background: '#e2e8f0', foreground: '#334155' } as const;
 const gold = { background: '#fde68a', foreground: '#78350f' } as const;
 const copper = { background: '#fdba74', foreground: '#7c2d12' } as const;
-// Malaysia (2011 series): 5, 10 and 50 sen are silver; 20 sen is gold-coloured.
+// Malaysia (2011 series): 5 and 10 sen are silver; 20 and 50 sen are gold-coloured.
 // Diameters 5 sen < 10 sen < 20 sen < 50 sen.
 const myrCoinVisuals: readonly MoneyVisual[] = [
   { shape: 'round', size: 'xs', ...silver, pattern: 'rings' },
   { shape: 'round', size: 'sm', ...silver, pattern: 'dots' },
   { shape: 'round', size: 'md', ...gold, pattern: 'lines' },
-  { shape: 'round', size: 'lg', ...silver, pattern: 'waves' },
+  { shape: 'round', size: 'lg', ...gold, pattern: 'waves' },
 ] as const;
 // United States: penny copper; nickel, dime and quarter silver. The dime is the
 // smallest coin, then penny, nickel, quarter.
