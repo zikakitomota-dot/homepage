@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { MATEMATIK_EVENT, openPlaces, places, readMatematikProgress, topics, type MatematikProgress } from '@/lib/learning/matematik';
+import { MATEMATIK_EVENT, places, readMatematikProgress, topics, type MatematikProgress } from '@/lib/learning/matematik';
 import { Star } from './art';
+import { bi, type Bi } from '@/lib/learning/lang';
 import { useLang } from '../lang';
 import './pulau-nombor.css';
 
@@ -25,15 +26,11 @@ function useProgress() {
   return p;
 }
 
-const list = (names: string[], and: string) => `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
-
-/** The island map: one place per topic. Open places link to their game; the rest say when they come. */
+/** The island map: one place per topic, each linking to its game. */
 export function PulauNomborMap() {
   const progress = useProgress();
   const lang = useLang();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
-  const [toast, setToast] = useState('');
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2200); return () => clearTimeout(t); }, [toast]);
   const totalStars = Object.values(progress?.stars ?? {}).reduce((sum, lv) => sum + Object.values(lv ?? {}).reduce((a, b) => a + (b ?? 0), 0), 0);
   return <div className="pn pn-shell" lang={lang}>
     <div className="pn-top"><strong>{L('Pulau Nombor', 'Number Island')}</strong><span className="pn-chip" aria-label={L(`${totalStars} bintang`, `${totalStars} stars`)}><Star />{totalStars}</span></div>
@@ -49,25 +46,30 @@ export function PulauNomborMap() {
       {places.map((p) => {
         const topic = topics.find((t) => t.id === p.topicId)!;
         const stars = Object.values(progress?.stars[p.id] ?? {}).reduce((a, b) => a + (b ?? 0), 0);
-        const style = { left: `${p.x}%`, top: `${p.y}%` };
-        const inner = <><span className="pn-drop"><span>{p.route ? (stars ? '★' : p.sign) : '?'}</span></span><em>{L(p.name, p.nameEn)}<small>{L(topic.title, topic.titleEn)}</small></em></>;
-        return p.route
-          ? <Link key={p.id} href={p.route} className={`pn-pin pn-open${stars ? ' pn-done' : ''}`} style={style} aria-label={L(`${p.name}: ${topic.title}${stars ? `, ${stars} bintang` : ''}`, `${p.nameEn}: ${topic.titleEn}${stars ? `, ${stars} stars` : ''}`)}>{inner}</Link>
-          : <button key={p.id} type="button" className="pn-pin" style={style} onClick={() => setToast(L(`${p.name} (${topic.title}) akan datang`, `${p.nameEn} (${topic.titleEn}) is coming soon`))} aria-label={L(`${p.name}: ${topic.title}, akan datang`, `${p.nameEn}: ${topic.titleEn}, coming soon`)}>{inner}</button>;
+        return <Link key={p.id} href={p.route} className={`pn-pin pn-open${stars ? ' pn-done' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-label={L(`${p.name}: ${topic.title}${stars ? `, ${stars} bintang` : ''}`, `${p.nameEn}: ${topic.titleEn}${stars ? `, ${stars} stars` : ''}`)}><span className="pn-drop"><span>{stars ? '★' : p.sign}</span></span><em>{L(p.name, p.nameEn)}<small>{L(topic.title, topic.titleEn)}</small></em></Link>;
       })}
-      {toast && <div className="pn-toast" role="status">{toast}</div>}
     </div>
-    <p className="pn-mapnote">{lang === 'en' ? <><b>Tap {list(openPlaces.map((p) => p.nameEn), 'or')}</b> to play.</> : <><b>Tekan {list(openPlaces.map((p) => p.name), 'atau')}</b> untuk bermain.</>}</p>
+    <p className="pn-mapnote"><b>{L('Tekan mana-mana tempat', 'Tap any place')}</b> {L('untuk bermain.', 'to play.')}</p>
   </div>;
 }
+
+// What to do together at home, by topic number.
+const tips: Record<string, Bi> = {
+  1: bi('Minta anak kira benda sebenar dalam kumpulan sepuluh.', 'Ask your child to count real things in groups of ten.'),
+  2: bi('Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".', 'Ask your child to say the number sentence out loud, for example "12 add 5 equals 17".'),
+  3: bi('Minta anak kira syiling atau wang kertas sebenar bersama anda.', 'Count real coins or notes together.'),
+  4: bi('Cari benda berbentuk bulatan, segi tiga dan segi empat di sekeliling rumah.', 'Look for circles, triangles, squares and rectangles around the house.'),
+  5: bi('Lihat jam dinding bersama setiap kali masa tepat pada jam, dan tandakan hari pada kalendar.', 'Look at a wall clock together on the hour, and mark the days on a calendar.'),
+  6: bi('Ukur pensel dan buku dengan pembaris sebenar, bermula di 0.', 'Measure pencils and books with a real ruler, starting at 0.'),
+  7: bi('Kira kasut atau buah di rumah dengan gundal, kemudian lukis piktograf bersama.', 'Tally shoes or fruit at home, then make a pictograph together.'),
+};
 
 /** Parent corner: progress per learning standard, saved on this device only. */
 export function MatematikParentCorner() {
   const progress = useProgress();
   const lang = useLang();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
-  const open = topics.filter((t) => openPlaces.some((p) => p.topicId === t.id));
-  const tallies = open.flatMap((t) => t.standards.map((s) => ({ ...s, t: progress?.standards[s.code] })));
+  const tallies = topics.flatMap((t) => t.standards.map((s) => ({ ...s, t: progress?.standards[s.code] })));
   const tried = tallies.filter((x) => x.t?.tries);
   const weakest = [...tried].sort((a, b) => a.t!.correct / a.t!.tries - b.t!.correct / b.t!.tries)[0];
   return <div className="pn pn-parent" lang={lang}>
@@ -79,7 +81,7 @@ export function MatematikParentCorner() {
         <p>{x.t?.tries ? L(`${x.t.correct} daripada ${x.t.tries} jawapan betul (${pct}%)`, `${x.t.correct} of ${x.t.tries} answers correct (${pct}%)`) : L('Belum dicuba.', 'Not tried yet.')}</p>
       </div>;
     })}
-    <div className="pn-std"><h3>{L('Langkah seterusnya', 'Next step')}</h3><p>{!progress ? L('Memuatkan…', 'Loading…') : !tried.length ? L('Mulakan dengan Kedai Guli, Tahap 1.', 'Start with the Marble Shop, Level 1.') : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? (weakest.code.startsWith('3.') ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak kira syiling atau wang kertas sebenar bersama anda.`, `Practise SP ${weakest.code} again. Count real coins or notes together.`) : weakest.code.startsWith('1.') ? L(`Ulang latihan untuk SP ${weakest.code}. Minta anak kira benda sebenar dalam kumpulan sepuluh.`, `Practise SP ${weakest.code} again. Ask your child to count real things in groups of ten.`) : L(`Ulang latihan untuk SP ${weakest.code}. Minta anak sebut ayat matematik dengan kuat, contohnya "12 tambah 5 sama dengan 17".`, `Practise SP ${weakest.code} again. Ask your child to say the number sentence out loud, for example "12 add 5 equals 17".`)) : L('Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.', 'Well done. Try the next level, or use real objects at home for similar questions.')}</p></div>
+    <div className="pn-std"><h3>{L('Langkah seterusnya', 'Next step')}</h3><p>{!progress ? L('Memuatkan…', 'Loading…') : !tried.length ? L('Mulakan dengan Kedai Guli, Tahap 1.', 'Start with the Marble Shop, Level 1.') : weakest && weakest.t!.correct / weakest.t!.tries < 0.8 ? L(`Ulang latihan untuk SP ${weakest.code}. ${tips[weakest.code[0]].ms}`, `Practise SP ${weakest.code} again. ${tips[weakest.code[0]].en}`) : L('Bagus. Cuba tahap seterusnya, atau gunakan benda sebenar di rumah untuk soalan yang serupa.', 'Well done. Try the next level, or use real objects at home for similar questions.')}</p></div>
     <p className="pn-muted">{L('Kemajuan disimpan pada peranti ini sahaja. Tiada akaun, nama atau data peribadi dihantar.', 'Progress is kept on this device only. No account, name or personal data is sent.')}</p>
   </div>;
 }

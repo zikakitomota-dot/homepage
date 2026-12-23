@@ -20,7 +20,6 @@
 @keyframes pn-bob{50%{translate:0 -6px}}
 .pn-mapnote{margin:0;padding:12px 16px;background:var(--pn-card);font-size:15px;color:var(--pn-muted);border-top:2px solid var(--pn-line)}
 .pn-mapnote b{color:var(--pn-ink)}
-.pn-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--pn-ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;width:max-content;max-width:90%;text-align:center}
 
 /* Bas Sekolah */
 .pn-game{display:flex;flex-direction:column;min-height:min(760px,92svh)}
@@ -78,6 +77,7 @@
 .pn-level .pn-num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--pn-bus);font:700 22px var(--z-font-display),sans-serif}
 .pn-level strong{display:block;font:700 18px/1.2 var(--z-font-display),sans-serif}
 .pn-level span{color:var(--pn-muted);font-size:14px;font-weight:700}
+.pn-level .pn-num{color:var(--pn-ink);font-size:22px}
 .pn-stars{display:flex;gap:2px;margin-left:auto;flex:none}
 .pn-stars svg{width:20px;height:20px}
 .pn-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 16px;text-align:center}

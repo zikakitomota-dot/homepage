@@ -9,7 +9,11 @@ export const matematikPath = malaysiaCurriculumPath + '/primary/tahun-1/matemati
 export const basSekolahPath = matematikPath + '/bas-sekolah';
 export const kedaiGuliPath = matematikPath + '/kedai-guli';
 export const pasarMalamPath = matematikPath + '/pasar-malam';
-export const matematikRoutes = [matematikPath, basSekolahPath, kedaiGuliPath, pasarMalamPath] as const;
+export const rumahBentukPath = matematikPath + '/rumah-bentuk';
+export const menaraJamPath = matematikPath + '/menara-jam';
+export const tamanUlatPath = matematikPath + '/taman-ulat';
+export const kebunBuahPath = matematikPath + '/kebun-buah';
+export const matematikRoutes = [matematikPath, basSekolahPath, kedaiGuliPath, pasarMalamPath, rumahBentukPath, menaraJamPath, tamanUlatPath, kebunBuahPath] as const;
 
 export const dokumenKurikulum = {
   title: 'Dokumen Kurikulum Matematik Tahun 1, Kurikulum Persekolahan 2027',
@@ -22,7 +26,7 @@ export const dokumenKurikulum = {
 export type Standard = { code: string; title: string; titleEn: string };
 export type Topic = { id: string; number: string; title: string; titleEn: string; area: string; areaEn: string; standards: Standard[]; scope: string; scopeEn: string };
 export type PlaceId = 'bas' | 'guli' | 'pasar' | 'rumah' | 'jam' | 'ulat' | 'kebun';
-export type Place = { id: PlaceId; name: string; nameEn: string; topicId: string; route?: string; /** Shown on the map pin until the child has a star. */ sign?: string; x: number; y: number };
+export type Place = { id: PlaceId; name: string; nameEn: string; topicId: string; route: string; /** Shown on the map pin until the child has a star. */ sign: string; x: number; y: number };
 
 // Titles are the official Malay; the English is our own translation for the BM / EN switch.
 export const topics: readonly Topic[] = [
@@ -47,13 +51,11 @@ export const places: readonly Place[] = [
   { id: 'bas', name: 'Bas Sekolah', nameEn: 'School Bus', topicId: 'operasi', route: basSekolahPath, sign: '+−', x: 47, y: 52 },
   { id: 'guli', name: 'Kedai Guli', nameEn: 'Marble Shop', topicId: 'nombor', route: kedaiGuliPath, sign: '12', x: 30, y: 30 },
   { id: 'pasar', name: 'Pasar Malam', nameEn: 'Night Market', topicId: 'wang', route: pasarMalamPath, sign: 'RM', x: 68, y: 26 },
-  { id: 'rumah', name: 'Rumah Bentuk', nameEn: 'Shape House', topicId: 'ruang', x: 76, y: 50 },
-  { id: 'jam', name: 'Menara Jam', nameEn: 'Clock Tower', topicId: 'masa', x: 24, y: 58 },
-  { id: 'ulat', name: 'Taman Ulat', nameEn: 'Caterpillar Garden', topicId: 'panjang', x: 64, y: 72 },
-  { id: 'kebun', name: 'Kebun Buah', nameEn: 'Fruit Orchard', topicId: 'data', x: 36, y: 80 },
+  { id: 'rumah', name: 'Rumah Bentuk', nameEn: 'Shape House', topicId: 'ruang', route: rumahBentukPath, sign: '▲', x: 76, y: 50 },
+  { id: 'jam', name: 'Menara Jam', nameEn: 'Clock Tower', topicId: 'masa', route: menaraJamPath, sign: '3:00', x: 24, y: 58 },
+  { id: 'ulat', name: 'Taman Ulat', nameEn: 'Caterpillar Garden', topicId: 'panjang', route: tamanUlatPath, sign: 'cm', x: 64, y: 72 },
+  { id: 'kebun', name: 'Kebun Buah', nameEn: 'Fruit Orchard', topicId: 'data', route: kebunBuahPath, sign: '||||', x: 36, y: 80 },
 ];
-export type OpenPlace = Place & { route: string };
-export const openPlaces = places.filter((p): p is OpenPlace => !!p.route);
 
 // ---- Bas Sekolah: add and subtract with passengers on a 30-seat bus (rows of ten) ----
 export const BUS_SEATS = 30;

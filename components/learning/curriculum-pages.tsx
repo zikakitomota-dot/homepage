@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/site';
 import { named } from '@/lib/learning/names';
 import { alignmentDisclosure, alignmentDisclosureEn, curriculumActivities, detektifBunyi, detektifBunyiPath, learningPages } from '@/lib/learning/curriculum';
 import { sounds } from '@/lib/learning/detektif-bunyi';
-import { basSekolahPath, kedaiGuliPath, pasarMalamPath } from '@/lib/learning/matematik';
+import { basSekolahPath, kebunBuahPath, kedaiGuliPath, menaraJamPath, pasarMalamPath, rumahBentukPath, tamanUlatPath } from '@/lib/learning/matematik';
 import { beritaPath } from '@/lib/learning/bilik-berita';
 import { posterPath } from '@/lib/learning/studio-poster';
 import { konsertPath } from '@/lib/learning/pentas-konsert';
@@ -59,7 +59,7 @@ export function CurriculumActivityList(){
   const groups:{subject:string;world:string;items:{title:string;href:string}[]}[]=[
     {subject:'Bahasa Melayu',world:'Radio Kata',items:[...curriculumActivities.map(activity=>({title:activity.title as string,href:activity.route as string})),{title:'Bilik Berita',href:beritaPath},{title:'Studio Poster',href:posterPath},{title:'Pentas Konsert',href:konsertPath}]},
     {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Front Desk',href:frontDeskPath},{title:'Breakfast Room',href:breakfastRoomPath},{title:'Post Room',href:postRoomPath},{title:'Music Room',href:musicRoomPath},{title:'Lost and Found',href:lostAndFoundPath}]},
-    {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath}]},
+    {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath},{title:'Rumah Bentuk',href:rumahBentukPath},{title:'Menara Jam',href:menaraJamPath},{title:'Taman Ulat',href:tamanUlatPath},{title:'Kebun Buah',href:kebunBuahPath}]},
     {subject:'Alam dan Manusia',world:'Kampung Adiwira',items:[{title:'Taman Alam',href:tamanAlamPath},{title:'Klinik Ceria',href:klinikCeriaPath}]},
     {subject:'Pendidikan Islam',world:'Rumah Pokok Kelip',items:[{title:'Jamuan Kelip',href:jamuanPath}]},
     {subject:'Pendidikan Moral',world:'Pekan Gebu',items:[{title:'Sekolah Topi',href:sekolahTopiPath}]},
