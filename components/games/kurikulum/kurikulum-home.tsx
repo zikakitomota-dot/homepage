@@ -14,6 +14,7 @@ const worldStyle: Record<string, CSSProperties> = {
   bi: { '--sp-band': '#1f4f8a', '--sp-cover': '#102c4f', '--sp-ink': '#ffffff', '--sp-chip': 'rgba(0,0,0,0.18)' } as CSSProperties,
   mat: { '--sp-band': '#ffce00', '--sp-cover': '#8a6a00', '--sp-ink': '#1a1a1a', '--sp-chip': 'rgba(255,255,255,0.4)' } as CSSProperties,
   adm: { '--sp-band': '#1d7a43', '--sp-cover': '#0b3d20', '--sp-ink': '#ffffff', '--sp-chip': 'rgba(0,0,0,0.18)' } as CSSProperties,
+  pj: { '--sp-band': '#d9611f', '--sp-cover': '#7a3009', '--sp-ink': '#1a1a1a', '--sp-chip': 'rgba(255,255,255,0.4)' } as CSSProperties,
 };
 
 const worldText: Record<string, string> = {
@@ -21,6 +22,7 @@ const worldText: Record<string, string> = {
   bi: 'Dengar, bertutur dan baca',
   mat: 'Nombor, tambah, tolak dan wang',
   adm: 'Alam, seni dan kesihatan',
+  pj: 'Bangun dan tiru gaya haiwan',
 };
 
 const laterYears = [2, 3, 4, 5, 6];

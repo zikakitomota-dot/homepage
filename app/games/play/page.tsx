@@ -53,7 +53,7 @@ export default function GamesAppHome() {
           <span>
             <span className="zgp-kurikulum-kicker">Kurikulum Malaysia · Tahun 1</span>
             <span className="zgp-kurikulum-title">Belajar ikut sukatan sekolah</span>
-            <span className="zgp-kurikulum-text">Bahasa Melayu, Bahasa Inggeris, Matematik, Alam dan Manusia</span>
+            <span className="zgp-kurikulum-text">Bahasa Melayu, Bahasa Inggeris, Matematik, Alam dan Manusia, Pendidikan Jasmani</span>
           </span>
         </Link>
 
