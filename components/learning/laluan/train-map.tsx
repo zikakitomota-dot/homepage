@@ -14,13 +14,14 @@ import { POKOK_EVENT, pokokTotals, readPokokProgress } from '@/lib/learning/ruma
 import { useLang } from '../lang';
 import './laluan.css';
 
-const EVENTS = [CURRICULUM_EVENT, BERITA_EVENT, POSTER_EVENT, KONSERT_EVENT, MATEMATIK_EVENT, ALAM_EVENT, HOTEL_EVENT, POKOK_EVENT, 'storage'];
+const EVENTS = [CURRICULUM_EVENT, BERITA_EVENT, POSTER_EVENT, KONSERT_EVENT, MATEMATIK_EVENT, ALAM_EVENT, HOTEL_EVENT, POKOK_EVENT, GEBU_EVENT, 'storage'];
 
 /** Stamps for the ticket, read from each world's own progress on this device. */
 function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
   const c = readCurriculumProgress(), b = readBeritaProgress(), p = readPosterProgress(), k = readKonsertProgress(), m = readMatematikProgress(), a = alamTotals(readAlamProgress());
   const h = hotelTotals(readHotelProgress());
   const pokok = pokokTotals(readPokokProgress());
+  const g = gebuTotals(readGebuProgress());
   const matStars = Object.values(m.stars).reduce((n, levels) => n + Object.values(levels ?? {}).reduce((a, s) => a + (s ?? 0), 0), 0);
   return {
     bm: { played: c.sessions.length + b.sessions + p.posters + k.shows > 0, stars: b.bestStars + p.bestStars + k.bestStars },
@@ -28,6 +29,7 @@ function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
     mat: { played: m.trips > 0, stars: matStars },
     adm: { played: a.missions > 0, stars: a.stars },
     pi: { played: pokok.visits > 0, stars: pokok.stars },
+    pm: { played: g.visits > 0, stars: g.stars },
   };
 }
 

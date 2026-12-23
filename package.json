@@ -43,6 +43,7 @@
     "test:pasar-malam": "node --test scripts/pasar-malam.test.mjs",
     "test:kedai-guli": "node --test scripts/kedai-guli.test.mjs",
     "test:rumah-pokok": "node --test scripts/rumah-pokok.test.mjs",
+    "test:pekan-gebu": "node --test scripts/pekan-gebu.test.mjs",
     "test:games-app": "node --test scripts/games-app.test.mjs"
   },
   "dependencies": {
