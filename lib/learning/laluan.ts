@@ -6,6 +6,7 @@ import { bahasaMelayuPath, malaysiaCurriculumPath } from './curriculum';
 import { matematikPath } from './matematik';
 import { alamPath } from './alam-manusia';
 import { hotelPath } from './wobbly-hotel';
+import { gebuPath } from './pekan-gebu';
 
 export const laluanPath = malaysiaCurriculumPath + '/primary/tahun-1';
 
@@ -27,7 +28,7 @@ export const subjects: readonly Subject[] = [
   { id: 'mat', name: 'Matematik', nameEn: 'Mathematics', world: { name: 'Pulau Nombor', nameEn: 'Number Island', route: matematikPath }, colour: '#e0a400', x: 780, y: 140, side: 'top' },
   { id: 'adm', name: 'Alam dan Manusia', nameEn: 'Nature and People', world: { name: 'Kampung Adiwira', nameEn: 'Superhero Village', route: alamPath }, colour: '#1d7a43', x: 880, y: 280, side: 'right', note: bi('Pembelajaran Bersepadu', 'Integrated learning') },
   { id: 'pi', name: 'Pendidikan Islam', nameEn: 'Islamic Education', colour: '#0f6b5c', x: 780, y: 420, side: 'bottom' },
-  { id: 'pm', name: 'Pendidikan Moral', nameEn: 'Moral Education', colour: '#6b2fb3', x: 500, y: 420, side: 'bottom' },
+  { id: 'pm', name: 'Pendidikan Moral', nameEn: 'Moral Education', world: { name: 'Pekan Gebu', nameEn: 'Fluffy Town', route: gebuPath }, colour: '#6b2fb3', x: 500, y: 420, side: 'bottom' },
   { id: 'pj', name: 'Pendidikan Jasmani', nameEn: 'Physical Education', colour: '#d9611f', x: 220, y: 420, side: 'bottom' },
 ];
 export const openSubjects = subjects.filter((s) => s.world);
