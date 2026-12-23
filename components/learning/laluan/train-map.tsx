@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { LOOP, subjects, ticket, type Subject, type SubjectId, type SubjectStamp } from '@/lib/learning/laluan';
+import { LOOP, openSubjects, subjects, ticket, type Subject, type SubjectId, type SubjectStamp } from '@/lib/learning/laluan';
 import { CURRICULUM_EVENT, readCurriculumProgress } from '@/lib/learning/progress';
 import { BERITA_EVENT, readBeritaProgress } from '@/lib/learning/bilik-berita';
 import { POSTER_EVENT, readPosterProgress } from '@/lib/learning/studio-poster';
@@ -11,6 +11,8 @@ import { MATEMATIK_EVENT, readMatematikProgress } from '@/lib/learning/matematik
 import { ALAM_EVENT, alamTotals, readAlamProgress } from '@/lib/learning/alam-manusia';
 import { HOTEL_EVENT, hotelTotals, readHotelProgress } from '@/lib/learning/wobbly-hotel';
 import { POKOK_EVENT, pokokTotals, readPokokProgress } from '@/lib/learning/rumah-pokok';
+import { GEBU_EVENT, gebuTotals, readGebuProgress } from '@/lib/learning/pekan-gebu';
+import { ZOO_EVENT, readZooProgress, zooTotals } from '@/lib/learning/zoo-gerak-geri';
 import { useLang } from '../lang';
 import './laluan.css';
 
@@ -86,8 +88,8 @@ export function TrainMap() {
   const t = ticket(stamps ?? {});
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const label = (s: Subject) => <>
-    {s.world && <span className="lt-line" style={{ background: s.colour, color: s.id === 'mat' || s.id === 'pj' ? '#1a1a1a' : '#ffffff' }} lang="ms">{s.name}</span>}
-    <b lang={s.id === 'bi' && s.world ? 'en' : 'ms'}>{s.world ? s.world.name : s.name}</b>
+    {s.world && <span className="lt-line" style={{ background: s.colour, color: s.id === 'mat' || s.id === 'pj' ? '#1a1a1a' : '#ffffff' }} lang={lang}>{L(s.name, s.nameEn)}</span>}
+    <b lang={s.id === 'bi' && s.world ? 'en' : lang}>{s.world ? L(s.world.name, s.world.nameEn) : L(s.name, s.nameEn)}</b>
     {s.note && <small>{s.note[lang]}</small>}
     <small>{stationText(s, lang, stamps?.[s.id], !stamps)}</small>
   </>;
@@ -117,7 +119,7 @@ export function TrainMap() {
         </li>)}
       </ul>
       <div className="lt-ticket-wrap">{Ticket}</div>
-      <p className="lt-either">{L('Murid mengikuti salah satu: Pendidikan Islam atau Pendidikan Moral', 'Pupils take one of these: Pendidikan Islam or Pendidikan Moral')}</p>
+      <p className="lt-either">{L('Murid mengikuti salah satu: Pendidikan Islam atau Pendidikan Moral', 'Pupils take one of these: Islamic Education or Moral Education')}</p>
     </div>
 
     {/* Phones: the same line, drawn top to bottom. */}
@@ -129,12 +131,12 @@ export function TrainMap() {
           {s.world ? <Link href={s.world.route} className="lt-sign lt-open">{label(s)}</Link> : <div className="lt-sign lt-soon">{label(s)}</div>}
         </li>)}
       </ol>
-      <p className="lt-either">{L('Murid mengikuti salah satu: Pendidikan Islam atau Pendidikan Moral', 'Pupils take one of these: Pendidikan Islam or Pendidikan Moral')}</p>
+      <p className="lt-either">{L('Murid mengikuti salah satu: Pendidikan Islam atau Pendidikan Moral', 'Pupils take one of these: Islamic Education or Moral Education')}</p>
     </div>
 
     <div className="lt-key">
       <span><i className="lt-key-open" aria-hidden="true" />{L('Stesen dibuka: tekan untuk masuk', 'Open station: tap to go in')}</span>
-      <span><i className="lt-key-soon" aria-hidden="true" />{L('Stesen akan datang', 'Coming-soon station')}</span>
+      {openSubjects.length < subjects.length && <span><i className="lt-key-soon" aria-hidden="true" />{L('Stesen akan datang', 'Coming-soon station')}</span>}
     </div>
   </div>;
 }

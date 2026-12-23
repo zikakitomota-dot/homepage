@@ -16,7 +16,7 @@ import { MatematikParentCorner, PulauNomborMap } from './pulau-nombor-map';
 
 const docRef = `${dokumenKurikulum.title} (${dokumenKurikulum.publisher}, ${dokumenKurikulum.edition}, ISBN ${dokumenKurikulum.isbn})`;
 const curriculumNote = <T t={bi(`Tajuk dan kod Standard Pembelajaran dirujuk kepada ${docRef}. Aktiviti dan penerangan di sini ialah hasil Zalea Studio sendiri. Ini bukan produk rasmi KPM.`, `Topic titles and learning-standard codes refer to ${docRef}. English titles are our own translation. The activities and explanations here are Zalea Studio’s own work. This is not an official KPM product.`)} />;
-const crumb = { path: matematikPath, title: bi('Matematik Tahun 1', 'Matematik Year 1') };
+const crumb = { path: matematikPath, title: bi('Matematik Tahun 1', 'Year 1 Mathematics') };
 
 function StandardsList({ topicIds }: { topicIds: string[] }) {
   return <div className="grid gap-4 sm:grid-cols-2">
@@ -35,9 +35,9 @@ function StandardsList({ topicIds }: { topicIds: string[] }) {
 
 export function MatematikSubjectPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pulau Nombor: Matematik Tahun 1', url: SITE_URL + matematikPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: topics.map((t) => t.title) };
-  return <CurriculumShell path={matematikPath} title={bi('Matematik Tahun 1', 'Matematik Year 1')} description={bi('Pulau Nombor: belajar matematik sambil bermain. Satu tempat untuk setiap tajuk Matematik Tahun 1 (KP2027), percuma dan tanpa akaun.', 'Pulau Nombor (Number Island): learn maths through play. One place for each Year 1 Maths topic (KP2027), free and with no account.')} extraCrumbs={[crumb]}>
+  return <CurriculumShell path={matematikPath} title={bi('Matematik Tahun 1', 'Year 1 Mathematics')} description={bi('Pulau Nombor: belajar matematik sambil bermain. Satu tempat untuk setiap tajuk Matematik Tahun 1 (KP2027), percuma dan tanpa akaun.', 'Number Island: learn maths through play. One place for each Year 1 Maths topic (KP2027), free and with no account.')} extraCrumbs={[crumb]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Laluan Tahun 1 train map')} /></Link></p>
+    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Year 1 train map')} /></Link></p>
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="topics">
       <h2 id="topics" className="text-3xl font-bold tracking-tight"><T t={bi('Tujuh tajuk, tujuh tempat', 'Seven topics, seven places')} /></h2>
@@ -51,7 +51,7 @@ export function MatematikSubjectPage() {
     </section>
     <GoodToKnow title={<T t={bi('Maklumat lanjut', 'Good to know')} />}>
       <Fold title={<T t={bi('Bagaimana anak bermain?', 'How does my child play?')} />}><p><T t={bi('Anak memilih satu tempat di peta pulau. Di setiap tempat, mereka menggerakkan benda sebenar di skrin, seperti murid yang naik dan turun bas, kemudian menjawab. Setiap perjalanan pendek, kira-kira dua hingga tiga minit, dengan bintang dan pelekat sebagai ganjaran.', 'Your child picks a place on the island map. At each place they move real things on screen, like children getting on and off a bus, then answer. Each trip is short, about two to three minutes, with stars and stickers as rewards.')} /></p><p><T t={bi('Kesilapan ditunjukkan dengan petunjuk yang membantu, bukan hukuman. Kami cadangkan ibu bapa duduk bersama untuk beberapa perjalanan pertama dan minta anak sebut ayat matematik dengan kuat.', 'Mistakes get a helpful hint, not a penalty. We suggest sitting with your child for the first few trips and asking them to say the number sentence out loud.')} /></p></Fold>
-      <Fold title={<T t={bi('Boleh main dalam bahasa Inggeris?', 'Can my child play in English?')} />}><p><T t={bi('Boleh. Tekan EN di bahagian atas halaman. Pulau Nombor dan permainannya bertukar ke bahasa Inggeris, sesuai untuk sekolah Program Dwibahasa (DLP). Pilihan ini disimpan pada peranti ini.', 'Yes. Press EN at the top of the page. Pulau Nombor and its games switch to English, which suits Dual Language Programme (DLP) schools. The choice is remembered on this device.')} /></p></Fold>
+      <Fold title={<T t={bi('Boleh main dalam bahasa Inggeris?', 'Can my child play in English?')} />}><p><T t={bi('Boleh. Tekan EN di bahagian atas halaman. Pulau Nombor dan permainannya bertukar ke bahasa Inggeris, sesuai untuk sekolah Program Dwibahasa (DLP). Pilihan ini disimpan pada peranti ini.', 'Yes. Press EN at the top of the page. Number Island and its games switch to English, which suits Dual Language Programme (DLP) schools. The choice is remembered on this device.')} /></p></Fold>
       <Fold title={<T t={bi('Adakah ini mengikut KP2027?', 'Does this follow KP2027?')} />}><p>{curriculumNote}</p><p><T t={bi('Had kandungan dipatuhi: contohnya, operasi tambah dan tolak tidak melebihi 30 dan penyelesaian masalah hanya satu langkah. Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi.', 'The content limits are kept: for example, adding and subtracting never go past 30 and problem solving is one step only. Stars are game rewards, not an official mastery level (Tahap Penguasaan).')} /></p></Fold>
       <Fold title={<T t={bi('Apakah data yang disimpan?', 'What data is kept?')} />}><p><T t={bi('Bintang, pelekat dan kiraan jawapan disimpan dalam pelayar pada peranti ini sahaja. Tiada akaun, nama, umur atau sekolah anak diminta, dan tiada iklan pada halaman ini.', 'Stars, stickers and answer counts are kept in this browser on this device only. We never ask for an account or your child’s name, age or school, and there are no ads on this page.')} /></p></Fold>
     </GoodToKnow>
@@ -60,7 +60,7 @@ export function MatematikSubjectPage() {
 
 export function BasSekolahPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Bas Sekolah', url: SITE_URL + basSekolahPath, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: 'Tambah hingga 30 dan tolak dalam lingkungan 30' };
-  return <CurriculumShell path={basSekolahPath} title={bi('Bas Sekolah', 'Bas Sekolah (School Bus)')} description={bi('Tambah dan tolak dalam lingkungan 30 · Matematik Tahun 1 (KP2027)', 'Adding and subtracting within 30 · Matematik Year 1 (KP2027)')} extraCrumbs={[crumb, { path: basSekolahPath, title: bi('Bas Sekolah', 'School Bus') }]}>
+  return <CurriculumShell path={basSekolahPath} title={bi('Bas Sekolah', 'School Bus')} description={bi('Tambah dan tolak dalam lingkungan 30 · Matematik Tahun 1 (KP2027)', 'Adding and subtracting within 30 · Year 1 Mathematics (KP2027)')} extraCrumbs={[crumb, { path: basSekolahPath, title: bi('Bas Sekolah', 'School Bus') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Bas Sekolah"><BasSekolahGame /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="levels">
@@ -72,14 +72,14 @@ export function BasSekolahPage() {
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
       <Fold title={<T t={bi('Kenapa bas ada baris sepuluh?', 'Why does the bus have rows of ten?')} />}><p><T t={bi('Tempat duduk disusun dalam tiga baris sepuluh. Apabila murid naik melepasi satu baris penuh, anak nampak sendiri bagaimana "mengumpul semula" berlaku: satu baris sepuluh dan beberapa lagi. Ini membantu anak mengira 2 baris penuh dan 6 lagi sebagai 26, bukan mengira satu demi satu.', 'The seats are set out in three rows of ten. When children fill a whole row, your child sees for themselves how regrouping works: one row of ten and a few more. This helps them count 2 full rows and 6 more as 26, instead of counting one by one.')} /></p></Fold>
       <Fold title={<T t={bi('Bagaimana membantu di rumah?', 'How can I help at home?')} />}><p><T t={bi('Selepas setiap jawapan, minta anak sebut ayat penuh, contohnya "18 tambah 5 sama dengan 23". Kemudian cuba soalan yang sama dengan benda sebenar seperti kancing baju atau biji guli, disusun dalam baris sepuluh.', 'After each answer, ask your child to say the whole sentence, for example "18 add 5 equals 23". Then try the same question with real things like buttons or marbles, set out in rows of ten.')} /></p></Fold>
-      <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p><p><T t={bi('Bas Sekolah melatih SP 2.1.1 hingga 2.1.3 (tambah hingga 30) dan SP 2.2.1 hingga 2.2.3 (tolak dalam lingkungan 30). Soalan cerita hanya melibatkan satu langkah.', 'The School Bus practises SP 2.1.1 to 2.1.3 (adding to 30) and SP 2.2.1 to 2.2.3 (subtracting within 30). Story questions are one step only.')} /></p><p><Link href={matematikPath}><T t={bi('Kembali ke peta Pulau Nombor', 'Back to the Pulau Nombor map')} /></Link></p></Fold>
+      <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p><p><T t={bi('Bas Sekolah melatih SP 2.1.1 hingga 2.1.3 (tambah hingga 30) dan SP 2.2.1 hingga 2.2.3 (tolak dalam lingkungan 30). Soalan cerita hanya melibatkan satu langkah.', 'The School Bus practises SP 2.1.1 to 2.1.3 (adding to 30) and SP 2.2.1 to 2.2.3 (subtracting within 30). Story questions are one step only.')} /></p><p><Link href={matematikPath}><T t={bi('Kembali ke peta Pulau Nombor', 'Back to the Number Island map')} /></Link></p></Fold>
     </GoodToKnow>
   </CurriculumShell>;
 }
 
 export function KedaiGuliPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Kedai Guli', url: SITE_URL + kedaiGuliPath, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: 'Nombor bulat hingga 100 dan ikatan nombor hingga 18' };
-  return <CurriculumShell path={kedaiGuliPath} title={bi('Kedai Guli', 'Kedai Guli (Marble Shop)')} description={bi('Nombor hingga 100 · Matematik Tahun 1 (KP2027)', 'Numbers to 100 · Matematik Year 1 (KP2027)')} extraCrumbs={[crumb, { path: kedaiGuliPath, title: bi('Kedai Guli', 'Marble Shop') }]}>
+  return <CurriculumShell path={kedaiGuliPath} title={bi('Kedai Guli', 'Marble Shop')} description={bi('Nombor hingga 100 · Matematik Tahun 1 (KP2027)', 'Numbers to 100 · Year 1 Mathematics (KP2027)')} extraCrumbs={[crumb, { path: kedaiGuliPath, title: bi('Kedai Guli', 'Marble Shop') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Kedai Guli"><KedaiGuliGame /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
@@ -93,7 +93,7 @@ export function KedaiGuliPage() {
 
 export function PasarMalamPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Pasar Malam', url: SITE_URL + pasarMalamPath, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: 'Wang kertas hingga RM10 dan duit syiling hingga RM1' };
-  return <CurriculumShell path={pasarMalamPath} title={bi('Pasar Malam', 'Pasar Malam (Night Market)')} description={bi('Ringgit dan sen · Matematik Tahun 1 (KP2027)', 'Ringgit and sen · Matematik Year 1 (KP2027)')} extraCrumbs={[crumb, { path: pasarMalamPath, title: bi('Pasar Malam', 'Night Market') }]}>
+  return <CurriculumShell path={pasarMalamPath} title={bi('Pasar Malam', 'Night Market')} description={bi('Ringgit dan sen · Matematik Tahun 1 (KP2027)', 'Ringgit and sen · Year 1 Mathematics (KP2027)')} extraCrumbs={[crumb, { path: pasarMalamPath, title: bi('Pasar Malam', 'Night Market') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Pasar Malam"><PasarMalamGame /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>

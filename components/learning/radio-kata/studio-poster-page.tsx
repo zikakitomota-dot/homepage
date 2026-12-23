@@ -1,5 +1,6 @@
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { named } from '@/lib/learning/names';
 import { copyStandard, posterPath, posterSegments } from '@/lib/learning/studio-poster';
 import { dokumenKurikulumBM } from '@/lib/learning/radio-kata';
 import { bi } from '@/lib/learning/lang';
@@ -21,9 +22,9 @@ const standards: Record<string, { ms: string; en: string }> = {
 export function StudioPosterPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Studio Poster', url: SITE_URL + posterPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: 'Kemahiran menulis Bahasa Melayu Tahun 1' };
   const groups = [...posterSegments.map((s) => ({ name: s.name, codes: s.standards })), { name: 'Salin di atas kertas', codes: [copyStandard] }];
-  return <CurriculumShell path={posterPath} title="Studio Poster"
-    description={bi('Radio Kata, bilik 4 · Kemahiran Menulis. Buat poster: lakar corak, tekap huruf, bina ayat, kemudian cetak dan salin ayat itu dengan pensel.', 'Radio Kata, room 4 · Writing skills. Make a poster: draw a pattern, trace letters, build a sentence, then print it and copy the sentence in pencil.')}
-    extraCrumbs={[{ path: posterPath, title: 'Studio Poster' }]}>
+  return <CurriculumShell path={posterPath} title={named('Studio Poster')}
+    description={bi('Radio Kata, bilik 4 · Kemahiran Menulis. Buat poster: lakar corak, tekap huruf, bina ayat, kemudian cetak dan salin ayat itu dengan pensel.', 'Word Radio, room 4 · Writing skills. Make a poster: draw a pattern, trace letters, build a sentence, then print it and copy the sentence in pencil.')}
+    extraCrumbs={[{ path: posterPath, title: named('Studio Poster') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Studio Poster"><StudioPosterGame /></section>
 
@@ -51,7 +52,7 @@ export function StudioPosterPage() {
     </GoodToKnow>
 
     <footer className="mx-auto max-w-5xl px-4 pb-12 sm:px-6">
-      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Studio Poster bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Studio Poster is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
+      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Studio Poster bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Poster Studio is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
     </footer>
   </CurriculumShell>;
 }

@@ -59,7 +59,7 @@ export function KampungMap() {
 
   return <div className="ka">
     <div className="ka-dj"><Adi /><p className="ka-say">{adiSays}</p></div>
-    <div className="ka-map" role="group" aria-label={L('Peta Kampung Adiwira', 'Kampung Adiwira map')}>
+    <div className="ka-map" role="group" aria-label={L('Peta Kampung Adiwira', 'Superhero Village map')}>
       <svg viewBox="0 0 1052 640" className="ka-svg" aria-hidden="true">
         <path d="M0 150Q260 110 520 140T1052 120V640H0Z" fill="#cfe8b9" />
         <path d="M0 260Q300 220 560 250T1052 230V640H0Z" fill="#bfe0a5" />

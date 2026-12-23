@@ -12,14 +12,14 @@ export const gebuRoutes = [gebuPath, sekolahTopiPath] as const;
 export const dokumenMoral = { title: 'Dokumen Kurikulum Pendidikan Moral Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
 export type PlaceId = 'cermin' | 'rumah' | 'sekolah' | 'taman' | 'dataran';
-export type Place = { id: PlaceId; name: string; code: string; area: string; areaEn: string; route?: string };
+export type Place = { id: PlaceId; name: string; nameEn: string; code: string; area: string; areaEn: string; route?: string };
 /** Five places, in the order of the curriculum document. */
 export const places: readonly Place[] = [
-  { id: 'cermin', name: 'Kedai Cermin', code: '1.0', area: 'Pembentukan Diri', areaEn: 'Building myself' },
-  { id: 'rumah', name: 'Rumah Sarung Tangan', code: '2.0', area: 'Keluarga Saya', areaEn: 'My family' },
-  { id: 'sekolah', name: 'Sekolah Topi', code: '3.0', area: 'Hubungan Saya dengan Sekolah', areaEn: 'My school and me', route: sekolahTopiPath },
-  { id: 'taman', name: 'Taman Pompom', code: '4.0', area: 'Kemoralan Sosial', areaEn: 'Getting along with others' },
-  { id: 'dataran', name: 'Dataran Perca', code: '5.0', area: 'Negaraku Malaysia', areaEn: 'My country, Malaysia' },
+  { id: 'cermin', name: 'Kedai Cermin', nameEn: 'Mirror Shop', code: '1.0', area: 'Pembentukan Diri', areaEn: 'Building myself' },
+  { id: 'rumah', name: 'Rumah Sarung Tangan', nameEn: 'Mitten House', code: '2.0', area: 'Keluarga Saya', areaEn: 'My family' },
+  { id: 'sekolah', name: 'Sekolah Topi', nameEn: 'Hat School', code: '3.0', area: 'Hubungan Saya dengan Sekolah', areaEn: 'My school and me', route: sekolahTopiPath },
+  { id: 'taman', name: 'Taman Pompom', nameEn: 'Pompom Park', code: '4.0', area: 'Kemoralan Sosial', areaEn: 'Getting along with others' },
+  { id: 'dataran', name: 'Dataran Perca', nameEn: 'Patchwork Square', code: '5.0', area: 'Negaraku Malaysia', areaEn: 'My country, Malaysia' },
 ];
 export const openPlaces = places.filter((p) => p.route);
 

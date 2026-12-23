@@ -13,16 +13,16 @@ export const jamuanPath = pokokPath + '/jamuan-kelip';
 export const dokumenIslam = { title: 'Dokumen Kurikulum Pendidikan Islam Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
 export type RoomId = 'quran' | 'hadis' | 'akidah' | 'fiqah' | 'akhlak' | 'sirah' | 'jawi';
-export type Room = { id: RoomId; name: string; nameEn: string; bidang: string; bidangName: string; topics: string; route?: string; x: number; y: number };
+export type Room = { id: RoomId; name: string; nameEn: string; bidang: string; bidangName: string; bidangEn: string; topics: string; route?: string; x: number; y: number };
 /** Seven rooms, one per bidang. x, y: where the hut's floor sits on the 1052 x 640 tree. */
 export const rooms: readonly Room[] = [
-  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', x: 170, y: 130 },
-  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', x: 150, y: 325 },
-  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', topics: '3.1 Keimanan Asas Kehidupan Mukmin', x: 170, y: 520 },
-  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', x: 882, y: 520 },
-  { id: 'akhlak', name: 'Dapur Kelip', nameEn: 'Kelip’s Kitchen', bidang: '5.0', bidangName: 'Akhlak dan Tasawuf', topics: '5.1 Pembentukan Karakter Peribadi Mukmin', route: jamuanPath, x: 526, y: 240 },
-  { id: 'sirah', name: 'Sudut Kisah', nameEn: 'Story Corner', bidang: '6.0', bidangName: 'Sirah', topics: '6.1 Perjalanan Hidup Nabi Muhammad SAW', x: 902, y: 325 },
-  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', topics: '7.1 Asas Membaca dan Menulis Jawi', x: 882, y: 130 },
+  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', bidangEn: 'Al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', x: 170, y: 130 },
+  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', bidangEn: 'Hadith', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', x: 150, y: 325 },
+  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', bidangEn: 'Faith', topics: '3.1 Keimanan Asas Kehidupan Mukmin', x: 170, y: 520 },
+  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', bidangEn: 'Worship', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', x: 882, y: 520 },
+  { id: 'akhlak', name: 'Dapur Kelip', nameEn: 'Kelip’s Kitchen', bidang: '5.0', bidangName: 'Akhlak dan Tasawuf', bidangEn: 'Good character', topics: '5.1 Pembentukan Karakter Peribadi Mukmin', route: jamuanPath, x: 526, y: 240 },
+  { id: 'sirah', name: 'Sudut Kisah', nameEn: 'Story Corner', bidang: '6.0', bidangName: 'Sirah', bidangEn: 'Life of the Prophet', topics: '6.1 Perjalanan Hidup Nabi Muhammad SAW', x: 902, y: 325 },
+  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', bidangEn: 'Jawi script', topics: '7.1 Asas Membaca dan Menulis Jawi', x: 882, y: 130 },
 ];
 export type OpenRoom = Room & { route: string };
 export const openRooms = rooms.filter((r): r is OpenRoom => !!r.route);

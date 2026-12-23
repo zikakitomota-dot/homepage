@@ -22,20 +22,22 @@ export function usePokokProgress() {
 /** Rumah Pokok Kelip: one room per bidang, and a lantern that lights up for each room played. */
 export function TreeMap() {
   const p = usePokokProgress();
+  const lang = useLang();
+  const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const lit = p?.lanterns.length ?? 0;
   const sign = (r: Room, phone = false) => {
     const style = phone ? undefined : { left: `${(r.x / 1052) * 100}%`, top: `${((r.y + (r.route ? 10 : 6)) / 640) * 100}%` };
-    const status = !r.route ? 'Akan datang' : !p ? '…' : p.lanterns.includes(r.id) ? `Pelita menyala · ★ ${p.bestStars}` : 'Jom masuk!';
-    const inner = <><span className="rp-bidang">{r.bidangName}</span><b>{r.name}</b><small>{status}</small></>;
+    const status = !r.route ? L('Akan datang', 'Coming soon') : !p ? '…' : p.lanterns.includes(r.id) ? L(`Pelita menyala · ★ ${p.bestStars}`, `Lantern lit · ★ ${p.bestStars}`) : L('Jom masuk!', 'Come in!');
+    const inner = <><span className="rp-bidang">{L(r.bidangName, r.bidangEn)}</span><b>{L(r.name, r.nameEn)}</b><small>{status}</small></>;
     return r.route ? <Link href={r.route} className="rp-sign rp-open" style={style}>{inner}</Link> : <div className="rp-sign rp-soon" style={style}>{inner}</div>;
   };
   const panel = <div className="rp-panel" aria-live="polite">
-    <p>{p ? `${lit} daripada ${rooms.length} pelita menyala` : '…'}</p>
+    <p>{p ? L(`${lit} daripada ${rooms.length} pelita menyala`, `${lit} of ${rooms.length} lanterns lit`) : '…'}</p>
     <div aria-hidden="true">{rooms.map((r) => <Lantern key={r.id} on={!!p?.lanterns.includes(r.id)} size={26} />)}</div>
   </div>;
-  return <div className="rp" lang="ms">
-    <div className="rp-talk rp-hello"><Kelip /><p className="rp-say">{lit ? 'Terangnya! Jom buat jamuan lagi, atau tunggu bilik baharu.' : 'Hai, saya Kelip! Jom ke dapur dan nyalakan pelita pertama.'}</p></div>
-    <div className="rp-map" role="group" aria-label="Rumah Pokok Kelip">
+  return <div className="rp" lang={lang}>
+    <div className="rp-talk rp-hello"><Kelip /><p className="rp-say">{lit ? L('Terangnya! Jom buat jamuan lagi, atau tunggu bilik baharu.', 'So bright! Let’s make another feast, or wait for a new room.') : L('Hai, saya Kelip! Jom ke dapur dan nyalakan pelita pertama.', 'Hi, I’m Kelip! Come to the kitchen and light the first lantern.')}</p></div>
+    <div className="rp-map" role="group" aria-label={L('Rumah Pokok Kelip', 'Kelip’s Tree House')}>
       <svg viewBox="0 0 1052 640" className="rp-svg" aria-hidden="true">
         <g fill="#ffe9a8">{[[60, 40], [330, 36], [420, 90], [720, 48], [1010, 60], [300, 200], [760, 220], [40, 240], [1020, 260]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" />)}</g>
         <circle cx="700" cy="110" r="26" fill="#fff3c4" />

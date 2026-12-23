@@ -45,7 +45,7 @@ export function TamanAlamGame() {
     setI(0); reset(); setPicked([]); setNeedsMissed(false); setTally(freshTally()); setMistakes(0); setDone(0);
     setStage('sort'); setSay({ ms: 'Bahagian 1: Adakah benda ini benda hidup atau benda bukan hidup?', en: 'Part 1: Is this a living thing or a non-living thing?' });
   };
-  const top = <div className="ka-top"><Adi size={40} /><strong>Taman Alam</strong><Link href={alamPath} className="ka-chip">Kampung Adiwira</Link></div>;
+  const top = <div className="ka-top"><Adi size={40} /><strong>{L('Taman Alam', 'Nature Park')}</strong><Link href={alamPath} className="ka-chip">{L('Kampung Adiwira', 'Superhero Village')}</Link></div>;
   const head = (seg: number, label: string) => <>{top}<div className="ka-bar" aria-hidden="true"><span style={{ width: `${(Math.min(done, STEPS) / STEPS) * 100}%` }} /></div><p className="ka-seg">{L(`Bahagian ${seg}/3`, `Part ${seg}/3`)} · {label}</p><p className="ka-say" aria-live="polite">{tx(say)}</p></>;
   const shell = (phase: string, seg: SegmentId | undefined, body: React.ReactNode) => <div className="ka ka-shell" data-game-phase={phase} data-segment={seg} lang={lang}><div className="ka-body">{body}</div></div>;
 

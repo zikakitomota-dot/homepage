@@ -1,5 +1,6 @@
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { named } from '@/lib/learning/names';
 import { beritaPath, segments } from '@/lib/learning/bilik-berita';
 import { dokumenKurikulumBM } from '@/lib/learning/radio-kata';
 import { bi } from '@/lib/learning/lang';
@@ -29,9 +30,9 @@ const standardsMs: Record<string, string> = {
 /** Radio Kata room 3: Bilik Berita (3.0 Kemahiran Membaca). */
 export function BilikBeritaPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Bilik Berita', url: SITE_URL + beritaPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: 'Kemahiran membaca Bahasa Melayu Tahun 1' };
-  return <CurriculumShell path={beritaPath} title="Bilik Berita"
-    description={bi('Radio Kata, bilik 3 · Kemahiran Membaca. Jadi pembaca berita: padankan huruf, gabungkan suku kata, kemudian baca berita pendek dengan kuat.', 'Radio Kata, room 3 · Reading skills. Be the newsreader: match letters, join syllables, then read a short news item out loud.')}
-    extraCrumbs={[{ path: beritaPath, title: 'Bilik Berita' }]}>
+  return <CurriculumShell path={beritaPath} title={named('Bilik Berita')}
+    description={bi('Radio Kata, bilik 3 · Kemahiran Membaca. Jadi pembaca berita: padankan huruf, gabungkan suku kata, kemudian baca berita pendek dengan kuat.', 'Word Radio, room 3 · Reading skills. Be the newsreader: match letters, join syllables, then read a short news item out loud.')}
+    extraCrumbs={[{ path: beritaPath, title: named('Bilik Berita') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Bilik Berita"><BilikBeritaGame /></section>
 
@@ -60,7 +61,7 @@ export function BilikBeritaPage() {
     </GoodToKnow>
 
     <footer className="mx-auto max-w-5xl px-4 pb-12 sm:px-6">
-      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Bilik Berita bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Bilik Berita is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
+      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Bilik Berita bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Newsroom is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
     </footer>
   </CurriculumShell>;
 }

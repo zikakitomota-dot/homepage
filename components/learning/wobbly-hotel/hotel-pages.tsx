@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { enName } from '@/lib/learning/names';
 import { breakfastRoomPath, breakfastSegments, deskSegments, dokumenInggeris, frontDeskPath, hotelPath, openRooms, rooms, roomServicePath, serviceSegments } from '@/lib/learning/wobbly-hotel';
 import { laluanPath } from '@/lib/learning/laluan';
 import { bi } from '@/lib/learning/lang';
@@ -15,7 +16,7 @@ import { RoomServiceGame } from './room-service-game';
 const crumb = { path: hotelPath, title: bi('Bahasa Inggeris', 'English') };
 const docRef = `${dokumenInggeris.title} (${dokumenInggeris.publisher}, ${dokumenInggeris.edition})`;
 const disclaimer = (name: string) => <footer className="mx-auto max-w-5xl px-4 pb-12 sm:px-6">
-  <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi(`${name} bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Kod Standard Pembelajaran dirujuk kepada ${docRef}; aktiviti, watak dan gambar ialah hasil Zalea Studio sendiri. Kunci dan bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi.`, `${name} is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Learning-standard codes refer to the ${docRef}; the activities, characters and pictures are Zalea Studio’s own. Keys and stars are game rewards, not an official mastery level (Tahap Penguasaan).`)} /></p>
+  <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi(`${name} bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Kod Standard Pembelajaran dirujuk kepada ${docRef}; aktiviti, watak dan gambar ialah hasil Zalea Studio sendiri. Kunci dan bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi.`, `${enName(name)} is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Learning-standard codes refer to the ${docRef}; the activities, characters and pictures are Zalea Studio’s own. Keys and stars are game rewards, not an official mastery level (Tahap Penguasaan).`)} /></p>
 </footer>;
 const parentCorner = <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" aria-labelledby="wh-parent">
   <h2 id="wh-parent" className="text-3xl font-bold tracking-tight"><T t={bi('Sudut ibu bapa', 'Parent corner')} /></h2>

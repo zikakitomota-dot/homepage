@@ -27,8 +27,8 @@ test('open stations lead to the subject worlds', () => {
     ['mat', 'Pulau Nombor', '/learning/malaysia/curriculum/primary/tahun-1/matematik'],
     ['adm', 'Kampung Adiwira', '/learning/malaysia/curriculum/primary/tahun-1/alam-dan-manusia'],
     ['pi', 'Rumah Pokok Kelip', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-islam'],
-    ['pj', 'Zoo Gerak-Geri', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-jasmani'],
     ['pm', 'Pekan Gebu', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-moral'],
+    ['pj', 'Zoo Gerak-Geri', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-jasmani'],
   ]);
   assert.equal(lt.laluanPath, '/learning/malaysia/curriculum/primary/tahun-1');
 });

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { named } from '@/lib/learning/names';
 import { CURRICULUM_EVENT, readCurriculumProgress, type CurriculumProgress } from '@/lib/learning/progress';
 import { openRadioRooms, radioRooms, type RadioRoom } from '@/lib/learning/radio-kata';
 import { bi } from '@/lib/learning/lang';
@@ -86,7 +87,7 @@ export function RadioKataStation() {
     <div className="rk-building">
       <Antenna />
       <div className="rk-station">
-        <div className="rk-sign"><span className="rk-name"><T t={bi('RADIO KATA · SIARAN KANAK-KANAK', 'RADIO KATA · KIDS’ RADIO')} /></span><span className="rk-count">{lang === 'en' ? `${openRadioRooms} of ${radioRooms.length} rooms open` : `${openRadioRooms} daripada ${radioRooms.length} bilik dibuka`}</span></div>
+        <div className="rk-sign"><span className="rk-name"><T t={bi('RADIO KATA · SIARAN KANAK-KANAK', 'WORD RADIO · KIDS’ RADIO')} /></span><span className="rk-count">{lang === 'en' ? `${openRadioRooms} of ${radioRooms.length} rooms open` : `${openRadioRooms} daripada ${radioRooms.length} bilik dibuka`}</span></div>
         <div className="rk-rooms">
           {radioRooms.map((room) => {
             const st = roomStatus(room, progress, berita, poster, konsert);
@@ -104,7 +105,7 @@ export function RadioKataStation() {
               <h2 id={`rk-${room.id}`}><T t={room.name} /></h2>
               <p>{<T t={room.idea} />}</p>
               <div className="rk-card">
-                <h3 lang="ms">{st.title}</h3>
+                <h3><T t={named(st.title)} /></h3>
                 <p className="rk-sp">{st.codes}</p>
                 <p className="rk-status">{!progress || !berita || !poster || !konsert ? '…' : lang === 'en' ? st.card.en : st.card.ms}</p>
                 <Link href={st.route} className="rk-go">{st.sessions ? <T t={bi('Main semula', 'Play again')} /> : <T t={bi('Mula', 'Start')} />} <span aria-hidden="true">→</span></Link>

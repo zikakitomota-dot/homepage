@@ -54,7 +54,7 @@ export function KlinikCeriaGame() {
     setStage('results');
   };
 
-  const top = <div className="ka-top"><Adi size={40} /><strong>Klinik Ceria</strong><Link href={alamPath} className="ka-chip">Kampung Adiwira</Link></div>;
+  const top = <div className="ka-top"><Adi size={40} /><strong>{L('Klinik Ceria', 'Cheerful Clinic')}</strong><Link href={alamPath} className="ka-chip">{L('Kampung Adiwira', 'Superhero Village')}</Link></div>;
   const head = (seg: number, label: string) => <>{top}<div className="ka-bar" aria-hidden="true"><span style={{ width: `${(Math.min(done, STEPS) / STEPS) * 100}%` }} /></div><p className="ka-seg">{L(`Bahagian ${seg}/3`, `Part ${seg}/3`)} · {label}</p><p className="ka-say" aria-live="polite">{tx(say)}</p></>;
   const shell = (phase: string, seg: KlinikSegmentId | undefined, body: React.ReactNode) => <div className="ka ka-shell" data-game-phase={phase} data-segment={seg} lang={lang}><div className="ka-body">{body}</div></div>;
   const nextButton = (after: () => void, last = false) => solved && <button type="button" className="ka-go" onClick={after}>{last ? L('Tamat misi', 'Finish the mission') : L('Seterusnya', 'Next')}</button>;

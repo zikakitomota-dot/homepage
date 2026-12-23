@@ -1,5 +1,6 @@
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
+import { named } from '@/lib/learning/names';
 import { acts, konsertPath } from '@/lib/learning/pentas-konsert';
 import { dokumenKurikulumBM } from '@/lib/learning/radio-kata';
 import { bi } from '@/lib/learning/lang';
@@ -22,9 +23,9 @@ const standards: Record<string, { ms: string; en: string }> = {
 /** Radio Kata room 5: Pentas Konsert (Aspek Seni Bahasa). */
 export function PentasKonsertPage() {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: 'Pentas Konsert', url: SITE_URL + konsertPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: 'Seni bahasa Bahasa Melayu Tahun 1: lagu, cerita dan lakonan' };
-  return <CurriculumShell path={konsertPath} title="Pentas Konsert"
-    description={bi('Radio Kata, bilik 5 · Seni Bahasa. Satu persembahan tiga babak: nyanyi lagu dan lengkapkan lirik, baca dan susun cerita, kemudian berlakon dengan perasaan.', 'Radio Kata, room 5 · Language arts. A three-act show: sing a song and complete the lyrics, read and order a story, then act it out with feeling.')}
-    extraCrumbs={[{ path: konsertPath, title: 'Pentas Konsert' }]}>
+  return <CurriculumShell path={konsertPath} title={named('Pentas Konsert')}
+    description={bi('Radio Kata, bilik 5 · Seni Bahasa. Satu persembahan tiga babak: nyanyi lagu dan lengkapkan lirik, baca dan susun cerita, kemudian berlakon dengan perasaan.', 'Word Radio, room 5 · Language arts. A three-act show: sing a song and complete the lyrics, read and order a story, then act it out with feeling.')}
+    extraCrumbs={[{ path: konsertPath, title: named('Pentas Konsert') }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label="Pentas Konsert"><PentasKonsertGame /></section>
 
@@ -52,7 +53,7 @@ export function PentasKonsertPage() {
     </GoodToKnow>
 
     <footer className="mx-auto max-w-5xl px-4 pb-12 sm:px-6">
-      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Pentas Konsert bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Pentas Konsert is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
+      <p className="border-t pt-4 text-sm leading-7 text-muted-foreground"><b className="text-foreground"><T t={bi('Penafian.', 'Disclaimer.')} /></b> <T t={bi('Pentas Konsert bukan penerbitan atau pengesahan rasmi Kementerian Pendidikan Malaysia (KPM). Bintang ialah ganjaran permainan, bukan Tahap Penguasaan rasmi. Pilih aktiviti mengikut kesediaan murid, bukan umur semata-mata.', 'Concert Stage is not an official publication or endorsement of the Ministry of Education Malaysia (KPM). Stars are game rewards, not an official mastery level (Tahap Penguasaan). Choose activities by how ready the child is, not by age alone.')} /></p>
     </footer>
   </CurriculumShell>;
 }

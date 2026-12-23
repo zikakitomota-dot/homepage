@@ -25,7 +25,7 @@ export type Subject = {
 };
 
 export const subjects: readonly Subject[] = [
-  { id: 'bm', name: 'Bahasa Melayu', nameEn: 'Malay language', world: { name: 'Radio Kata', nameEn: 'Radio Kata', route: bahasaMelayuPath }, colour: '#a3361a', x: 220, y: 140, side: 'top' },
+  { id: 'bm', name: 'Bahasa Melayu', nameEn: 'Malay Language', world: { name: 'Radio Kata', nameEn: 'Word Radio', route: bahasaMelayuPath }, colour: '#a3361a', x: 220, y: 140, side: 'top' },
   { id: 'bi', name: 'Bahasa Inggeris', nameEn: 'English', world: { name: 'The Wobbly Hotel', nameEn: 'The Wobbly Hotel', route: hotelPath }, colour: '#1f4f8a', x: 500, y: 140, side: 'top' },
   { id: 'mat', name: 'Matematik', nameEn: 'Mathematics', world: { name: 'Pulau Nombor', nameEn: 'Number Island', route: matematikPath }, colour: '#e0a400', x: 780, y: 140, side: 'top' },
   { id: 'adm', name: 'Alam dan Manusia', nameEn: 'Nature and People', world: { name: 'Kampung Adiwira', nameEn: 'Superhero Village', route: alamPath }, colour: '#1d7a43', x: 880, y: 280, side: 'right', note: bi('Pembelajaran Bersepadu', 'Integrated learning') },
