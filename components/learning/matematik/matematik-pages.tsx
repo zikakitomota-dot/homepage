@@ -1,10 +1,15 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
-import { basSekolahPath, busLevels, dokumenKurikulum, kedaiGuliPath, matematikPath, pasarMalamPath, places, topics } from '@/lib/learning/matematik';
+import { basSekolahPath, busLevels, dokumenKurikulum, kebunBuahPath, kedaiGuliPath, matematikPath, menaraJamPath, pasarMalamPath, places, rumahBentukPath, tamanUlatPath, topics } from '@/lib/learning/matematik';
 import { guliLevels } from '@/lib/learning/kedai-guli';
 import { pasarLevels } from '@/lib/learning/pasar-malam';
-import { bi } from '@/lib/learning/lang';
+import { bentukLevels } from '@/lib/learning/rumah-bentuk';
+import { CALENDAR_YEAR, jamLevels } from '@/lib/learning/menara-jam';
+import { ulatLevels } from '@/lib/learning/taman-ulat';
+import { kebunLevels } from '@/lib/learning/kebun-buah';
+import { bi, type Bi } from '@/lib/learning/lang';
 import { laluanPath } from '@/lib/learning/laluan';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
@@ -12,6 +17,10 @@ import { T } from '../lang';
 import { BasSekolahGame } from './bas-sekolah-game';
 import { KedaiGuliGame } from './kedai-guli-game';
 import { PasarMalamGame } from './pasar-malam-game';
+import { RumahBentukGame } from './rumah-bentuk-game';
+import { MenaraJamGame } from './menara-jam-game';
+import { TamanUlatGame } from './taman-ulat-game';
+import { KebunBuahGame } from './kebun-buah-game';
 import { MatematikParentCorner, PulauNomborMap } from './pulau-nombor-map';
 
 const docRef = `${dokumenKurikulum.title} (${dokumenKurikulum.publisher}, ${dokumenKurikulum.edition}, ISBN ${dokumenKurikulum.isbn})`;
@@ -21,13 +30,13 @@ const crumb = { path: matematikPath, title: bi('Matematik Tahun 1', 'Year 1 Math
 function StandardsList({ topicIds }: { topicIds: string[] }) {
   return <div className="grid gap-4 sm:grid-cols-2">
     {topics.filter((t) => topicIds.includes(t.id)).map((t) => {
-      const place = places.find((p) => p.topicId === t.id);
+      const place = places.find((p) => p.topicId === t.id)!;
       return <article key={t.id} className="rounded-2xl bg-card p-5">
         <p className="text-sm font-semibold text-muted-foreground"><T t={bi(t.area, t.areaEn)} /></p>
         <h3 className="mt-1 text-xl font-bold">{t.number} <T t={bi(t.title, t.titleEn)} /></h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground"><T t={bi(t.scope, t.scopeEn)} /></p>
         <ul className="mt-3 space-y-1 text-sm leading-6">{t.standards.map((s) => <li key={s.code}><b>SP {s.code}</b> <T t={bi(s.title, s.titleEn)} /></li>)}</ul>
-        <p className="mt-3 text-sm font-semibold">{place?.route ? <Link href={place.route} className="text-primary underline underline-offset-4"><T t={bi(`Main ${place.name}`, `Play ${place.nameEn}`)} /></Link> : <span className="text-muted-foreground"><T t={bi(`${place?.name}: akan datang`, `${place?.nameEn}: coming soon`)} /></span>}</p>
+        <p className="mt-3 text-sm font-semibold"><Link href={place.route} className="text-primary underline underline-offset-4"><T t={bi(`Main ${place.name}`, `Play ${place.nameEn}`)} /></Link></p>
       </article>;
     })}
   </div>;
@@ -41,7 +50,7 @@ export function MatematikSubjectPage() {
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="topics">
       <h2 id="topics" className="text-3xl font-bold tracking-tight"><T t={bi('Tujuh tajuk, tujuh tempat', 'Seven topics, seven places')} /></h2>
-      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat di pulau mengikut satu tajuk Matematik Tahun 1 dan had kandungannya, contohnya tambah hingga 30 dan masa dalam jam sahaja. Kedai Guli, Bas Sekolah dan Pasar Malam sudah dibuka; tempat lain sedang dibina.', 'Each place on the island follows one Year 1 Maths topic and its limits, for example adding to 30 and time in hours only. The Marble Shop, the School Bus and the Night Market are open; the other places are being built.')} /></p>
+      <p className="mt-3 max-w-3xl leading-7 text-muted-foreground"><T t={bi('Setiap tempat di pulau mengikut satu tajuk Matematik Tahun 1 dan had kandungannya, contohnya tambah hingga 30 dan masa dalam jam sahaja. Semua tempat sudah dibuka.', 'Each place on the island follows one Year 1 Maths topic and its limits, for example adding to 30 and time in hours only. Every place is open.')} /></p>
       <div className="mt-6"><StandardsList topicIds={topics.map((t) => t.id)} /></div>
     </section>
     <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="parent">
@@ -104,4 +113,49 @@ export function PasarMalamPage() {
       <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p></Fold>
     </GoodToKnow>
   </CurriculumShell>;
+}
+
+type PlacePageProps = { path: string; name: Bi; about: Bi; teaches: string; levels: readonly { level: number; name: Bi; standards: string[] }[]; game: ReactNode; folds: { title: Bi; text: Bi }[] };
+/** Page for the four newer places: the game first, then folded notes for grown-ups. */
+function PlacePage({ path, name, about, teaches, levels, game, folds }: PlacePageProps) {
+  const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: name.ms, url: SITE_URL + path, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches };
+  return <CurriculumShell path={path} title={name} description={bi(`${about.ms} · Matematik Tahun 1 (KP2027)`, `${about.en} · Year 1 Mathematics (KP2027)`)} extraCrumbs={[crumb, { path, title: name }]}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+    <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label={name.ms}>{game}</section>
+    <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
+      <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}><ul>{levels.map((l) => <li key={l.level}><b><T t={bi(`Tahap ${l.level}: ${l.name.ms}`, `Level ${l.level}: ${l.name.en}`)} /></b> · SP {l.standards.join(', ')}</li>)}</ul></Fold>
+      {folds.map((f) => <Fold key={f.title.ms} title={<T t={f.title} />}><p><T t={f.text} /></p></Fold>)}
+      <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p></Fold>
+    </GoodToKnow>
+  </CurriculumShell>;
+}
+const atHome = bi('Bagaimana membantu di rumah?', 'How can I help at home?');
+
+export function RumahBentukPage() {
+  return <PlacePage path={rumahBentukPath} name={bi('Rumah Bentuk', 'Shape House')} about={bi('Segi empat sama, segi empat tepat, segi tiga dan bulatan', 'Squares, rectangles, triangles and circles')} teaches="Bentuk dua dimensi, pola dan gabungan bentuk" levels={bentukLevels} game={<RumahBentukGame />} folds={[
+    { title: bi('Kenapa segi tiga nampak berbeza-beza?', 'Why do the triangles look so different?'), text: bi('Supaya anak mengenal segi tiga melalui 3 sisi dan 3 bucu, bukan melalui satu gambar yang sama. Ada yang tinggi, senget atau terbalik.', 'So your child knows a triangle by its 3 sides and 3 corners, not by one familiar picture. Some are tall, some lean and some are upside down.') },
+    { title: bi('Segi empat sama atau segi empat tepat?', 'Square or rectangle?'), text: bi('Kedua-duanya ada 4 sisi dan 4 bucu. Segi empat sama mempunyai semua sisi yang sama panjang. Dalam permainan ini, segi empat tepat mempunyai dua sisi panjang dan dua sisi pendek.', 'Both have 4 sides and 4 corners. All the sides of a square are the same length. In this game a rectangle has two long sides and two short sides.') },
+    { title: atHome, text: bi('Cari satu benda untuk setiap bentuk di dapur. Kemudian potong roti menjadi dua segi tiga dan cantumkan semula.', 'Find one thing of each shape in the kitchen. Then cut a slice of bread into two triangles and put it back together.') },
+  ]} />;
+}
+export function MenaraJamPage() {
+  return <PlacePage path={menaraJamPath} name={bi('Menara Jam', 'Clock Tower')} about={bi('Masa dalam jam dan kalendar', 'Time in hours, and the calendar')} teaches="Masa dalam jam, urutan masa dalam sehari dan kalendar" levels={jamLevels} game={<MenaraJamGame />} folds={[
+    { title: bi('Kenapa tiada minit?', 'Why are there no minutes?'), text: bi('Tahun 1 membaca masa dalam jam sahaja. Jarum panjang berpusing satu pusingan penuh setiap kali jarum pendek bergerak ke nombor seterusnya, supaya anak nampak kaitannya.', 'Year 1 reads whole hours only. The long hand goes all the way round each time the short hand moves to the next number, so your child can see how they belong together.') },
+    { title: bi('Kalendar tahun berapa?', 'Which year is the calendar?'), text: bi(`Kalendar sebenar tahun ${CALENDAR_YEAR}. Peristiwa seperti hari sukan ialah rekaan kami.`, `The real calendar for ${CALENDAR_YEAR}. Events such as sports day are made up by us.`) },
+    { title: atHome, text: bi('Sebut masa semasa makan dan tidur, contohnya "pukul 8 malam". Tandakan hari istimewa keluarga pada kalendar dan kira hari Ahad bersama-sama.', 'Say the time at meals and bedtime, for example "8 o’clock at night". Mark family days on a calendar and count the Sundays together.') },
+  ]} />;
+}
+export function TamanUlatPage() {
+  return <PlacePage path={tamanUlatPath} name={bi('Taman Ulat', 'Caterpillar Garden')} about={bi('Ukuran panjang', 'Length')} teaches="Ukuran panjang dengan unit bukan piawai dan sentimeter" levels={ulatLevels} game={<TamanUlatGame />} folds={[
+    { title: bi('Adakah 1 cm di skrin ini 1 cm sebenar?', 'Is 1 cm on this screen a real centimetre?'), text: bi('Tidak semestinya. Saiz skrin berbeza, jadi pembaris di sini ialah lukisan. Satu petak pada pembaris itu mewakili 1 cm. Gunakan pembaris sebenar untuk mengukur benda sebenar.', 'Not always. Screens come in different sizes, so the ruler here is a drawing. One gap on it stands for 1 cm. Use a real ruler to measure real things.') },
+    { title: bi('Kenapa ulat tidak bermula di 0?', 'Why does the caterpillar not always start at 0?'), text: bi('Supaya anak membilang jarak dari ekor ke kepala, bukan hanya membaca nombor terakhir. Jika tersilap, ulat akan berundur ke 0.', 'So your child counts the distance from tail to head instead of only reading the last number. After a mistake, the caterpillar backs up to 0.') },
+    { title: atHome, text: bi('Ukur meja dengan jengkal anak dan jengkal anda. Kenapa jawapannya berbeza? Kemudian ukur pensel dengan pembaris sebenar, bermula di 0.', 'Measure a table with your child’s hand spans and yours. Why are the answers different? Then measure a pencil with a real ruler, starting at 0.') },
+  ]} />;
+}
+export function KebunBuahPage() {
+  return <PlacePage path={kebunBuahPath} name={bi('Kebun Buah', 'Fruit Orchard')} about={bi('Gundal dan piktograf', 'Tally marks and pictographs')} teaches="Mengumpul data, gundal dan piktograf" levels={kebunLevels} game={<KebunBuahGame />} folds={[
+    { title: bi('Apa itu gundal?', 'What are tally marks?'), text: bi('Satu garis untuk setiap benda. Garis kelima memotong empat garis yang lain, jadi setiap ikatan ialah 5.', 'One line for each thing. The fifth line crosses the other four, so every bundle is 5.') },
+    { title: bi('Kenapa petunjuk penting?', 'Why does the key matter?'), text: bi('Dalam piktograf, satu gambar boleh mewakili 1 atau 10. Tiga gambar mungkin 3 biji atau 30 biji. Minta anak baca petunjuk dahulu.', 'In a pictograph, one picture can stand for 1 or 10. Three pictures may be 3 fruits or 30. Ask your child to read the key first.') },
+    { title: atHome, text: bi('Kira kasut di pintu dengan gundal: selipar, kasut sekolah, kasut sukan. Kemudian buat piktograf dengan pelekat.', 'Tally the shoes by the door: slippers, school shoes, trainers. Then make a pictograph with stickers.') },
+  ]} />;
 }
