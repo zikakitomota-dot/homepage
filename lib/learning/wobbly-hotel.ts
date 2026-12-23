@@ -1,6 +1,6 @@
 // The Wobbly Hotel: the Bahasa Inggeris Tahun 1 (SK) world. One room per area of the KP2027 Dokumen Kurikulum:
-// the four skills, Language Arts and Language Awareness. Open so far: Room Service (1.0 Listening; its content is in
-// this file), Front Desk (2.0 Speaking; front-desk.ts) and Breakfast Room (3.0 Reading; breakfast-room.ts). Progress for every room lives here.
+// the four skills, Language Arts and Language Awareness. Room Service (1.0 Listening) has its content in this file; the
+// others have their own: front-desk.ts, breakfast-room.ts, post-room.ts, music-room.ts and lost-and-found.ts. Progress for every room lives here.
 // The activity is in English, because that is the skill being taught; text for grown-ups switches between BM and EN.
 import { bi, type Bi } from './lang';
 import { malaysiaCurriculumPath } from './curriculum';
@@ -10,24 +10,26 @@ export const hotelPath = malaysiaCurriculumPath + '/primary/tahun-1/bahasa-ingge
 export const roomServicePath = hotelPath + '/room-service';
 export const frontDeskPath = hotelPath + '/front-desk';
 export const breakfastRoomPath = hotelPath + '/breakfast-room';
-export const hotelRoutes = [hotelPath, roomServicePath, frontDeskPath, breakfastRoomPath] as const;
+export const postRoomPath = hotelPath + '/post-room';
+export const musicRoomPath = hotelPath + '/music-room';
+export const lostAndFoundPath = hotelPath + '/lost-and-found';
+export const hotelRoutes = [hotelPath, roomServicePath, frontDeskPath, breakfastRoomPath, postRoomPath, musicRoomPath, lostAndFoundPath] as const;
 
 export const dokumenInggeris = { title: 'Dokumen Kurikulum Bahasa Inggeris Sekolah Kebangsaan Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
 export type RoomId = 'service' | 'desk' | 'breakfast' | 'post' | 'music' | 'lost';
 /** What each storey of the hotel is made of. */
 export type Storey = 'teapot' | 'suitcase' | 'toaster' | 'postbox' | 'drum' | 'boot';
-export type Room = { id: RoomId; name: string; storey: Storey; skill: Bi; area: string; route?: string };
+export type Room = { id: RoomId; name: string; storey: Storey; skill: Bi; area: string; route: string };
 /** Six rooms, in the order of the curriculum document. Room names stay in English in both languages. */
 export const rooms: readonly Room[] = [
   { id: 'service', name: 'Room Service', storey: 'teapot', skill: bi('Mendengar', 'Listening'), area: '1.0 Listening Skill', route: roomServicePath },
   { id: 'desk', name: 'Front Desk', storey: 'suitcase', skill: bi('Bertutur', 'Speaking'), area: '2.0 Speaking Skill', route: frontDeskPath },
   { id: 'breakfast', name: 'Breakfast Room', storey: 'toaster', skill: bi('Membaca', 'Reading'), area: '3.0 Reading Skill', route: breakfastRoomPath },
-  { id: 'post', name: 'Post Room', storey: 'postbox', skill: bi('Menulis', 'Writing'), area: '4.0 Writing Skill' },
-  { id: 'music', name: 'Music Room', storey: 'drum', skill: bi('Lagu dan cerita', 'Songs and stories'), area: 'Language Arts' },
-  { id: 'lost', name: 'Lost and Found', storey: 'boot', skill: bi('Tatabahasa', 'Grammar and words'), area: 'Language Awareness' },
+  { id: 'post', name: 'Post Room', storey: 'postbox', skill: bi('Menulis', 'Writing'), area: '4.0 Writing Skill', route: postRoomPath },
+  { id: 'music', name: 'Music Room', storey: 'drum', skill: bi('Lagu dan cerita', 'Songs and stories'), area: 'Language Arts', route: musicRoomPath },
+  { id: 'lost', name: 'Lost and Found', storey: 'boot', skill: bi('Tatabahasa', 'Grammar and words'), area: 'Language Awareness', route: lostAndFoundPath },
 ];
-export const openRooms = rooms.filter((r) => r.route);
 
 // ---- Room Service: listen to a guest, then bring the right thing or do the right thing in the room.
 export type SegmentId = 'words' | 'instructions' | 'questions';
@@ -50,6 +52,28 @@ export const deskSegments: readonly Segment<DeskSegmentId>[] = [
   { id: 'me', name: bi('Cerita tentang diri', 'Talk about yourself'), standards: ['2.1.1'] },
   { id: 'ask', name: bi('Tanya tetamu', 'Ask the guest'), standards: ['2.2.2'] },
   { id: 'help', name: bi('Apabila tidak faham', 'When you don’t understand'), standards: ['2.4.1'] },
+];
+
+export type PostSegmentId = 'letters' | 'names' | 'spelling' | 'messages';
+export const postSegments: readonly Segment<PostSegmentId>[] = [
+  { id: 'letters', name: bi('Surih huruf', 'Trace letters'), standards: ['4.1.2'] },
+  { id: 'names', name: bi('Huruf besar pada nama', 'Capital letters in names'), standards: ['4.2.1'] },
+  { id: 'spelling', name: bi('Eja perkataan', 'Spell a word'), standards: ['4.2.2'] },
+  { id: 'messages', name: bi('Susun ayat poskad', 'Build a postcard message'), standards: ['4.2.3', '4.3.3'] },
+];
+// The document gives Language Arts and Language Awareness a numbered list of content instead of SP codes.
+export type MusicSegmentId = 'chant' | 'things' | 'feelings' | 'order';
+export const musicSegments: readonly Segment<MusicSegmentId>[] = [
+  { id: 'chant', name: bi('Rentak dan gerak', 'Action chant'), standards: ['Arts 5'] },
+  { id: 'things', name: bi('Namakan benda dalam cerita', 'Name things in a story'), standards: ['Arts 1'] },
+  { id: 'feelings', name: bi('Perasaan dalam cerita', 'Feelings in a story'), standards: ['Arts 2', 'Arts 3'] },
+  { id: 'order', name: bi('Susun cerita', 'Put the story in order'), standards: ['Arts 4'] },
+];
+export type LostSegmentId = 'places' | 'tags' | 'owners';
+export const lostSegments: readonly Segment<LostSegmentId>[] = [
+  { id: 'places', name: bi('In, on, under', 'In, on, under'), standards: ['Awareness 7', 'Awareness 11'] },
+  { id: 'tags', name: bi('A, an, saiz, warna, is dan are', 'A, an, sizes, colours, is and are'), standards: ['Awareness 1', 'Awareness 8', 'Awareness 9'] },
+  { id: 'owners', name: bi('My, his, her, their', 'My, his, her, their'), standards: ['Awareness 6'] },
 ];
 
 export type Colour = 'red' | 'blue' | 'yellow' | 'green';
@@ -159,14 +183,22 @@ export type Tally = { correct: number; tries: number };
 export type RoomProgress<Id extends string> = { visits: number; bestStars: number; segments: Record<Id, Tally> };
 export type DeskProgress = RoomProgress<DeskSegmentId>;
 export type BreakfastProgress = RoomProgress<BreakfastSegmentId>;
+export type PostProgress = RoomProgress<PostSegmentId>;
+export type MusicProgress = RoomProgress<MusicSegmentId>;
+export type LostProgress = RoomProgress<LostSegmentId>;
 /** The top-level shifts, bestStars and service tallies are Room Service's: it was the only room when version 1 was first
  * saved. Rooms opened later keep theirs under their own key, so older progress still reads as it did. */
-export type HotelProgress = { version: 1; keys: RoomId[]; shifts: number; bestStars: number; lastGuest: GuestId | null; service: Record<SegmentId, Tally>; desk: DeskProgress; breakfast: BreakfastProgress };
+export type HotelProgress = { version: 1; keys: RoomId[]; shifts: number; bestStars: number; lastGuest: GuestId | null; service: Record<SegmentId, Tally>; desk: DeskProgress; breakfast: BreakfastProgress; post: PostProgress; music: MusicProgress; lost: LostProgress };
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 export const emptyTally = (): Record<SegmentId, Tally> => ({ words: { correct: 0, tries: 0 }, instructions: { correct: 0, tries: 0 }, questions: { correct: 0, tries: 0 } });
 export const emptyBreakfastTally = (): Record<BreakfastSegmentId, Tally> => ({ words: { correct: 0, tries: 0 }, orders: { correct: 0, tries: 0 }, menu: { correct: 0, tries: 0 } });
 export const emptyDeskTally = (): Record<DeskSegmentId, Tally> => ({ polite: { correct: 0, tries: 0 }, me: { correct: 0, tries: 0 }, ask: { correct: 0, tries: 0 }, help: { correct: 0, tries: 0 } });
-export const emptyHotelProgress = (): HotelProgress => ({ version: 1, keys: [], shifts: 0, bestStars: 0, lastGuest: null, service: emptyTally(), desk: { visits: 0, bestStars: 0, segments: emptyDeskTally() }, breakfast: { visits: 0, bestStars: 0, segments: emptyBreakfastTally() } });
+const zeros = <Id extends string>(parts: readonly Segment<Id>[]) => Object.fromEntries(parts.map((s) => [s.id, { correct: 0, tries: 0 }])) as Record<Id, Tally>;
+export const emptyPostTally = () => zeros(postSegments);
+export const emptyMusicTally = () => zeros(musicSegments);
+export const emptyLostTally = () => zeros(lostSegments);
+const newRoom = <Id extends string>(segments: Record<Id, Tally>): RoomProgress<Id> => ({ visits: 0, bestStars: 0, segments });
+export const emptyHotelProgress = (): HotelProgress => ({ version: 1, keys: [], shifts: 0, bestStars: 0, lastGuest: null, service: emptyTally(), desk: { visits: 0, bestStars: 0, segments: emptyDeskTally() }, breakfast: { visits: 0, bestStars: 0, segments: emptyBreakfastTally() }, post: newRoom(emptyPostTally()), music: newRoom(emptyMusicTally()), lost: newRoom(emptyLostTally()) });
 const whole = (n: unknown, max = 100000) => (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max ? n : 0);
 const roomIds = rooms.map((r) => r.id);
 
@@ -187,6 +219,9 @@ export function parseHotelProgress(text: string): HotelProgress {
   };
   room(p.desk, raw.desk, deskSegments);
   room(p.breakfast, raw.breakfast, breakfastSegments);
+  room(p.post, raw.post, postSegments);
+  room(p.music, raw.music, musicSegments);
+  room(p.lost, raw.lost, lostSegments);
   return p;
 }
 function area(target?: StorageLike): StorageLike | null {
@@ -211,11 +246,11 @@ export function recordShift(result: { stars: number; lastGuest: GuestId; segment
   for (const s of serviceSegments) p.service[s.id] = addTally(p.service[s.id], result.segments[s.id]);
   return finish(p, 'service', target);
 }
-type RoomResult<Id extends string> = { stars: number; lastGuest: GuestId; segments: Record<Id, Tally> };
+type RoomResult<Id extends string> = { stars: number; /** Rooms without a queue of guests leave this out. */ lastGuest?: GuestId; segments: Record<Id, Tally> };
 function addVisit<Id extends string>(p: HotelProgress, to: RoomProgress<Id>, parts: readonly Segment<Id>[], result: RoomResult<Id>) {
   to.visits += 1;
   to.bestStars = Math.max(to.bestStars, Math.min(3, result.stars));
-  p.lastGuest = result.lastGuest;
+  if (result.lastGuest) p.lastGuest = result.lastGuest;
   for (const s of parts) to.segments[s.id] = addTally(to.segments[s.id], result.segments[s.id]);
 }
 export function recordDesk(result: RoomResult<DeskSegmentId>, target?: StorageLike): HotelProgress {
@@ -228,15 +263,34 @@ export function recordBreakfast(result: RoomResult<BreakfastSegmentId>, target?:
   addVisit(p, p.breakfast, breakfastSegments, result);
   return finish(p, 'breakfast', target);
 }
+export function recordPost(result: RoomResult<PostSegmentId>, target?: StorageLike): HotelProgress {
+  const p = readHotelProgress(target);
+  addVisit(p, p.post, postSegments, result);
+  return finish(p, 'post', target);
+}
+export function recordMusic(result: RoomResult<MusicSegmentId>, target?: StorageLike): HotelProgress {
+  const p = readHotelProgress(target);
+  addVisit(p, p.music, musicSegments, result);
+  return finish(p, 'music', target);
+}
+export function recordLost(result: RoomResult<LostSegmentId>, target?: StorageLike): HotelProgress {
+  const p = readHotelProgress(target);
+  addVisit(p, p.lost, lostSegments, result);
+  return finish(p, 'lost', target);
+}
 
 export type RoomReport = { visits: number; bestStars: number; segments: (Segment & { tally: Tally })[] };
-/** One open room's parts, SP codes and progress; null while the room is still being built. */
-export function roomReport(id: RoomId, p: HotelProgress = emptyHotelProgress()): RoomReport | null {
-  if (id === 'service') return { visits: p.shifts, bestStars: p.bestStars, segments: serviceSegments.map((s) => ({ ...s, tally: p.service[s.id] })) };
+/** One room's parts, SP codes and progress. */
+export function roomReport(id: RoomId, p: HotelProgress = emptyHotelProgress()): RoomReport {
   const report = <Id extends string>(room: RoomProgress<Id>, parts: readonly Segment<Id>[]): RoomReport => ({ visits: room.visits, bestStars: room.bestStars, segments: parts.map((s) => ({ ...s, tally: room.segments[s.id] })) });
-  if (id === 'desk') return report(p.desk, deskSegments);
-  if (id === 'breakfast') return report(p.breakfast, breakfastSegments);
-  return null;
+  switch (id) {
+    case 'service': return report({ visits: p.shifts, bestStars: p.bestStars, segments: p.service }, serviceSegments);
+    case 'desk': return report(p.desk, deskSegments);
+    case 'breakfast': return report(p.breakfast, breakfastSegments);
+    case 'post': return report(p.post, postSegments);
+    case 'music': return report(p.music, musicSegments);
+    case 'lost': return report(p.lost, lostSegments);
+  }
 }
 /** The whole hotel, for the subject's stamp on the Laluan Tahun 1 ticket. */
-export const hotelTotals = (p: HotelProgress): { visits: number; stars: number } => ({ visits: p.shifts + p.desk.visits + p.breakfast.visits, stars: p.bestStars + p.desk.bestStars + p.breakfast.bestStars });
+export const hotelTotals = (p: HotelProgress): { visits: number; stars: number } => rooms.map((r) => roomReport(r.id, p)).reduce((sum, r) => ({ visits: sum.visits + r.visits, stars: sum.stars + r.bestStars }), { visits: 0, stars: 0 });
