@@ -1,0 +1,174 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/lost-and-found/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": null,
+  "reviewedAt": null,
+  "clips": [
+    {
+      "id": "find-sock",
+      "text": "My sock is under the bed.",
+      "path": "/audio/lost-and-found/find-sock.wav",
+      "duration": 1.53,
+      "sha256": "deff4a3d46ad494bc09b0dd3810ee520a5e4775a7f235fa2cc60de285b07651c",
+      "approval": "pending"
+    },
+    {
+      "id": "find-hat",
+      "text": "My hat is on the bed.",
+      "path": "/audio/lost-and-found/find-hat.wav",
+      "duration": 1.37,
+      "sha256": "df5954abba0c2ba62507567f731ef3a9e2f08c284bb599c21b2327d80be900ad",
+      "approval": "pending"
+    },
+    {
+      "id": "find-book",
+      "text": "My book is in the box.",
+      "path": "/audio/lost-and-found/find-book.wav",
+      "duration": 1.65,
+      "sha256": "d6d1d8334bf95c8eee5ee9cf6d4b6e925ce6280caa1df011d8142e559a12dfc3",
+      "approval": "pending"
+    },
+    {
+      "id": "find-umbrella",
+      "text": "My umbrella is on the box.",
+      "path": "/audio/lost-and-found/find-umbrella.wav",
+      "duration": 1.85,
+      "sha256": "15783ab527e1cf3968e53517ae32db72f0643e637cc57419eba33484f26a3c14",
+      "approval": "pending"
+    },
+    {
+      "id": "find-cup",
+      "text": "My cup is on the table.",
+      "path": "/audio/lost-and-found/find-cup.wav",
+      "duration": 1.53,
+      "sha256": "8700e67b1b5ce00b9584f80c4d56718d9bc157e9e114762dbaab2ce7ea94813c",
+      "approval": "pending"
+    },
+    {
+      "id": "find-ball",
+      "text": "My ball is under the table.",
+      "path": "/audio/lost-and-found/find-ball.wav",
+      "duration": 1.71,
+      "sha256": "79a3653c1c6860b4492719fb11744e585b2a4395f8b611c01fe79cae57395451",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-umbrella",
+      "text": "This is an umbrella.",
+      "path": "/audio/lost-and-found/tag-umbrella.wav",
+      "duration": 1.24,
+      "sha256": "fc2999da02d0fdd07dd1a0eb5e262d32d61e0c5ad9c60044fe2a347b62f7dbdd",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-apple",
+      "text": "This is an apple.",
+      "path": "/audio/lost-and-found/tag-apple.wav",
+      "duration": 1.17,
+      "sha256": "7345a6cc347e8529bfb39924b21bc2cc427b7bd729d0e56c0bde695a02434f0f",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-big-hat",
+      "text": "This is a big red hat.",
+      "path": "/audio/lost-and-found/tag-big-hat.wav",
+      "duration": 1.79,
+      "sha256": "1fa320446fe5c09bc43e03b477d9afeff1070f9ed90221b980b052a5e213ca88",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-small-ball",
+      "text": "This is a small blue ball.",
+      "path": "/audio/lost-and-found/tag-small-ball.wav",
+      "duration": 1.95,
+      "sha256": "9d2917a5b3cb2d388685944f2562a55426cd01378092c6b5c508fab652e54092",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-socks",
+      "text": "The socks are green.",
+      "path": "/audio/lost-and-found/tag-socks.wav",
+      "duration": 1.32,
+      "sha256": "bacc57ab3a17952875992b8523e4208f2fa19af6f118e187be7eecffcd579c11",
+      "approval": "pending"
+    },
+    {
+      "id": "tag-book",
+      "text": "The book is yellow.",
+      "path": "/audio/lost-and-found/tag-book.wav",
+      "duration": 1.07,
+      "sha256": "09af55aa35d3b583ba2e8827861fc61ceba62086fb9be5e96e53a902c39f5709",
+      "approval": "pending"
+    },
+    {
+      "id": "my-hat",
+      "text": "This is my hat.",
+      "path": "/audio/lost-and-found/my-hat.wav",
+      "duration": 1.11,
+      "sha256": "85b0873e1ea33417926c5a17cc0fdf944d5524dc97228d334add30e865bd7b40",
+      "approval": "pending"
+    },
+    {
+      "id": "my-cup",
+      "text": "This is my cup.",
+      "path": "/audio/lost-and-found/my-cup.wav",
+      "duration": 1.02,
+      "sha256": "7ac7795e1ee7576ebcb57f7ae64d1730f8b78862be976a671358047f326caee6",
+      "approval": "pending"
+    },
+    {
+      "id": "his-book",
+      "text": "This is his book.",
+      "path": "/audio/lost-and-found/his-book.wav",
+      "duration": 1.07,
+      "sha256": "82ffec4f48f7203c98287e011606801f3fb9246ed4114aeb5fdffb23e0b4d732",
+      "approval": "pending"
+    },
+    {
+      "id": "his-sock",
+      "text": "This is his sock.",
+      "path": "/audio/lost-and-found/his-sock.wav",
+      "duration": 1.24,
+      "sha256": "ee6212473e02e5d81abb874bb2de58ffc9eacb14cf2c84c949c27c0ad3df90b8",
+      "approval": "pending"
+    },
+    {
+      "id": "her-umbrella",
+      "text": "This is her umbrella.",
+      "path": "/audio/lost-and-found/her-umbrella.wav",
+      "duration": 1.33,
+      "sha256": "ca38e388383a89481b0b9f8dccf230b02866c61873b00ab4c735bc63b9616e2f",
+      "approval": "pending"
+    },
+    {
+      "id": "her-ball",
+      "text": "This is her ball.",
+      "path": "/audio/lost-and-found/her-ball.wav",
+      "duration": 1.12,
+      "sha256": "61c526d1d89d08138d632a6997cef795b5f25e1d84f979c03a66e5b2500c4767",
+      "approval": "pending"
+    },
+    {
+      "id": "their-fish",
+      "text": "This is their fish.",
+      "path": "/audio/lost-and-found/their-fish.wav",
+      "duration": 1.3,
+      "sha256": "a193986281bb8aa7338b0f788b1ac8d38d2036fd7ea238918143833c49c03698",
+      "approval": "pending"
+    },
+    {
+      "id": "their-box",
+      "text": "This is their box.",
+      "path": "/audio/lost-and-found/their-box.wav",
+      "duration": 1.37,
+      "sha256": "4b968605f62c055b11b24448168cc994c821110f43e662156813a6a83927c8bc",
+      "approval": "pending"
+    }
+  ]
+}

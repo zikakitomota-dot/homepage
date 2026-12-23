@@ -6,19 +6,16 @@ const fills: Record<Colour, string> = { red: RED, blue: BLUE, yellow: YELLOW, gr
 /** The hotel's outline: thick, dark and round. */
 const ln = { stroke: INK, strokeWidth: 4, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
 
-/** Lit when the room is open, shuttered when it is not. */
-function Win({ x, y, w, h, open }: { x: number; y: number; w: number; h: number; open: boolean }) {
-  return open ? <>
+/** A lit window. */
+function Win({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return <>
     <rect x={x} y={y} width={w} height={h} rx="6" fill="#fff3b0" {...ln} />
     <path d={`M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}`} fill="none" {...ln} />
-  </> : <>
-    <rect x={x} y={y} width={w} height={h} rx="6" fill="#5c6b80" {...ln} />
-    <path d={`M${x + 5} ${y + h * 0.3}H${x + w - 5}M${x + 5} ${y + h * 0.55}H${x + w - 5}M${x + 5} ${y + h * 0.8}H${x + w - 5}`} fill="none" stroke={INK} strokeWidth="3" />
   </>;
 }
 
 /** One storey in a 280 x 150 box, standing on y = 150. */
-export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
+export function StoreyArt({ id }: { id: Storey }) {
   switch (id) {
     case 'suitcase': return <>
       <path d="M110 22V8Q110 2 118 2H162Q170 2 170 8V22" fill="none" {...ln} strokeWidth="7"/>
@@ -27,8 +24,8 @@ export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
       <path d="M52 20V148M228 20V148" stroke={INK}/>
       <rect x="116" y="66" width="48" height="82" rx="24" fill={BLUE} {...ln}/>
       <circle cx="154" cy="112" r="4" fill={YELLOW}/>
-      <Win x={72} y={54} w={32} h={34} open={open} />
-      <Win x={176} y={54} w={32} h={34} open={open} />
+      <Win x={72} y={54} w={32} h={34} />
+      <Win x={176} y={54} w={32} h={34} />
       <circle cx="28" cy="122" r="10" fill={RED}/>
       <rect x="244" y="44" width="18" height="18" fill="#ffffff" transform="rotate(12 253 53)"/>
     </>;
@@ -38,8 +35,8 @@ export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
       <path d="M70 118Q34 112 28 74Q26 56 4 48L26 34Q54 44 62 72Z" fill={RED} {...ln}/>
       <path d="M80 148Q40 118 54 72Q66 24 140 24T226 72Q240 118 200 148Z" fill={RED} {...ln}/>
       <path d="M80 26Q86 4 140 4T200 26Z" fill="#b5301e" {...ln}/>
-      <Win x={84} y={60} w={42} h={44} open={open} />
-      <Win x={154} y={60} w={42} h={44} open={open} />
+      <Win x={84} y={60} w={42} h={44} />
+      <Win x={154} y={60} w={42} h={44} />
       <path d="M62 124H218" stroke="#fff" strokeWidth="5" strokeDasharray="2 14" strokeLinecap="round"/>
     </>;
     case 'drum': return <>
@@ -47,8 +44,8 @@ export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
       <path d="M34 40L64 118 94 40 124 118 154 40 184 118 214 40 246 118" fill="none" stroke={BLUE} strokeWidth="6" strokeLinejoin="round"/>
       <rect x="24" y="8" width="232" height="24" rx="10" fill={BLUE} {...ln}/>
       <rect x="24" y="124" width="232" height="24" rx="10" fill={BLUE} {...ln}/>
-      <Win x={70} y={60} w={40} h={40} open={open} />
-      <Win x={170} y={60} w={40} h={40} open={open} />
+      <Win x={70} y={60} w={40} h={40} />
+      <Win x={170} y={60} w={40} h={40} />
     </>;
     case 'postbox': return <>
       <rect x="24" y="24" width="232" height="124" rx="8" fill={BLUE} {...ln}/>
@@ -57,15 +54,15 @@ export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
       <path d="M118 50L160 30 178 48" fill="#ffffff" {...ln}/>
       <rect x="118" y="78" width="44" height="70" rx="6" fill={YELLOW} {...ln}/>
       <circle cx="152" cy="114" r="4" fill={INK}/>
-      <Win x={48} y={82} w={40} h={38} open={open} />
-      <Win x={192} y={82} w={40} h={38} open={open} />
+      <Win x={48} y={82} w={40} h={38} />
+      <Win x={192} y={82} w={40} h={38} />
     </>;
     case 'boot': return <>
       <path d="M96 4H222V148H40Q20 148 20 124Q20 96 60 90Q96 84 96 60Z" fill={GREEN} {...ln}/>
       <path d="M16 136H226V150H26Q16 150 16 136Z" fill={INK}/>
       <rect x="88" y="2" width="142" height="22" rx="8" fill="#ffffff" {...ln}/>
-      <Win x={116} y={42} w={34} h={40} open={open} />
-      <Win x={170} y={42} w={34} h={40} open={open} />
+      <Win x={116} y={42} w={34} h={40} />
+      <Win x={170} y={42} w={34} h={40} />
       <rect x="142" y="96" width="38" height="40" rx="6" fill={RED} {...ln}/>
     </>;
     case 'toaster': return <>
@@ -80,8 +77,8 @@ export function StoreyArt({ id, open }: { id: Storey; open: boolean }) {
       <rect x="26" y="20" width="228" height="120" rx="30" fill="#cbd6dd" {...ln}/>
       <path d="M46 140V150M234 140V150" {...ln} strokeWidth="10"/>
       <rect x="250" y="58" width="20" height="16" rx="5" fill={RED} {...ln}/>
-      <Win x={66} y={58} w={42} h={42} open={open} />
-      <Win x={172} y={58} w={42} h={42} open={open} />
+      <Win x={66} y={58} w={42} h={42} />
+      <Win x={172} y={58} w={42} h={42} />
       <path d="M124 140V92Q124 76 140 76T156 92V140" fill={BLUE} {...ln}/>
     </>;
   }

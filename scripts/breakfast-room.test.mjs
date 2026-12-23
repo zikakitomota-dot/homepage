@@ -74,5 +74,5 @@ test('Breakfast Room keeps its own progress and leaves Room Service as it was', 
   assert.equal(p.breakfast.visits, 2); assert.equal(p.breakfast.bestStars, 2); assert.deepEqual(p.breakfast.segments.words, { correct: 6, tries: 8 });
   assert.deepEqual(wh.readHotelProgress(store), p);
   assert.deepEqual(wh.hotelTotals(p), { visits: 6, stars: 5 });
-  assert.equal(wh.roomReport('post', p), null); assert.equal(wh.roomReport('breakfast', p).visits, 2);
+  assert.equal(wh.roomReport('post', p).visits, 0); assert.equal(wh.roomReport('breakfast', p).visits, 2);
 });

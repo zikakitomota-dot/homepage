@@ -1,0 +1,166 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/music-room/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": null,
+  "reviewedAt": null,
+  "clips": [
+    {
+      "id": "stomp-1",
+      "text": "Clap your hands. One, two, three!",
+      "path": "/audio/music-room/stomp-1.wav",
+      "duration": 2.55,
+      "sha256": "79252eab21d83fc6a2fa4175fa9f40ff4a3d918300216e0df9834029054a3345",
+      "approval": "pending"
+    },
+    {
+      "id": "stomp-2",
+      "text": "Come on, stomp your feet. Stomp with me!",
+      "path": "/audio/music-room/stomp-2.wav",
+      "duration": 2.68,
+      "sha256": "903f992e800c08f5a76a0a5dec0a22ff4d1c08c9ccbc8a86844af050abc51563",
+      "approval": "pending"
+    },
+    {
+      "id": "stomp-3",
+      "text": "Turn around, round and round!",
+      "path": "/audio/music-room/stomp-3.wav",
+      "duration": 2.08,
+      "sha256": "c53e2312418fa74f8b354a34a714c1ed2906a3d4c59a321126269c920036be0c",
+      "approval": "pending"
+    },
+    {
+      "id": "stomp-4",
+      "text": "Now hop, hop, hop! And then we stop!",
+      "path": "/audio/music-room/stomp-4.wav",
+      "duration": 2.22,
+      "sha256": "e8dc6db407bdab39d413ce2d21c8d77d230b8654c425f6dabfcea2886ca04ecf",
+      "approval": "pending"
+    },
+    {
+      "id": "sleepy-1",
+      "text": "Stretch up high. Touch the sky!",
+      "path": "/audio/music-room/sleepy-1.wav",
+      "duration": 2.11,
+      "sha256": "c6bcdad51eff055624ac3fbbed948a44c436bc97da91a0fc1bbfb9907bf9df6d",
+      "approval": "pending"
+    },
+    {
+      "id": "sleepy-2",
+      "text": "Wave your hands. Wave bye-bye!",
+      "path": "/audio/music-room/sleepy-2.wav",
+      "duration": 2.31,
+      "sha256": "c9b44816520876754d17c30a4571fca872a89e880cd026aa21b62a767e5eabae",
+      "approval": "pending"
+    },
+    {
+      "id": "sleepy-3",
+      "text": "Nod your head. One, two, three!",
+      "path": "/audio/music-room/sleepy-3.wav",
+      "duration": 1.88,
+      "sha256": "210ca2f8240ec189feba4aabdd15e130c7d8967a8ec183feedaac70697bb7138",
+      "approval": "pending"
+    },
+    {
+      "id": "sleepy-4",
+      "text": "Sit back down. Sit with me!",
+      "path": "/audio/music-room/sleepy-4.wav",
+      "duration": 1.68,
+      "sha256": "6e9fb68d9ea91f3e96c92278c51fb2d82165d4831e921304b32a2bfbca2187b6",
+      "approval": "pending"
+    },
+    {
+      "id": "drum-1",
+      "text": "Now it is bedtime. Turtle is in bed.",
+      "path": "/audio/music-room/drum-1.wav",
+      "duration": 2.41,
+      "sha256": "38f3fb9bf6bb2be203c10c8387f962eb8ef90ff29b4ab134be2658cfdd4734fa",
+      "approval": "pending"
+    },
+    {
+      "id": "drum-2",
+      "text": "Boom, boom, boom! Bear has a drum.",
+      "path": "/audio/music-room/drum-2.wav",
+      "duration": 1.74,
+      "sha256": "1970112883de8e5984bc8afa8420208f384d7555e81bdbbeba073633fbaf2291",
+      "approval": "pending"
+    },
+    {
+      "id": "drum-3",
+      "text": "Oh no! Turtle cannot sleep.",
+      "path": "/audio/music-room/drum-3.wav",
+      "duration": 2.34,
+      "sha256": "4ee8bab20af89d54171af1b4a2977cedffc5482d52fc52098cceff1ea2c8af16",
+      "approval": "pending"
+    },
+    {
+      "id": "drum-4",
+      "text": "Bear stops. Good night, Turtle!",
+      "path": "/audio/music-room/drum-4.wav",
+      "duration": 2.05,
+      "sha256": "cb32ddbe17fd25d07b73d7f14998d2c059058926bebb091d057f6e17939c2826",
+      "approval": "pending"
+    },
+    {
+      "id": "bag-1",
+      "text": "It is morning, and Bird wakes up.",
+      "path": "/audio/music-room/bag-1.wav",
+      "duration": 2.23,
+      "sha256": "5d0682517f6cd3f3b322bce594e22df3cd8f494394ea6546243ef8c5b43286e7",
+      "approval": "pending"
+    },
+    {
+      "id": "bag-2",
+      "text": "Bird eats bread and jam. Yum, yum!",
+      "path": "/audio/music-room/bag-2.wav",
+      "duration": 2.89,
+      "sha256": "0167425b96854a381810d355f54ea0ecf2afa65136c4c92dc7fbf5a5fa7a4550",
+      "approval": "pending"
+    },
+    {
+      "id": "bag-3",
+      "text": "Oh no! Where is the school bag?",
+      "path": "/audio/music-room/bag-3.wav",
+      "duration": 2.14,
+      "sha256": "0aeda31fabff9368f8c97d8a89866ee0d8c2707619e3fe9820702a7a28304db1",
+      "approval": "pending"
+    },
+    {
+      "id": "bag-4",
+      "text": "Bear has the bag. Thank you, Bear!",
+      "path": "/audio/music-room/bag-4.wav",
+      "duration": 2.47,
+      "sha256": "39ae68abacb6a03f17d6df6311423668c4d28ea70f8f507f04781c4a452234ed",
+      "approval": "pending"
+    },
+    {
+      "id": "feel-turtle",
+      "text": "How does Turtle feel?",
+      "path": "/audio/music-room/feel-turtle.wav",
+      "duration": 1.4,
+      "sha256": "d60580c2799ade04733373901a59164720b39f4fd4b4f25a392eb59a22b33829",
+      "approval": "pending"
+    },
+    {
+      "id": "feel-bird",
+      "text": "How does Bird feel?",
+      "path": "/audio/music-room/feel-bird.wav",
+      "duration": 1.21,
+      "sha256": "10bfc2cd7dd1a667a71e9eaa156ce3bb497415ef31f5c389fa756bb2e31e349d",
+      "approval": "pending"
+    },
+    {
+      "id": "like-story",
+      "text": "Do you like the story?",
+      "path": "/audio/music-room/like-story.wav",
+      "duration": 1.38,
+      "sha256": "083ce9b8e2b841014bd2e739ed48245910ceb513e95bc5ce845f537a03d01564",
+      "approval": "pending"
+    }
+  ]
+}

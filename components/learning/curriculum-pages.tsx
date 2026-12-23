@@ -12,7 +12,7 @@ import { posterPath } from '@/lib/learning/studio-poster';
 import { konsertPath } from '@/lib/learning/pentas-konsert';
 import { laluanPath } from '@/lib/learning/laluan';
 import { klinikCeriaPath, tamanAlamPath } from '@/lib/learning/alam-manusia';
-import { breakfastRoomPath, frontDeskPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
+import { breakfastRoomPath, frontDeskPath, lostAndFoundPath, musicRoomPath, postRoomPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
 import { jamuanPath } from '@/lib/learning/rumah-pokok';
 import { sekolahTopiPath } from '@/lib/learning/pekan-gebu';
 import { bangunZooPath } from '@/lib/learning/zoo-gerak-geri';
@@ -58,7 +58,7 @@ export function DetektifBunyiPage() {
 export function CurriculumActivityList(){
   const groups:{subject:string;world:string;items:{title:string;href:string}[]}[]=[
     {subject:'Bahasa Melayu',world:'Radio Kata',items:[...curriculumActivities.map(activity=>({title:activity.title as string,href:activity.route as string})),{title:'Bilik Berita',href:beritaPath},{title:'Studio Poster',href:posterPath},{title:'Pentas Konsert',href:konsertPath}]},
-    {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Front Desk',href:frontDeskPath},{title:'Breakfast Room',href:breakfastRoomPath}]},
+    {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Front Desk',href:frontDeskPath},{title:'Breakfast Room',href:breakfastRoomPath},{title:'Post Room',href:postRoomPath},{title:'Music Room',href:musicRoomPath},{title:'Lost and Found',href:lostAndFoundPath}]},
     {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath}]},
     {subject:'Alam dan Manusia',world:'Kampung Adiwira',items:[{title:'Taman Alam',href:tamanAlamPath},{title:'Klinik Ceria',href:klinikCeriaPath}]},
     {subject:'Pendidikan Islam',world:'Rumah Pokok Kelip',items:[{title:'Jamuan Kelip',href:jamuanPath}]},
