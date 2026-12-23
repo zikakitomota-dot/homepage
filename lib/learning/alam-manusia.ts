@@ -1,6 +1,7 @@
 // Kampung Adiwira: the Alam dan Manusia (Pembelajaran Bersepadu) Tahun 1 world. One place per theme of the KP2027
-// Dokumen Kurikulum. Open so far: Taman Alam (Tema 4.0, tajuk 4.1; its content is in this file) and Klinik Ceria
-// (Tema 2.0, tajuk 2.1; its content is in klinik-ceria.ts). Routes, SP codes and progress for every place live here.
+// Dokumen Kurikulum, all six open. Taman Alam's content is in this file; the others have their own: rumah-saya.ts,
+// klinik-ceria.ts, balai-keselamatan.ts, menara-tinjau.ts and markas-adiwira.ts. Routes, SP codes and progress for
+// every place live here.
 // Content is subject knowledge, not language practice, so like Matematik it switches fully between BM and EN.
 import { bi, type Bi } from './lang';
 import { malaysiaCurriculumPath } from './curriculum';
@@ -8,27 +9,30 @@ import { malaysiaCurriculumPath } from './curriculum';
 export const alamPath = malaysiaCurriculumPath + '/primary/tahun-1/alam-dan-manusia';
 export const tamanAlamPath = alamPath + '/taman-alam';
 export const klinikCeriaPath = alamPath + '/klinik-ceria';
+export const rumahSayaPath = alamPath + '/rumah-saya';
+export const balaiKeselamatanPath = alamPath + '/balai-keselamatan';
+export const menaraTinjauPath = alamPath + '/menara-tinjau';
+export const markasAdiwiraPath = alamPath + '/markas-adiwira';
 
 export const dokumenAlam = { title: 'Dokumen Kurikulum Alam dan Manusia: Pembelajaran Bersepadu Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
 export type PlaceId = 'rumah' | 'klinik' | 'balai' | 'taman' | 'menara' | 'markas';
-export type Place = { id: PlaceId; name: string; nameEn: string; theme: string; themeName: string; themeNameEn: string; topics: string; idea: Bi; route?: string; x: number; y: number };
+export type Place = { id: PlaceId; name: string; nameEn: string; theme: string; themeName: string; themeNameEn: string; topics: string; idea: Bi; route: string; x: number; y: number };
 /** Six places, one per theme. x, y: where the building stands on the 1052 x 640 village map. */
 export const places: readonly Place[] = [
-  { id: 'rumah', name: 'Rumah Saya', nameEn: 'My House', theme: '1.0', themeName: 'Saya Unik dan Istimewa', themeNameEn: 'I Am Unique and Special', topics: '1.1 Diri Saya dan Keluarga', idea: bi('Bahagian tubuh, deria, perubahan diri dan kasih sayang dalam keluarga.', 'Body parts, senses, growing up and love in the family.'), x: 150, y: 500 },
+  { id: 'rumah', name: 'Rumah Saya', nameEn: 'My House', theme: '1.0', themeName: 'Saya Unik dan Istimewa', themeNameEn: 'I Am Unique and Special', topics: '1.1 Diri Saya dan Keluarga', idea: bi('Bahagian tubuh, deria, perubahan diri dan kasih sayang dalam keluarga.', 'Body parts, senses, growing up and love in the family.'), route: rumahSayaPath, x: 150, y: 500 },
   { id: 'klinik', name: 'Klinik Ceria', nameEn: 'Cheerful Clinic', theme: '2.0', themeName: 'Saya Sihat, Saya Gembira', themeNameEn: 'I Am Healthy, I Am Happy', topics: '2.1 Segar dan Ceria', idea: bi('Hidangan makan utama, kebersihan diri, postur serta tidur dan rehat.', 'Main meals, keeping clean, posture, and sleep and rest.'), route: klinikCeriaPath, x: 400, y: 520 },
-  { id: 'balai', name: 'Balai Keselamatan', nameEn: 'Safety Station', theme: '3.0', themeName: 'Kekal Selamat', themeNameEn: 'Staying Safe', topics: '3.1 Jaga Diri, Jaga Kita', idea: bi('Situasi selamat dan tidak selamat, pasukan keselamatan dan menjaga maklumat diri.', 'Safe and unsafe situations, the safety services and keeping personal details private.'), x: 690, y: 470 },
+  { id: 'balai', name: 'Balai Keselamatan', nameEn: 'Safety Station', theme: '3.0', themeName: 'Kekal Selamat', themeNameEn: 'Staying Safe', topics: '3.1 Jaga Diri, Jaga Kita', idea: bi('Situasi selamat dan tidak selamat, pasukan keselamatan dan menjaga maklumat diri.', 'Safe and unsafe situations, the safety services and keeping personal details private.'), route: balaiKeselamatanPath, x: 690, y: 470 },
   { id: 'taman', name: 'Taman Alam', nameEn: 'Nature Park', theme: '4.0', themeName: 'Indahnya Alam', themeNameEn: 'Beautiful Nature', topics: '4.1 Inspirasi Alam', idea: bi('Benda hidup dan bukan hidup, keperluan asas dan kehendak, serta perasaan.', 'Living and non-living things, basic needs and wants, and feelings.'), route: tamanAlamPath, x: 380, y: 260 },
-  { id: 'menara', name: 'Menara Tinjau', nameEn: 'Lookout Tower', theme: '5.0', themeName: 'Jendela Dunia', themeNameEn: 'Window on the World', topics: '5.1 Kraf Cahaya, 5.2 Mercu Tanda', idea: bi('Sumber cahaya dan mercu tanda di Malaysia dan luar negara.', 'Light sources, and landmarks in Malaysia and abroad.'), x: 700, y: 200 },
-  { id: 'markas', name: 'Markas Adiwira', nameEn: 'Superhero HQ', theme: '6.0', themeName: 'Adiwira Cilik', themeNameEn: 'Little Superheroes', topics: '6.1 Pemikir Adiwira, 6.2 Pentas Adiwira', idea: bi('Misi akhir: selesaikan masalah harian dengan ilmu daripada lima tempat lain.', 'The final mission: solve an everyday problem with what was learnt at the other five places.'), x: 960, y: 440 },
+  { id: 'menara', name: 'Menara Tinjau', nameEn: 'Lookout Tower', theme: '5.0', themeName: 'Jendela Dunia', themeNameEn: 'Window on the World', topics: '5.1 Kraf Cahaya, 5.2 Mercu Tanda', idea: bi('Sumber cahaya dan mercu tanda di Malaysia dan luar negara.', 'Light sources, and landmarks in Malaysia and abroad.'), route: menaraTinjauPath, x: 700, y: 200 },
+  { id: 'markas', name: 'Markas Adiwira', nameEn: 'Superhero HQ', theme: '6.0', themeName: 'Adiwira Cilik', themeNameEn: 'Little Superheroes', topics: '6.1 Pemikir Adiwira, 6.2 Pentas Adiwira', idea: bi('Misi akhir: selesaikan masalah harian dengan ilmu daripada lima tempat lain.', 'The final mission: solve an everyday problem with what was learnt at the other five places.'), route: markasAdiwiraPath, x: 960, y: 440 },
 ];
-export type OpenPlace = Place & { route: string };
-export const openPlaces = places.filter((p): p is OpenPlace => !!p.route);
-export const alamRoutes: readonly string[] = [alamPath, ...openPlaces.map((p) => p.route)];
+export const alamRoutes: readonly string[] = [alamPath, ...places.map((p) => p.route)];
 
 // ---- Taman Alam: three parts of one mission.
 export type SegmentId = 'isih' | 'keperluan' | 'perasaan';
-export type Segment<Id extends string = string> = { id: Id; name: Bi; standards: string[] };
+/** free: every choice is accepted, so there is nothing to count. */
+export type Segment<Id extends string = string> = { id: Id; name: Bi; standards: string[]; free?: boolean };
 export const tamanSegments: readonly Segment<SegmentId>[] = [
   { id: 'isih', name: bi('Hidup atau Bukan Hidup', 'Living or Non-living'), standards: ['SP 4.1.1', 'SP 4.1.2'] },
   { id: 'keperluan', name: bi('Keperluan dan Kehendak', 'Needs and Wants'), standards: ['SP 4.1.3', 'SP 4.1.5', 'SP 4.1.7', 'SP 4.1.8'] },
@@ -44,6 +48,34 @@ export const klinikSegments: readonly Segment<KlinikSegmentId>[] = [
   { id: 'postur', name: bi('Postur dan Rehat', 'Posture and Rest'), standards: ['SP 2.1.13', 'SP 2.1.14'] },
 ];
 export const klinikStandards = klinikSegments.flatMap((s) => s.standards);
+
+// ---- The four places opened last. Each keeps its progress in the same shape under its own key.
+export type RumahSegmentId = 'tubuh' | 'besar' | 'kasih';
+export const rumahSegments: readonly Segment<RumahSegmentId>[] = [
+  { id: 'tubuh', name: bi('Tubuh dan Deria', 'Body and Senses'), standards: ['SP 1.1.1', 'SP 1.1.4'] },
+  { id: 'besar', name: bi('Saya Membesar', 'I’m Growing'), standards: ['SP 1.1.7'] },
+  { id: 'kasih', name: bi('Keluarga Tersayang', 'My Dear Family'), standards: ['SP 1.1.11', 'SP 1.1.14'] },
+];
+export type BalaiSegmentId = 'situasi' | 'pasukan' | 'maklumat';
+export const balaiSegments: readonly Segment<BalaiSegmentId>[] = [
+  { id: 'situasi', name: bi('Skrin Rondaan', 'Patrol Screens'), standards: ['SP 3.1.1', 'SP 3.1.2'] },
+  { id: 'pasukan', name: bi('Panggilan 999', 'Calling 999'), standards: ['SP 3.1.10'] },
+  { id: 'maklumat', name: bi('Peti Rahsia', 'The Secret Safe'), standards: ['SP 3.1.3', 'SP 3.1.7'] },
+];
+export type MenaraSegmentId = 'cahaya' | 'kraf' | 'mercu';
+export const menaraSegments: readonly Segment<MenaraSegmentId>[] = [
+  { id: 'cahaya', name: bi('Hidupkan Menara', 'Light the Tower'), standards: ['SP 5.1.1', 'SP 5.1.2', 'SP 5.1.3'] },
+  { id: 'kraf', name: bi('Kraf Cahaya', 'Light Crafts'), standards: ['SP 5.1.7'] },
+  { id: 'mercu', name: bi('Teropong Dunia', 'World Telescope'), standards: ['SP 5.2.2', 'SP 5.2.3'] },
+];
+export type MarkasSegmentId = 'masalah' | 'rancang' | 'pentas';
+export const markasSegments: readonly Segment<MarkasSegmentId>[] = [
+  { id: 'masalah', name: bi('Cari Masalah dan Idea', 'Find the Problem and Idea'), standards: ['SP 6.1.1', 'SP 6.1.2'] },
+  { id: 'rancang', name: bi('Mesin Rancangan', 'The Plan Machine'), standards: ['SP 6.1.3'] },
+  { id: 'pentas', name: bi('Pentas Keluarga', 'Family Show'), standards: ['SP 6.2.1', 'SP 6.2.2', 'SP 6.2.3'], free: true },
+];
+export type LaterPlaceId = 'rumah' | 'balai' | 'menara' | 'markas';
+export const laterSegments: Record<LaterPlaceId, readonly Segment[]> = { rumah: rumahSegments, balai: balaiSegments, menara: menaraSegments, markas: markasSegments };
 
 export type ThingId = 'kucing' | 'pokok' | 'ikan' | 'burung' | 'bunga' | 'kupu' | 'budak' | 'kipas' | 'belon' | 'meja' | 'batu' | 'bola' | 'kereta' | 'cawan';
 export const things: Record<ThingId, { name: Bi; living: boolean }> = {
@@ -164,12 +196,15 @@ export const ALAM_STORAGE_KEY = 'zalea-kampung-adiwira-v1';
 export const ALAM_EVENT = 'zalea-kampung-adiwira-changed';
 export type Tally = { correct: number; tries: number };
 export type KlinikProgress = { missions: number; bestStars: number; segments: Record<KlinikSegmentId, Tally> };
+export type PlaceProgress = { missions: number; bestStars: number; segments: Record<string, Tally> };
 /** The top-level missions, bestStars and lastCreature are Taman Alam's: it was the only place when version 1 was first
  * saved. Places opened later keep theirs under their own key, so progress saved before them still reads as it did. */
-export type AlamProgress = { version: 1; badges: PlaceId[]; missions: number; bestStars: number; lastCreature: Creature | null; taman: Record<SegmentId, Tally>; klinik: KlinikProgress };
+export type AlamProgress = { version: 1; badges: PlaceId[]; missions: number; bestStars: number; lastCreature: Creature | null; taman: Record<SegmentId, Tally>; klinik: KlinikProgress } & Record<LaterPlaceId, PlaceProgress>;
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 const zero = (): Tally => ({ correct: 0, tries: 0 });
-export const emptyAlamProgress = (): AlamProgress => ({ version: 1, badges: [], missions: 0, bestStars: 0, lastCreature: null, taman: { isih: zero(), keperluan: zero(), perasaan: zero() }, klinik: { missions: 0, bestStars: 0, segments: { bersih: zero(), makan: zero(), postur: zero() } } });
+export const laterPlaceIds = Object.keys(laterSegments) as LaterPlaceId[];
+const emptyPlace = (id: LaterPlaceId): PlaceProgress => ({ missions: 0, bestStars: 0, segments: Object.fromEntries(laterSegments[id].map((s) => [s.id, zero()])) });
+export const emptyAlamProgress = (): AlamProgress => ({ version: 1, badges: [], missions: 0, bestStars: 0, lastCreature: null, taman: { isih: zero(), keperluan: zero(), perasaan: zero() }, klinik: { missions: 0, bestStars: 0, segments: { bersih: zero(), makan: zero(), postur: zero() } }, rumah: emptyPlace('rumah'), balai: emptyPlace('balai'), menara: emptyPlace('menara'), markas: emptyPlace('markas') });
 const count = (n: unknown, max = 100000) => (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max ? n : 0);
 const placeIds = places.map((p) => p.id);
 
@@ -186,6 +221,11 @@ export function parseAlamProgress(text: string): AlamProgress {
   p.klinik.missions = count(raw.klinik?.missions);
   p.klinik.bestStars = count(raw.klinik?.bestStars, 3);
   for (const s of klinikSegments) p.klinik.segments[s.id] = tally(raw.klinik?.segments?.[s.id]);
+  for (const id of laterPlaceIds) {
+    p[id].missions = count(raw[id]?.missions);
+    p[id].bestStars = count(raw[id]?.bestStars, 3);
+    for (const s of laterSegments[id]) p[id].segments[s.id] = tally(raw[id]?.segments?.[s.id]);
+  }
   return p;
 }
 function area(target?: StorageLike): StorageLike | null {
@@ -218,16 +258,25 @@ export function recordKlinikMission(result: { stars: number; segments: Record<Kl
   for (const s of klinikSegments) k.segments[s.id] = addTally(k.segments[s.id], result.segments[s.id]);
   return finish(p, 'klinik', target);
 }
+export function recordPlaceMission(id: LaterPlaceId, result: { stars: number; segments: Record<string, Tally> }, target?: StorageLike): AlamProgress {
+  const p = readAlamProgress(target), at = p[id];
+  at.missions += 1;
+  at.bestStars = best(at.bestStars, result.stars);
+  for (const s of laterSegments[id]) at.segments[s.id] = addTally(at.segments[s.id], result.segments[s.id] ?? zero());
+  return finish(p, id, target);
+}
+/** All six badges: the child is an adiwira cilik, a little superhero. */
+export const isAdiwira = (p: AlamProgress | null) => !!p && p.badges.length === places.length;
 
 export type PlaceReport = { missions: number; bestStars: number; segments: (Segment & { tally: Tally })[] };
-/** One open place's parts, SP codes and progress; null while the place is still being built. */
-export function placeReport(id: PlaceId, p: AlamProgress = emptyAlamProgress()): PlaceReport | null {
+/** One place's parts, SP codes and progress. */
+export function placeReport(id: PlaceId, p: AlamProgress = emptyAlamProgress()): PlaceReport {
   if (id === 'taman') return { missions: p.missions, bestStars: p.bestStars, segments: tamanSegments.map((s) => ({ ...s, tally: p.taman[s.id] })) };
   if (id === 'klinik') return { missions: p.klinik.missions, bestStars: p.klinik.bestStars, segments: klinikSegments.map((s) => ({ ...s, tally: p.klinik.segments[s.id] })) };
-  return null;
+  return { missions: p[id].missions, bestStars: p[id].bestStars, segments: laterSegments[id].map((s) => ({ ...s, tally: p[id].segments[s.id] })) };
 }
 /** The whole village, for the subject's stamp on the Laluan Tahun 1 ticket. */
 export function alamTotals(p: AlamProgress): { missions: number; stars: number } {
-  const reports = openPlaces.map((pl) => placeReport(pl.id, p)).filter((r): r is PlaceReport => !!r);
+  const reports = places.map((pl) => placeReport(pl.id, p));
   return { missions: reports.reduce((n, r) => n + r.missions, 0), stars: reports.reduce((n, r) => n + r.bestStars, 0) };
 }

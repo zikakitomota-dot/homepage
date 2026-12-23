@@ -11,7 +11,7 @@ const english: Record<string, string> = {
   'Studio Poster': 'Poster Studio', 'Pentas Konsert': 'Concert Stage',
   'Bas Sekolah': 'School Bus', 'Kedai Guli': 'Marble Shop', 'Pasar Malam': 'Night Market',
   'Rumah Bentuk': 'Shape House', 'Menara Jam': 'Clock Tower', 'Taman Ulat': 'Caterpillar Garden', 'Kebun Buah': 'Fruit Orchard',
-  'Taman Alam': 'Nature Park', 'Klinik Ceria': 'Cheerful Clinic',
+  'Taman Alam': 'Nature Park', 'Klinik Ceria': 'Cheerful Clinic', 'Rumah Saya': 'My House', 'Balai Keselamatan': 'Safety Station', 'Menara Tinjau': 'Lookout Tower', 'Markas Adiwira': 'Superhero HQ',
   'Jamuan Kelip': 'Kelip’s Feast', 'Sekolah Topi': 'Hat School', 'Bangun, Zoo!': 'Wake Up, Zoo!',
 };
 
