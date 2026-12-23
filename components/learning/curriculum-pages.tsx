@@ -13,6 +13,7 @@ import { laluanPath } from '@/lib/learning/laluan';
 import { klinikCeriaPath, tamanAlamPath } from '@/lib/learning/alam-manusia';
 import { breakfastRoomPath, frontDeskPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
 import { sekolahTopiPath } from '@/lib/learning/pekan-gebu';
+import { bangunZooPath } from '@/lib/learning/zoo-gerak-geri';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { Fold } from '@/components/good-to-know';
 import { DetektifBunyiGame } from './detektif-bunyi-game';
@@ -59,6 +60,7 @@ export function CurriculumActivityList(){
     {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath}]},
     {subject:'Alam dan Manusia',world:'Kampung Adiwira',items:[{title:'Taman Alam',href:tamanAlamPath},{title:'Klinik Ceria',href:klinikCeriaPath}]},
     {subject:'Pendidikan Moral',world:'Pekan Gebu',items:[{title:'Sekolah Topi',href:sekolahTopiPath}]},
+    {subject:'Pendidikan Jasmani',world:'Zoo Gerak-Geri',items:[{title:'Bangun, Zoo!',href:bangunZooPath}]},
   ];
   return <div className="grid gap-5 sm:grid-cols-2" lang="ms">{groups.map(group=><div key={group.subject}><h4 className="font-bold text-foreground">{group.subject}</h4><p className="text-sm">{group.world}</p><ul className="mt-1">{group.items.map(item=><li key={item.href}><Link href={item.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{item.title}</Link></li>)}</ul></div>)}</div>;
 }

@@ -44,6 +44,7 @@
     "test:kedai-guli": "node --test scripts/kedai-guli.test.mjs",
     "test:rumah-pokok": "node --test scripts/rumah-pokok.test.mjs",
     "test:pekan-gebu": "node --test scripts/pekan-gebu.test.mjs",
+    "test:zoo-gerak-geri": "node --test scripts/zoo-gerak-geri.test.mjs",
     "test:games-app": "node --test scripts/games-app.test.mjs"
   },
   "dependencies": {

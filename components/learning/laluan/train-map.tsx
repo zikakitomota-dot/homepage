@@ -14,7 +14,7 @@ import { POKOK_EVENT, pokokTotals, readPokokProgress } from '@/lib/learning/ruma
 import { useLang } from '../lang';
 import './laluan.css';
 
-const EVENTS = [CURRICULUM_EVENT, BERITA_EVENT, POSTER_EVENT, KONSERT_EVENT, MATEMATIK_EVENT, ALAM_EVENT, HOTEL_EVENT, POKOK_EVENT, GEBU_EVENT, 'storage'];
+const EVENTS = [CURRICULUM_EVENT, BERITA_EVENT, POSTER_EVENT, KONSERT_EVENT, MATEMATIK_EVENT, ALAM_EVENT, HOTEL_EVENT, POKOK_EVENT, GEBU_EVENT, ZOO_EVENT, 'storage'];
 
 /** Stamps for the ticket, read from each world's own progress on this device. */
 function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
@@ -22,6 +22,7 @@ function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
   const h = hotelTotals(readHotelProgress());
   const pokok = pokokTotals(readPokokProgress());
   const g = gebuTotals(readGebuProgress());
+  const z = zooTotals(readZooProgress());
   const matStars = Object.values(m.stars).reduce((n, levels) => n + Object.values(levels ?? {}).reduce((a, s) => a + (s ?? 0), 0), 0);
   return {
     bm: { played: c.sessions.length + b.sessions + p.posters + k.shows > 0, stars: b.bestStars + p.bestStars + k.bestStars },
@@ -30,6 +31,7 @@ function readStamps(): Partial<Record<SubjectId, SubjectStamp>> {
     adm: { played: a.missions > 0, stars: a.stars },
     pi: { played: pokok.visits > 0, stars: pokok.stars },
     pm: { played: g.visits > 0, stars: g.stars },
+    pj: { played: z.visits > 0, stars: z.stars },
   };
 }
 
@@ -84,7 +86,7 @@ export function TrainMap() {
   const t = ticket(stamps ?? {});
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const label = (s: Subject) => <>
-    {s.world && <span className="lt-line" style={{ background: s.colour, color: s.id === 'mat' ? '#1a1a1a' : '#ffffff' }} lang="ms">{s.name}</span>}
+    {s.world && <span className="lt-line" style={{ background: s.colour, color: s.id === 'mat' || s.id === 'pj' ? '#1a1a1a' : '#ffffff' }} lang="ms">{s.name}</span>}
     <b lang={s.id === 'bi' && s.world ? 'en' : 'ms'}>{s.world ? s.world.name : s.name}</b>
     {s.note && <small>{s.note[lang]}</small>}
     <small>{stationText(s, lang, stamps?.[s.id], !stamps)}</small>

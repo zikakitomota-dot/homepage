@@ -27,14 +27,15 @@ test('open stations lead to the subject worlds', () => {
     ['mat', 'Pulau Nombor', '/learning/malaysia/curriculum/primary/tahun-1/matematik'],
     ['adm', 'Kampung Adiwira', '/learning/malaysia/curriculum/primary/tahun-1/alam-dan-manusia'],
     ['pi', 'Rumah Pokok Kelip', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-islam'],
+    ['pj', 'Zoo Gerak-Geri', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-jasmani'],
     ['pm', 'Pekan Gebu', '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-moral'],
   ]);
   assert.equal(lt.laluanPath, '/learning/malaysia/curriculum/primary/tahun-1');
 });
 
 test('the ticket counts stamped subjects and stars', () => {
-  assert.deepEqual(lt.ticket({}), { stamped: 0, stars: 0, total: 7, open: 6 });
-  assert.deepEqual(lt.ticket({ bm: { played: true, stars: 7 }, mat: { played: false, stars: 0 } }), { stamped: 1, stars: 7, total: 7, open: 6 });
+  assert.deepEqual(lt.ticket({}), { stamped: 0, stars: 0, total: 7, open: 7 });
+  assert.deepEqual(lt.ticket({ bm: { played: true, stars: 7 }, mat: { played: false, stars: 0 } }), { stamped: 1, stars: 7, total: 7, open: 7 });
   assert.equal(lt.ticket({ bm: { played: true, stars: 3 }, mat: { played: true, stars: 4 } }).stamped, 2);
 });
 
@@ -42,7 +43,7 @@ test('the Tahun 1 page is the train map, and the worlds link back to it', () => 
   const page = readFileSync('app/learning/malaysia/curriculum/primary/tahun-1/page.tsx', 'utf8');
   assert.match(page, /LaluanPage/);
   assert.match(page, /index: false/);
-  for (const f of ['components/learning/radio-kata/radio-kata-page.tsx', 'components/learning/matematik/matematik-pages.tsx', 'components/learning/wobbly-hotel/hotel-pages.tsx', 'components/learning/rumah-pokok/tree-pages.tsx', 'components/learning/pekan-gebu/gebu-pages.tsx']) assert.match(readFileSync(f, 'utf8'), /href=\{laluanPath\}/, f);
+  for (const f of ['components/learning/radio-kata/radio-kata-page.tsx', 'components/learning/matematik/matematik-pages.tsx', 'components/learning/wobbly-hotel/hotel-pages.tsx', 'components/learning/rumah-pokok/tree-pages.tsx', 'components/learning/zoo/zoo-pages.tsx', 'components/learning/pekan-gebu/gebu-pages.tsx']) assert.match(readFileSync(f, 'utf8'), /href=\{laluanPath\}/, f);
   const map = readFileSync('components/learning/laluan/train-map.tsx', 'utf8');
   assert.match(map, /prefers-reduced-motion/);
   assert.match(readFileSync('components/learning/laluan/laluan-page.tsx', 'utf8'), /bukan penerbitan atau pengesahan rasmi/);
