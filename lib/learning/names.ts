@@ -10,7 +10,7 @@ const english: Record<string, string> = {
   'Detektif Bunyi': 'Sound Detective', 'Dengar, Sebut dan Pilih': 'Listen, Say and Choose', 'Bilik Berita': 'Newsroom',
   'Studio Poster': 'Poster Studio', 'Pentas Konsert': 'Concert Stage',
   'Bas Sekolah': 'School Bus', 'Kedai Guli': 'Marble Shop', 'Pasar Malam': 'Night Market',
-  'Taman Alam': 'Nature Park', 'Klinik Ceria': 'Cheerful Clinic',
+  'Taman Alam': 'Nature Park', 'Klinik Ceria': 'Cheerful Clinic', 'Rumah Saya': 'My House', 'Balai Keselamatan': 'Safety Station', 'Menara Tinjau': 'Lookout Tower', 'Markas Adiwira': 'Superhero HQ',
   'Jamuan Kelip': 'Kelip’s Feast', 'Sekolah Topi': 'Hat School', 'Bangun, Zoo!': 'Wake Up, Zoo!',
 };
 
