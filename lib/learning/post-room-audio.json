@@ -7,8 +7,8 @@
   "licenceNotice": "/audio/post-room/NOTICE.txt",
   "voice": "Model-distributed default voice; no personal/child recording",
   "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
-  "reviewer": null,
-  "reviewedAt": null,
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-23",
   "clips": [
     {
       "id": "msg-room",
@@ -16,7 +16,7 @@
       "path": "/audio/post-room/msg-room.wav",
       "duration": 1.21,
       "sha256": "b46bfa5d47518c5bdd04211ebe997e33c61a8fdbcd1ba74561936158817882d4",
-      "approval": "pending"
+      "approval": "approved"
     },
     {
       "id": "msg-fish",
@@ -24,7 +24,7 @@
       "path": "/audio/post-room/msg-fish.wav",
       "duration": 1.28,
       "sha256": "4392db8b9e01d94e6c8f4d0c0ef91157ce748b01e956d46dffb3f30ada7e23fd",
-      "approval": "pending"
+      "approval": "approved"
     },
     {
       "id": "msg-hotel",
@@ -32,7 +32,7 @@
       "path": "/audio/post-room/msg-hotel.wav",
       "duration": 1.51,
       "sha256": "65041b58e84d86a70afaaeb6978faa0d84bbcc1ca184b80997279ee45ee633cc",
-      "approval": "pending"
+      "approval": "approved"
     },
     {
       "id": "msg-friend",
@@ -40,7 +40,7 @@
       "path": "/audio/post-room/msg-friend.wav",
       "duration": 1.32,
       "sha256": "1c14b392633e1f2152ae05a3185e28e23bb6d30c7ec766eed1285935179cb5d2",
-      "approval": "pending"
+      "approval": "approved"
     },
     {
       "id": "msg-pool",
@@ -48,7 +48,7 @@
       "path": "/audio/post-room/msg-pool.wav",
       "duration": 1.49,
       "sha256": "f127e7a7c30adc110321a38279cc4ac621b00caece86ecbcbc7243bec02f5c39",
-      "approval": "pending"
+      "approval": "approved"
     }
   ]
 }
