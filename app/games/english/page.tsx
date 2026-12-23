@@ -10,8 +10,8 @@ import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata = createEducationalMetadata({
-  title: 'Free English Games for Kids | Grammar Games | Zalea Studio',
-  description: 'Choose among 10 free English grammar games by language clue and practice stage, from articles and plurals to pronouns, verbs and position words.',
+  title: 'Free English Games for Kids | Grammar, Phonics and Spelling',
+  description: 'Free English games for kids: 10 grammar games, from articles and plurals to pronouns and verbs, plus a phonics and spelling game with sound.',
   path: '/games/english',
 });
 
@@ -22,7 +22,7 @@ const pageJsonLd = {
       '@type': 'CollectionPage',
       name: 'Free English Games for Kids',
       url: `${SITE_URL}/games/english`,
-      description: 'Ten free, mobile-friendly English grammar games covering articles, number, pronouns, verbs, ownership and position.',
+      description: 'Ten free English grammar games and a phonics and spelling game, for phones, tablets and computers.',
       isAccessibleForFree: true,
     },
     {
@@ -36,15 +36,18 @@ const pageJsonLd = {
   ],
 };
 
+/** Word Bakery first: spelling short words comes before grammar. */
+const stories = [{ slug: 'word-bakery', title: 'Word Bakery', shortDescription: 'Spell and read short words.' }, ...englishGames];
+
 export default function EnglishGamesPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
     <SubjectPage subject="english" crumb="English Games" title="Free English Games for Kids"
-      intro={<p>Practise articles, singular and plural nouns, pronouns, verb forms, ownership and position through ten short interactive activities. Every free game works on phones, tablets and computers, with no account or login required.</p>}
-      badges={['10 free games · No login', 'Grammar Level 1']}
-      cover={{ kicker: 'Storybook', world: 'My Story Book', icon: BookOpen, unit: 'stickers', slugs: englishGames.map(game => game.slug) }}
-      gamesId="grammar-level-one" gamesHeading="Grammar — Level 1" gamesIntro={<p>10 free picture-book games. Drag the right word into each sentence and collect a sticker for every story. No login required.</p>}
-      games={<StoryBookshelf games={englishGames} />}>
+      intro={<p>Spell short words, then practise grammar one small clue at a time. Works on phones, tablets and computers.</p>}
+      badges={['11 free games · No login', 'Phonics and Grammar']}
+      cover={{ kicker: 'Storybook', world: 'My Story Book', icon: BookOpen, unit: 'stickers', slugs: stories.map(game => game.slug) }}
+      gamesId="grammar-level-one" gamesHeading="Pick a story" gamesIntro={<p>Collect a sticker for every one.</p>}
+      games={<StoryBookshelf games={stories} />}>
       <SubjectSection band id="english-academy" heading="Ready for the next level?">
         <div className="sp-grid-2">
           <div>

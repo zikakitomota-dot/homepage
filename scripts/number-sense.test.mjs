@@ -132,9 +132,9 @@ test('legacy imports, recommendations, achievements and four Missions stay compa
   assert.equal(getMissionProgress(missions[0],progress).completed,0);
 });
 test('actual catalogue inventory is 26 games, 76 free resources with useful searches',()=>{
-  assert.equal(gameRegistry.filter(g=>g.status==='available').length,29);
+  assert.equal(gameRegistry.filter(g=>g.status==='available').length,30);
   assert.equal(gameRegistry.filter(g=>g.subjectId==='mathematics'&&g.status==='available').length,4);
-  assert.equal(resourceCatalogue.length,81);assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);
+  assert.equal(resourceCatalogue.length,82);assert.deepEqual(validateResourceCatalogue(resourceCatalogue),[]);
   for(const query of ['number sense','number line','ordering','missing numbers','compare','zero']){
     assert.ok(searchResources(resourceCatalogue,{query,type:'game',category:'mathematics',sort:'relevance'}).some(r=>r.href==='/games/math/number-sense'),query);
   }

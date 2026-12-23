@@ -29,6 +29,7 @@
     "test:money-match": "node --test scripts/money-match.test.mjs",
     "test:daily-routine": "node --test scripts/daily-routine.test.mjs",
     "test:needs-vs-wants": "node --test scripts/needs-vs-wants.test.mjs",
+    "test:word-bakery": "node --test scripts/word-bakery.test.mjs",
     "test:weather-explorer": "node --test scripts/weather-explorer.test.mjs",
     "test:five-senses": "node --test scripts/five-senses.test.mjs",
     "test:number-sense": "node --test scripts/number-sense.test.mjs",

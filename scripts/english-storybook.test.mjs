@@ -76,6 +76,6 @@ test('the storybook engine still records scores, sessions and stickers, and the 
   }
   assert.match(engine, /useDragDrop/);
   const hub = readFileSync('app/games/english/page.tsx', 'utf8');
-  assert.match(hub, /<StoryBookshelf games=\{englishGames\} \/>/);
+  assert.match(hub, /const stories = \[\{ slug: 'word-bakery'.*\.\.\.englishGames\];[\s\S]*<StoryBookshelf games=\{stories\} \/>/);
   assert.doesNotMatch(hub, /adsbygoogle|AdSlot/);
 });

@@ -15,3 +15,8 @@ assert.ok(service.reviewer&&service.reviewedAt,room+' clips have not been approv
 for(const clip of service.clips){assert.equal(clip.approval,'approved',clip.id);assert.equal(crypto.createHash('sha256').update(await fs.readFile('public'+clip.path)).digest('hex'),clip.sha256,clip.id+' changed since owner approval');}
 console.log(`${room}: ${service.clips.length} owner-approved clips; all hashes match.`);
 }
+// Word Bakery (general English games) keeps its approval the same way.
+const bakery=JSON.parse(await fs.readFile('lib/games/word-bakery-audio.json','utf8'));
+assert.ok(bakery.reviewer&&bakery.reviewedAt&&bakery.clips.length,'Word Bakery clips have not been approved by the owner yet');
+for(const clip of bakery.clips){assert.equal(clip.approval,'approved',clip.id);assert.equal(crypto.createHash('sha256').update(await fs.readFile('public'+clip.path)).digest('hex'),clip.sha256,clip.id+' changed since owner approval');}
+console.log(`Word Bakery: ${bakery.clips.length} owner-approved clips; all hashes match.`);

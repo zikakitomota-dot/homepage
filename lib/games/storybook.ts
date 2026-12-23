@@ -29,10 +29,11 @@ export const hasLongChoices = (choices: readonly string[]) => choices.some((choi
 
 const stickerColours = ['#c2412d', '#2f80ed', '#27ae60', '#9b51e0', '#e07a1f', '#0f8a9c', '#d6457a', '#5b6bd6', '#8a6a1f', '#3c8d5a'];
 
-// The ten free games each get their own colour; any other game gets a steady colour from its slug.
+// The free games each get their own colour; any other game gets a steady colour from its slug.
 const freeGameColours: Record<string, string> = {
   'a-or-an': '#c2412d', 'one-or-many': '#2f80ed', 'he-she-it': '#27ae60', 'is-am-are': '#9b51e0', 'can-or-cant': '#e07a1f',
   'who-is-it': '#0f8a9c', 'whose-is-it': '#d6457a', 'where-is-it': '#5b6bd6', 'this-that-these-those': '#8a6a1f', 'has-or-have': '#3c8d5a',
+  'word-bakery': '#a85a14',
 };
 
 /** A steady colour per game, so a game's sticker looks the same on the results page and the shelf. */

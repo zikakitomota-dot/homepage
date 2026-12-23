@@ -262,6 +262,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
+    { url: `${baseUrl}/games/english/word-bakery`, changeFrequency: 'monthly' as const, priority: 0.8 },
     ...englishGames.map((game) => ({
       url: `${baseUrl}/games/english/${game.slug}`,
       changeFrequency: "monthly" as const,

@@ -17,7 +17,7 @@ export const metadata = createEducationalMetadata({
 });
 
 const subjects = [
-  { subject: 'english', launch: 'english', href: '/games/english', icon: BookOpen, title: 'English Games', text: 'Words, grammar and sentences', cta: 'Play English' },
+  { subject: 'english', launch: 'english', href: '/games/english', icon: BookOpen, title: 'English Games', text: 'Spelling, grammar and sentences', cta: 'Play English' },
   { subject: 'maths', launch: 'mathematics', href: '/games/math', icon: Shapes, title: 'Math Games', text: 'Numbers, sums and shapes', cta: 'Play Math' },
   { subject: 'science', launch: 'science', href: '/games/science', icon: Leaf, title: 'Science Games', text: 'Animals, senses and weather', cta: 'Play Science' },
   { subject: 'geography', launch: 'geography', href: '/games/geography', icon: Globe2, title: 'Geography Games', text: 'Continents, flags and oceans', cta: 'Play Geography' },

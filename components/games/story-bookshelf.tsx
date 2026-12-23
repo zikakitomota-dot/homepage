@@ -28,7 +28,7 @@ function readEarned(slugs: readonly string[]): Earned {
   return earned;
 }
 
-export function StoryBookshelf({ games, title = 'My Story Book' }: { games: readonly GameSummary[]; title?: string }) {
+export function StoryBookshelf({ games, title = 'My Story Book' }: { games: readonly Pick<GameSummary, 'slug' | 'title' | 'shortDescription'>[]; title?: string }) {
   const [earned, setEarned] = useState<Earned>({});
   useEffect(() => {
     const slugs = games.map((game) => game.slug);

@@ -1,0 +1,48 @@
+/* Word Bakery (English storybook world). Classes are prefixed wb-. Ink #3b2410 on biscuit #f6cf93 is 10:1. */
+.wb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.wb-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:96px;padding:12px 6px;border:0;border-radius:14px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:inherit;cursor:pointer}
+.wb-step strong{font:700 17px/1.2 var(--z-font-display),sans-serif}
+.wb-step:hover{box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.wb-step-word{display:flex;gap:4px}
+.wb-mini{display:grid;place-items:center;min-width:28px;height:30px;padding:0 5px;border-radius:8px;background:#f6cf93;box-shadow:inset 0 0 0 2px #b9762e;color:#3b2410;font:700 17px var(--z-font-body),sans-serif}
+.wb-mini-gap{background:#fff;box-shadow:none;border:2px dashed #8f5a1f}
+.wb-step:focus-visible,.wb-listen:focus-visible,.wb-tiles .wb-biscuit:focus-visible,.wb-pic:focus-visible,.wb-baked button:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.wb-ask{margin:0;font:700 23px/1.25 var(--z-font-display),sans-serif;text-align:center;outline:none;scroll-margin-top:96px}
+.wb-order{display:flex;align-items:center;justify-content:center;gap:18px}
+.wb-picture{display:block;width:120px;height:120px;padding:12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--gk-line)}
+.wb-picture svg,.wb-pic svg,.wb-baked svg{display:block;width:100%;height:100%}
+.wb-listen{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;min-height:54px;padding:8px 18px;border:0;border-radius:16px;background:#1f5f8a;box-shadow:0 5px 0 #143f5e;color:#fff;font:700 19px var(--z-font-display),sans-serif;cursor:pointer}
+.wb-listen svg{width:24px;height:24px}
+.wb-on{background:#143f5e}
+.wb-tray{display:flex;justify-content:center;gap:12px;padding:18px 12px;border-radius:16px;background:#6d7c88;box-shadow:inset 0 0 0 5px #4f5d68}
+.wb-biscuit{display:grid;place-items:center;min-width:74px;height:78px;padding:0 12px;border:0;border-radius:20px;background:#f6cf93;box-shadow:0 4px 0 #b9762e,inset 0 0 0 3px #d99a4e;color:#3b2410;font:700 40px/1 var(--z-font-body),sans-serif}
+.wb-gap{background:#fff;box-shadow:none;border:3px dashed #8f5a1f}
+.wb-here{background:#fff3cf;border-color:#b8392a}
+.wb-gap s{color:#6b5b4c;font-size:26px;text-decoration-thickness:3px;text-decoration-color:#b8392a}
+.wb-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.wb-tiles .wb-biscuit{cursor:pointer}
+.wb-tiles .wb-biscuit:hover:not([disabled]){background:#ffdfae}
+.wb-tiles .wb-biscuit[disabled]{opacity:.3;cursor:default}
+.wb-glow{outline:4px solid #b8392a;outline-offset:3px}
+.wb-pictures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:520px;margin:0 auto}
+.wb-pic{aspect-ratio:1;padding:12%;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);cursor:pointer}
+.wb-pic:hover:not([disabled]){box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 3px var(--gk-accent)}
+.wb-pic[disabled]{opacity:.35;cursor:default}
+.wb-pic.wb-pic-right{opacity:1;background:#e3f5dc;box-shadow:0 5px 0 var(--gk-ok-edge),inset 0 0 0 4px var(--gk-ok-edge)}
+.wb-next{align-self:center;width:min(100%,340px)}
+.wb-note{margin:0;text-align:center;font-weight:700}
+.wb-hop{animation:wb-hop .5s}
+@keyframes wb-hop{40%{translate:0 -12px}}
+.wb-baked{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:480px;margin:8px 0;padding:0;list-style:none}
+.wb-baked button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:8px 4px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);color:var(--gk-ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.wb-baked svg{width:44px;height:44px}
+.wb-again{margin:8px 0 0;font:700 19px var(--z-font-display),sans-serif}
+@media (max-width:420px){
+  .wb-biscuit{min-width:53px;height:66px;padding:0 6px;border-radius:16px;font-size:33px}
+  .wb-tray,.wb-tiles{gap:8px}
+  .wb-picture{width:104px;height:104px}
+  .wb-ask{font-size:21px}
+  .wb-step strong{font-size:15px}
+  .wb-mini{min-width:22px;height:27px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.wb-hop{animation:none}}

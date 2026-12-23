@@ -1,0 +1,238 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/word-bakery/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-23",
+  "clips": [
+    {
+      "id": "cat",
+      "text": "This is a cat.",
+      "path": "/audio/word-bakery/cat.wav",
+      "duration": 1.15,
+      "sha256": "8b6516272346d30d11a79dccefba4b467b8e861694f6d59bb992bfb46333e642",
+      "approval": "approved"
+    },
+    {
+      "id": "map",
+      "text": "This is a map.",
+      "path": "/audio/word-bakery/map.wav",
+      "duration": 0.94,
+      "sha256": "65337e0fcff5937c67132c84fab00b495ef51a582e8f3b8968b3d67c7983230e",
+      "approval": "approved"
+    },
+    {
+      "id": "van",
+      "text": "This is a van.",
+      "path": "/audio/word-bakery/van.wav",
+      "duration": 1.19,
+      "sha256": "1e9170f467bdb7646ee0ed373ee04aeb7915e365873d580a9cd46e4b52c54d3d",
+      "approval": "approved"
+    },
+    {
+      "id": "can",
+      "text": "This is a can.",
+      "path": "/audio/word-bakery/can.wav",
+      "duration": 1.0,
+      "sha256": "5729a6fbd6f4884dfd61eba985c4a09a5e1c8d8faabee2362f03c10e5cad84c6",
+      "approval": "approved"
+    },
+    {
+      "id": "net",
+      "text": "This is a net.",
+      "path": "/audio/word-bakery/net.wav",
+      "duration": 1.14,
+      "sha256": "aa697b7b0daf49838dd4d49ae578e189e824cf01086e4ea7b403006fb8c29240",
+      "approval": "approved"
+    },
+    {
+      "id": "pen",
+      "text": "This is a pen.",
+      "path": "/audio/word-bakery/pen.wav",
+      "duration": 1.09,
+      "sha256": "c867d10958faf5ff5f68613b6e2a621804bfddea9a48c119ea663dbc5334e500",
+      "approval": "approved"
+    },
+    {
+      "id": "hen",
+      "text": "This is a brown hen.",
+      "path": "/audio/word-bakery/hen.wav",
+      "duration": 1.5,
+      "sha256": "416e74f6a68438e8a6dcea344e1dbcdf032bb0bd9f5d30eb1aa86924a6d27b49",
+      "approval": "approved"
+    },
+    {
+      "id": "bed",
+      "text": "This is a bed.",
+      "path": "/audio/word-bakery/bed.wav",
+      "duration": 0.98,
+      "sha256": "a266e20ffe60d2ca8cbfee2ac128fbd66c0727a2e37b570b66b44695ea75655f",
+      "approval": "approved"
+    },
+    {
+      "id": "web",
+      "text": "This is a web.",
+      "path": "/audio/word-bakery/web.wav",
+      "duration": 1.0,
+      "sha256": "a4d0ec9ad4400939bbd608baace3338c0479858af5151b9b867ac1dee5de5d34",
+      "approval": "approved"
+    },
+    {
+      "id": "pig",
+      "text": "This is a pig.",
+      "path": "/audio/word-bakery/pig.wav",
+      "duration": 1.27,
+      "sha256": "f18e523a211d92239ba4d720b66f560b2a011d787c1dc69500d53a4c837ad4d1",
+      "approval": "approved"
+    },
+    {
+      "id": "pin",
+      "text": "This is a pin.",
+      "path": "/audio/word-bakery/pin.wav",
+      "duration": 1.06,
+      "sha256": "4759dd6e0602913c87440db83bd22584d251b86f8ce68d45e4286afa359b8c0a",
+      "approval": "approved"
+    },
+    {
+      "id": "dog",
+      "text": "This is a dog.",
+      "path": "/audio/word-bakery/dog.wav",
+      "duration": 1.11,
+      "sha256": "c5635c99e4de6d906431a8cb6030c6bbed77301c35ab78c6942a81fee73dba95",
+      "approval": "approved"
+    },
+    {
+      "id": "log",
+      "text": "This is a log.",
+      "path": "/audio/word-bakery/log.wav",
+      "duration": 1.3,
+      "sha256": "9a2b0931ddbe318af127ae72bd87523ece80094fc2f75dbe99610898d2673f0e",
+      "approval": "approved"
+    },
+    {
+      "id": "fox",
+      "text": "This is a fox.",
+      "path": "/audio/word-bakery/fox.wav",
+      "duration": 1.38,
+      "sha256": "7146cae7f323391e3273c6824995769228214aa1787c4c4760c6274c09271f48",
+      "approval": "approved"
+    },
+    {
+      "id": "box",
+      "text": "This is a box.",
+      "path": "/audio/word-bakery/box.wav",
+      "duration": 1.19,
+      "sha256": "f17f742bdd3d39f51c26d4df347c4597ab95b9cf59de2a4557821f8255c48897",
+      "approval": "approved"
+    },
+    {
+      "id": "bus",
+      "text": "This is a bus.",
+      "path": "/audio/word-bakery/bus.wav",
+      "duration": 1.12,
+      "sha256": "7da3518ee6c45dbd6c1523d70ce357dd592adc4cf17fa619b1f0240643acd0de",
+      "approval": "approved"
+    },
+    {
+      "id": "sun",
+      "text": "This is the sun.",
+      "path": "/audio/word-bakery/sun.wav",
+      "duration": 1.31,
+      "sha256": "7aebcbd22fba62b1f4ccc998445d694502f30df36c402aafa241955bcf0be0fd",
+      "approval": "approved"
+    },
+    {
+      "id": "mug",
+      "text": "This is a mug.",
+      "path": "/audio/word-bakery/mug.wav",
+      "duration": 1.16,
+      "sha256": "8dfa140a4f40523bf1d31c93edd2738ac81b0ddfcc1684fcb6aa4190be6476d9",
+      "approval": "approved"
+    },
+    {
+      "id": "ship",
+      "text": "This is a ship.",
+      "path": "/audio/word-bakery/ship.wav",
+      "duration": 1.07,
+      "sha256": "2d0096c50636655ec5abc1b988ff458f250670454b8833b08944de3fddfe4c99",
+      "approval": "approved"
+    },
+    {
+      "id": "shop",
+      "text": "This is a shop.",
+      "path": "/audio/word-bakery/shop.wav",
+      "duration": 1.24,
+      "sha256": "b63f80029234e636da970221afb232cbaaca2237d41f70a3d0965bd2a419f52e",
+      "approval": "approved"
+    },
+    {
+      "id": "fish",
+      "text": "This is a fish.",
+      "path": "/audio/word-bakery/fish.wav",
+      "duration": 1.18,
+      "sha256": "0ff7300c13bff1b4cf24542506b9b41e4640e026c6aa4e693b37cf6d3e4f42d5",
+      "approval": "approved"
+    },
+    {
+      "id": "shell",
+      "text": "This is a shell.",
+      "path": "/audio/word-bakery/shell.wav",
+      "duration": 1.22,
+      "sha256": "c03660456e9011d728f518ebc99290e5d410a932fb7c4c3214624cce7c47e1c3",
+      "approval": "approved"
+    },
+    {
+      "id": "chick",
+      "text": "This is a baby chick.",
+      "path": "/audio/word-bakery/chick.wav",
+      "duration": 1.65,
+      "sha256": "d99b82aac13db95118d3e561a7f15c48be3fe89bdeef7d08d3b4f91cd6ad36c0",
+      "approval": "approved"
+    },
+    {
+      "id": "duck",
+      "text": "This is a duck.",
+      "path": "/audio/word-bakery/duck.wav",
+      "duration": 1.14,
+      "sha256": "85e4b115ae2c660da086e7e9770889d8f248226f5f13718ebee5b64fce14c667",
+      "approval": "approved"
+    },
+    {
+      "id": "sock",
+      "text": "This is a sock.",
+      "path": "/audio/word-bakery/sock.wav",
+      "duration": 1.15,
+      "sha256": "fb3486dc4d8202e047e03d60c64e7b5c952c7372dc813ad03de73e9e47ffbae9",
+      "approval": "approved"
+    },
+    {
+      "id": "lock",
+      "text": "This is a lock.",
+      "path": "/audio/word-bakery/lock.wav",
+      "duration": 1.09,
+      "sha256": "2a6396953111fe3a1c788f0a3b109ef6afc31ba5134bec887fc7910e7300da96",
+      "approval": "approved"
+    },
+    {
+      "id": "ring",
+      "text": "This is a ring.",
+      "path": "/audio/word-bakery/ring.wav",
+      "duration": 1.25,
+      "sha256": "d4ec289ae0f86bea01c9cff24a54ca7e8f097132330d061c688500e8701253b0",
+      "approval": "approved"
+    },
+    {
+      "id": "king",
+      "text": "This is a king.",
+      "path": "/audio/word-bakery/king.wav",
+      "duration": 1.08,
+      "sha256": "0718a5216d495b8547e8ad1e4de73c9b18516f53db865cee741be845923fc438",
+      "approval": "approved"
+    }
+  ]
+}
