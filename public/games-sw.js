@@ -85,12 +85,34 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+// Saving is a bonus: a full phone or a broken cache must never cost the child a
+// page, picture or sound that did arrive. These two helpers never fail because of
+// storage; save() still fails if the connection dropped halfway through the file.
+async function find(cacheName, request, options) {
+  try {
+    const cache = await caches.open(cacheName);
+    return await cache.match(request, options);
+  } catch (error) {
+    return undefined;
+  }
+}
+
+async function save(cacheName, request, response) {
+  try {
+    const cache = await caches.open(cacheName);
+    await cache.put(request, response.clone());
+  } catch (error) {
+    // Storage problem or lost connection? Only a lost connection makes this throw.
+    await response.clone().arrayBuffer();
+    return;
+  }
+  trim(cacheName).catch(() => undefined);
+}
+
 async function networkFirst(request, cacheName, isPage, event) {
-  const cache = await caches.open(cacheName);
   const network = fetch(request).then(async (response) => {
     if (response.ok && response.type === 'basic') {
-      await cache.put(request, response.clone());
-      trim(cacheName);
+      await save(cacheName, request, response);
     }
     return response;
   });
@@ -102,14 +124,14 @@ async function networkFirst(request, cacheName, isPage, event) {
     try {
       const first = await Promise.race([network, timedOut]);
       if (first !== 'timeout') return first;
-      const cached = await cache.match(request, { ignoreVary: true });
+      const cached = await find(cacheName, request, { ignoreVary: true });
       if (cached) {
         if (event) event.waitUntil(network.catch(() => undefined));
         return cached;
       }
       return await network;
     } catch (error) {
-      const cached = await cache.match(request, { ignoreVary: true });
+      const cached = await find(cacheName, request, { ignoreVary: true });
       return cached || offlinePage();
     }
   }
@@ -117,16 +139,15 @@ async function networkFirst(request, cacheName, isPage, event) {
   try {
     return await network;
   } catch (error) {
-    const cached = await cache.match(request, { ignoreVary: true });
+    const cached = await find(cacheName, request, { ignoreVary: true });
     if (cached) return cached;
     throw error;
   }
 }
 
 async function rangeFromCache(request, event) {
-  const cache = await caches.open(MEDIA);
   const fullRequest = new Request(request.url);
-  let full = await cache.match(fullRequest);
+  const full = await find(MEDIA, fullRequest);
   if (!full) {
     try {
       // Online and not saved yet: play straight from the network, and save the
@@ -135,8 +156,7 @@ async function rangeFromCache(request, event) {
         fetch(fullRequest)
           .then(async (response) => {
             if (response.ok && response.status === 200 && response.type === 'basic') {
-              await cache.put(fullRequest, response);
-              trim(MEDIA);
+              await save(MEDIA, fullRequest, response);
             }
           })
           .catch(() => undefined),
@@ -170,29 +190,29 @@ async function rangeFromCache(request, event) {
 }
 
 async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+  const cached = await find(cacheName, request);
   if (cached) {
     // Re-save so this file counts as recently used and survives trimming.
-    cache.put(request, cached.clone()).catch(() => undefined);
+    const copy = cached.clone();
+    caches
+      .open(cacheName)
+      .then((cache) => cache.put(request, copy))
+      .catch(() => undefined);
     return cached;
   }
   const response = await fetch(request);
   if (response.ok && response.type === 'basic') {
-    await cache.put(request, response.clone());
-    trim(cacheName);
+    await save(cacheName, request, response);
   }
   return response;
 }
 
 async function staleWhileRevalidate(request, cacheName, event) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+  const cached = await find(cacheName, request);
   const refresh = fetch(request)
     .then(async (response) => {
       if (response.ok && response.type === 'basic') {
-        await cache.put(request, response.clone());
-        trim(cacheName);
+        await save(cacheName, request, response);
       }
       return response;
     })

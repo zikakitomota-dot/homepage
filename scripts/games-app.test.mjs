@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 const site = path.join(root, 'app/learning/malaysia/curriculum');
@@ -44,4 +45,100 @@ test('the installed app opens on its own home screen', () => {
   assert.equal(manifest.scope, '/games');
   const worker = readFileSync(path.join(root, 'public/games-sw.js'), 'utf8');
   assert.ok(worker.includes("'/games/play'"), 'the service worker should save the app home screen for offline use');
+});
+
+// Runs the real service worker against a pretend phone. `storage` is 'ok', 'full'
+// (every save fails) or 'broken' (the cache cannot even be opened).
+function phone({ storage = 'ok', saved = {}, fetch }) {
+  const store = new Map(Object.entries(saved));
+  const key = (request) => new URL(request.url).pathname;
+  const cache = {
+    match: async (request) => store.get(key(request))?.clone(),
+    put: async (request, response) => {
+      const body = await response.arrayBuffer();
+      if (storage === 'full') throw new Error('QuotaExceededError');
+      store.set(key(request), new Response(body, { headers: response.headers }));
+    },
+    keys: async () => [],
+    delete: async () => true,
+  };
+  const caches = {
+    open: async () => {
+      if (storage === 'broken') throw new Error('UnknownError');
+      return cache;
+    },
+  };
+  const listeners = {};
+  const self = { location: { origin: 'https://zalea.test' }, addEventListener: (type, fn) => (listeners[type] = fn) };
+  const code = readFileSync(path.join(root, 'public/games-sw.js'), 'utf8');
+  vm.runInNewContext(code, { self, caches, fetch, Request, Response, Headers, URL, Promise, setTimeout: (fn, ms) => setTimeout(fn, ms).unref() });
+  const open = async (pathname, { page = false, headers = {} } = {}) => {
+    let answer;
+    const waiting = [];
+    listeners.fetch({
+      request: { method: 'GET', url: `https://zalea.test${pathname}`, mode: page ? 'navigate' : 'no-cors', headers: new Headers(headers) },
+      respondWith: (promise) => (answer = promise),
+      waitUntil: (promise) => waiting.push(promise),
+    });
+    const response = await answer;
+    const text = await response.text();
+    await Promise.all(waiting);
+    return { status: response.status, text };
+  };
+  return { open, store };
+}
+
+const online = (text) => async () => Object.defineProperty(new Response(text), 'type', { value: 'basic' });
+const offline = async () => {
+  throw new TypeError('Failed to fetch');
+};
+const dropsHalfway = async () => {
+  let sent = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      if (sent) controller.error(new TypeError('network error'));
+      else controller.enqueue(new TextEncoder().encode('half'));
+      sent = true;
+    },
+  });
+  return Object.defineProperty(new Response(body), 'type', { value: 'basic' });
+};
+const game = '/games/kurikulum';
+const kinds = [
+  ['page', game, { page: true }],
+  ['in-app page change', game, { headers: { RSC: '1' } }],
+  ['game code', '/_next/static/chunks/a.js', {}],
+  ['picture', '/games/app/icon-192.png', {}],
+  ['sound', '/audio/a.wav', { headers: { range: 'bytes=0-' } }],
+];
+
+for (const storage of ['ok', 'full', 'broken']) {
+  test(`online with storage ${storage}: everything that arrives is shown`, async () => {
+    for (const [name, url, options] of kinds) {
+      const result = await phone({ storage, fetch: online('fresh') }).open(url, options);
+      assert.deepEqual(result, { status: 200, text: 'fresh' }, name);
+    }
+  });
+}
+
+test('with working storage, an opened page is saved and opens offline', async () => {
+  const first = phone({ fetch: online('fresh') });
+  await first.open(game, { page: true });
+  assert.ok(first.store.has(game));
+  const later = phone({ saved: Object.fromEntries(first.store), fetch: offline });
+  assert.deepEqual(await later.open(game, { page: true }), { status: 200, text: 'fresh' });
+});
+
+test('really offline with nothing saved still shows the offline page', async () => {
+  for (const storage of ['ok', 'full', 'broken']) {
+    const result = await phone({ storage, fetch: offline }).open(game, { page: true });
+    assert.equal(result.status, 503, storage);
+    assert.match(result.text, /You're offline/);
+  }
+});
+
+test('a connection that drops halfway never shows half a page', async () => {
+  const saved = { [game]: new Response('saved') };
+  assert.deepEqual(await phone({ saved, fetch: dropsHalfway }).open(game, { page: true }), { status: 200, text: 'saved' });
+  assert.equal((await phone({ fetch: dropsHalfway }).open(game, { page: true })).status, 503);
 });
