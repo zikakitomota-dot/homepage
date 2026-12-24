@@ -54,7 +54,7 @@ const featuredTools = [
 ] as const;
 
 const learningResources = [
-  { icon: Gamepad2, title: 'Free English Games', description: 'Ten grammar games', href: '/games/english' },
+  { icon: Gamepad2, title: 'Free English Games', description: 'Phonics, words and grammar', href: '/games/english' },
   { icon: Calculator, title: 'Addition Level 1', description: 'Adding within 10 and 20', href: '/games/math/addition-level-1' },
   { icon: BookOpen, title: 'English Learning Guide', description: 'Choose practice by skill', href: '/english-games-for-kids' },
   { icon: GraduationCap, title: 'Grammar Games Guide', description: 'See what each game teaches', href: '/grammar-games-for-kids' },

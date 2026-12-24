@@ -1,10 +1,8 @@
-import 'server-only';
+import { grammarLevelTwoGames } from '../more-english-games';
+import type { EnglishGameSummary } from '../types';
+import { buildEnglishGame, type QuestionSeed } from './helpers';
 
-import { grammarLevelTwoGames } from '../academy-games';
-import type { AcademyGameSummary } from '../types';
-import { buildPremiumGame, type QuestionSeed } from './question-helpers.server';
-
-const summary = (slug: string) => grammarLevelTwoGames.find((game) => game.slug === slug) as AcademyGameSummary;
+const summary = (slug: string) => grammarLevelTwoGames.find((game) => game.slug === slug) as EnglishGameSummary;
 const seed = (prompt: string, choices: readonly string[], answer: string, explanation: string): QuestionSeed => ({ prompt, choices, answer, explanation });
 
 const wasWereEasy = [
@@ -86,27 +84,27 @@ const pastChallenge = pastRows.map(([base, past, ending], index) => {
 });
 
 export const firstFiveGrammarGames = [
-  buildPremiumGame(summary('was-or-were'), {
+  buildEnglishGame(summary('was-or-were'), {
     easy: wasWereEasy.map(([s,a,e]) => seed(`${s} ___ ${e}.`, ['was','were'], a, `Use “${a}” with “${s}” for the past.`)),
     normal: wasWereNormal.map(([s,a,e]) => seed(`${s} ___ ${e}.`, ['was','were'], a, `Use “${a}” because the subject is ${a === 'was' ? 'singular' : 'plural or “you”'}.`)),
     challenge: wasWereChallenge,
   }, { instructions: 'Choose was or were to complete each past-tense sentence.', whatItTeaches: 'Past forms of the verb “to be” with singular and plural subjects.', parentTip: 'Ask whether the subject means one or more than one before choosing.' }),
-  buildPremiumGame(summary('do-or-does'), {
+  buildEnglishGame(summary('do-or-does'), {
     easy: doDoes(),
     normal: doDoesNormal,
     challenge: doDoesChallenge,
   }, { instructions: 'Choose do or does to make a correct question.', whatItTeaches: 'Subject agreement in simple-present questions while keeping the main verb in its base form.', parentTip: 'Say the subject first: he, she and it use does; I, you, we and they use do.' }),
-  buildPremiumGame(summary('dont-or-doesnt'), {
+  buildEnglishGame(summary('dont-or-doesnt'), {
     easy: negative(false),
     normal: negative(true),
     challenge: negativeChallenge,
   }, { instructions: "Choose don't or doesn't to complete each negative sentence.", whatItTeaches: 'Simple-present negative sentences and base verbs.', parentTip: "Listen for a singular subject before choosing doesn't." }),
-  buildPremiumGame(summary('add-s-or-not'), {
+  buildEnglishGame(summary('add-s-or-not'), {
     easy: addS(false),
     normal: addS(true),
     challenge: addSChallenge,
   }, { instructions: 'Choose the verb form that agrees with the subject.', whatItTeaches: 'Third-person singular verb endings including -s, -es and -ies.', parentTip: 'Point to the one person or thing doing the action, then check the verb ending.' }),
-  buildPremiumGame(summary('yesterday-actions'), {
+  buildEnglishGame(summary('yesterday-actions'), {
     easy: pastEasy,
     normal: pastNormal,
     challenge: pastChallenge,
@@ -178,11 +176,11 @@ const sentencePrompts = [
 const sentenceQuestions = (difficulty: keyof typeof sentenceSets) => sentenceSets[difficulty].map((answer,index) => seed(sentencePrompts[index % sentencePrompts.length], scramble(answer,index), answer, 'A sentence begins with the subject and puts the words in a clear, natural order.'));
 
 export const remainingGrammarGames = [
-  buildPremiumGame(summary('sams-bag'), { easy: possessiveEasy, normal: possessiveNormal, challenge: possessiveChallenge }, { instructions: 'Choose the form that shows who owns each object.', whatItTeaches: 'Apostrophe-s for singular ownership.', parentTip: 'Say “the bag belonging to Sam” and then shorten it to “Sam’s bag”.' }),
-  buildPremiumGame(summary('question-words'), { easy: questionSeeds(false), normal: questionSeeds(true), challenge: questionChallenge }, { instructions: 'Choose the question word that asks for the missing information.', whatItTeaches: 'Who for people, what for things or information, where for places and when for times.', parentTip: 'Ask what kind of answer the question needs before choosing the question word.' }),
-  buildPremiumGame(summary('and-but-because'), { easy: conjunction(false), normal: conjunction(true), challenge: conjunctionChallenge }, { instructions: 'Choose the joining word that makes the meaning clear.', whatItTeaches: 'Joining similar ideas, contrasts, reasons and simple results.', parentTip: 'Read both halves aloud and ask how the two ideas are connected.' }),
-  buildPremiumGame(summary('in-on-at'), { easy: timeSeeds(false), normal: timeSeeds(true), challenge: timeChallenge }, { instructions: 'Choose in, on or at for each familiar time expression.', whatItTeaches: 'Common time patterns for days, exact times, months, years and parts of a day.', parentTip: 'Group examples together: on Monday, at seven, in July.' }),
-  buildPremiumGame(summary('build-the-sentence'), { easy: sentenceQuestions('easy').slice(0, 20), normal: sentenceQuestions('normal').slice(0, 20), challenge: sentenceQuestions('challenge').slice(0, 20) }, { instructions: 'Tap each word or phrase in order, then check your sentence.', whatItTeaches: 'Clear English word order from short sentences to longer everyday statements.', parentTip: 'Find who or what the sentence is about first, then add the action.' }),
+  buildEnglishGame(summary('sams-bag'), { easy: possessiveEasy, normal: possessiveNormal, challenge: possessiveChallenge }, { instructions: 'Choose the form that shows who owns each object.', whatItTeaches: 'Apostrophe-s for singular ownership.', parentTip: 'Say “the bag belonging to Sam” and then shorten it to “Sam’s bag”.' }),
+  buildEnglishGame(summary('question-words'), { easy: questionSeeds(false), normal: questionSeeds(true), challenge: questionChallenge }, { instructions: 'Choose the question word that asks for the missing information.', whatItTeaches: 'Who for people, what for things or information, where for places and when for times.', parentTip: 'Ask what kind of answer the question needs before choosing the question word.' }),
+  buildEnglishGame(summary('and-but-because'), { easy: conjunction(false), normal: conjunction(true), challenge: conjunctionChallenge }, { instructions: 'Choose the joining word that makes the meaning clear.', whatItTeaches: 'Joining similar ideas, contrasts, reasons and simple results.', parentTip: 'Read both halves aloud and ask how the two ideas are connected.' }),
+  buildEnglishGame(summary('in-on-at'), { easy: timeSeeds(false), normal: timeSeeds(true), challenge: timeChallenge }, { instructions: 'Choose in, on or at for each familiar time expression.', whatItTeaches: 'Common time patterns for days, exact times, months, years and parts of a day.', parentTip: 'Group examples together: on Monday, at seven, in July.' }),
+  buildEnglishGame(summary('build-the-sentence'), { easy: sentenceQuestions('easy').slice(0, 20), normal: sentenceQuestions('normal').slice(0, 20), challenge: sentenceQuestions('challenge').slice(0, 20) }, { instructions: 'Tap each word or phrase in order, then check your sentence.', whatItTeaches: 'Clear English word order from short sentences to longer everyday statements.', parentTip: 'Find who or what the sentence is about first, then add the action.' }),
 ];
 
-export const grammarPremiumGames = [...firstFiveGrammarGames, ...remainingGrammarGames];
+export const grammarGames = [...firstFiveGrammarGames, ...remainingGrammarGames];

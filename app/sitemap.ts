@@ -10,6 +10,7 @@ import { pokokRoutes } from '@/lib/learning/rumah-pokok';
 import { gebuRoutes } from '@/lib/learning/pekan-gebu';
 import { zooRoutes } from '@/lib/learning/zoo-gerak-geri';
 import { englishGames } from '@/lib/games/english-games';
+import { moreEnglishGames } from '@/lib/games/more-english-games';
 import { SITE_URL } from '@/lib/site';
 import { publishedFreebies } from '@/lib/freebies';
 
@@ -180,11 +181,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/games/english/academy`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/games/math`,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -269,7 +265,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${baseUrl}/games/english/word-bakery`, changeFrequency: 'monthly' as const, priority: 0.8 },
-    ...englishGames.map((game) => ({
+    ...[...englishGames, ...moreEnglishGames].map((game) => ({
       url: `${baseUrl}/games/english/${game.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

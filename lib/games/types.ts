@@ -1,4 +1,3 @@
-export type GameAccess = 'free' | 'premium';
 export type GameCategory = 'Grammar' | 'Vocabulary';
 export type GameDifficulty = 'easy' | 'normal' | 'challenge';
 
@@ -22,7 +21,6 @@ export type GameSummary = {
   shortDescription: string;
   category: GameCategory;
   level: 1 | 2;
-  access: GameAccess;
   icon: string;
   learningObjective: string;
 };
@@ -33,10 +31,10 @@ export type EnglishGame = GameSummary & {
   whatItTeaches: string;
   parentTip: string;
   questions: readonly GameQuestion[];
-  interaction?: AcademyGameSummary['interaction'];
+  interaction?: EnglishGameSummary['interaction'];
 };
 
-export type AcademyGameSummary = GameSummary & {
+export type EnglishGameSummary = GameSummary & {
   questionCount: number;
   difficultyQuestionCounts: Record<GameDifficulty, number>;
   interaction: 'multipleChoice' | 'visualMultipleChoice' | 'wordOrder';

@@ -19,8 +19,8 @@ const ids=entries=>entries.map(entry=>entry.id);
 
 test('published free inventory is complete, unique and valid',()=>{
   assert.deepEqual(validateResourceCatalogue(resources),[]);
-  assert.equal(resources.length,82);
-  assert.deepEqual(Object.fromEntries(['game','mission','worksheet','freebie','guide','calculator'].map(type=>[type,resources.filter(r=>r.type===type).length])),{game:32,mission:4,worksheet:1,freebie:13,guide:4,calculator:28});
+  assert.equal(resources.length,102);
+  assert.deepEqual(Object.fromEntries(['game','mission','worksheet','freebie','guide','calculator'].map(type=>[type,resources.filter(r=>r.type===type).length])),{game:52,mission:4,worksheet:1,freebie:13,guide:4,calculator:28});
   assert.ok(resources.every(r=>r.access==='free'&&r.status==='available'));
   assert.ok(resources.every(r=>!r.href.includes('academy')&&!r.href.startsWith('/shop')));
   assert.equal(resources.filter(r=>r.href==='/worksheets').length,1);
@@ -47,7 +47,7 @@ test('subtraction ranks the game and includes its worksheet and mission without 
   assert.ok(!results.some(r=>r.categories.includes('geography')||r.categories.includes('english')&&r.type==='game'));
 });
 test('grammar, geography and holidays find genuinely relevant resources',()=>{
-  assert.equal(search('grammar',{type:'game'}).length,10);
+  assert.equal(search('grammar',{type:'game'}).length,20);
   assert.ok(ids(search('grammar')).includes('worksheet:studio'));
   assert.ok(ids(search('geography')).includes('mission:world-explorer'));
   assert.equal(search('geography',{type:'game'}).length,4);
@@ -65,7 +65,7 @@ test('normalisation, synonyms, partial words and all-term matching work',()=>{
 });
 
 test('English topic searches find games behind learner-friendly titles',()=>{
-  for (const [query, gameIds] of Object.entries({pronouns:['he-she-it','who-is-it'],possessives:['whose-is-it'],prepositions:['where-is-it'],articles:['a-or-an'],verbs:['is-am-are','can-or-cant','has-or-have'],demonstratives:['this-that-these-those']})) {
+  for (const [query, gameIds] of Object.entries({pronouns:['he-she-it','who-is-it'],possessives:['whose-is-it','sams-bag'],prepositions:['where-is-it','in-on-at'],articles:['a-or-an'],verbs:['action-time','is-am-are','can-or-cant','has-or-have','was-or-were','do-or-does','dont-or-doesnt','add-s-or-not','yesterday-actions'],demonstratives:['this-that-these-those']})) {
     const results=search(query,{type:'game',category:'english'});
     assert.deepEqual(ids(results).sort(),gameIds.map(id=>'game:'+id).sort(),query);
     assert.deepEqual(ids(search(query)),ids(search(query.slice(0,-1))),query+' singular equivalence');

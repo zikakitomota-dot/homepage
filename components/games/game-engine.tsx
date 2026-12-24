@@ -6,7 +6,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, RotateCcw, Undo2, X } from 'lucide-react';
-import { AcademyResultsCta } from '@/components/games/academy-cta';
 import { GameIcon } from '@/components/games/game-icon';
 import { Kid, Owl } from '@/components/games/kit/art';
 import { Chip, GameFrame, Progress, Say, Stars, Sticker, TopBar, useDragDrop } from '@/components/games/kit/kit';
@@ -134,14 +133,14 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
   if (phase === 'intro') {
     const best = bestScores[difficulty];
     return <GameFrame world="story" phase="intro" label={game.title}>
-      <TopBar title={game.title}><Link href="/games/english" className="gk-chip"><BookOpen aria-hidden="true" />Story Book</Link></TopBar>
+      <TopBar title={game.title}><Link href="/games/english" className="gk-chip"><BookOpen aria-hidden="true" />Library</Link></TopBar>
       <div className="sb-intro">
         <div className="sb-cover sb-cover-shade" style={{ backgroundColor: colour }}>
           <span className="sb-cover-icon"><GameIcon id={game.slug} /></span>
           <h2>{game.title}</h2>
           <p>A story in 10 pages</p>
         </div>
-        <Say guide={<Owl />}><p>{game.instructions}</p><p>Drag a word card into the gap, or tap it.</p></Say>
+        <Say guide={<Owl />}><p>{game.instructions}</p>{!isWordOrder && <p>Drag a word card into the gap, or tap it.</p>}</Say>
         <fieldset className="sb-ribbons">
           <legend>Choose your book</legend>
           <div role="radiogroup" aria-label="Choose difficulty">
@@ -162,25 +161,24 @@ export function GameEngine({ game, nextGame }: { game: EnglishGame; nextGame?: P
 
   if (phase === 'results') {
     const stars = starsForScore(score, questions.length);
-    const message = score === 10 ? 'Amazing! Every sentence is right!' : score >= 8 ? 'Fantastic reading!' : score >= 6 ? 'Great job! Keep practising!' : 'Nice try! Every read makes you stronger.';
+    const message = score === 10 ? 'Amazing! Every answer is right!' : score >= 8 ? 'Fantastic reading!' : score >= 6 ? 'Great job! Keep practising!' : 'Nice try! Every read makes you stronger.';
     return <GameFrame world="story" phase="results" label={game.title}>
-      <TopBar title={game.title}><Link href="/games/english" className="gk-chip"><BookOpen aria-hidden="true" />Story Book</Link></TopBar>
+      <TopBar title={game.title}><Link href="/games/english" className="gk-chip"><BookOpen aria-hidden="true" />Library</Link></TopBar>
       <div className="gk-center">
         <Sticker colour={colour} size="big" label={`${game.title} sticker`}><GameIcon id={game.slug} /></Sticker>
         <p className="sb-sticker-note">{newSticker ? 'New sticker for your shelf!' : 'Your sticker is on the shelf.'}</p>
         <h2>The End!</h2>
         <Stars count={stars} big />
-        <p className="sb-score"><strong>{score}</strong> of {questions.length} sentences right · {difficultyLabels[difficulty]}</p>
+        <p className="sb-score"><strong>{score}</strong> of {questions.length} {game.category === 'Vocabulary' ? 'words' : 'sentences'} right · {difficultyLabels[difficulty]}</p>
         <p className="sb-message">{message}</p>
         <div className="sb-bests" aria-label="Best scores by difficulty">
           {gameDifficulties.map((mode) => <span key={mode}><b>{difficultyLabels[mode]}</b> {bestScores[mode]}/10</span>)}
         </div>
         <div className="sb-actions">
           <button type="button" onClick={startGame} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Read it again</button>
-          <Link href="/games/english" className="gk-btn gk-soft"><BookOpen aria-hidden="true" />Story Book</Link>
+          <Link href="/games/english" className="gk-btn gk-soft"><BookOpen aria-hidden="true" />Library</Link>
         </div>
         {nextGame && <Link href={`/games/english/${nextGame.slug}`} className="sb-next">Next story: {nextGame.title}<ArrowRight aria-hidden="true" /></Link>}
-        {game.access === 'free' && <AcademyResultsCta gameSlug={game.slug} score={score} />}
       </div>
     </GameFrame>;
   }

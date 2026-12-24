@@ -188,7 +188,7 @@ export function getEarnedAchievementIds(progress: LearningJourney): AchievementI
   const completed = Object.values(progress.games).filter((game) => game.completedSessionCount > 0);
   const totalCompleted = completed.reduce((sum, game) => sum + game.completedSessionCount, 0);
   const wholeSubjectTried = subjectOrder.some((subjectId) => {
-    const available = availableGames.filter((game) => game.subjectId === subjectId);
+    const available = availableGames.filter((game) => game.subjectId === subjectId && !game.bonus);
     return available.length > 0 && available.every((game) => progress.games[game.gameId]?.sessionCount > 0);
   });
   const ids: AchievementId[] = [];

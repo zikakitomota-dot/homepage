@@ -7,13 +7,13 @@ import {
 
 /**
  * Drawn icons for games and Learning Journey badges, in place of emoji. Keyed by game slug / id
- * (English free and Academy games and the registry) and by achievement id.
+ * (English games and the registry) and by achievement id.
  */
 const gameIcons: Record<string, LucideIcon> = {
   // English Grammar Level 1
   'a-or-an': Apple, 'one-or-many': Cat, 'he-she-it': User, 'is-am-are': MessageCircle, 'can-or-cant': Bird,
   'who-is-it': Users, 'whose-is-it': Backpack, 'word-bakery': Cookie, 'where-is-it': Package, 'this-that-these-those': Pointer, 'has-or-have': Pencil,
-  // Zalea English Academy
+  // More English games: grammar, then vocabulary
   'was-or-were': Clock3, 'do-or-does': HelpCircle, 'dont-or-doesnt': Ban, 'add-s-or-not': Plus, 'yesterday-actions': CalendarDays,
   'sams-bag': Backpack, 'question-words': Search, 'and-but-because': Link2, 'in-on-at': Clock3, 'build-the-sentence': Puzzle,
   'colour-quest': Palette, 'animal-friends': PawPrint, 'food-fun': Utensils, 'my-body': Hand, 'in-my-school-bag': Pencil,

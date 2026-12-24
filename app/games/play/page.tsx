@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const subjects = [
-  { subject: 'english', href: '/games/english', icon: BookOpen, title: 'English', text: 'Spelling, grammar and sentences' },
+  { subject: 'english', href: '/games/english', icon: BookOpen, title: 'English', text: 'Spelling, words and grammar' },
   { subject: 'maths', href: '/games/math', icon: Shapes, title: 'Maths', text: 'Numbers, sums and shapes' },
   { subject: 'science', href: '/games/science', icon: Leaf, title: 'Science', text: 'Animals, senses and weather' },
   { subject: 'geography', href: '/games/geography', icon: Globe2, title: 'Geography', text: 'Continents, flags and oceans' },

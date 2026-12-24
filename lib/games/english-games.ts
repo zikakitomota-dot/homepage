@@ -210,7 +210,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-a-or-an', slug: 'a-or-an', title: 'A or An?', shortDescription: 'Choose the correct article before a noun.',
     seoDescription: 'Practise using “a” and “an” with this free interactive English grammar game for children. Play 10 fun questions on any device.',
-    category: 'Grammar', level: 1, access: 'free', icon: '🍎', instructions: 'Choose “a” or “an” to complete each phrase.',
+    category: 'Grammar', level: 1, icon: '🍎', instructions: 'Choose “a” or “an” to complete each phrase.',
     whatItTeaches: 'Children practise choosing the indefinite articles “a” and “an” by listening to the beginning sound of a familiar noun. The question bank uses simple objects, animals, foods and people with clear opening sounds.',
     learningObjective: 'By the end of a session, learners should recognise that “a” comes before a consonant sound and “an” comes before a vowel sound. Each answer includes a short reminder so mistakes become useful practice.',
     parentTip: 'Say each phrase aloud together. Stretch the first sound of the noun and ask whether it begins with a vowel sound. Focus on sound rather than asking children to memorise a list.',
@@ -219,7 +219,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-one-many', slug: 'one-or-many', title: 'One or Many?', shortDescription: 'Practise singular and plural nouns.',
     seoDescription: 'Help children practise singular and plural nouns with a free One or Many English grammar game containing 10 random questions.',
-    category: 'Grammar', level: 1, access: 'free', icon: '🐱', instructions: 'Look at the number and noun, then choose “one” or “many”.',
+    category: 'Grammar', level: 1, icon: '🐱', instructions: 'Look at the number and noun, then choose “one” or “many”.',
     whatItTeaches: 'This game connects number clues with singular and regular plural nouns. Children see familiar examples such as one cat and two cats, helping them notice when a noun describes one thing or more than one.',
     learningObjective: 'Learners practise identifying one object as singular and two or more objects as plural. The examples reinforce the common Level 1 pattern of adding “s” to regular plural nouns.',
     parentTip: 'After each question, invite the child to say the phrase aloud. You can point to one nearby object and then a group of objects to make the idea concrete.',
@@ -228,7 +228,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-he-she-it', slug: 'he-she-it', title: 'He, She, It', shortDescription: 'Choose the correct personal pronoun.',
     seoDescription: 'Practise he, she and it with a free mobile-friendly English pronoun game using clear people, animal and object references.',
-    category: 'Grammar', level: 1, access: 'free', icon: '👧', instructions: 'Read the sentence and choose “he”, “she”, or “it”.',
+    category: 'Grammar', level: 1, icon: '👧', instructions: 'Read the sentence and choose “he”, “she”, or “it”.',
     whatItTeaches: 'Children replace a simple person, animal, object, or place with the matching pronoun. Names and contexts are kept clear so every question has one expected Level 1 answer.',
     learningObjective: 'Learners identify “he” for a boy or man, “she” for a girl or woman, and “it” for an animal or object when no personal gender is given.',
     parentTip: 'Ask the child to repeat the sentence using the answer. Hearing the full sentence helps the pronoun sound natural and strengthens speaking as well as recognition.',
@@ -237,7 +237,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-is-am-are', slug: 'is-am-are', title: 'Is, Am, Are', shortDescription: 'Practise the verb “to be”.',
     seoDescription: 'Play a free Is, Am, Are grammar game for kids and practise the verb “to be” in simple English sentences.',
-    category: 'Grammar', level: 1, access: 'free', icon: '💬', instructions: 'Choose “is”, “am”, or “are” to complete the sentence.',
+    category: 'Grammar', level: 1, icon: '💬', instructions: 'Choose “is”, “am”, or “are” to complete the sentence.',
     whatItTeaches: 'This game gives children repeated practice with the present forms of the verb “to be”. Sentences use common pronouns and simple nouns from everyday life.',
     learningObjective: 'Learners connect “am” with I, “is” with one person or thing, and “are” with you, we, they, or more than one subject.',
     parentTip: 'Read the completed sentence aloud. If a child is unsure, first identify the subject and then recall which verb usually follows it.',
@@ -246,7 +246,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-can-cant', slug: 'can-or-cant', title: "Can or Can't?", shortDescription: 'Learn how to talk about ability.',
     seoDescription: 'Practise can and can’t with a free interactive English ability game using clear, child-friendly facts.',
-    category: 'Grammar', level: 1, access: 'free', icon: '🐦', instructions: 'Decide whether the subject can or cannot do the action.',
+    category: 'Grammar', level: 1, icon: '🐦', instructions: 'Decide whether the subject can or cannot do the action.',
     whatItTeaches: 'Children use “can” for an ability and “can’t” when an action is not possible. Every statement uses an obvious fact to avoid confusing or debatable answers.',
     learningObjective: 'Learners understand the positive and negative forms used to describe ability, then read each completed sentence as a meaningful statement.',
     parentTip: 'Turn this into a speaking activity by asking, “What can you do?” Invite the child to answer with one “I can” sentence and one playful “I can’t” sentence.',
@@ -255,7 +255,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-who', slug: 'who-is-it', title: 'Who Is It?', shortDescription: 'Practise I, you, he, she, it, we, and they.',
     seoDescription: 'Practise I, you, he, she, it, we and they with a free English personal-pronoun game using speaker, listener and group clues.',
-    category: 'Grammar', level: 1, access: 'free', icon: '👥', instructions: 'Choose the pronoun that best replaces the person or group.',
+    category: 'Grammar', level: 1, icon: '👥', instructions: 'Choose the pronoun that best replaces the person or group.',
     whatItTeaches: 'This game expands pronoun practice to I, you, he, she, it, we, and they. Short contexts show whether the speaker means themselves, the listener, one person, one thing, or a group.',
     learningObjective: 'Learners choose personal pronouns based on who is speaking and how many people or things are being discussed.',
     parentTip: 'Use gestures while reading: point to yourself for “I”, to the learner for “you”, and to both of you for “we”. Physical cues make the pronouns easier to remember.',
@@ -264,7 +264,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-whose', slug: 'whose-is-it', title: 'Whose Is It?', shortDescription: 'Practise my, your, his, her, our, and their.',
     seoDescription: 'Practise possessive words with a free Whose Is It English grammar game for children.',
-    category: 'Grammar', level: 1, access: 'free', icon: '🎒', instructions: 'Read who owns the object, then choose the correct possessive word.',
+    category: 'Grammar', level: 1, icon: '🎒', instructions: 'Read who owns the object, then choose the correct possessive word.',
     whatItTeaches: 'Children connect an owner with the possessive words my, your, his, her, our, and their. Each sentence states ownership clearly before asking for the missing word.',
     learningObjective: 'Learners select a possessive determiner that agrees with the owner and understand that it comes before the name of an object.',
     parentTip: 'Use real objects and take turns saying “my pencil”, “your book”, or “our table”. Keeping the noun after the possessive word helps children learn the full pattern.',
@@ -273,7 +273,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-where', slug: 'where-is-it', title: 'Where Is It?', shortDescription: 'Practise in, on, under, behind, in front of, and next to.',
     seoDescription: 'Practise simple English prepositions with a free Where Is It grammar game for kids.',
-    category: 'Grammar', level: 1, access: 'free', icon: '📦', instructions: 'Choose the position word that makes the sentence correct.',
+    category: 'Grammar', level: 1, icon: '📦', instructions: 'Choose the position word that makes the sentence correct.',
     whatItTeaches: 'This game practises six useful position words through sentences whose physical relationships are clear from the action or location described.',
     learningObjective: 'Learners distinguish in, on, under, behind, in front of, and next to, then use each phrase naturally within a full sentence.',
     parentTip: 'Move a toy around a box and ask where it is. Let the child place it in a new position and describe that position back to you.',
@@ -282,7 +282,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-demonstratives', slug: 'this-that-these-those', title: 'This, That, These or Those?', shortDescription: 'Practise demonstrative words.',
     seoDescription: 'Practise this, that, these, and those with a free interactive English game for children.',
-    category: 'Grammar', level: 1, access: 'free', icon: '👉', instructions: 'Use the near or far clue and the number of objects to choose the answer.',
+    category: 'Grammar', level: 1, icon: '👉', instructions: 'Use the near or far clue and the number of objects to choose the answer.',
     whatItTeaches: 'Children combine two clues: whether an object is near or far and whether there is one object or more than one. Clear text labels keep the task understandable without relying on an image.',
     learningObjective: 'Learners use this for one nearby thing, that for one far thing, these for several nearby things, and those for several far things.',
     parentTip: 'Point to one nearby object and one far object, then repeat with groups. Ask the child to make a short phrase such as “this cup” or “those trees”.',
@@ -291,7 +291,7 @@ const games: EnglishGame[] = [
   {
     id: 'grammar-has-have', slug: 'has-or-have', title: 'Has or Have?', shortDescription: 'Choose the correct form of “have”.',
     seoDescription: 'Practise has and have in simple sentences with a free English grammar game for kids.',
-    category: 'Grammar', level: 1, access: 'free', icon: '✏️', instructions: 'Choose “has” or “have” to complete each sentence.',
+    category: 'Grammar', level: 1, icon: '✏️', instructions: 'Choose “has” or “have” to complete each sentence.',
     whatItTeaches: 'Children practise two present forms of “have” in short, familiar sentences about possessions, people, animals, and places.',
     learningObjective: 'Learners use “has” with he, she, it, or one subject, and “have” with I, you, we, they, or plural subjects.',
     parentTip: 'Ask the child to identify the subject first. Then say the full sentence aloud so the correct verb form becomes a familiar pattern.',

@@ -7,7 +7,7 @@ import { shareImageFor } from '@/lib/share-images';
 
 export const metadata: Metadata = {
   title: { absolute: 'Digital Templates & Spreadsheets | Zalea Studio Shop' },
-  description: 'Browse verified Zalea Studio digital tools and business spreadsheet listings on Etsy, plus Zalea English Academy Lifetime Access.',
+  description: 'Browse verified Zalea Studio digital tools and business spreadsheet listings on Etsy.',
   alternates: { canonical: '/shop' },
   openGraph: { images: [shareImageFor('/shop')],
     title: 'Zalea Studio Digital Shop',

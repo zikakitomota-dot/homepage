@@ -125,7 +125,7 @@ function AnalyticsEvents() {
               product_name: productMatch[1],
               page_path: pagePath,
             });
-          } else if (gameMatch && gameMatch[1] !== 'academy') {
+          } else if (gameMatch) {
             trackEvent('game_launch', {
               game_slug: gameMatch[1],
               page_path: pagePath,

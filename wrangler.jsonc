@@ -21,12 +21,8 @@
 	},
 	"secrets": {
 		"required": [
-			"RESEND_API_KEY",
-			"PAYHIP_PRODUCT_SECRET"
+			"RESEND_API_KEY"
 		]
-	},
-	"vars": {
-		"PAYHIP_PRODUCT_KEY": "q6xWY"
 	},
 	"assets": {
 		"directory": ".open-next/assets",
@@ -52,14 +48,6 @@
 			"namespace_id": "20260809",
 			"simple": {
 				"limit": 5,
-				"period": 60
-			}
-		},
-		{
-			"name": "ACADEMY_UNLOCK_RATE_LIMITER",
-			"namespace_id": "20260810",
-			"simple": {
-				"limit": 10,
 				"period": 60
 			}
 		}

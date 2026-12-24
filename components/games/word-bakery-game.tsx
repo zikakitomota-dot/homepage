@@ -94,7 +94,7 @@ export function WordBakeryGame() {
       <ul className="wb-baked" aria-label="Words you made">{batch.map((r) => <li key={r.word}><button type="button" onClick={() => say(r.word)} aria-label={`Hear ${r.word}`}><BakeryPicture word={r.word} />{r.word}</button></li>)}</ul>
       <h3 className="wb-again">Bake again</h3>
       {stepButtons('Bake again')}
-      <Link href="/games/english" className="sb-next">Back to my story book<ArrowRight aria-hidden="true" /></Link>
+      <Link href="/games/english" className="sb-next">Back to the library<ArrowRight aria-hidden="true" /></Link>
     </div>
   </GameFrame>;
 

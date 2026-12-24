@@ -1,6 +1,4 @@
-import 'server-only';
-
-import type { AcademyGameSummary, EnglishGame, GameDifficulty, GameQuestion } from '../types';
+import type { EnglishGameSummary, EnglishGame, GameDifficulty, GameQuestion } from '../types';
 
 export type QuestionSeed = {
   prompt: string;
@@ -24,15 +22,15 @@ export function makeQuestions(slug: string, difficulty: GameDifficulty, seeds: r
   }));
 }
 
-export function buildPremiumGame(
-  summary: AcademyGameSummary,
+export function buildEnglishGame(
+  summary: EnglishGameSummary,
   seeds: Record<GameDifficulty, readonly QuestionSeed[]>,
   details: { instructions: string; whatItTeaches: string; parentTip: string },
 ): EnglishGame {
   const questions = (["easy", "normal", "challenge"] as const).flatMap((difficulty) => makeQuestions(summary.slug, difficulty, seeds[difficulty]));
   return {
     ...summary,
-    seoDescription: `${summary.title} is a protected Zalea English Academy game for child-friendly ${summary.category.toLowerCase()} practice.`,
+    seoDescription: `${summary.shortDescription} A free English ${summary.category.toLowerCase()} game for children, with ${questions.length} questions at three levels and no login.`,
     instructions: details.instructions,
     whatItTeaches: details.whatItTeaches,
     parentTip: details.parentTip,
@@ -51,10 +49,10 @@ export function rotateChoices(words: readonly string[], correctIndex: number, si
   return choices.sort((a, b) => a.localeCompare(b));
 }
 
-export function auditPremiumGames(games: readonly EnglishGame[]) {
+export function auditEnglishGames(games: readonly EnglishGame[]) {
   const slugs = new Set<string>();
   for (const game of games) {
-    if (slugs.has(game.slug)) throw new Error(`Duplicate premium game slug: ${game.slug}`);
+    if (slugs.has(game.slug)) throw new Error(`Duplicate game slug: ${game.slug}`);
     slugs.add(game.slug);
     const ids = new Set<string>();
     for (const difficulty of ['easy', 'normal', 'challenge'] as const) {

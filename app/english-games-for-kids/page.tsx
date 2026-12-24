@@ -7,7 +7,7 @@ import { createEducationalMetadata, ENGLISH_GAMES_SOCIAL_IMAGE } from '@/lib/seo
 
 export const metadata = createEducationalMetadata({ image: ENGLISH_GAMES_SOCIAL_IMAGE,
   title: 'Free English Games for Kids | Zalea Studio',
-  description: 'Find free English grammar games for children ages 5–8, plus mobile-friendly grammar and vocabulary learning in Zalea English Academy.',
+  description: 'A parent guide to free English games for ages 5–8: phonics, vocabulary and grammar, a sensible order to play them, and ways to help.',
   path: '/english-games-for-kids',
 });
 
@@ -64,6 +64,25 @@ const learningPath = [
       { title: 'This, That, These or Those?', href: '/games/english/this-that-these-those', skill: 'Combine near or far with one or many to choose a demonstrative.' },
     ],
   },
+  {
+    title: '5. Ask questions and say “not”',
+    description: 'Do and does carry the agreement, so the main verb stays simple.',
+    games: [
+          { title: 'Add S or Not?', href: '/games/english/add-s-or-not', skill: 'Notice when a verb needs s or es after he, she or it.' },
+      { title: 'Do or Does?', href: '/games/english/do-or-does', skill: 'Choose the helping verb that starts a question.' },
+      { title: "Don't or Doesn't?", href: '/games/english/dont-or-doesnt', skill: 'Make a negative sentence that matches its subject.' },
+    ],
+  },
+  {
+    title: '6. Talk about the past and build sentences',
+    description: 'These games suit a child who already reads short sentences.',
+    games: [
+      { title: 'Was or Were?', href: '/games/english/was-or-were', skill: 'Use the past form of “to be” with one or more people.' },
+      { title: 'Yesterday Actions', href: '/games/english/yesterday-actions', skill: 'Choose past forms such as played, went and ate.' },
+      { title: 'And, But or Because?', href: '/games/english/and-but-because', skill: 'Join two ideas with the word that fits their meaning.' },
+      { title: 'Build the Sentence', href: '/games/english/build-the-sentence', skill: 'Put words in order to make a complete sentence.' },
+    ],
+  },
 ];
 
 export default function EnglishGamesForKidsPage() {
@@ -88,7 +107,7 @@ export default function EnglishGamesForKidsPage() {
     </section>
 
     <section className="border-y border-border/60 bg-secondary/30" aria-labelledby="learning-order"><div className="mx-auto max-w-[1100px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <div className="max-w-3xl"><h2 id="learning-order" className="text-3xl font-bold tracking-tight">A practical order for the free games</h2><p className="mt-4 leading-relaxed text-muted-foreground">This sequence starts with concrete clues and gradually adds relationships between words. It is a guide rather than a fixed programme: start anywhere that matches what the child is learning at home or in class.</p></div>
+      <div className="max-w-3xl"><h2 id="learning-order" className="text-3xl font-bold tracking-tight">A practical order for the grammar games</h2><p className="mt-4 leading-relaxed text-muted-foreground">This sequence starts with concrete clues and gradually adds relationships between words. It is a guide rather than a fixed programme: start anywhere that matches what the child is learning at home or in class. The vocabulary games need no order; choose a theme from the <Link href="/vocabulary-games-for-kids" className="font-semibold text-primary hover:underline">vocabulary guide</Link>.</p></div>
       <div className="mt-9 grid gap-5 md:grid-cols-2">
         {learningPath.map((stage) => <Card key={stage.title}><CardHeader><CardTitle className="text-xl">{stage.title}</CardTitle><p className="pt-2 leading-relaxed text-muted-foreground">{stage.description}</p></CardHeader><CardContent><ul className="space-y-5">{stage.games.map((game) => <li key={game.href}><Link href={game.href} className="font-bold text-primary hover:underline">{game.title}</Link><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{game.skill}</p></li>)}</ul></CardContent></Card>)}
       </div>
@@ -107,6 +126,6 @@ export default function EnglishGamesForKidsPage() {
       <div className="leading-relaxed text-muted-foreground"><p>Guessing usually means the current example or level is not giving the child a usable clue. Reduce the difficulty, explain the idea with one simple real-life example, or practise a few examples away from the screen.</p><p className="mt-4">For position words, move a toy in, on or under a box. For singular and plural, compare one pencil with several pencils. For pronouns, point to yourself, the child and a group while saying I, you and we. Then revisit the game later and see whether the pattern feels more familiar.</p><p className="mt-4">Errors are part of practice and do not need to become a judgement about the child&apos;s ability.</p></div>
     </div></section>
 
-    <section className="mx-auto max-w-[850px] px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20"><MessageCircle className="mx-auto h-9 w-9 text-primary" aria-hidden="true" /><h2 className="mt-4 text-3xl font-bold tracking-tight">Use games alongside everyday English</h2><p className="mt-4 leading-relaxed text-muted-foreground">These activities work best as one part of learning. Reading together, talking about daily routines, noticing words in books and using new sentence patterns in conversation all give the game answers a real context. Parents and teachers can use a game to introduce a pattern, revisit it after a lesson or check what needs another explanation.</p><div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3"><Link href="/games/english" className="font-semibold text-primary hover:underline">Play the free games</Link><Link href="/games/english/academy" className="font-semibold text-primary hover:underline">Explore Zalea English Academy</Link></div></section>
+    <section className="mx-auto max-w-[850px] px-4 py-14 text-center sm:px-6 lg:px-8 lg:py-20"><MessageCircle className="mx-auto h-9 w-9 text-primary" aria-hidden="true" /><h2 className="mt-4 text-3xl font-bold tracking-tight">Use games alongside everyday English</h2><p className="mt-4 leading-relaxed text-muted-foreground">These activities work best as one part of learning. Reading together, talking about daily routines, noticing words in books and using new sentence patterns in conversation all give the game answers a real context. Parents and teachers can use a game to introduce a pattern, revisit it after a lesson or check what needs another explanation.</p><div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3"><Link href="/games/english" className="font-semibold text-primary hover:underline">Play the free games</Link><Link href="/vocabulary-games-for-kids" className="font-semibold text-primary hover:underline">Explore vocabulary practice</Link></div></section>
   </EducationHubLayout>;
 }

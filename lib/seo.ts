@@ -15,19 +15,12 @@ export const ENGLISH_GAMES_PINTEREST_IMAGE = {
   alt: 'Free English grammar games for children ages 5–8',
 } as const;
 
-export const ACADEMY_SOCIAL_IMAGE = {
-  url: '/images/academy/zalea-english-academy-payhip-collage.png',
-  width: 2000,
-  height: 2000,
-  alt: 'Zalea English Academy grammar and vocabulary game collection',
-} as const;
-
 type EducationalMetadata = {
   title: string;
   description: string;
   path: string;
   /** A specific share image. Leave it out (or pass null) to use the section's own (lib/share-images). */
-  image?: typeof ENGLISH_GAMES_SOCIAL_IMAGE | typeof ACADEMY_SOCIAL_IMAGE | null;
+  image?: typeof ENGLISH_GAMES_SOCIAL_IMAGE | null;
 };
 
 export function createEducationalMetadata({ title, description, path, image }: EducationalMetadata): Metadata {

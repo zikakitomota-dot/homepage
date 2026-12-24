@@ -3,7 +3,7 @@
  * text-rose-800, sage greens ...). This turns them into the new palette in every theme:
  *  - everywhere: tinted boxes become the neutral alt paper, tinted text becomes ink, solid colour
  *    buttons become ink buttons;
- *  - inside [data-subject-tone] (game pages, the Academy): the same classes use that subject's colour.
+ *  - inside [data-subject-tone] (game pages): the same classes use that subject's colour.
  * Game worlds ([data-theme-keep]), money pieces and store buttons ([data-brand]) keep their own colours.
  * Red is left alone because it marks errors and destructive actions.
  */
@@ -739,7 +739,7 @@
   color: var(--z-paper) !important;
 }
 
-/* Academy violet becomes the English red (the Academy is English learning). */
+/* Violet becomes the English red. */
 
 :is(:root, :root[data-theme]) main .text-violet-600:not(:is([data-theme-keep], [data-money-piece], [data-brand]) *):not([data-brand]),
 :is(:root, :root[data-theme]) main [class*="text-violet-600/"]:not(:is([data-theme-keep], [data-money-piece], [data-brand]) *):not([data-brand]),

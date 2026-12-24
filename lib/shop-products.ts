@@ -1,5 +1,3 @@
-import { PAYHIP_ACADEMY_URL } from '@/lib/site';
-
 export const ETSY_SHOP_URL = 'https://www.etsy.com/shop/ZaleaStudioCo';
 
 export const SHOP_CATEGORIES = [
@@ -41,9 +39,3 @@ export const POPULAR_PICK_IDS: readonly EtsyProduct['id'][] = [
   'expiry-renewal-tracker',
   'quote-follow-up-tracker',
 ];
-
-export const ACADEMY_SHOP_PRODUCT = {
-  id: 'zalea-english-academy', title: 'Zalea English Academy — Founding Member Lifetime Access',
-  description: 'Twenty paid English learning games covering Grammar Level 2 and Vocabulary Level 1, with future Academy updates included.',
-  price: 'USD 9.99', imagePath: '/images/shop/zalea-english-academy.jpg', imageAlt: 'Zalea English Academy Lifetime Access product cover', payhipUrl: PAYHIP_ACADEMY_URL,
-} as const;

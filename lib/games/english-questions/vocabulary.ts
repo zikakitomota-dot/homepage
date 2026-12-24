@@ -1,12 +1,10 @@
-import 'server-only';
-
-import { vocabularyLevelOneGames } from '../academy-games';
-import type { AcademyGameSummary } from '../types';
-import { buildPremiumGame, rotateChoices, type QuestionSeed } from './question-helpers.server';
+import { vocabularyLevelOneGames } from '../more-english-games';
+import type { EnglishGameSummary } from '../types';
+import { buildEnglishGame, rotateChoices, type QuestionSeed } from './helpers';
 
 type Entry = readonly [word: string, icon: string, accessibleClue: string, meaningClue: string];
 type Extra = readonly [clue: string, answer: string];
-const summary = (slug: string) => vocabularyLevelOneGames.find((game) => game.slug === slug) as AcademyGameSummary;
+const summary = (slug: string) => vocabularyLevelOneGames.find((game) => game.slug === slug) as EnglishGameSummary;
 
 function vocabularySeeds(entries: readonly Entry[], extras: readonly Extra[]): Record<'easy' | 'normal' | 'challenge', QuestionSeed[]> {
   const words = entries.map(([word]) => word);
@@ -34,7 +32,7 @@ function vocabularySeeds(entries: readonly Entry[], extras: readonly Extra[]): R
 }
 
 function vocabGame(slug: string, entries: readonly Entry[], extras: readonly Extra[], details: { instructions: string; whatItTeaches: string; parentTip: string }) {
-  return buildPremiumGame(summary(slug), vocabularySeeds(entries, extras), details);
+  return buildEnglishGame(summary(slug), vocabularySeeds(entries, extras), details);
 }
 
 const colours = [
@@ -87,4 +85,4 @@ export const remainingVocabularyGames = [
   vocabGame('opposite-match', opposites, [['The bottle is full. The opposite of full is ___.','empty'],['The rabbit is fast. The opposite of fast is ___.','slow'],['The door is open. The opposite of open is ___.','closed'],['The tower is tall. The opposite of tall is ___.','short'],['The toy is old. The opposite of old is ___.','new']], { instructions: 'Choose the word with the opposite meaning.', whatItTeaches: 'Ten useful opposite pairs through direct matches and simple contexts.', parentTip: 'Say both words as a pair, such as “open, closed”, and use a safe gesture.' }),
 ];
 
-export const vocabularyPremiumGames = [...firstFiveVocabularyGames, ...remainingVocabularyGames];
+export const vocabularyGames = [...firstFiveVocabularyGames, ...remainingVocabularyGames];
