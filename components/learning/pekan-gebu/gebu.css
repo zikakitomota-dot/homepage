@@ -84,6 +84,28 @@
 .pg-card .pg-prize{display:flex;align-items:center;gap:12px;font-weight:800}
 .pg-card .pg-real{max-width:460px;padding:10px 20px;border:3px dashed var(--pg-ink);border-radius:16px;background:#fff}
 .pg-real b{display:block;font-size:15px}
+/* The other places' days */
+.pg-choices button[aria-pressed=true]{background:#ffd84d}
+.pg-choices button[aria-pressed=true]:hover{background:#ffe27a}
+.pg-choices button small,.pg-quilt small{display:block;margin-top:2px;font-size:15px;font-weight:700}
+.pg-go:disabled{background:#8d7ba6;cursor:default}
+.pg-dot{width:42px;height:42px;flex:none;border:3px solid var(--pg-ink);border-radius:50%}
+.pg-pair{align-items:center;min-height:210px}
+.pg-meet svg.pg-big{width:130px}
+.pg-big{width:92px;height:auto;flex:none}
+.pg-mirror{max-width:330px}
+.pg-next b{display:block}
+.pg-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:700px;margin:0;padding:0;list-style:none}
+.pg-slots li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:26px 6px 8px;border:3px dashed var(--pg-ink);border-radius:18px;font-weight:700;font-size:16px;line-height:1.2}
+.pg-slots li.pg-full{border-style:solid;background:var(--pg-mint)}
+.pg-slots b{position:absolute;top:4px;left:10px;font-size:18px}
+.pg-quilt{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;width:100%;max-width:700px}
+.pg-quilt button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:138px;padding:10px 6px;border:3px dashed var(--pg-ink);border-radius:16px;background:#fff;color:var(--pg-ink);font:800 17px/1.2 var(--z-font-body),sans-serif;cursor:pointer}
+.pg-quilt button.pg-sewn{border-style:solid;background:var(--pg-mint)}
+.pg-purse{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:20px}
+.pg-purse span{display:grid;place-items:center;width:54px;height:54px;border:3px solid var(--pg-ink);border-radius:50%;background:#ffd84d;font-weight:800;font-size:15px}
+.pg-purse .pg-spent{border-style:dashed;background:transparent;color:#6b5a80}
+.pg-folk .pg-icon{width:74px;height:auto}
 @keyframes pg-spin{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
 @keyframes pg-puff{40%{transform:scale(1.14)}70%{transform:scale(.97)}}
 @media (prefers-reduced-motion:reduce){.pg-spin,.pg-puff{animation:none}.pg-thread span,.pg-spot svg{transition:none}}
@@ -112,6 +134,16 @@
   .pg-choices.pg-four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pg-choices.pg-four button{gap:8px;padding:5px 8px;font-size:17px}
   .pg-icon{width:46px;height:46px}
+  .pg-slots{gap:8px}
+  .pg-slots li{min-height:104px;padding:24px 3px 6px;font-size:14px}
+  .pg-quilt{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pg-quilt button{min-height:112px;font-size:16px}
+  .pg-big{width:68px}
+  .pg-meet svg.pg-big{width:104px}
+  .pg-pair{min-height:170px}
+  .pg-mirror{max-width:230px}
+  .pg-choices.pg-folk button{flex-direction:column;justify-content:center;gap:2px;text-align:center}
+  .pg-folk .pg-icon{width:58px}
   .pg-room{aspect-ratio:1/1}
   .pg-spot{width:21%}
   .pg-meet{min-height:210px;gap:8px}

@@ -23,13 +23,13 @@ export function wool(cx: number, cy: number, rx: number, ry: number, n: number):
 const Pom = ({ x, y, r, c }: { x: number; y: number; r: number; c: string }) => <path d={wool(x, y, r, r, 11)} fill={c} {...thin} />;
 
 // ---- The people of the town, in a 140 x 160 box, feet on y = 156.
-export type Who = 'moli' | 'kiki' | 'tam' | 'wawa' | PersonId;
+export type Who = 'moli' | 'kiki' | 'tam' | 'wawa' | 'ibu' | 'ayah' | 'kakak' | 'adik' | 'nenek' | PersonId;
 export type Mood = 'senang' | 'terkejut' | 'pening' | 'tenang';
-const coat: Record<Who, string> = { moli: '#a57be0', kiki: PEACH, tam: MINT, wawa: '#8fbdf0', pengawal: '#9fd68a', pembersih: '#f5a3bd', kebun: '#f3d06b', masak: '#f1c7a4' };
+const coat: Record<Who, string> = { moli: '#a57be0', kiki: PEACH, tam: MINT, wawa: '#8fbdf0', ibu: '#c79df0', ayah: '#8b6fd1', kakak: '#f0a3c8', adik: '#d9c3fa', nenek: '#d8d3e4', pengawal: '#9fd68a', pembersih: '#f5a3bd', kebun: '#f3d06b', masak: '#f1c7a4' };
 
 /** `fluff` 0 to 4: the more good things done today, the fluffier. */
-export function Fluff({ who = 'moli', mood = 'senang', fluff = 2, wave = false }: { who?: Who; mood?: Mood; fluff?: number; wave?: boolean }) {
-  const g = fluff * 2.2, c = coat[who];
+export function Fluff({ who = 'moli', mood = 'senang', fluff = 2, wave = false, coat: own }: { who?: Who; mood?: Mood; fluff?: number; wave?: boolean; coat?: string }) {
+  const g = fluff * 2.2, c = own ?? coat[who];
   return <>
     {who === 'kiki' && <><Pom x={38} y={38} r={14} c={c} /><Pom x={102} y={38} r={14} c={c} /></>}
     {who === 'moli' && <><path d="M54 40Q44 22 36 18M86 40Q96 22 104 18" fill="none" {...ln} /><Pom x={34} y={16} r={9} c={CORAL} /><Pom x={106} y={16} r={9} c={CORAL} /></>}
@@ -47,6 +47,11 @@ export function Fluff({ who = 'moli', mood = 'senang', fluff = 2, wave = false }
     <circle cx="40" cy="98" r="5" fill={CORAL} opacity=".7" /><circle cx="100" cy="98" r="5" fill={CORAL} opacity=".7" />
     {who === 'moli' && <><path d="M32 120Q70 140 108 120L110 132Q70 152 30 132Z" fill={CORAL} {...thin} /><path d="M92 132l4 22 14-3-5-24z" fill={CORAL} {...thin} /></>}
     {who === 'wawa' && <><circle cx="54" cy="82" r="16" fill="none" {...ln} /><circle cx="86" cy="82" r="16" fill="none" {...ln} /><path d="M68 80h4" {...ln} /><path d="M46 42L70 32l24 10-24 10z" fill={PURPLE} {...thin} /></>}
+    {who === 'ibu' && <g transform="translate(98 50)">{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-9" rx="6" ry="8" transform={`rotate(${a})`} fill="#fff" {...thin} />)}<circle r="6" fill="#ffd84d" {...thin} /></g>}
+    {who === 'ayah' && <path d="M70 96Q60 88 50 97 60 102 70 98 80 102 90 97 80 88 70 96Z" fill="#fff" {...thin} />}
+    {who === 'kakak' && <path d="M70 44L46 32V56ZM70 44L94 32V56Z" fill={PURPLE} {...thin} />}
+    {who === 'adik' && <path d="M70 48Q60 30 74 26T84 34" fill="none" {...ln} />}
+    {who === 'nenek' && <><Pom x={70} y={36} r={17} c="#fff" /><circle cx="54" cy="82" r="16" fill="none" {...thin} /><circle cx="86" cy="82" r="16" fill="none" {...thin} /><path d="M68 80h4" {...thin} /></>}
     {who === 'pengawal' && <><path d="M36 56Q36 28 70 28T104 56Z" fill={BLUE} {...ln} /><path d="M30 56H110" stroke={INK} strokeWidth="9" strokeLinecap="round" /><circle cx="70" cy="42" r="6" fill={CREAM} {...thin} /></>}
     {who === 'pembersih' && <><path d="M16 50V148" stroke={INK} strokeWidth="9" strokeLinecap="round" /><path d="M16 50V148" stroke={PEACH} strokeWidth="4" /><path d="M4 128H28L32 154H0Z" fill={MINT} {...thin} /></>}
     {who === 'kebun' && <><ellipse cx="70" cy="50" rx="50" ry="10" fill="#d8a052" {...ln} /><path d="M44 48Q46 22 70 22T96 48Z" fill="#d8a052" {...ln} /><path d="M45 42Q70 50 95 42" fill="none" stroke={CORAL} strokeWidth="5" /></>}

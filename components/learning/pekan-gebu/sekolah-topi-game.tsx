@@ -2,30 +2,15 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { careSpots, createDay, dayStars, emptyTally, feelings, gebuPath, greetings, people, readGebuProgress, recordDay, signs, stops, tapScenes, type Choice, type Day, type FeelingId, type GreetId, type PersonId, type SignId, type Situation, type TapScene } from '@/lib/learning/pekan-gebu';
-import { BoardArt, ButtonArt, ChoiceIcon, FeelingArt, FluffSvg, RoomArt, SignArt, SituationArt, SpotArt, StarArt } from './art';
+import { careSpots, createDay, dayStars, emptyTally, gebuPath, greetings, people, readGebuProgress, recordDay, signs, stops, tapScenes, type Choice, type Day, type GreetId, type PersonId, type SignId, type Situation, type TapScene } from '@/lib/learning/pekan-gebu';
+import { BoardArt, ButtonArt, ChoiceIcon, FluffSvg, RoomArt, SignArt, SituationArt, SpotArt, StarArt } from './art';
+import { Feel, Go, Line, type Score } from './day-parts';
 import './gebu.css';
 
 type Stage = 'intro' | 'play' | 'results';
 type Part = 'fikir' | 'buat' | 'rasa';
 const parts: readonly Part[] = ['fikir', 'buat', 'rasa'];
 const partName: Record<Part, string> = { fikir: 'Fikir', buat: 'Buat', rasa: 'Rasa' };
-/** One finished question: right first time or not, and how many wrong turns it took. */
-type Score = (firstTime: boolean, wrong: number) => void;
-
-/** The button to go on; it takes the focus, because the button a child has just used is gone. */
-function Go({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => { ref.current?.focus({ preventScroll: true }); }, []);
-  return <button ref={ref} type="button" className="pg-go" onClick={onClick}>{children}</button>;
-}
-/** The line at the top of each part. New questions take the focus so that they are read out. */
-function Line({ children, focus = true }: { children: React.ReactNode; focus?: boolean }) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (focus) ref.current?.focus({ preventScroll: true }); }, [focus]);
-  return <h2 ref={ref} tabIndex={-1} className="pg-line">{children}</h2>;
-}
-
 /** Fikir: pick what to do, then watch what happens next. */
 function Think({ situation, score, next }: { situation: Situation; score: Score; next: () => void }) {
   const [picked, setPicked] = useState<Choice | null>(null);
@@ -92,17 +77,6 @@ function Boards({ list, score, next }: { list: Day['signs']; score: Score; next:
     <BoardArt place={sign.id} up={up} />
     <p className={up || last ? 'pg-next' : 'pg-ask'} role="status">{up ? sign.done : last ? `“${last.text}” sesuai untuk ${last.place}. Cuba lagi.` : 'Pilih satu papan tanda.'}</p>
     {up ? <Go onClick={go}>Teruskan</Go> : <div className="pg-choices">{list[n].options.map((id) => <button key={id} type="button" disabled={tried.includes(id)} onClick={() => pick(id)}><SignArt id={id} /><span>{signs.find((s) => s.id === id)!.text}</span></button>)}</div>}
-  </div>;
-}
-
-/** Rasa: say how it feels. Every feeling is accepted. */
-function Feel({ line, fluff, next }: { line: string; fluff: number; next: () => void }) {
-  const [picked, setPicked] = useState<FeelingId | null>(null);
-  return <div className="pg-part">
-    <Line>{line}</Line>
-    <div className="pg-meet"><FluffSvg fluff={picked ? fluff : fluff - 1} wave={!!picked} mood={picked === 'tenang' ? 'tenang' : 'senang'} className={picked ? 'pg-puff' : undefined} /></div>
-    <p className={picked ? 'pg-next' : 'pg-ask'} role="status">{picked ? feelings.find((f) => f.id === picked)!.reply : 'Apa perasaan kamu?'}</p>
-    {picked ? <Go onClick={next}>Teruskan</Go> : <div className="pg-choices pg-four">{feelings.map((f) => <button key={f.id} type="button" onClick={() => setPicked(f.id)}><FeelingArt id={f.id} /><span>{f.text}</span></button>)}</div>}
   </div>;
 }
 

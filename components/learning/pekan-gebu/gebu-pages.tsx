@@ -2,14 +2,16 @@ import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { enName, named } from '@/lib/learning/names';
-import { dokumenMoral, gebuPath, openPlaces, places, sekolahTopiPath, stops } from '@/lib/learning/pekan-gebu';
+import { dokumenMoral, gebuPath, places, sekolahTopiPath, stops, type DayPlaceId } from '@/lib/learning/pekan-gebu';
 import { laluanPath } from '@/lib/learning/laluan';
-import { bi } from '@/lib/learning/lang';
+import { bi, type Bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
 import { GebuMap, GebuParentCorner } from './gebu-map';
+import { DayGame } from './day-game';
 import { SekolahTopiGame } from './sekolah-topi-game';
+import { dayPlaces } from '@/lib/learning/gebu-days';
 
 const crumb = { path: gebuPath, title: bi('Pendidikan Moral', 'Moral Education') };
 const docRef = `${dokumenMoral.title} (${dokumenMoral.publisher}, ${dokumenMoral.edition})`;
@@ -26,14 +28,14 @@ const dataFold = <Fold title={<T t={bi('Apakah data yang disimpan?', 'What data 
 
 /** Pendidikan Moral Tahun 1: the Pekan Gebu world. */
 export function GebuPage() {
-  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pekan Gebu: Pendidikan Moral Tahun 1', url: SITE_URL + gebuPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: places.map((p) => p.area), hasPart: openPlaces.map((p) => ({ '@type': 'LearningResource', name: p.name, url: SITE_URL + p.route })) };
+  const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pekan Gebu: Pendidikan Moral Tahun 1', url: SITE_URL + gebuPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: places.map((p) => p.area), hasPart: places.map((p) => ({ '@type': 'LearningResource', name: p.name, url: SITE_URL + p.route })) };
   return <CurriculumShell path={gebuPath} title={named('Pekan Gebu')} extraCrumbs={[crumb]} description={bi('Pendidikan Moral Tahun 1. Buat baik, jadi lebih gebu!', 'Moral Education for Year 1. Be kind and grow fluffier!')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
     <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('Kembali ke peta kereta api', 'Back to the train map')} /></Link></p>
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pekan Gebu"><GebuMap /></section>
     {parentCorner}
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
-      <Fold title={<T t={bi('Apakah lima tempat ini?', 'What are the five places?')} />}><p><T t={bi('Satu tempat untuk setiap Bidang Pembelajaran dalam dokumen kurikulum: diri, keluarga, sekolah, pergaulan dan negara. Sekolah Topi sudah dibuka; tempat lain sedang dibina.', 'One place for each learning area in the curriculum document: myself, family, school, getting along with others, and country. Hat School is open; the other places are being built.')} /></p>{provisional}</Fold>
+      <Fold title={<T t={bi('Apakah lima tempat ini?', 'What are the five places?')} />}><p><T t={bi('Satu tempat untuk setiap Bidang Pembelajaran dalam dokumen kurikulum: diri, keluarga, sekolah, pergaulan dan negara. Kelima-limanya sudah dibuka.', 'One place for each learning area in the curriculum document: myself, family, school, getting along with others, and country. All five are open.')} /></p>{provisional}</Fold>
       <Fold title={<T t={bi('Siapa yang belajar Pendidikan Moral?', 'Who takes Moral Education?')} />}><p><T t={bi('Di sekolah, subjek ini untuk murid bukan beragama Islam. Permainan di sini tidak mengajar mana-mana agama dan boleh dimainkan oleh semua kanak-kanak.', 'At school, this subject is for pupils who are not Muslim. The games here do not teach any religion, and every child is welcome to play.')} /></p></Fold>
       {dataFold}
     </GoodToKnow>
@@ -59,5 +61,34 @@ export function SekolahTopiPage() {
       {dataFold}
     </GoodToKnow>
     {disclaimer('Sekolah Topi')}
+  </CurriculumShell>;
+}
+
+/** What each of the other places is about, for its page. */
+const dayText: Record<DayPlaceId, { about: Bi; note: Bi }> = {
+  cermin: { about: bi('Kenali diri, jaga kebersihan, urus masa dan belanja dengan hemat.', 'Know yourself, keep clean, use time well and spend wisely.'), note: bi('Permainan tidak meminta nama, umur atau maklumat sebenar anak. Warna dan kesukaan yang dipilih pada cermin tidak disimpan. Berbual tentang nama dan umur bersama-sama di rumah.', 'The game never asks for your child’s real name, age or details. The colour and hobby picked at the mirror are not kept. Talk about names and ages together at home.') },
+  rumah: { about: bi('Kongsi kerja, sayangi dan hormati ahli keluarga.', 'Share the chores, and love and respect your family.'), note: bi('Dalam permainan ini, sesiapa sahaja boleh membuat mana-mana kerja rumah. Amalan keluarga ditunjukkan secara umum: tiada agama dinamakan, semua jawapan diterima dan pilihan anak tidak disimpan. Ganti watak “Ibu” dan “Ayah” dengan sesiapa yang menjaga anak anda.', 'In this game, anyone can do any chore. Family practices are shown in general: no religion is named, every answer is accepted and your child’s picks are not kept. Swap “Ibu” (mum) and “Ayah” (dad) for whoever looks after your child.') },
+  taman: { about: bi('Bercakap sopan, sayangi haiwan dan guna peranti dengan baik.', 'Speak politely, care for animals and use devices well.'), note: bi('Ajar anak supaya tidak menyentuh haiwan yang tidak dikenali, dan minta izin sebelum menggunakan peranti. Tetapkan masa bersama-sama.', 'Teach your child not to touch animals they don’t know, and to ask before using a device. Set the time limit together.') },
+  dataran: { about: bi('Jahit selimut Malaysia: banyak bangsa, bahasa, budaya dan kepercayaan.', 'Sew the Malaysia quilt: many peoples, languages, cultures and beliefs.'), note: bi('Senarai ini hanya beberapa contoh; Malaysia mempunyai banyak lagi kaum, bahasa, budaya dan kepercayaan. Permainan menamakan tempat ibadat tetapi tidak mengajar mana-mana agama. Tambah contoh daripada keluarga dan kawan anda sendiri.', 'These are only a few examples; Malaysia has many more peoples, languages, cultures and beliefs. The game names places of worship but does not teach any religion. Add examples from your own family and friends.') },
+};
+
+/** One of the other four places: a day with Moli, built from gebu-days.ts. */
+export function DayPlacePage({ id }: { id: DayPlaceId }) {
+  const day = dayPlaces[id], place = places.find((p) => p.id === id)!, text = dayText[id], real = day.stops.map((s) => s.real);
+  const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: day.name, url: SITE_URL + place.route, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', teaches: day.stops.map((s) => s.name.ms) };
+  return <CurriculumShell path={place.route} title={named(day.name)} extraCrumbs={[crumb, { path: place.route, title: named(day.name) }]} description={text.about}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+    <section className="px-3 py-6 sm:px-6 sm:py-10" aria-label={day.name}><DayGame id={id} /></section>
+    {parentCorner}
+    <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
+      <Fold title={<T t={bi('Perkara yang baik untuk tahu', 'Good to know')} />}><p><T t={text.note} /></p><p><T t={bi('Tiada suara, jadi bacakan ayat bersama-sama jika perlu. Semua perasaan diterima.', 'There is no voice, so read the sentences together if needed. Every feeling is accepted.')} /></p></Fold>
+      <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}>
+        <ul>{day.stops.map((s) => <li key={s.id}><b>SP {s.standards.join(', ')}</b> <T t={s.name} /></li>)}</ul>
+        <p><T t={bi(`SP yang meminta murid melakukannya sendiri (${real.join(', ')}) perlu diamalkan di rumah dan sekolah. “Misi sebenar” pada akhir permainan boleh menjadi permulaan.`, `The standards that ask pupils to do it for real (${real.join(', ')}) need practice at home and school. The “Misi sebenar” (real mission) at the end is a good start.`)} /></p>
+        {provisional}
+      </Fold>
+      {dataFold}
+    </GoodToKnow>
+    {disclaimer(day.name)}
   </CurriculumShell>;
 }

@@ -1,5 +1,7 @@
 // Rumah Pokok Kelip: the Pendidikan Islam Tahun 1 world. One room per bidang of the KP2027 Dokumen Kurikulum.
-// Open so far: Dapur Kelip (Bidang 5.0 Akhlak dan Tasawuf) with the activity Jamuan Kelip.
+// Open: Dapur Kelip (Jamuan Kelip, below), and Beranda Huruf, Tangga Salam and Meja Jawi (pokok-rooms.ts).
+// Jendela Langit, Perigi Jernih and Sudut Kisah teach faith, worship and the Prophet's life. They stay closed until a
+// qualified reviewer supplies or approves the text.
 // The document names the standards but gives no example situations, so every situation here is Zalea Studio's own
 // everyday courtesy. Nothing here quotes or recites al-Quran, hadis, doa or zikir, and nothing says an act is sunnah,
 // wajib or berdosa. Keep it that way unless a qualified reviewer supplies the text.
@@ -13,16 +15,19 @@ export const jamuanPath = pokokPath + '/jamuan-kelip';
 export const dokumenIslam = { title: 'Dokumen Kurikulum Pendidikan Islam Tahun 1', publisher: 'Kementerian Pendidikan Malaysia', edition: 'Kurikulum Persekolahan 2027' };
 
 export type RoomId = 'quran' | 'hadis' | 'akidah' | 'fiqah' | 'akhlak' | 'sirah' | 'jawi';
+/** The rooms whose games live in pokok-rooms.ts. */
+export type RoomPlayId = 'quran' | 'hadis' | 'jawi';
+export const roomPlayIds: readonly RoomPlayId[] = ['quran', 'hadis', 'jawi'];
 export type Room = { id: RoomId; name: string; nameEn: string; bidang: string; bidangName: string; bidangEn: string; topics: string; route?: string; x: number; y: number };
 /** Seven rooms, one per bidang. x, y: where the hut's floor sits on the 1052 x 640 tree. */
 export const rooms: readonly Room[] = [
-  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', bidangEn: 'Al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', x: 170, y: 130 },
-  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', bidangEn: 'Hadith', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', x: 150, y: 325 },
-  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', bidangEn: 'Faith', topics: '3.1 Keimanan Asas Kehidupan Mukmin', x: 170, y: 520 },
-  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', bidangEn: 'Worship', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', x: 882, y: 520 },
+  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', bidangEn: 'Al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', route: pokokPath + '/beranda-huruf', x: 170, y: 130 },
+  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', bidangEn: 'Hadith', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', route: pokokPath + '/tangga-salam', x: 150, y: 338 },
+  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', bidangEn: 'Faith', topics: '3.1 Keimanan Asas Kehidupan Mukmin', x: 170, y: 545 },
+  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', bidangEn: 'Worship', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', x: 882, y: 545 },
   { id: 'akhlak', name: 'Dapur Kelip', nameEn: 'Kelip’s Kitchen', bidang: '5.0', bidangName: 'Akhlak dan Tasawuf', bidangEn: 'Good character', topics: '5.1 Pembentukan Karakter Peribadi Mukmin', route: jamuanPath, x: 526, y: 240 },
   { id: 'sirah', name: 'Sudut Kisah', nameEn: 'Story Corner', bidang: '6.0', bidangName: 'Sirah', bidangEn: 'Life of the Prophet', topics: '6.1 Perjalanan Hidup Nabi Muhammad SAW', x: 902, y: 325 },
-  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', bidangEn: 'Jawi script', topics: '7.1 Asas Membaca dan Menulis Jawi', x: 882, y: 130 },
+  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', bidangEn: 'Jawi script', topics: '7.1 Asas Membaca dan Menulis Jawi', route: pokokPath + '/meja-jawi', x: 882, y: 130 },
 ];
 export type OpenRoom = Room & { route: string };
 export const openRooms = rooms.filter((r): r is OpenRoom => !!r.route);
@@ -122,11 +127,13 @@ export const feastStars = (mistakes: number): 1 | 2 | 3 => (mistakes === 0 ? 3 :
 export const POKOK_STORAGE_KEY = 'zalea-rumah-pokok-v1';
 export const POKOK_EVENT = 'zalea-rumah-pokok-changed';
 export type Tally = { correct: number; tries: number };
-export type PokokProgress = { version: 1; lanterns: RoomId[]; feasts: number; bestStars: number; parts: Record<PartId, Tally> };
+export type PokokProgress = { version: 1; lanterns: RoomId[]; feasts: number; bestStars: number; parts: Record<PartId, Tally>; rooms: Record<RoomPlayId, RoomProgress> };
+export type RoomProgress = Tally & { visits: number; bestStars: number };
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 const zero = (): Tally => ({ correct: 0, tries: 0 });
+const freshRoom = (): RoomProgress => ({ visits: 0, bestStars: 0, ...zero() });
 export const freshTally = (): Record<PartId, Tally> => ({ sedia: zero(), jamuan: zero(), keluarga: zero() });
-export const emptyPokokProgress = (): PokokProgress => ({ version: 1, lanterns: [], feasts: 0, bestStars: 0, parts: freshTally() });
+export const emptyPokokProgress = (): PokokProgress => ({ version: 1, lanterns: [], feasts: 0, bestStars: 0, parts: freshTally(), rooms: { quran: freshRoom(), hadis: freshRoom(), jawi: freshRoom() } });
 const count = (n: unknown, max = 100000) => (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max ? n : 0);
 
 export function parsePokokProgress(text: string): PokokProgress {
@@ -137,6 +144,7 @@ export function parsePokokProgress(text: string): PokokProgress {
   p.feasts = count(raw.feasts);
   p.bestStars = count(raw.bestStars, 3);
   for (const s of parts) { const tries = count(raw.parts?.[s.id]?.tries), correct = count(raw.parts?.[s.id]?.correct); if (correct <= tries) p.parts[s.id] = { correct, tries }; }
+  for (const id of roomPlayIds) { const r = raw.rooms?.[id], tries = count(r?.tries), correct = count(r?.correct); p.rooms[id] = { visits: count(r?.visits), bestStars: count(r?.bestStars, 3), ...(correct <= tries ? { correct, tries } : zero()) }; }
   return p;
 }
 function area(target?: StorageLike): StorageLike | null {
@@ -151,9 +159,19 @@ export function recordFeast(result: { stars: number; parts: Record<PartId, Tally
   p.feasts += 1;
   p.bestStars = Math.max(p.bestStars, Math.min(3, result.stars));
   for (const s of parts) p.parts[s.id] = { correct: p.parts[s.id].correct + result.parts[s.id].correct, tries: p.parts[s.id].tries + result.parts[s.id].tries };
-  p.lanterns = rooms.map((r) => r.id).filter((id) => id === 'akhlak' || p.lanterns.includes(id));
+  return save(p, 'akhlak', target);
+}
+function save(p: PokokProgress, lit: RoomId, target?: StorageLike): PokokProgress {
+  p.lanterns = rooms.map((r) => r.id).filter((id) => id === lit || p.lanterns.includes(id));
   try { area(target)?.setItem(POKOK_STORAGE_KEY, JSON.stringify(p)); if (typeof window !== 'undefined') window.dispatchEvent(new Event(POKOK_EVENT)); } catch { /* storage blocked: the feast still works */ }
   return p;
 }
+export function recordRoom(id: RoomPlayId, result: { stars: number; tally: Tally }, target?: StorageLike): PokokProgress {
+  const p = readPokokProgress(target), r = p.rooms[id];
+  p.rooms[id] = { visits: r.visits + 1, bestStars: Math.max(r.bestStars, Math.min(3, result.stars)), correct: r.correct + result.tally.correct, tries: r.tries + result.tally.tries };
+  return save(p, id, target);
+}
+/** Best stars in any room that is open. */
+export const roomStars = (p: PokokProgress, id: RoomId) => (id === 'akhlak' ? p.bestStars : (roomPlayIds as readonly RoomId[]).includes(id) ? p.rooms[id as RoomPlayId].bestStars : 0);
 /** The whole tree, for the subject's stamp on the Laluan Tahun 1 ticket. */
-export const pokokTotals = (p: PokokProgress) => ({ visits: p.feasts, stars: p.bestStars });
+export const pokokTotals = (p: PokokProgress) => ({ visits: p.feasts + roomPlayIds.reduce((n, id) => n + p.rooms[id].visits, 0), stars: Math.max(p.bestStars, ...roomPlayIds.map((id) => p.rooms[id].bestStars)) });

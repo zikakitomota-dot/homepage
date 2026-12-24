@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { GEBU_EVENT, places, readGebuProgress, stops, type GebuProgress, type Place, type PlaceId } from '@/lib/learning/pekan-gebu';
+import { dayPlaces } from '@/lib/learning/gebu-days';
+import { GEBU_EVENT, placeProgress, places, readGebuProgress, stops, type GebuProgress, type Place, type PlaceId } from '@/lib/learning/pekan-gebu';
+import type { Bi } from '@/lib/learning/lang';
 import { useLang } from '../lang';
 import { ButtonArt, Fluff, FluffSvg, INK, PlaceArt } from './art';
 import './gebu.css';
@@ -31,12 +33,11 @@ export function GebuMap() {
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const sign = (pl: Place, style?: React.CSSProperties) => {
     const label = <><b>{L(pl.name, pl.nameEn)}</b><span>{lang === 'en' ? pl.areaEn : pl.area}</span></>;
-    if (!pl.route) return <div className="pg-sign" style={style}>{label}<small>{L('Akan datang', 'Coming soon')}</small></div>;
-    return <Link href={pl.route} className="pg-sign pg-open" style={style}>{label}{p?.buttons.includes(pl.id) && <small>★ {p.sekolah.bestStars}/3</small>}<em>{L('Main', 'Play')}</em></Link>;
+    return <Link href={pl.route} className="pg-sign pg-open" style={style}>{label}{p?.buttons.includes(pl.id) && <small>★ {placeProgress(p, pl.id).bestStars}/3</small>}<em>{L('Main', 'Play')}</em></Link>;
   };
   const held = p?.buttons.length ?? 0;
   const scarf = <div className="pg-scarf" aria-live="polite"><p>{p ? L(`${held} daripada ${places.length} butang`, `${held} of ${places.length} buttons`) : '…'}</p><div>{places.map((x) => <ButtonArt key={x.id} on={!!p?.buttons.includes(x.id)} />)}</div></div>;
-  const say = held ? L('Wah, cantiknya butang kamu!', 'Wow, what a lovely button!') : L('Hai, saya Moli! Jom ke sekolah.', 'Hi, I’m Moli! Let’s go to school.');
+  const say = held === places.length ? L('Selendang saya sudah lengkap!', 'My scarf is complete!') : held ? L('Wah, cantiknya butang kamu!', 'Wow, what a lovely button!') : L('Hai, saya Moli! Mahu ke mana?', 'Hi, I’m Moli! Where shall we go?');
 
   return <div className="pg" lang={lang}>
     <div className="pg-scene" role="group" aria-label={L('Pekan Gebu', 'Fluffy Town')}>
@@ -54,10 +55,13 @@ export function GebuMap() {
     <div className="pg-phone">
       <div className="pg-hello"><FluffSvg fluff={held ? 4 : 2} wave /><p className="pg-say">{say}</p></div>
       {scarf}
-      <ol className="pg-street">{[...places].sort((a, b) => Number(!!b.route) - Number(!!a.route)).map((pl) => <li key={pl.id}><svg viewBox="0 0 200 190" aria-hidden="true"><PlaceArt id={pl.id} /></svg>{sign(pl)}</li>)}</ol>
+      <ol className="pg-street">{places.map((pl) => <li key={pl.id}><svg viewBox="0 0 200 190" aria-hidden="true"><PlaceArt id={pl.id} /></svg>{sign(pl)}</li>)}</ol>
     </div>
   </div>;
 }
+
+/** The stops of any place, wherever its content lives. */
+const stopsOf = (id: PlaceId): readonly { id: string; name: Bi; standards: readonly string[] }[] => (id === 'sekolah' ? stops : dayPlaces[id].stops);
 
 /** Parent corner: progress by place and learning standard, the same shape as the other worlds. */
 export function GebuParentCorner() {
@@ -69,8 +73,13 @@ export function GebuParentCorner() {
       <thead><tr><th scope="col">{L('Tempat', 'Place')}</th><th scope="col">SP</th><th scope="col">Status</th></tr></thead>
       <tbody>{places.map((pl) => <tr key={pl.id}>
         <th scope="row">{L(pl.name, pl.nameEn)}<small>{pl.code} {lang === 'en' ? pl.areaEn : pl.area}</small></th>
-        <td>{pl.route ? stops.flatMap((s) => s.standards).join(', ') : '—'}</td>
-        <td>{!pl.route ? L('Akan datang', 'Coming soon') : !p ? '…' : p.sekolah.visits ? <>{L(`${p.sekolah.visits} hari; bintang terbaik ${p.sekolah.bestStars}`, `${p.sekolah.visits} ${p.sekolah.visits === 1 ? 'day' : 'days'}; best ${p.sekolah.bestStars} ${p.sekolah.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{stops.map((s) => { const t = p.sekolah.segments[s.id]; return <li key={s.id}>{s.name[lang]}: {L(`${t.correct}/${t.tries} pada cubaan pertama`, `${t.correct}/${t.tries} first time`)}</li>; })}</ul></> : L('Belum dicuba', 'Not tried yet')}</td>
+        <td>{stopsOf(pl.id).flatMap((s) => s.standards).join(', ')}</td>
+        <td>{(() => {
+          if (!p) return '…';
+          const d = placeProgress(p, pl.id);
+          if (!d.visits) return L('Belum dicuba', 'Not tried yet');
+          return <>{L(`${d.visits} hari; bintang terbaik ${d.bestStars}`, `${d.visits} ${d.visits === 1 ? 'day' : 'days'}; best ${d.bestStars} ${d.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{stopsOf(pl.id).map((s) => { const t = d.segments[s.id]; return <li key={s.id}>{s.name[lang]}: {L(`${t.correct}/${t.tries} pada cubaan pertama`, `${t.correct}/${t.tries} first time`)}</li>; })}</ul></>;
+        })()}</td>
       </tr>)}</tbody>
     </table>
     <p>{L('Kemajuan disimpan dalam pelayar pada peranti ini sahaja.', 'Progress is kept in this browser on this device only.')}</p>

@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const out = mkdtempSync(join(tmpdir(), 'zalea-gebu-'));
-const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/pekan-gebu.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
+const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/gebu-days.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
 if (compiled.status) throw Error(compiled.stdout + compiled.stderr);
 const pg = createRequire(import.meta.url)(join(out, 'pekan-gebu.js'));
+const days = createRequire(import.meta.url)(join(out, 'gebu-days.js'));
 test.after(() => rmSync(out, { recursive: true, force: true }));
 
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
@@ -17,10 +18,9 @@ function memory() { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.
 const art = readFileSync('components/learning/pekan-gebu/art.tsx', 'utf8');
 const base = '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-moral';
 
-test('five places follow the five Bidang Pembelajaran of the KP2027 document; Sekolah Topi is open', () => {
+test('five places follow the five Bidang Pembelajaran of the KP2027 document, and all are open', () => {
   assert.deepEqual(pg.places.map((p) => [p.code, p.area]), [['1.0', 'Pembentukan Diri'], ['2.0', 'Keluarga Saya'], ['3.0', 'Hubungan Saya dengan Sekolah'], ['4.0', 'Kemoralan Sosial'], ['5.0', 'Negaraku Malaysia']]);
-  assert.deepEqual(pg.openPlaces.map((p) => p.route), [base + '/sekolah-topi']);
-  assert.deepEqual([...pg.gebuRoutes], [base, base + '/sekolah-topi']);
+  assert.deepEqual([...pg.gebuRoutes], [base, ...['/kedai-cermin', '/rumah-sarung-tangan', '/sekolah-topi', '/taman-pompom', '/dataran-perca'].map((x) => base + x)]);
   assert.deepEqual(pg.stops.map((s) => s.code), ['3.1', '3.2', '3.3', '3.4']);
   assert.deepEqual(pg.sekolahStandards, ['3.1.1', '3.1.2', '3.2.1', '3.2.2', '3.3.1', '3.3.2', '3.4.1', '3.4.2']);
 });
@@ -92,13 +92,97 @@ test('progress sews on the button and survives bad data', () => {
 test('the world is in the sitemap, on the train map, in the activity list and in the app', () => {
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /\.\.\.gebuRoutes\.map/);
   assert.match(readFileSync('components/learning/laluan/train-map.tsx', 'utf8'), /pm: \{ played: g\.visits > 0/);
-  assert.match(readFileSync('components/learning/curriculum-pages.tsx', 'utf8'), /world:'Pekan Gebu'/);
+  assert.match(readFileSync('components/learning/curriculum-pages.tsx', 'utf8'), /world:'Pekan Gebu',items:gebuPlaces\.map/);
   assert.equal(readFileSync('components/games/kurikulum/kurikulum-home.tsx', 'utf8').match(/^ {2}pm: /gm).length, 2);
 });
 
-test('alignment is labelled provisional on both pages, and no ministry document is in the repo', () => {
+test('alignment is labelled provisional on every page, and no ministry document is in the repo', () => {
   const pages = readFileSync('components/learning/pekan-gebu/gebu-pages.tsx', 'utf8');
-  assert.equal(pages.match(/\{provisional\}/g).length, 2);
-  assert.equal(pages.match(/\{disclaimer\(/g).length, 2);
+  assert.equal(pages.match(/\{provisional\}/g).length, 3);
+  assert.equal(pages.match(/\{disclaimer\(/g).length, 3);
   assert.equal(spawnSync('git', ['ls-files', '*.pdf'], { encoding: 'utf8' }).stdout.match(/DK PENDIDIKAN MORAL/), null);
+});
+
+// ---- The other four places (gebu-days.ts)
+const dayArt = readFileSync('components/learning/pekan-gebu/day-art.tsx', 'utf8');
+const dayPlaces = Object.values(days.dayPlaces);
+const drawn = (id) => dayArt.includes(`case '${id}':`) || /'(moli|kiki|tam|wawa|ibu|ayah|kakak|adik|nenek)'/.test(`'${id}'`);
+const rounds = (t) => (t.kind === 'match' ? t.rounds : t.kind === 'gather' ? t.quiz ?? [] : []);
+
+test('each day follows its Subbidang in order, and its codes match the document', () => {
+  assert.deepEqual(dayPlaces.map((p) => p.stops.map((s) => s.code).join()), ['1.1,1.2,1.3,1.4', '2.1,2.2,2.3,2.4', '4.1,4.2,4.3', '5.1,5.2,5.3,5.4']);
+  for (const p of dayPlaces) {
+    assert.equal(p.route, pg.places.find((x) => x.id === p.id).route);
+    assert.equal(p.name, pg.places.find((x) => x.id === p.id).name);
+    assert.deepEqual(p.stops.map((s) => s.id), [...pg.dayStops[p.id]]);
+    for (const s of p.stops) assert.deepEqual([...s.standards, s.real], [1, 2, 3].map((n) => `${s.code}.${n}`));
+  }
+});
+
+test('every day situation has fair choices, a drawing for each picture it names, and two per stop', () => {
+  const ids = dayPlaces.flatMap((p) => p.situations.map((s) => p.id + s.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const p of dayPlaces) {
+    for (const stop of p.stops) assert.equal(p.situations.filter((s) => s.stop === stop.id).length, 2, stop.id);
+    for (const s of p.situations) {
+      assert.match(s.id, /^[a-z]{1,20}$/); // the shape the saved progress accepts
+      assert.equal(new Set(s.choices.map((c) => c.id)).size, 3, s.id);
+      assert.ok(s.choices.some((c) => c.good) && s.choices.some((c) => !c.good), s.id);
+      for (const pic of [s.pic, ...s.choices.flatMap((c) => [c.pic, c.show ?? c.pic])]) assert.ok(drawn(pic), `${s.id}: ${pic}`);
+      for (const c of s.choices) assert.ok(c.next.length > 0 && c.next.length <= 60, c.next);
+    }
+  }
+});
+
+test('every task can be finished: answers are on offer, drawn and never doubled', () => {
+  for (const { task, id } of dayPlaces.flatMap((p) => p.stops)) {
+    for (const r of rounds(task)) {
+      assert.equal(r.options.filter((o) => o.id === r.answer).length, 1, r.line);
+      assert.equal(new Set(r.options.map((o) => o.text)).size, r.options.length, r.line);
+      for (const o of [...r.options, r]) assert.ok(drawn(o.pic), `${r.line}: ${o.pic}`);
+    }
+    for (const o of [...(task.steps ?? []), ...(task.cards ?? []), ...(task.goods ?? []), ...(task.jobs ?? []), ...(task.options ?? []), ...(task.likes ?? [])]) assert.ok(drawn(o.pic), `${id}: ${o.pic}`);
+    if (task.kind === 'share') assert.equal(task.jobs.length, task.people.length);
+  }
+});
+
+test('the canteen accepts food and drink only, inside the money', () => {
+  const shop = days.dayPlaces.cermin.stops.find((s) => s.id === 'belanja').task;
+  const fine = [];
+  for (let bits = 0; bits < 16; bits++) {
+    const basket = shop.goods.filter((_, n) => bits & (1 << n));
+    if (basket.reduce((n, g) => n + g.price, 0) <= shop.money && days.checkBasket(shop, basket.map((g) => g.id)) === null) fine.push(basket.map((g) => g.id).join('+'));
+  }
+  assert.deepEqual(fine, ['nasi+air']);
+  assert.equal(shop.money - 3, 1); // "Baki RM1"
+});
+
+test('days out are well formed for many seeds, and the next one brings the other situations', () => {
+  for (const p of dayPlaces) for (let seed = 1; seed <= 100; seed++) {
+    const rand = seeded(seed), a = days.createOuting(p, rand), b = days.createOuting(p, rand, a.situations.map((s) => s.id));
+    for (const d of [a, b]) {
+      assert.deepEqual(d.situations.map((s) => s.stop), p.stops.map((s) => s.id));
+      assert.deepEqual(d.tasks.map((t) => t.kind), p.stops.map((s) => s.task.kind));
+      assert.ok(p.missions.includes(d.mission));
+    }
+    assert.equal(b.situations.some((s) => a.situations.some((x) => x.id === s.id)), false);
+    for (const s of p.stops) if (s.task.kind === 'order') assert.notDeepEqual(days.mixSteps(s.task.steps, rand).map((x) => x.id), s.task.steps.map((x) => x.id));
+  }
+});
+
+test('the days stay kind, name no religion at home, and never scold', () => {
+  const text = (p) => JSON.stringify([p.hello, p.line, p.win, p.missions, p.situations, p.stops.map((s) => [s.feel, s.task])]);
+  for (const p of dayPlaces) assert.doesNotMatch(text(p), /salah|bodoh|jahat|nakal|malas|teruk|dosa|pahala|tuhan|seret/i, p.id);
+  for (const p of dayPlaces.filter((x) => x.id !== 'dataran')) assert.doesNotMatch(text(p), /agama|islam|hindu|buddha|kristian|sikh|masjid|gereja|kuil|tokong/i, p.id);
+});
+
+test('day progress sews its own button, keeps the school day, and reads old saves', () => {
+  const store = memory();
+  store.setItem(pg.GEBU_STORAGE_KEY, JSON.stringify({ version: 1, buttons: ['sekolah'], sekolah: { visits: 2, bestStars: 2, last: ['paip'], segments: { jaga: { correct: 1, tries: 2 } } } })); // saved before the other places opened
+  const segments = Object.fromEntries(pg.dayStops.taman.map((s) => [s, { correct: 1, tries: 2 }]));
+  const p = pg.recordOuting('taman', { stars: 3, situations: ['buaian', 'kucing', 'tablet'], segments }, store);
+  assert.deepEqual(p.buttons, ['sekolah', 'taman']);
+  assert.deepEqual([p.sekolah.visits, p.days.taman.visits, p.days.taman.bestStars, p.days.rumah.visits], [2, 1, 3, 0]);
+  assert.deepEqual(pg.readGebuProgress(store).days.taman, { visits: 1, bestStars: 3, last: ['buaian', 'kucing', 'tablet'], segments });
+  assert.deepEqual(pg.gebuTotals(p), { visits: 3, stars: 3 });
 });

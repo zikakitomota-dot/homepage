@@ -13,9 +13,9 @@ import { konsertPath } from '@/lib/learning/pentas-konsert';
 import { laluanPath } from '@/lib/learning/laluan';
 import { breakfastRoomPath, frontDeskPath, lostAndFoundPath, musicRoomPath, postRoomPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
 import { places as alamPlaces } from '@/lib/learning/alam-manusia';
-import { jamuanPath } from '@/lib/learning/rumah-pokok';
-import { sekolahTopiPath } from '@/lib/learning/pekan-gebu';
-import { bangunZooPath } from '@/lib/learning/zoo-gerak-geri';
+import { openRooms as pokokRooms } from '@/lib/learning/rumah-pokok';
+import { places as gebuPlaces } from '@/lib/learning/pekan-gebu';
+import { corners as zooCorners } from '@/lib/learning/zoo-gerak-geri';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { Fold } from '@/components/good-to-know';
 import { DetektifBunyiGame } from './detektif-bunyi-game';
@@ -61,9 +61,9 @@ export function CurriculumActivityList(){
     {subject:'Bahasa Inggeris',world:'The Wobbly Hotel',items:[{title:'Room Service',href:roomServicePath},{title:'Front Desk',href:frontDeskPath},{title:'Breakfast Room',href:breakfastRoomPath},{title:'Post Room',href:postRoomPath},{title:'Music Room',href:musicRoomPath},{title:'Lost and Found',href:lostAndFoundPath}]},
     {subject:'Matematik',world:'Pulau Nombor',items:[{title:'Bas Sekolah',href:basSekolahPath},{title:'Kedai Guli',href:kedaiGuliPath},{title:'Pasar Malam',href:pasarMalamPath},{title:'Rumah Bentuk',href:rumahBentukPath},{title:'Menara Jam',href:menaraJamPath},{title:'Taman Ulat',href:tamanUlatPath},{title:'Kebun Buah',href:kebunBuahPath}]},
     {subject:'Alam dan Manusia',world:'Kampung Adiwira',items:alamPlaces.map(place=>({title:place.name,href:place.route}))},
-    {subject:'Pendidikan Islam',world:'Rumah Pokok Kelip',items:[{title:'Jamuan Kelip',href:jamuanPath}]},
-    {subject:'Pendidikan Moral',world:'Pekan Gebu',items:[{title:'Sekolah Topi',href:sekolahTopiPath}]},
-    {subject:'Pendidikan Jasmani',world:'Zoo Gerak-Geri',items:[{title:'Bangun, Zoo!',href:bangunZooPath}]},
+    {subject:'Pendidikan Islam',world:'Rumah Pokok Kelip',items:pokokRooms.map(r=>({title:r.id==='akhlak'?'Jamuan Kelip':r.name,href:r.route}))},
+    {subject:'Pendidikan Moral',world:'Pekan Gebu',items:gebuPlaces.map(p=>({title:p.name,href:p.route}))},
+    {subject:'Pendidikan Jasmani',world:'Zoo Gerak-Geri',items:zooCorners.map(c=>({title:c.name,href:c.route}))},
   ];
   return <div className="grid gap-5 sm:grid-cols-2">{groups.map(group=><div key={group.subject}><h4 className="font-bold text-foreground"><T t={named(group.subject)} /></h4><p className="text-sm"><T t={named(group.world)} /></p><ul className="mt-1">{group.items.map(item=><li key={item.href}><Link href={item.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4"><T t={named(item.title)} /></Link></li>)}</ul></div>)}</div>;
 }

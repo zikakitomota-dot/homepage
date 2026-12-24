@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ready, wave } from '@/lib/learning/bangun-zoo';
-import { ZOO_EVENT, animalIds, bangunSegments, corners, movedStandards, openCorners, readZooProgress, type Corner, type ZooProgress } from '@/lib/learning/zoo-gerak-geri';
+import { ZOO_EVENT, animalIds, bangunSegments, corners, movedStandards, readZooProgress, type Corner, type CornerDayId, type ZooProgress } from '@/lib/learning/zoo-gerak-geri';
+import { cornerDays } from '@/lib/learning/zoo-days';
 import { useLang } from '../lang';
 import { AnimalArt, Jojo, SleeperArt } from './art';
 import './zoo.css';
@@ -20,17 +21,17 @@ export function useZooProgress() {
   return progress;
 }
 
-/** The zoo at dawn: the sun is up over the open corner, and the corners still being built are asleep in the dark. */
+/** The zoo at dawn: Bangun, Zoo! in the sun, and an animal in each other corner that sleeps until the child plays there. */
 export function ZooMap() {
   const lang = useLang();
   const p = useZooProgress();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
-  const open = openCorners[0], up = p?.awake.length ?? 0;
-  const den = (c: Corner) => <li key={c.id} className="zg-den">
-    <SleeperArt id={c.id} />
-    <div><b>{L(c.name, c.nameEn)}</b><span>{c.idea[lang]}</span><small>{L('Akan datang', 'Coming soon')}</small></div>
-  </li>;
-  const sleepers = corners.filter((c) => !c.route);
+  const open = corners.find((c) => c.id === 'bangun')!, up = p?.awake.length ?? 0;
+  const den = (c: Corner) => { const d = p?.days[c.id as CornerDayId]; return <li key={c.id}><Link href={c.route} className="zg-den">
+    <SleeperArt id={c.id} awake={!!d?.visits} />
+    <div><b>{L(c.name, c.nameEn)}</b><span>{c.idea[lang]}</span><small>{d?.visits ? `★ ${d.bestStars}/3` : L('Main', 'Play')}</small></div>
+  </Link></li>; };
+  const sleepers = corners.filter((c) => c.id !== 'bangun');
   return <div className="zg zg-scene" lang={lang} role="group" aria-label={L('Zoo Gerak-Geri', 'The Copycat Zoo')}>
     <section className="zg-yard" aria-label={L(open.name, open.nameEn)}>
       <p className="zg-say">{!up ? L('Semua haiwan masih tidur. Jom kejutkan!', 'All the animals are asleep. Let’s wake them!') : up < animalIds.length ? L('Ada yang masih tidur. Jom lagi!', 'Some are still asleep. Come on!') : L('Semua sudah bangun! Jom gerak lagi.', 'Everyone is up! Let’s move again.')}</p>
@@ -52,13 +53,14 @@ export function ZooParentCorner() {
   const p = useZooProgress();
   const lang = useLang();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
+  const visits = (all: ZooProgress, id: CornerDayId) => { const d = all.days[id]; return d.visits ? <>{L(`${d.visits} kali; bintang terbaik ${d.bestStars}`, `${d.visits} ${d.visits === 1 ? 'visit' : 'visits'}; best ${d.bestStars} ${d.bestStars === 1 ? 'star' : 'stars'}`)}<ul><li>{L(`Soalan: ${d.correct}/${d.tries} betul pada cubaan pertama`, `Questions: ${d.correct}/${d.tries} right first time`)}</li><li>{L('Pergerakan: tidak disemak', 'Movements: not checked')}</li></ul></> : L('Belum dicuba', 'Not tried yet'); };
   return <div className="zg-parent" lang={lang}>
     <table>
       <thead><tr><th scope="col">{L('Sudut zoo', 'Corner')}</th><th scope="col">SP</th><th scope="col">Status</th></tr></thead>
       <tbody>{corners.map((c) => <tr key={c.id}>
         <th scope="row">{L(c.name, c.nameEn)}<small lang="ms">{c.area}</small></th>
-        <td>{c.route ? [...bangunSegments.flatMap((s) => s.standards), ...movedStandards].join(', ') : '—'}</td>
-        <td>{!c.route ? L('Akan datang', 'Coming soon') : !p ? '…' : p.mornings ? <>{L(`${p.mornings} pagi; bintang terbaik ${p.bestStars}`, `${p.mornings} ${p.mornings === 1 ? 'morning' : 'mornings'}; best ${p.bestStars} ${p.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{bangunSegments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${p.bangun[s.id].correct}/${p.bangun[s.id].tries} betul pada cubaan pertama`, `${p.bangun[s.id].correct}/${p.bangun[s.id].tries} right first time`)}</li>)}<li>{L('Pergerakan: tidak disemak', 'Movements: not checked')}</li></ul></> : L('Belum dicuba', 'Not tried yet')}</td>
+        <td>{(c.id === 'bangun' ? [...bangunSegments.flatMap((s) => s.standards), ...movedStandards] : [...cornerDays[c.id].answered, ...cornerDays[c.id].moved]).join(', ')}</td>
+        <td>{!p ? '…' : c.id !== 'bangun' ? visits(p, c.id) : p.mornings ? <>{L(`${p.mornings} pagi; bintang terbaik ${p.bestStars}`, `${p.mornings} ${p.mornings === 1 ? 'morning' : 'mornings'}; best ${p.bestStars} ${p.bestStars === 1 ? 'star' : 'stars'}`)}<ul>{bangunSegments.map((s) => <li key={s.id}>{s.name[lang]}: {L(`${p.bangun[s.id].correct}/${p.bangun[s.id].tries} betul pada cubaan pertama`, `${p.bangun[s.id].correct}/${p.bangun[s.id].tries} right first time`)}</li>)}<li>{L('Pergerakan: tidak disemak', 'Movements: not checked')}</li></ul></> : L('Belum dicuba', 'Not tried yet')}</td>
       </tr>)}</tbody>
     </table>
     <p>{L('Kemajuan disimpan dalam pelayar pada peranti ini sahaja.', 'Progress is kept in this browser on this device only.')}</p>
