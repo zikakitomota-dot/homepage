@@ -17,10 +17,9 @@ function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10
 function memory() { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; }
 const base = '/learning/malaysia/curriculum/primary/tahun-1/pendidikan-islam';
 
-test('seven rooms follow the seven KP2027 bidang; the three that teach religion itself wait for a reviewer', () => {
+test('seven open rooms follow the seven KP2027 bidang', () => {
   assert.deepEqual(rp.rooms.map((r) => [r.bidang, r.bidangName]), [['1.0', 'al-Quran'], ['2.0', 'Hadis'], ['3.0', 'Akidah'], ['4.0', 'Fiqah'], ['5.0', 'Akhlak dan Tasawuf'], ['6.0', 'Sirah'], ['7.0', 'Jawi']]);
-  assert.deepEqual(rp.openRooms.map((r) => r.id), ['quran', 'hadis', 'akhlak', 'jawi']);
-  assert.deepEqual([...rp.pokokRoutes], [base, ...['beranda-huruf', 'tangga-salam', 'jamuan-kelip', 'meja-jawi'].map((x) => `${base}/${x}`)]);
+  assert.deepEqual([...rp.pokokRoutes], [base, ...['beranda-huruf', 'tangga-salam', 'jendela-langit', 'perigi-jernih', 'jamuan-kelip', 'sudut-kisah', 'meja-jawi'].map((x) => `${base}/${x}`)]);
   assert.deepEqual(rp.jamuanStandards, ['SP 5.1.3', 'SP 5.1.4']);
 });
 
@@ -123,6 +122,8 @@ test('every room visit has five toys that can be finished, for many seeds', () =
     assert.equal(new Set(toys.map((t) => t.id)).size, pr.TOYS);
     for (const t of toys) {
       if (t.kind === 'pick') { assert.equal(t.options.filter((o) => o.id === t.answer).length, 1, t.id); assert.equal(new Set(t.options.map((o) => o.id)).size, t.options.length, t.id); }
+      if (t.kind === 'pick' && t.story) assert.ok(t.story.join(' ').includes(t.answer), t.id);
+      if (t.kind === 'belong') { const ids = t.tiles.map((o) => o.id); assert.equal(new Set(ids).size, ids.length); assert.ok(t.right.every((id) => ids.includes(id)) && ids.length === t.right.length + 3); }
       if (t.kind === 'find') assert.equal(t.tiles.filter((g) => g === t.glyph).length, pr.FIND);
       if (t.kind === 'pair') assert.deepEqual([...t.order].sort(), t.pairs.map((p) => p.jawi).sort());
       if (t.kind === 'spell') { assert.deepEqual([...t.tiles].sort(), [...t.word.jawi].sort()); assert.notEqual(t.tiles.join(''), t.word.jawi); }
@@ -132,7 +133,7 @@ test('every room visit has five toys that can be finished, for many seeds', () =
 });
 
 test('every room picture is drawn', () => {
-  for (const pic of [...pr.greetings.flatMap((g) => g.options.map((o) => o.pic)), ...pr.visitSteps.map((o) => o.pic), ...pr.words.map((w) => w.pic), 'gandeng', 'sendiri']) assert.ok(roomArt.includes(`\n  ${pic}: `), pic);
+  for (const pic of [...pr.greetings.flatMap((g) => g.options.map((o) => o.pic)), ...pr.visitSteps.map((o) => o.pic), ...[...pr.faithDays, ...pr.washFacts, ...pr.waterDays, ...pr.kindDays].flatMap((g) => g.options.map((o) => o.pic)), ...[...pr.iman, ...pr.islam, ...pr.washSteps].map((o) => o.pic), ...pr.words.map((w) => w.pic), 'gandeng', 'sendiri']) assert.ok(new RegExp(`(\\n  |, )${pic}: `).test(roomArt), pic);
   for (const g of pr.greetings) assert.ok(roomArt.includes(`'${g.scene}'`), g.scene);
 });
 
@@ -144,4 +145,20 @@ test('a room lights its own lantern beside the feast, and old saves still open',
   assert.deepEqual(rp.readPokokProgress(store), p);
   assert.deepEqual(rp.pokokTotals(p), { visits: 3, stars: 3 });
   assert.deepEqual([rp.roomStars(p, 'akhlak'), rp.roomStars(p, 'jawi'), rp.roomStars(p, 'fiqah')], [1, 3, 0]);
+});
+
+test('the faith, wuduk and story rooms keep to the checked facts', () => {
+  assert.deepEqual(pr.iman.map((o) => o.text.replace('Percaya kepada ', '')), ['Allah', 'Malaikat', 'Kitab', 'Rasul', 'Hari Akhirat', 'Qada dan Qadar']);
+  assert.deepEqual(pr.islam.map((o) => o.id), ['syahadah', 'solat', 'puasa', 'zakat', 'haji']);
+  assert.deepEqual(pr.washSteps.map((o) => o.id), ['muka', 'tangan', 'kepala', 'kaki']);
+  const answers = Object.fromEntries(Object.values(pr.pages).flat().map((g) => [g.id, g.answer]));
+  assert.deepEqual(answers, { tempat: 'Makkah', tahun: 'Tahun Gajah', bapa: 'Abdullah', ibu: 'Aminah', susuan: 'Halimah', datuk: 'Abdul Muttalib', saudara: 'Abu Talib' });
+  const child = JSON.stringify([pr.iman, pr.islam, pr.faithDays, pr.washSteps, pr.washFacts, pr.waterDays, pr.pages, pr.kindDays]);
+  assert.doesNotMatch(child, /sunnah|sunat|wajib|haram|dosa|pahala|makruh|hukum|batal|bismillah|\bseret/i);
+  for (const m of child.match(/Muhammad(?! SAW)/g) ?? []) assert.fail(m);
+});
+
+test('people in the story are never drawn, and parents are told no teacher has checked it yet', () => {
+  for (const g of Object.values(pr.pages).flat()) { assert.ok(g.story.length); assert.ok(!g.scene && g.options.every((o) => !o.pic)); }
+  assert.match(readFileSync('components/learning/rumah-pokok/tree-pages.tsx', 'utf8'), /belum disemak oleh guru yang bertauliah/);
 });

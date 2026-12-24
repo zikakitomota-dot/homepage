@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { FIND, TOYS, roomPlays, type Find, type Option, type Order, type Pair, type Pick, type Spell, type Toy } from '@/lib/learning/pokok-rooms';
+import { FIND, TOYS, roomPlays, type Belong, type Find, type Option, type Order, type Pair, type Pick, type Spell, type Toy } from '@/lib/learning/pokok-rooms';
 import { feastStars, pokokPath, recordRoom, type RoomPlayId } from '@/lib/learning/rumah-pokok';
 import { Kelip, Lantern, Stars } from './art';
-import { Glyph, RoomPic, StairScene } from './room-art';
+import { BookScene, Glyph, RoomPic, StairScene } from './room-art';
 import './rumah-pokok.css';
 
 type Done = { score: (wrong: number) => void; next: () => void };
@@ -23,12 +23,32 @@ function PickToy({ toy, score, next }: { toy: Pick } & Done) {
   const [wrong, setWrong] = useState<string[]>([]);
   const [right, setRight] = useState(false);
   const pick = (id: string) => { if (id === toy.answer) { setRight(true); score(wrong.length); } else setWrong([...wrong, id]); };
+  const shown = right && !toy.scene ? toy.options.find((o) => o.id === toy.answer)?.pic : undefined;
   return <>
     <Say focus={`${wrong.length}${right}`}>{right ? toy.done : wrong.length ? `Belum. ${toy.line}` : toy.line}</Say>
     {toy.scene && <StairScene scene={toy.scene} happy={right} />}
+    {toy.story && <div className="rp-story"><BookScene /><div>{toy.story.map((s) => <p key={s}>{s}</p>)}</div></div>}
+    {shown && <div className="rp-big rp-shown"><RoomPic id={shown} /></div>}
     {toy.glyph && <div className="rp-big"><Glyph>{toy.glyph}</Glyph></div>}
     {toy.row && <div className="rp-big rp-line" dir="rtl">{toy.row.map((g) => <Glyph key={g}>{g}</Glyph>)}{right ? <Glyph className="rp-new">{toy.answer}</Glyph> : <span className="rp-gap">?</span>}</div>}
     {right ? <Next onClick={next} /> : <div className={toy.options.length === 2 ? 'rp-tiles rp-two' : 'rp-tiles'}>{toy.options.map((o) => <button key={o.id} type="button" className="rp-tile" disabled={wrong.includes(o.id)} onClick={() => pick(o.id)}><Face o={o} /></button>)}</div>}
+  </>;
+}
+
+function BelongToy({ toy, score, next }: { toy: Belong } & Done) {
+  const [found, setFound] = useState<string[]>([]);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const all = found.length === toy.right.length;
+  const tap = (id: string) => {
+    if (all || found.includes(id)) return;
+    if (!toy.right.includes(id)) { setWrong([...wrong, id]); return; }
+    setFound([...found, id]);
+    if (found.length + 1 === toy.right.length) score(wrong.length);
+  };
+  return <>
+    <Say focus={`${wrong.length}${all}`}>{all ? toy.done : <>{wrong.length > 0 && `Belum. ${toy.hint} `}{toy.line} <b className="rp-count">{found.length}/{toy.right.length}</b></>}</Say>
+    <div className="rp-tiles rp-belong">{toy.tiles.map((o) => <button key={o.id} type="button" className={found.includes(o.id) ? 'rp-tile rp-on' : 'rp-tile'} disabled={wrong.includes(o.id) || (all && !found.includes(o.id))} aria-pressed={found.includes(o.id)} onClick={() => tap(o.id)}><Face o={o} /></button>)}</div>
+    {all && <Next onClick={next} />}
   </>;
 }
 
@@ -95,6 +115,7 @@ function OrderToy({ toy, score, next }: { toy: Order } & Done) {
 function Play({ toy, ...done }: { toy: Toy } & Done) {
   switch (toy.kind) {
     case 'pick': return <PickToy toy={toy} {...done} />;
+    case 'belong': return <BelongToy toy={toy} {...done} />;
     case 'find': return <FindToy toy={toy} {...done} />;
     case 'pair': return <PairToy toy={toy} {...done} />;
     case 'spell': return <SpellToy toy={toy} {...done} />;
@@ -102,7 +123,7 @@ function Play({ toy, ...done }: { toy: Toy } & Done) {
   }
 }
 
-/** Beranda Huruf, Tangga Salam or Meja Jawi: five short toys, a lantern for each. In Malay, with no voice and no recitation. */
+/** Any room but Dapur Kelip: five short toys, a lantern for each. In Malay, with no voice and no recitation. */
 export function RoomGame({ id }: { id: RoomPlayId }) {
   const room = roomPlays[id];
   const [stage, setStage] = useState<'intro' | 'play' | 'results'>('intro');

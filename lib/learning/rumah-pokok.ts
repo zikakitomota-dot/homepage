@@ -1,7 +1,5 @@
 // Rumah Pokok Kelip: the Pendidikan Islam Tahun 1 world. One room per bidang of the KP2027 Dokumen Kurikulum.
-// Open: Dapur Kelip (Jamuan Kelip, below), and Beranda Huruf, Tangga Salam and Meja Jawi (pokok-rooms.ts).
-// Jendela Langit, Perigi Jernih and Sudut Kisah teach faith, worship and the Prophet's life. They stay closed until a
-// qualified reviewer supplies or approves the text.
+// Dapur Kelip is Jamuan Kelip, below; the other six rooms are in pokok-rooms.ts.
 // The document names the standards but gives no example situations, so every situation here is Zalea Studio's own
 // everyday courtesy. Nothing here quotes or recites al-Quran, hadis, doa or zikir, and nothing says an act is sunnah,
 // wajib or berdosa. Keep it that way unless a qualified reviewer supplies the text.
@@ -16,22 +14,20 @@ export const dokumenIslam = { title: 'Dokumen Kurikulum Pendidikan Islam Tahun 1
 
 export type RoomId = 'quran' | 'hadis' | 'akidah' | 'fiqah' | 'akhlak' | 'sirah' | 'jawi';
 /** The rooms whose games live in pokok-rooms.ts. */
-export type RoomPlayId = 'quran' | 'hadis' | 'jawi';
-export const roomPlayIds: readonly RoomPlayId[] = ['quran', 'hadis', 'jawi'];
-export type Room = { id: RoomId; name: string; nameEn: string; bidang: string; bidangName: string; bidangEn: string; topics: string; route?: string; x: number; y: number };
-/** Seven rooms, one per bidang. x, y: where the hut's floor sits on the 1052 x 640 tree. */
+export type RoomPlayId = Exclude<RoomId, 'akhlak'>;
+export const roomPlayIds: readonly RoomPlayId[] = ['quran', 'hadis', 'akidah', 'fiqah', 'sirah', 'jawi'];
+export type Room = { id: RoomId; name: string; nameEn: string; bidang: string; bidangName: string; bidangEn: string; topics: string; route: string; x: number; y: number };
+/** Seven rooms, one per bidang. x, y: where the hut's floor sits on the 1052 x 740 tree. */
 export const rooms: readonly Room[] = [
-  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', bidangEn: 'Al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', route: pokokPath + '/beranda-huruf', x: 170, y: 130 },
-  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', bidangEn: 'Hadith', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', route: pokokPath + '/tangga-salam', x: 150, y: 338 },
-  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', bidangEn: 'Faith', topics: '3.1 Keimanan Asas Kehidupan Mukmin', x: 170, y: 545 },
-  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', bidangEn: 'Worship', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', x: 882, y: 545 },
+  { id: 'quran', name: 'Beranda Huruf', nameEn: 'Letter Balcony', bidang: '1.0', bidangName: 'al-Quran', bidangEn: 'Al-Quran', topics: '1.1 Asas Bacaan al-Quran, 1.2 Bacaan dan Hafazan', route: pokokPath + '/beranda-huruf', x: 160, y: 125 },
+  { id: 'hadis', name: 'Tangga Salam', nameEn: 'Salam Stairs', bidang: '2.0', bidangName: 'Hadis', bidangEn: 'Hadith', topics: '2.1 Bacaan dan Kefahaman Hadis Pilihan', route: pokokPath + '/tangga-salam', x: 140, y: 345 },
+  { id: 'akidah', name: 'Jendela Langit', nameEn: 'Sky Window', bidang: '3.0', bidangName: 'Akidah', bidangEn: 'Faith', topics: '3.1 Keimanan Asas Kehidupan Mukmin', route: pokokPath + '/jendela-langit', x: 160, y: 565 },
+  { id: 'fiqah', name: 'Perigi Jernih', nameEn: 'Clear Well', bidang: '4.0', bidangName: 'Fiqah', bidangEn: 'Worship', topics: '4.1 Konsep Bersuci, 4.2 Kesempurnaan Solat', route: pokokPath + '/perigi-jernih', x: 892, y: 565 },
   { id: 'akhlak', name: 'Dapur Kelip', nameEn: 'Kelip’s Kitchen', bidang: '5.0', bidangName: 'Akhlak dan Tasawuf', bidangEn: 'Good character', topics: '5.1 Pembentukan Karakter Peribadi Mukmin', route: jamuanPath, x: 526, y: 240 },
-  { id: 'sirah', name: 'Sudut Kisah', nameEn: 'Story Corner', bidang: '6.0', bidangName: 'Sirah', bidangEn: 'Life of the Prophet', topics: '6.1 Perjalanan Hidup Nabi Muhammad SAW', x: 902, y: 325 },
-  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', bidangEn: 'Jawi script', topics: '7.1 Asas Membaca dan Menulis Jawi', route: pokokPath + '/meja-jawi', x: 882, y: 130 },
+  { id: 'sirah', name: 'Sudut Kisah', nameEn: 'Story Corner', bidang: '6.0', bidangName: 'Sirah', bidangEn: 'Life of the Prophet', topics: '6.1 Perjalanan Hidup Nabi Muhammad SAW', route: pokokPath + '/sudut-kisah', x: 912, y: 345 },
+  { id: 'jawi', name: 'Meja Jawi', nameEn: 'Jawi Desk', bidang: '7.0', bidangName: 'Jawi', bidangEn: 'Jawi script', topics: '7.1 Asas Membaca dan Menulis Jawi', route: pokokPath + '/meja-jawi', x: 892, y: 125 },
 ];
-export type OpenRoom = Room & { route: string };
-export const openRooms = rooms.filter((r): r is OpenRoom => !!r.route);
-export const pokokRoutes: readonly string[] = [pokokPath, ...openRooms.map((r) => r.route)];
+export const pokokRoutes: readonly string[] = [pokokPath, ...rooms.map((r) => r.route)];
 
 // ---- Jamuan Kelip: three parts of one feast.
 export type PartId = 'sedia' | 'jamuan' | 'keluarga';
@@ -133,7 +129,7 @@ type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 const zero = (): Tally => ({ correct: 0, tries: 0 });
 const freshRoom = (): RoomProgress => ({ visits: 0, bestStars: 0, ...zero() });
 export const freshTally = (): Record<PartId, Tally> => ({ sedia: zero(), jamuan: zero(), keluarga: zero() });
-export const emptyPokokProgress = (): PokokProgress => ({ version: 1, lanterns: [], feasts: 0, bestStars: 0, parts: freshTally(), rooms: { quran: freshRoom(), hadis: freshRoom(), jawi: freshRoom() } });
+export const emptyPokokProgress = (): PokokProgress => ({ version: 1, lanterns: [], feasts: 0, bestStars: 0, parts: freshTally(), rooms: { quran: freshRoom(), hadis: freshRoom(), akidah: freshRoom(), fiqah: freshRoom(), sirah: freshRoom(), jawi: freshRoom() } });
 const count = (n: unknown, max = 100000) => (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max ? n : 0);
 
 export function parsePokokProgress(text: string): PokokProgress {

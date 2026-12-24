@@ -24,7 +24,7 @@ const worldText: Record<string, string> = {
   bi: 'Dengar, bertutur dan baca',
   mat: 'Nombor, tambah, tolak dan wang',
   adm: 'Alam, seni dan kesihatan',
-  pi: 'Adab, huruf, salam dan Jawi',
+  pi: 'Adab, wuduk, kisah dan Jawi',
   pm: 'Diri, keluarga, kawan dan Malaysia',
   pj: 'Bangun, bergerak dan tiru Jojo',
 };

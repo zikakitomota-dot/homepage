@@ -12,7 +12,7 @@ const english: Record<string, string> = {
   'Bas Sekolah': 'School Bus', 'Kedai Guli': 'Marble Shop', 'Pasar Malam': 'Night Market',
   'Rumah Bentuk': 'Shape House', 'Menara Jam': 'Clock Tower', 'Taman Ulat': 'Caterpillar Garden', 'Kebun Buah': 'Fruit Orchard',
   'Taman Alam': 'Nature Park', 'Klinik Ceria': 'Cheerful Clinic', 'Rumah Saya': 'My House', 'Balai Keselamatan': 'Safety Station', 'Menara Tinjau': 'Lookout Tower', 'Markas Adiwira': 'Superhero HQ',
-  'Jamuan Kelip': 'Kelip’s Feast', 'Sekolah Topi': 'Hat School', 'Beranda Huruf': 'Letter Balcony', 'Tangga Salam': 'Salam Stairs', 'Meja Jawi': 'Jawi Desk', 'Denai Ular': 'Snake Trail', 'Titi Monyet': 'Monkey Bridge', 'Pentas Cicak': 'Gecko Stage', 'Kolam Anjing Laut': 'Seal Pool', 'Sarang Datuk Harimau': 'Old Tiger’s Den', 'Bukit Kambing': 'Goat Hill', 'Kedai Cermin': 'Mirror Shop', 'Rumah Sarung Tangan': 'Mitten House', 'Taman Pompom': 'Pompom Park', 'Dataran Perca': 'Patchwork Square', 'Bangun, Zoo!': 'Wake Up, Zoo!',
+  'Jamuan Kelip': 'Kelip’s Feast', 'Sekolah Topi': 'Hat School', 'Beranda Huruf': 'Letter Balcony', 'Tangga Salam': 'Salam Stairs', 'Meja Jawi': 'Jawi Desk', 'Jendela Langit': 'Sky Window', 'Perigi Jernih': 'Clear Well', 'Sudut Kisah': 'Story Corner', 'Denai Ular': 'Snake Trail', 'Titi Monyet': 'Monkey Bridge', 'Pentas Cicak': 'Gecko Stage', 'Kolam Anjing Laut': 'Seal Pool', 'Sarang Datuk Harimau': 'Old Tiger’s Den', 'Bukit Kambing': 'Goat Hill', 'Kedai Cermin': 'Mirror Shop', 'Rumah Sarung Tangan': 'Mitten House', 'Taman Pompom': 'Pompom Park', 'Dataran Perca': 'Patchwork Square', 'Bangun, Zoo!': 'Wake Up, Zoo!',
 };
 
 export const enName = (name: string) => english[name] ?? name;

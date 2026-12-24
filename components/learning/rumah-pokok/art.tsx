@@ -32,7 +32,7 @@ export function Lantern({ on, size = 30 }: { on: boolean; size?: number }) {
 /** A hut on the tree; (0, 0) is the middle of its floor. */
 export function Hut({ id, on }: { id: RoomId; on: boolean }) {
   const roof: Record<RoomId, string> = { quran: '#7a4fa3', hadis: '#c2541d', akidah: '#1f4f8a', fiqah: '#2a8ea3', akhlak: '#d43d2a', sirah: '#a36a12', jawi: '#3f7d3a' };
-  const s = on ? 1.35 : 1;
+  const s = on ? 1.25 : 1;
   return <g transform={`scale(${s})`} stroke={K} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
     <rect x="-50" y="-6" width="100" height="9" rx="3" fill="#8a5a2b" />
     <rect x="-36" y="-52" width="72" height="46" fill="#f3d9a8" />

@@ -13,7 +13,7 @@ import { konsertPath } from '@/lib/learning/pentas-konsert';
 import { laluanPath } from '@/lib/learning/laluan';
 import { breakfastRoomPath, frontDeskPath, lostAndFoundPath, musicRoomPath, postRoomPath, roomServicePath } from '@/lib/learning/wobbly-hotel';
 import { places as alamPlaces } from '@/lib/learning/alam-manusia';
-import { openRooms as pokokRooms } from '@/lib/learning/rumah-pokok';
+import { rooms as pokokRooms } from '@/lib/learning/rumah-pokok';
 import { places as gebuPlaces } from '@/lib/learning/pekan-gebu';
 import { corners as zooCorners } from '@/lib/learning/zoo-gerak-geri';
 import { bi, type Bi } from '@/lib/learning/lang';
