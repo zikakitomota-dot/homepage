@@ -22,7 +22,7 @@ const details: Record<HabitatDifficulty, { label: string; description: string; n
 const positiveMessages = ['Great job!', 'You got it!', 'That’s right!'];
 // Set to true only after the final WebP files listed in the artwork READMEs are supplied.
 const USE_FINAL_ARTWORK = false;
-const notebookChip = <Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Notebook</Link>;
+const notebookChip = <Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Camp</Link>;
 
 function Artwork({ src, alt, emoji, habitat = false }: { src: string; alt: string; emoji: string; habitat?: boolean }) {
   const [missing, setMissing] = useState(false);

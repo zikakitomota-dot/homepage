@@ -16,7 +16,7 @@ type Phase = 'intro' | 'playing' | 'results';
 
 const GAME_ID = 'ocean_explorer';
 const positiveMessages = ['Wonderful navigating!', 'You found it!', 'Great ocean knowledge!'];
-const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Map</Link>;
 const markerLocations: Record<OceanId, readonly { x: number; y: number; label: string }[]> = {
   pacific: [{ x: 72, y: 225, label: 'western map edge' }, { x: 792, y: 225, label: 'eastern map edge' }],
   atlantic: [{ x: 368, y: 215, label: 'between the Americas and Europe and Africa' }],

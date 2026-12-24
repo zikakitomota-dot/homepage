@@ -1,0 +1,31 @@
+/* Logic hub: jigsaw pieces joined in the puzzle-box tray. Classes are prefixed pj-. Colours are fixed across
+   site themes: ink on the card tints at least 12:1, white on every solved colour at least 5:1. */
+.pj-box{max-width:1000px}
+.pj-body{padding:20px 22px 26px}
+.pj-tray{list-style:none;margin:20px 0 0;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:22px;background:#45216b;box-shadow:inset 0 5px 0 rgba(0,0,0,.25)}
+.pj-tray li{position:relative;min-width:0}
+/* Earlier pieces sit on top, so each knob laps over its neighbour. */
+.pj-tray li:nth-child(1){z-index:3}.pj-tray li:nth-child(2){z-index:2}.pj-tray li:nth-child(3){z-index:1}
+.pj-piece{--pj-face:color-mix(in srgb,var(--pj-colour) 16%,#fff);position:relative;display:flex;flex-direction:column;gap:7px;height:100%;padding:18px 18px 20px 38px;border-radius:10px;background:var(--pj-face);color:var(--gk-ink);text-decoration:none}
+.pj-tray li:first-child .pj-piece{padding-left:18px;padding-right:38px}
+.pj-tray li:not(:last-child) .pj-piece::after{content:"";position:absolute;right:-24px;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--pj-face);box-shadow:4px 0 0 #45216b}
+.pj-solved{--pj-face:var(--pj-colour);color:#fff}
+.pj-piece:hover{filter:brightness(1.05)}
+.pj-piece:focus-visible{outline:4px solid #ffd04f;outline-offset:-4px}
+.pj-art{display:block;margin-bottom:6px;padding:10px;border-radius:12px;background:#fff}
+.pj-art svg{display:block;width:100%;height:auto}
+.pj-piece strong{font:700 23px/1.15 var(--z-font-display),sans-serif;text-wrap:balance}
+.pj-desc{font-size:15px;line-height:1.45}
+.pj-small{font-size:14px;line-height:1.4}
+.pj-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.pj-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--pj-colour);color:#fff;font-size:16px;font-weight:800}
+.pj-solved .pj-go{background:#fff;color:var(--gk-ink)}
+.pj-go svg{width:18px;height:18px}
+@media (max-width:760px){
+  .pj-body{padding:16px 12px 20px}
+  .pj-tray{grid-template-columns:minmax(0,1fr);padding:12px}
+  .pj-piece,.pj-tray li:first-child .pj-piece{padding:34px 18px 20px}
+  .pj-tray li:first-child .pj-piece{padding-top:18px}
+  .pj-tray li:not(:last-child) .pj-piece::after{right:auto;left:calc(50% - 22px);top:auto;bottom:-24px;box-shadow:0 4px 0 #45216b}
+  .pj-art svg{max-width:280px;margin:0 auto}
+}

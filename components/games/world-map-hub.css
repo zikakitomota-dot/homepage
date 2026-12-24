@@ -1,0 +1,37 @@
+/* Geography hub: the world map and its boarding passes. Classes are prefixed wm-. Colours are fixed across
+   site themes: white on every stamp colour is at least 5:1, ink and muted on the white tickets 14:1 and 7:1. */
+.wm-hub{max-width:1000px}
+.wm-hub .gk-top{z-index:1;margin-bottom:0}
+.wm-map{position:relative;padding:22px 16px 34px;background:#a9d8ef;background-image:linear-gradient(rgba(255,255,255,.35) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px);background-size:80px 80px;container-type:inline-size}
+.wm-map{display:grid}
+.wm-map>img,.wm-route{grid-area:1/1;display:block;width:100%;height:auto}
+.wm-map>a{grid-area:1/1}
+.wm-route path{fill:none;stroke:#13293d;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 11}
+.wm-pin{position:relative;justify-self:start;align-self:start;display:flex;flex-direction:column;align-items:center;width:0;height:0;color:#13293d;text-decoration:none}
+.wm-pin-head{position:absolute;bottom:6px;display:grid;place-items:center;width:46px;height:46px;border:4px solid #fff;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--wm-colour);color:#fff;font:700 21px/1 var(--z-font-display),sans-serif;box-shadow:-3px 3px 0 rgba(19,41,61,.3);transition:scale .15s}
+.wm-pin-head>*{rotate:45deg}
+.wm-pin-name{position:absolute;top:6px;padding:3px 11px;border-radius:99px;background:#fff;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 2px 0 rgba(19,41,61,.2)}
+.wm-pin:hover .wm-pin-head{scale:1.12}
+.wm-body{padding:18px 20px 26px}
+.wm-tickets{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wm-ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto 1fr;height:100%;border-radius:16px;overflow:hidden;background:#fff;color:var(--gk-ink);text-decoration:none;box-shadow:0 4px 0 #a9c3d6}
+.wm-ticket:hover{box-shadow:0 4px 0 #a9c3d6,0 0 0 3px var(--wm-colour)}
+.wm-ticket:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.wm-strip{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:9px 16px;background:var(--wm-colour);color:#fff;font-size:15px;font-weight:800}
+.wm-strip svg{width:18px;height:18px}
+.wm-strip-to{margin-left:auto}
+.wm-main{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
+.wm-main strong{font:700 22px/1.15 var(--z-font-display),sans-serif}
+.wm-desc{font-size:15px;line-height:1.4}
+.wm-small{font-size:14px;line-height:1.4;color:var(--gk-muted)}
+.wm-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;font-size:16px;font-weight:800;color:var(--wm-colour)}
+.wm-go svg{width:18px;height:18px}
+.wm-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-left:3px dashed #a9c3d6;text-align:center}
+.wm-stub::before,.wm-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--gk-bg)}
+.wm-stub::before{top:-10px}.wm-stub::after{bottom:-10px}
+.wm-stamp{display:grid;place-items:center;width:66px;height:66px;border:3px dashed #8ba4b6;border-radius:50%;color:#8ba4b6}
+.wm-stamp svg{width:32px;height:32px}
+.wm-stamped{border:4px double var(--wm-colour);color:var(--wm-colour);rotate:-12deg}
+@media (max-width:760px){.wm-tickets{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wm-map{padding:30px 8px 26px}.wm-pin-head{width:34px;height:34px;border-width:3px;font-size:16px}.wm-pin-head svg{width:18px;height:18px}.wm-pin-name{top:3px;padding:2px 8px;font-size:12px}.wm-body{padding:14px 12px 20px}.wm-ticket{grid-template-columns:minmax(0,1fr) 96px}.wm-stamp{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.wm-pin-head{transition:none}.wm-pin:hover .wm-pin-head{scale:none}}

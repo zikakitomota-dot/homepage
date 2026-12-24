@@ -1,55 +1,66 @@
 'use client';
 
-// The Logic hub as an open puzzle box: the lid, and a tray holding one puzzle per game with its sticker.
-import { useEffect, useState } from 'react';
+// The Logic hub as an open puzzle box: one big jigsaw piece per game, joined in the tray, each showing a
+// small preview of its puzzle. A piece turns from plain card to full colour when its game is finished.
+import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Brain } from 'lucide-react';
-import { GameIcon } from '@/components/games/game-icon';
-import { Stars, Sticker } from '@/components/games/kit/kit';
-import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
+import { ArrowRight } from 'lucide-react';
+import { Fox } from '@/components/games/kit/art';
+import { Chip, Say, Stars, TopBar } from '@/components/games/kit/kit';
+import { useEarnedStars } from '@/hooks/use-earned-stars';
 import '@/components/games/kit/game-kit.css';
-import './puzzle-box.css';
+import './puzzle-box-hub.css';
 
 export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string };
 
 // One colour per puzzle, matching the sticker each game gives on its results screen.
 export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0' };
 
-export function PuzzleBoxHub({ games }: { games: readonly PuzzleBoxGame[] }) {
-  const [earned, setEarned] = useState<Record<string, number>>({});
-  useEffect(() => {
-    const update = () => {
-      const shelf = readStickerBook().logic ?? {};
-      setEarned(Object.fromEntries(Object.entries(shelf).map(([slug, record]) => [slug, record.stars])));
-    };
-    update();
-    window.addEventListener(STICKER_EVENT, update);
-    window.addEventListener('storage', update);
-    return () => { window.removeEventListener(STICKER_EVENT, update); window.removeEventListener('storage', update); };
-  }, []);
+const art = { viewBox: '0 0 240 150', 'aria-hidden': true as const, focusable: 'false' as const };
+const star = 'm0-18 5.3 11.3 12.4 1.6-9 8.6 2.2 12.3L0 9.8l-10.9 6 2.2-12.3-9-8.6 12.4-1.6z';
 
+const previews: Record<string, ReactNode> = {
+  // Circle, square, square; circle, square, and what comes next?
+  'pattern-detective': <svg {...art}>
+    <circle cx="48" cy="44" r="20" fill="#e8503a" /><rect x="101" y="25" width="38" height="38" rx="5" fill="#2f80ed" /><rect x="173" y="25" width="38" height="38" rx="5" fill="#2f80ed" />
+    <circle cx="48" cy="106" r="20" fill="#e8503a" /><rect x="101" y="87" width="38" height="38" rx="5" fill="#2f80ed" />
+    <rect x="170" y="84" width="44" height="44" rx="8" fill="#fff3cf" stroke="#b9861a" strokeWidth="3" strokeDasharray="7 6" /><text x="192" y="118" textAnchor="middle" fontSize="32" fontWeight="700" fontFamily="var(--z-font-display),sans-serif" fill="#22173a">?</text>
+  </svg>,
+  'memory-match': <svg {...art}>
+    {[0, 1, 2, 3, 4, 5].map((i) => {
+      const x = 26 + (i % 3) * 66; const y = 12 + Math.floor(i / 3) * 66; const open = i === 1 || i === 5;
+      return <g key={i}><rect x={x} y={y} width="56" height="58" rx="8" fill={open ? '#fff' : '#1f6f8b'} stroke={open ? '#1f6f8b' : '#15506a'} strokeWidth="3" />
+        {open ? <path d={star} transform={`translate(${x + 28} ${y + 30})`} fill="#ffc727" stroke="#b9861a" strokeWidth="2" /> : <path d={`M${x + 28} ${y + 17}l12 12-12 12-12-12z`} fill="#8ec5d8" />}</g>;
+    })}
+  </svg>,
+  'car-park-escape': <svg {...art}>
+    <rect x="20" y="8" width="200" height="134" rx="10" fill="#5d6673" /><path d="M70 14v122M120 14v122M170 14v122" stroke="#fff" strokeWidth="2" strokeDasharray="8 8" opacity=".6" /><path d="M214 56h16v38h-16z" fill="#fff" /><path d="m214 75 14 0m-6-7 7 7-7 7" stroke="#2f7d3c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <g><rect x="32" y="58" width="78" height="34" rx="9" fill="#ffc727" /><rect x="54" y="63" width="32" height="24" rx="5" fill="#3b4a5a" /><path d="M106 65v6M106 79v6" stroke="#fff" strokeWidth="4" strokeLinecap="round" /></g>
+    <g><rect x="128" y="18" width="34" height="76" rx="9" fill="#e8503a" /><rect x="133" y="38" width="24" height="30" rx="5" fill="#3b4a5a" /></g>
+    <g><rect x="32" y="102" width="82" height="32" rx="9" fill="#4a90d9" /><rect x="54" y="107" width="32" height="22" rx="5" fill="#3b4a5a" /></g>
+  </svg>,
+};
+
+export function PuzzleBoxHub({ games }: { games: readonly PuzzleBoxGame[] }) {
+  const earned = useEarnedStars('logic');
   const count = games.filter((game) => earned[game.slug]).length;
-  return <div className="gk gk-puzzle gk-frame pb-box" data-theme-keep="">
-    <div className="pb-box-inner">
-      <div className="pb-lid">
-        <span className="pb-lid-icon"><Brain aria-hidden="true" /></span>
-        <h3 className="pb-box-lidtitle">The Puzzle Box</h3>
-        <p>{games.length} puzzles · no timers</p>
-        <span className="pb-box-count">{count} of {games.length} stickers</span>
-      </div>
-      <ul className="pb-tray">
+  const tip = count === 0 ? 'Pick a piece! Solve its puzzle and the piece fills with colour.'
+    : count === games.length ? 'The box is complete! Solve any puzzle again to earn more stars.'
+    : `${count} ${count === 1 ? 'piece is' : 'pieces are'} in full colour. Which one is next?`;
+  return <div className="gk gk-puzzle gk-frame pj-box" data-theme-keep="">
+    <TopBar title="The Puzzle Box"><Chip>{count} of {games.length} pieces solved</Chip></TopBar>
+    <div className="pj-body">
+      <Say guide={<Fox />}><p>{tip}</p></Say>
+      <ul className="pj-tray">
         {games.map((game) => {
           const stars = earned[game.slug] ?? 0;
           return <li key={game.slug}>
-            <Link href={game.route} className="pb-traylink" data-ga-event="game_launch" data-ga-label={game.slug}>
-              <Sticker colour={logicStickerColours[game.slug] ?? '#6b3fa0'} earned={stars > 0} label={stars > 0 ? `${game.title} sticker earned` : `${game.title} sticker not earned yet`}><GameIcon id={game.slug} /></Sticker>
-              <span>
-                <strong>{game.title}</strong>
-                <span className="pb-desc">{game.description}</span>
-                <span className="pb-desc">{game.detail}</span>
-                <span className="pb-play-tag">Play<ArrowRight aria-hidden="true" /></span>
-              </span>
-              <span className="pb-meta">{stars > 0 ? <Stars count={stars} label={`${stars} of 3 stars`} /> : 'New'}</span>
+            <Link href={game.route} className={stars > 0 ? 'pj-piece pj-solved' : 'pj-piece'} style={{ ['--pj-colour' as string]: logicStickerColours[game.slug] ?? '#6b3fa0' }} data-ga-event="game_launch" data-ga-label={game.slug}>
+              <span className="pj-art">{previews[game.slug]}</span>
+              <strong>{game.title}</strong>
+              <span className="pj-desc">{game.description}</span>
+              <span className="pj-small">{game.detail}</span>
+              <span className="pj-foot"><span className="pj-go">Solve<ArrowRight aria-hidden="true" /></span>{stars > 0 && <Stars count={stars} label={`Solved, ${stars} of 3 stars`} />}</span>
             </Link>
           </li>;
         })}

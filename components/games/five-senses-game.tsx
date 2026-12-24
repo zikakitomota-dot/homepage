@@ -44,7 +44,7 @@ export function FiveSensesGame(){
   const checkMatches=()=>{if(question.mechanic!=='match'||answered)return;const result=checkSenseMatches(question,matches);if(!result.complete)return;if(result.correct){setActiveClue(null);setMatchFeedback('');submit(true);}else setMatchFeedback('Some clues need another look. '+question.clues.filter(c=>result.errors.includes(c.id)).map(c=>`${c.clue} is a ${senseFacts[c.sense].label.toLowerCase()} clue.`).join(' ')+' Select a card to change it, or reset the matches. Retrying does not lose points.');};
   const next=()=>{if(!answered||advancing.current||finished.current)return;advancing.current=true;if(index===9){finished.current=true;running.current=false;completeLearningSession(score,10);setPhase('results');setNewSpecimen(recordSticker('science',FIVE_SENSES_GAME_ID,starsForScore(score,10)).isNew);trackEvent('game_completed',{game:FIVE_SENSES_GAME_ID,subject:'science',level:'1',mode});}else{locked.current=false;setIndex(current=>current+1);setChoice('');setActiveClue(null);setMatches({});setMatchFeedback('');}};
 
-  const notebookChip=<Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Notebook</Link>;
+  const notebookChip=<Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Camp</Link>;
   const progress=<div role="progressbar" aria-label={`Question ${index+1} of 10`} aria-valuemin={0} aria-valuemax={10} aria-valuenow={index+1} className="gk-progress">{Array.from({length:10},(_,i)=><i key={i} className={i<answers.length?(answers[i]?'gk-ok':'gk-miss'):i===index?'gk-on':''} />)}</div>;
 
   if(phase==='intro')return <GameFrame world="notebook" phase="intro" labelledBy="senses-heading" attrs={{'data-senses-phase':'intro'}}>

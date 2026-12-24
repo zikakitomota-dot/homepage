@@ -1,0 +1,128 @@
+'use client';
+
+// The Science hub as a nature camp: a trail winds down from the lookout hill to the mossy log, with one
+// game at each stop. Finishing a game wakes its stop up (the rainbow, the owl, the fire, the flower)
+// and adds its specimen to the field notebook.
+import type { ReactElement } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { scienceSpecimens } from '@/components/games/field-notebook';
+import { Frog } from '@/components/games/kit/art';
+import { Chip, Say, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
+import { useEarnedStars } from '@/hooks/use-earned-stars';
+import '@/components/games/kit/game-kit.css';
+import './nature-camp.css';
+
+export type CampGame = { slug: string; title: string; description: string; detail: string; route: string };
+
+const art = { viewBox: '0 0 320 200', 'aria-hidden': true as const, focusable: 'false' as const };
+
+function LookoutHill({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill={on ? '#bfe6f7' : '#c3d3da'} />
+    {on ? <>
+      <circle cx="262" cy="44" r="24" fill="#ffc727" />
+      <g fill="none" strokeWidth="9"><path d="M30 170a120 120 0 0 1 240 0" stroke="#e8503a" /><path d="M39 170a111 111 0 0 1 222 0" stroke="#f4b63f" /><path d="M48 170a102 102 0 0 1 204 0" stroke="#5bb06a" /><path d="M57 170a93 93 0 0 1 186 0" stroke="#4a90d9" /></g>
+    </> : <>
+      <path d="M196 62c0-14 20-22 32-12 8-14 34-10 36 6 16-2 24 22 6 28h-70c-16-2-18-20-4-22z" fill="#7f929c" />
+      <path d="M212 96l-6 16M234 96l-6 16M256 96l-6 16M223 118l-6 16M245 118l-6 16" stroke="#4a7fa8" strokeWidth="4" strokeLinecap="round" />
+    </>}
+    <path d="M0 160c60-46 130-46 190-14s90 20 130 4v50H0z" fill="#6aa84f" />
+    <path d="M0 184c70-24 200-20 320 0v16H0z" fill="#4f8a3a" />
+    <path d="M110 142V66" stroke="#7d531c" strokeWidth="7" strokeLinecap="round" />
+    <path d="M110 68h44l-10 13 10 13h-44z" fill="#e8503a" />
+    <path d="M84 142h52" stroke="#7d531c" strokeWidth="7" strokeLinecap="round" />
+    <rect x="72" y="104" width="24" height="38" rx="4" fill="#fff" stroke="#55707c" strokeWidth="3" /><path d="M84 134v-18" stroke="#d64545" strokeWidth="5" strokeLinecap="round" />
+  </svg>;
+}
+
+function OldTree({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill="#cfeadb" />
+    <path d="M0 150c80-30 240-30 320 0v50H0z" fill="#4f8a3a" />
+    <path d="M134 184c10-40 6-80-4-112h62c-10 34-10 74 4 112z" fill="#8a5a3b" />
+    <path d="M186 104c24-4 40-16 50-32" fill="none" stroke="#8a5a3b" strokeWidth="13" strokeLinecap="round" />
+    <g fill="#3c8d5a"><circle cx="108" cy="54" r="40" /><circle cx="164" cy="36" r="46" /><circle cx="222" cy="54" r="38" /></g>
+    <g fill="#2f7348"><circle cx="126" cy="66" r="16" /><circle cx="196" cy="62" r="18" /></g>
+    <ellipse cx="161" cy="118" rx="22" ry="27" fill="#3d2414" />
+    {on ? <g><path d="M144 134c0-20 6-30 17-30s17 10 17 30c-4 8-30 8-34 0z" fill="#c98a4b" /><path d="m146 104 6 8M176 104l-6 8" stroke="#c98a4b" strokeWidth="5" strokeLinecap="round" /><circle cx="154" cy="117" r="7" fill="#fff" /><circle cx="168" cy="117" r="7" fill="#fff" /><circle cx="155" cy="117" r="3.2" fill="#1d2b36" /><circle cx="167" cy="117" r="3.2" fill="#1d2b36" /><path d="m158 123 3 6 3-6z" fill="#f4b63f" /></g>
+      : <g fill="#ffe27a"><circle cx="154" cy="117" r="3.4" /><circle cx="168" cy="117" r="3.4" /></g>}
+    <path d="M222 82c-2 10 4 16 14 16s18-6 16-16z" fill="#a8742a" />
+    {on && <g><circle cx="232" cy="76" r="8" fill="#4a90d9" /><circle cx="235" cy="74" r="1.8" fill="#1d2b36" /><path d="m239 76 8 2-8 3z" fill="#f4b63f" /></g>}
+    {on && <g transform="translate(172 4)"><path d="M56 176c0-10 8-16 18-16h10c8 0 14 6 14 14v4H56z" fill="#c99a6b" /><circle cx="55" cy="172" r="6" fill="#fff" /><path d="M86 162V146M93 163l4-16" stroke="#c99a6b" strokeWidth="6" strokeLinecap="round" /><circle cx="90" cy="168" r="2" fill="#1d2b36" /></g>}
+  </svg>;
+}
+
+function Campfire({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill="#2d4a6b" />
+    <g fill="#ffe9a8"><circle cx="40" cy="30" r="2.5" /><circle cx="92" cy="52" r="2" /><circle cx="150" cy="22" r="2.5" /><circle cx="214" cy="44" r="2" /><circle cx="188" cy="74" r="2" /></g>
+    <circle cx="278" cy="38" r="17" fill="#f6eecb" />
+    <path d="M0 122 34 76l26 34 30-48 34 52 30-36 36 44 34-52 34 50 28-34 34 46v80H0z" fill="#1f4a36" />
+    <path d="M0 148c80-14 240-14 320 0v52H0z" fill="#3f6b3a" />
+    <path d="M28 168 84 92l56 76z" fill="#e88a2f" /><path d="M84 92 66 168h36z" fill="#7d3a10" /><path d="M84 92 28 168h38z" fill="#f4a94a" />
+    {on && <ellipse cx="226" cy="168" rx="66" ry="17" fill="#f4b63f" opacity=".35" />}
+    {on ? <g><path d="M226 98c22 22 32 36 28 52-4 14-14 18-28 18s-26-6-28-20c-2-14 10-20 10-32 8 4 10 8 12 14 6-8 8-20 6-32z" fill="#e8503a" /><path d="M228 126c12 12 15 20 12 29-3 8-8 11-15 11s-13-4-14-12c0-8 6-11 6-17 5 2 6 5 7 8 3-6 5-12 4-19z" fill="#ffc727" /></g>
+      : <path d="M226 142c-8-10 8-16 0-28" fill="none" stroke="#c9d3da" strokeWidth="4" strokeLinecap="round" opacity=".7" />}
+    <path d="m196 160 60 16M256 160l-60 16" stroke="#8a5a3b" strokeWidth="12" strokeLinecap="round" />
+  </svg>;
+}
+
+function MossyLog({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill="#dff0c8" />
+    <path d="M0 126c100-26 220-26 320 0v74H0z" fill="#6aa84f" />
+    <path d="M320 146c-60 4-86 20-150 26s-110 6-170 28h320z" fill="#6cb7dc" /><path d="M200 182c20-6 40-8 60-14M242 192c16-4 30-6 44-10" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <rect x="42" y="106" width="150" height="46" rx="23" fill="#8a5a3b" /><ellipse cx="178" cy="129" rx="16" ry="23" fill="#e2bd8a" /><ellipse cx="178" cy="129" rx="8" ry="12" fill="none" stroke="#a8742a" strokeWidth="3" />
+    <path d="M48 112c20-12 76-12 92-4-8 12-16 2-24 10s-18-4-28 4-20 4-40-10z" fill="#4f9a40" />
+    <path d="M234 156c0-14 12-22 26-22s28 8 28 22z" fill="#8f9ba3" /><path d="M244 148c4-6 10-8 16-8" stroke="#c9d3da" strokeWidth="4" strokeLinecap="round" fill="none" />
+    {on ? <g><path d="M92 108V62" stroke="#2f7348" strokeWidth="6" strokeLinecap="round" /><path d="M92 92c-16 0-24-8-26-18 16 0 24 6 26 18Z" fill="#3c8d5a" /><g fill="#e0608f"><circle cx="92" cy="36" r="12" /><circle cx="78" cy="48" r="12" /><circle cx="106" cy="48" r="12" /><circle cx="84" cy="62" r="12" /><circle cx="100" cy="62" r="12" /></g><circle cx="92" cy="50" r="9" fill="#ffc727" />
+      <circle cx="140" cy="100" r="11" fill="#d64545" /><path d="M140 89v22" stroke="#1d2b36" strokeWidth="2" /><circle cx="151" cy="100" r="5" fill="#1d2b36" /><circle cx="135" cy="97" r="2" fill="#1d2b36" /><circle cx="136" cy="105" r="2" fill="#1d2b36" /></g>
+      : <g><path d="M92 108V90" stroke="#2f7348" strokeWidth="6" strokeLinecap="round" /><path d="M92 92c-12 0-18-6-20-14 12 0 18 4 20 14ZM92 92c12 0 18-6 20-14-12 0-18 4-20 14Z" fill="#3c8d5a" /></g>}
+  </svg>;
+}
+
+/** The stops from the hilltop down. `woken` is what appears there once the game is finished. */
+const stops: readonly { slug: string; place: string; woken: string; Art: (props: { on: boolean }) => ReactElement }[] = [
+  { slug: 'weather-explorer', place: 'Lookout hill', woken: 'A rainbow is out', Art: LookoutHill },
+  { slug: 'animal-habitats', place: 'The old tree', woken: 'The owl is awake', Art: OldTree },
+  { slug: 'five-senses-explorer', place: 'Campfire', woken: 'The fire is lit', Art: Campfire },
+  { slug: 'living-or-non-living', place: 'Mossy log', woken: 'The flower is open', Art: MossyLog },
+];
+
+export function NatureCamp({ games }: { games: readonly CampGame[] }) {
+  const earned = useEarnedStars('science');
+  const trail = [...games].sort((a, b) => stops.findIndex((stop) => stop.slug === a.slug) - stops.findIndex((stop) => stop.slug === b.slug));
+  const count = games.filter((game) => earned[game.slug]).length;
+  const tip = count === 0 ? 'Welcome to camp! Finish a game and something wakes up at that stop.'
+    : count === games.length ? 'The whole camp is awake! Visit any stop again to earn more stars.'
+    : `${count} ${count === 1 ? 'stop is' : 'stops are'} awake. Where shall we walk next?`;
+  return <div className="gk gk-notebook gk-frame nc-camp" data-theme-keep="">
+    <TopBar title="Nature Camp"><Chip>{count} of {games.length} specimens</Chip></TopBar>
+    <div className="nc-body">
+      <Say guide={<Frog />}><p>{tip}</p></Say>
+      <ol className="nc-trail">
+        {trail.map((game, index) => {
+          const stars = earned[game.slug] ?? 0;
+          const stop = stops.find((item) => item.slug === game.slug);
+          const specimen = scienceSpecimens[game.slug];
+          return <li key={game.slug} className="nc-row">
+              {index > 0 && <svg className="nc-path" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0c0 12 50 8 50 20" vectorEffect="non-scaling-stroke" /></svg>}
+              <Link href={game.route} className={stars > 0 ? 'nc-stop nc-awake' : 'nc-stop'} data-ga-event="game_launch" data-ga-label={game.slug}>
+                {stop && <span className="nc-art"><stop.Art on={stars > 0} /><span className="nc-place">{stars > 0 ? stop.woken : stop.place}</span></span>}
+                <span className="nc-sign">
+                  <strong>{game.title}</strong>
+                  <span className="nc-desc">{game.description}</span>
+                  <span className="nc-small">{game.detail}</span>
+                  <span className="nc-foot">
+                    <span className="nc-go">Explore<ArrowRight aria-hidden="true" /></span>
+                    {stars > 0 && specimen && <span className="nc-got"><Stars count={stars} label={`Finished, ${stars} of 3 stars`} /><Sticker colour={specimen.colour} label={`${specimen.name} specimen collected`}><specimen.Icon /></Sticker></span>}
+                  </span>
+                </span>
+              </Link>
+          </li>;
+        })}
+      </ol>
+    </div>
+  </div>;
+}

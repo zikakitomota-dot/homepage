@@ -1,16 +1,10 @@
-'use client';
-
-// Geography as a travel passport: the hub is the open passport with one trip per game, and each
-// finished trip presses a stamp (the game's sticker) into the passport.
-import { useEffect, useState, type ReactNode } from 'react';
-import Link from 'next/link';
-import { ArrowRight, Flag, Globe2, Landmark, Waves, type LucideIcon } from 'lucide-react';
-import { Stars, Sticker } from '@/components/games/kit/kit';
-import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
+// Geography as a travel passport: each finished trip presses a stamp (the game's sticker) into the
+// passport. The hub is the world map (world-map-hub.tsx).
+import type { ReactNode } from 'react';
+import { Flag, Globe2, Landmark, Waves, type LucideIcon } from 'lucide-react';
+import { Sticker } from '@/components/games/kit/kit';
 import '@/components/games/kit/game-kit.css';
 import './passport.css';
-
-export type PassportGame = { slug: string; title: string; description: string; detail: string; route: string };
 
 /** One stamp per trip, matching the sticker each game gives on its results screen. */
 export const geographyStamps: Record<string, { name: string; colour: string; Icon: LucideIcon }> = {
@@ -39,50 +33,5 @@ export function PassportCover({ icon, title, titleId, detail }: { icon: ReactNod
     <span className="pp-emblem">{icon}</span>
     <h2 id={titleId} className="pp-heading">{title}</h2>
     <p>{detail}</p>
-  </div>;
-}
-
-export function PassportHub({ games }: { games: readonly PassportGame[] }) {
-  const [earned, setEarned] = useState<Record<string, number>>({});
-  useEffect(() => {
-    const update = () => {
-      const shelf = readStickerBook().geography ?? {};
-      setEarned(Object.fromEntries(Object.entries(shelf).map(([slug, record]) => [slug, record.stars])));
-    };
-    update();
-    window.addEventListener(STICKER_EVENT, update);
-    window.addEventListener('storage', update);
-    return () => { window.removeEventListener(STICKER_EVENT, update); window.removeEventListener('storage', update); };
-  }, []);
-
-  const count = games.filter((game) => earned[game.slug]).length;
-  return <div className="gk gk-passport gk-frame pp-book" data-theme-keep="">
-    <div className="pp-book-inner">
-      <div className="pp-cover">
-        <span className="pp-cover-word">PASSPORT</span>
-        <span className="pp-emblem"><Globe2 aria-hidden="true" /></span>
-        <h3>My Passport</h3>
-        <p>{games.length} trips · no timers</p>
-        <span className="pp-count">{count} of {games.length} stamps</span>
-      </div>
-      <ul className="pp-page pp-trips">
-        {games.map((game) => {
-          const stars = earned[game.slug] ?? 0;
-          const stamp = geographyStamps[game.slug];
-          return <li key={game.slug}>
-            <Link href={game.route} className="pp-trip" data-ga-event="game_launch" data-ga-label={game.slug}>
-              <Sticker colour={stamp?.colour ?? '#1f5f8a'} earned={stars > 0} label={stars > 0 ? `${stamp?.name ?? game.title} stamp collected` : `${stamp?.name ?? game.title} stamp not collected yet`}>{stamp ? <stamp.Icon /> : null}</Sticker>
-              <span>
-                <strong>{game.title}</strong>
-                <span className="pp-desc">{game.description}</span>
-                <span className="pp-desc">{game.detail}</span>
-                <span className="pp-play-tag">Travel<ArrowRight aria-hidden="true" /></span>
-              </span>
-              <span className="pp-meta">{stars > 0 ? <Stars count={stars} label={`${stars} of 3 stars`} /> : 'New'}</span>
-            </Link>
-          </li>;
-        })}
-      </ul>
-    </div>
   </div>;
 }

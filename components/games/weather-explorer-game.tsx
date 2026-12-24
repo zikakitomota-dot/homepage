@@ -44,7 +44,7 @@ export function WeatherExplorerGame(){
  const checkOutfit=()=>{if(q.mechanic!=='dress'||answered)return;if(checkWeatherOutfit(q,outfit))submit(true);else setRetry('Review exactly which items the task asks you to pack. Add or remove an item, then check again. '+q.validOutfits.map(items=>items.map(id=>clothing[id]).join(' + ')).join(' OR ')+'. All these solutions are accepted. Retrying does not lose points.');};
  const next=()=>{if(!answered||advancing.current||finished.current)return;advancing.current=true;if(index===9){finished.current=true;running.current=false;completeLearningSession(score,10);setPhase('results');setNewSpecimen(recordSticker('science',WEATHER_GAME_ID,starsForScore(score,10)).isNew);trackEvent('game_completed',{game:WEATHER_GAME_ID,subject:'science',level:'1',mode});}else{locked.current=false;setIndex(n=>n+1);clearSelection();}};
 
- const notebookChip=<Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true"/>Notebook</Link>;
+ const notebookChip=<Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true"/>Camp</Link>;
  if(phase==='intro')return <GameFrame world="notebook" phase="intro" labelledBy="weather-heading" attrs={{'data-weather-phase':'intro'}}>
   <TopBar title="Weather Explorer">{notebookChip}</TopBar>
   <div className="nb-intro">

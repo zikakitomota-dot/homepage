@@ -11,7 +11,6 @@
 .pp-cover p{margin:0;font-weight:800;font-size:14px}
 .pp-emblem{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--gk-cover-gold);color:var(--gk-cover-gold)}
 .pp-emblem svg{width:30px;height:30px}
-.pp-count{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:800;font-size:14px}
 
 /* A passport page: cream with a faint security pattern */
 .pp-page{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;
@@ -64,22 +63,7 @@
 a.pp-link{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--gk-accent-edge);text-decoration:underline}
 a.pp-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;border-radius:4px}
 
-/* Geography hub: the open passport */
-.pp-book{max-width:1000px;margin:0 auto}
-.pp-book-inner{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;padding:20px}
-.pp-book .pp-cover{width:100%;min-height:240px}
-.pp-trips{list-style:none;margin:0;display:grid;gap:12px}
-.pp-trip{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(19,41,61,.1),inset 0 0 0 1px var(--gk-line);color:var(--gk-ink);text-decoration:none}
-.pp-trip:hover{box-shadow:0 3px 0 rgba(19,41,61,.1),inset 0 0 0 3px var(--gk-accent)}
-.pp-trip:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
-.pp-trip strong{display:block;font:700 18px/1.2 var(--z-font-display),sans-serif}
-.pp-trip .pp-desc{display:block;font-size:14px;line-height:1.4;color:var(--gk-muted)}
-.pp-trip .gk-sticker{width:50px;height:50px}
-.pp-trip .pp-meta{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--gk-muted)}
-.pp-trip .pp-play-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:800;color:var(--gk-accent)}
-.pp-trip .pp-play-tag svg{width:16px;height:16px}
 
-@media (max-width:760px){.pp-book-inner{grid-template-columns:1fr;padding:14px}.pp-book .pp-cover{min-height:170px}}
 @media (max-width:560px){.pp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-actions{grid-template-columns:1fr}.pp-heading{font-size:21px}.pp-facts{grid-template-columns:1fr}.pp-postcard::before,.pp-postcard::after{display:none}}
 @media (prefers-reduced-motion:reduce){.pp-postcard,.pp-stamp,.pp-trio .pp-postcard:nth-child(2){rotate:none}}
 /* Postcards keep a header strip for the stamp box, so it never covers the picture; maps use the plain card. */
@@ -90,5 +74,3 @@ a.pp-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .pp-trio .pp-postcard{padding-top:12px}
 @media (max-width:560px){.pp-postcard{padding-top:12px}.pp-postcard .pp-postcard-from{display:none}}
 
-/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
-@media (max-width:560px){.pp-trip{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.pp-trip .gk-sticker{width:42px;height:42px}.pp-trip>span:not(.gk-sticker):not(.pp-meta){flex:1 1 0}.pp-trip .pp-meta{flex-basis:100%;margin-left:0;padding-left:54px}}

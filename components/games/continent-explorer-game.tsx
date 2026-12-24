@@ -16,7 +16,7 @@ type Phase = 'intro' | 'playing' | 'results';
 
 const GAME_ID = 'continent_explorer';
 const positiveMessages = ['Brilliant exploring!', 'You found it!', 'Great geography!'];
-const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Map</Link>;
 
 function WorldMap({ target, selected, resolved, interactive, onSelect }: { target?: ContinentId; selected?: ContinentId | null; resolved?: boolean; interactive?: boolean; onSelect?: (id: ContinentId) => void }) {
   const answer = target;

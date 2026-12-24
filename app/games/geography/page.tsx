@@ -1,7 +1,7 @@
 import { Compass, Globe2, Target } from 'lucide-react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
-import { PassportHub } from '@/components/games/passport';
+import { WorldMapHub } from '@/components/games/world-map-hub';
 import { SkillCards, SubjectPage, SubjectSection, TipsCard } from '@/components/games/subject-page';
 import { gameRegistry } from '@/lib/games/registry';
 import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
@@ -39,9 +39,9 @@ export default function GeographyGamesPage() {
     <SubjectPage subject="geography" crumb="Geography" title="Geography Games for Young Explorers"
       intro={<p>Build world awareness one clear challenge at a time. Geography Level 1 introduces continents, oceans, countries and national flags through accessible activities and memorable visual clues.</p>}
       badges={['Free · No login required', `${games.length} games · Level 1`]}
-      cover={{ kicker: 'Passport', world: 'My Passport', icon: Globe2, unit: 'stamps', slugs: games.map(game => game.gameId) }}
-      gamesId="geography-level-one" gamesHeading="Explore the World" gamesIntro={<p>Designed for beginners, approximately ages 6–9, with adult support whenever it helps.</p>}
-      games={<PassportHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
+      cover={{ kicker: 'Explore the', world: 'World Map', icon: Globe2, unit: 'stamps', slugs: games.map(game => game.gameId) }}
+      gamesId="geography-level-one" gamesHeading="Explore the World" gamesIntro={<p>Finish a trip to collect its stamp. Made for beginners, about ages 6–9.</p>}
+      games={<WorldMapHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
       <SubjectSection band id="geography-practise" heading="What learners will practise">
         <SkillCards items={[
           { icon: Globe2, title: 'Recognise', text: 'Name the seven continents and five oceans, then notice their broad positions.' },

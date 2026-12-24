@@ -1,7 +1,7 @@
-import { Leaf } from 'lucide-react';
+import { Tent } from 'lucide-react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
-import { FieldNotebookHub } from '@/components/games/field-notebook';
+import { NatureCamp } from '@/components/games/nature-camp';
 import { SubjectLinks, SubjectPage, SubjectSection } from '@/components/games/subject-page';
 import { gameRegistry } from '@/lib/games/registry';
 import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
@@ -26,9 +26,9 @@ export default function ScienceGamesPage() {
     <SubjectPage subject="science" crumb="Science" title="Science Games for Young Explorers"
       intro={<p>Observe animals, plants, objects and environments. Each short activity helps children notice evidence and explain a scientific choice.</p>}
       badges={['Free · No login required', `${games.length} games · No timers`]}
-      cover={{ kicker: 'Explorer', world: 'Field Notebook', icon: Leaf, unit: 'specimens', slugs: games.map(game => game.gameId) }}
-      gamesId="science-available" gamesHeading="Choose a game" gamesIntro={<p>Finish a game to add its specimen to your field notebook.</p>}
-      games={<FieldNotebookHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
+      cover={{ kicker: 'Welcome to', world: 'Nature Camp', icon: Tent, unit: 'specimens', slugs: games.map(game => game.gameId) }}
+      gamesId="science-available" gamesHeading="Choose a game" gamesIntro={<p>Follow the trail. Finish a game to wake up its stop and collect a specimen.</p>}
+      games={<NatureCamp games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
       <SubjectSection band id="science-think" heading="Think like a scientist">
         <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices.</p>
         <SubjectLinks links={[{ href: '/games/my-learning-journey', label: 'My Learning Journey' }, { href: '/resources', label: 'Find another free resource' }]} />

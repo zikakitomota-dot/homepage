@@ -14,7 +14,7 @@ import { useLearningSession } from '@/hooks/use-learning-session';
 type Phase = 'intro' | 'playing' | 'results';
 const GAME_ID = 'living_or_non_living';
 const typeLabels = { identify: 'Identify It', sorting: 'Sorting Laboratory', evidence: 'Spot the Evidence', detective: 'Science Detective' } as const;
-const notebookChip = <Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Notebook</Link>;
+const notebookChip = <Link href="/games/science" className="gk-chip"><Microscope aria-hidden="true" />Camp</Link>;
 
 export function LivingOrNonLivingGame() {
   const { startLearningSession, completeLearningSession } = useLearningSession('living-or-non-living');

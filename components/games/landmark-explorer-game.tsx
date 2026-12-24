@@ -15,7 +15,7 @@ import { useLearningSession } from '@/hooks/use-learning-session';
 type Phase = 'intro' | 'playing' | 'results';
 const GAME_ID = 'landmark_explorer';
 const praise = ['Excellent exploring!', 'Landmark located!', 'Brilliant clue work!'];
-const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Map</Link>;
 
 /** A landmark photo as a postcard; the caption (name and country) stays hidden until the answer is chosen. */
 function LandmarkPicture({ landmarkId, concealed = false, eager = false, plain = false }: { landmarkId: string; concealed?: boolean; eager?: boolean; plain?: boolean }) {

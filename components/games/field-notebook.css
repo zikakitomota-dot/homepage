@@ -12,7 +12,6 @@
 .nb-label .nb-heading,.nb-label h2,.nb-label h3{margin:0;font:700 26px/1.1 var(--z-font-display),sans-serif;color:var(--gk-ink);outline:none;scroll-margin-top:96px}
 .nb-cover-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--gk-gold);color:var(--gk-ink);box-shadow:0 3px 0 var(--gk-gold-edge)}
 .nb-cover-icon svg{width:28px;height:28px}
-.nb-count{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:800;font-size:14px}
 
 /* A ruled notebook page with a margin line */
 .nb-page{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 14px 16px 32px;border-radius:6px 14px 14px 6px;
@@ -102,22 +101,7 @@ a.nb-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 
 .nb-focus:focus-visible,.nb-choice:focus-visible,.nb-zone:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
 
-/* Science hub: the open field notebook */
-.nb-book{max-width:1000px;margin:0 auto}
-.nb-book-inner{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start;padding:20px}
-.nb-book .nb-cover{width:100%;min-height:230px}
-.nb-entries{list-style:none;margin:0;padding:14px 14px 14px 32px;display:grid;gap:12px}
-.nb-entry{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border-radius:6px;background:#fff;box-shadow:0 3px 0 rgba(31,42,34,.12),inset 0 0 0 1px var(--gk-line);color:var(--gk-ink);text-decoration:none}
-.nb-entry:hover{box-shadow:0 3px 0 rgba(31,42,34,.12),inset 0 0 0 3px var(--gk-accent)}
-.nb-entry:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
-.nb-entry strong{display:block;font:700 18px/1.2 var(--z-font-display),sans-serif}
-.nb-entry .nb-desc{display:block;font-size:14px;line-height:1.4;color:var(--gk-muted)}
-.nb-entry .gk-sticker{width:50px;height:50px}
-.nb-entry .nb-meta{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--gk-muted)}
-.nb-entry .nb-play-tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:800;color:var(--gk-accent)}
-.nb-entry .nb-play-tag svg{width:16px;height:16px}
 
-@media (max-width:760px){.nb-book-inner{grid-template-columns:1fr;padding:14px}.nb-book .nb-cover{min-height:160px}}
 @media (max-width:560px){.nb-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}.nb-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-senses{gap:4px}.nb-senses svg{width:32px;height:32px}.nb-actions{grid-template-columns:1fr}.nb-heading{font-size:21px}.nb-page{padding-left:28px}}
 @media (prefers-reduced-motion:reduce){.nb-photo,.nb-specimen{rotate:none}}
 /* Fixed colours for small pieces (Tailwind colour classes would be remapped by the Night theme) */
@@ -126,6 +110,3 @@ a.nb-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .nb-badge{display:inline-flex;padding:4px 12px;border-radius:99px;background:#fff6d8;color:#5a4416;font-size:14px;font-weight:800}
 .nb-photo-tile{width:100%;margin:10px 0 0}
 
-/* Phones: the stars or "New" move under the text so the description keeps a readable width. */
-@media (max-width:560px){.nb-entry{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.nb-entry .gk-sticker{width:42px;height:42px}.nb-entry>span:not(.gk-sticker):not(.nb-meta){flex:1 1 0}.nb-entry .nb-meta{flex-basis:100%;margin-left:0;padding-left:54px}}
-@media (max-width:560px){.nb-entries{padding-left:26px}}

@@ -20,8 +20,8 @@ export default function LogicPage() {
     <SubjectPage subject="logic" crumb="Logic & Brain Games" title="Logic & Brain Games"
       intro={<p>Explore patterns, sequences and clever visual puzzles that build observation and problem-solving skills. Start with a clue you can see, count or describe.</p>}
       badges={['Free · No login', `${games.length} games · No timers`]}
-      cover={{ kicker: 'Puzzle box', world: 'The Puzzle Box', icon: Brain, unit: 'stickers', slugs: games.map(game => game.gameId) }}
-      gamesId="logic-available" gamesHeading="Choose a game" gamesIntro={<p>Finish a game to add its sticker to the puzzle box.</p>}
+      cover={{ kicker: 'Open up', world: 'The Puzzle Box', icon: Brain, unit: 'pieces solved', slugs: games.map(game => game.gameId) }}
+      gamesId="logic-available" gamesHeading="Choose a game" gamesIntro={<p>Solve a puzzle to fill its jigsaw piece with colour.</p>}
       games={<PuzzleBoxHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
       <SubjectSection band id="logic-explain" heading="Look, notice, explain">
         <p>Young beginners can recognise a repeating group before naming its rule. Count the objects, compare one feature at a time, and explain what changes. Reading the explanation matters more than rushing to the next answer.</p>

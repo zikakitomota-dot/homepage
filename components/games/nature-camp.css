@@ -1,0 +1,37 @@
+/* Science hub: the nature camp trail. Classes are prefixed nc-. Colours are fixed across site themes:
+   cream #fff6e6 on the wooden sign #7a4a1e 7.3:1, ink on the place labels 14:1. */
+.nc-camp{max-width:1000px}
+.nc-body{padding:20px 24px 28px;background:linear-gradient(#dcebc9,#c9dfae)}
+.nc-trail{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:52px}
+.nc-row{position:relative}
+.nc-stop{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;color:var(--gk-ink);text-decoration:none;border-radius:22px}
+.nc-stop:focus-visible{outline:3px solid var(--gk-focus);outline-offset:4px}
+.nc-art{position:relative;display:block;overflow:hidden;border:7px solid #fffdf6;border-radius:22px;box-shadow:0 5px 0 rgba(31,42,34,.18)}
+.nc-art>svg{display:block;width:100%;height:auto}
+.nc-place{position:absolute;left:10px;bottom:10px;padding:4px 12px;border-radius:99px;background:#fffdf6;font-size:14px;font-weight:800}
+.nc-awake .nc-place{background:#ffd75e}
+.nc-sign{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;margin-left:-28px;padding:18px 20px;border-radius:12px;color:#fff6e6;background:repeating-linear-gradient(0deg,#7a4a1e 0 34px,#6f4219 34px 36px);box-shadow:0 5px 0 #4d2c0d,inset 0 0 0 3px #5d3711;transition:translate .15s}
+.nc-stop:hover .nc-sign{translate:0 -3px}
+.nc-row:nth-child(even) .nc-art{order:2}
+.nc-row:nth-child(even) .nc-sign{margin:0 -28px 0 0}
+.nc-sign strong{font:700 24px/1.15 var(--z-font-display),sans-serif}
+.nc-desc{font-size:16px;line-height:1.45}
+.nc-small{font-size:14px;line-height:1.4}
+.nc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.nc-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;background:#ffd75e;color:#1f2a22;font-size:16px;font-weight:800}
+.nc-go svg{width:18px;height:18px}
+.nc-got{display:inline-flex;align-items:center;gap:8px}
+.nc-got .gk-sticker{width:40px;height:40px}
+.nc-path{position:absolute;left:0;top:-52px;width:100%;height:52px;overflow:visible}
+.nc-path path{fill:none;stroke:#8a6a3a;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 16}
+.nc-row:nth-child(odd) .nc-path{transform:scaleX(-1)}
+@media (max-width:700px){
+  .nc-body{padding:16px 14px 22px}
+  .nc-trail{gap:38px}
+  .nc-stop{grid-template-columns:minmax(0,1fr)}
+  .nc-row:nth-child(even) .nc-art{order:0}
+  .nc-sign,.nc-row:nth-child(even) .nc-sign{margin:-14px 12px 0;padding:16px}
+  .nc-place{bottom:22px}
+  .nc-path{top:-38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){.nc-sign{transition:none}.nc-stop:hover .nc-sign{translate:none}}

@@ -15,7 +15,7 @@ import { useLearningSession } from '@/hooks/use-learning-session';
 type Phase = 'intro' | 'playing' | 'results';
 const GAME_ID = 'flag_detective';
 const praise = ['Sharp spotting!', 'Case solved!', 'Great detecting!'];
-const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Passport</Link>;
+const passportChip = <Link href="/games/geography" className="gk-chip"><Globe2 aria-hidden="true" />Map</Link>;
 
 function FlagPicture({ countryId, concealedName = false, priority = false }: { countryId: string; concealedName?: boolean; priority?: boolean }) {
   const item = getFlagCountry(countryId);
