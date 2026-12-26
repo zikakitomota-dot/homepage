@@ -7,13 +7,19 @@ import { gameRegistry } from '@/lib/games/registry';
 import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
-export const metadata = createEducationalMetadata({ title: 'Logic & Brain Games | Free Patterns & Memory Games', description: 'Play Pattern Detective, Memory Match and Car Park Escape: free games for visual patterns, memory, planning and beginner reasoning.', path: '/games/logic' });
+export const metadata = createEducationalMetadata({ title: 'Logic & Brain Games | Free Patterns & Memory Games', description: 'Play Horse Hop, Tangle-Free, What Changed? and more: free games for patterns, memory, planning and beginner reasoning.', path: '/games/logic' });
 const details: Record<string, string> = {
+  'horse-hop': '24 boards · Easy, Medium, Hard · No timer · Free',
+  'tangle-free': '24 boards · Easy, Medium, Hard · No timer · Free',
+  'what-changed': 'New rooms every time · Easy, Medium, Hard · No timer · Free',
   'memory-match': '4, 6 or 8 pairs · 24 picture symbols · Free',
   'car-park-escape': '8 car parks · drag, tap or keyboard · No timer · Free',
   'pattern-detective': '60 reviewed puzzles · 10 per session · No timer · Free',
 };
-const games = gameRegistry.filter(game => game.subjectId === 'logic' && game.status === 'available');
+// The newest puzzles come first in the box and carry a New tag.
+const newest = ['horse-hop', 'tangle-free', 'what-changed'];
+const logicGames = gameRegistry.filter(game => game.subjectId === 'logic' && game.status === 'available');
+const games = [...logicGames.filter(game => newest.includes(game.gameId)), ...logicGames.filter(game => !newest.includes(game.gameId))];
 export default function LogicPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Logic & Brain Games', url: `${SITE_URL}/games/logic`, mainEntity: { '@type': 'ItemList', itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `${SITE_URL}${game.route}` })) } }) }} />
@@ -22,7 +28,7 @@ export default function LogicPage() {
       badges={['Free · No login', `${games.length} games · No timers`]}
       cover={{ kicker: 'Open up', world: 'The Puzzle Box', icon: Brain, unit: 'pieces solved', slugs: games.map(game => game.gameId) }}
       gamesId="logic-available" gamesHeading="Choose a game" gamesIntro={<p>Solve a puzzle to fill its jigsaw piece with colour.</p>}
-      games={<PuzzleBoxHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
+      games={<PuzzleBoxHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route!, isNew: newest.includes(game.gameId) }))} />}>
       <SubjectSection band id="logic-explain" heading="Look, notice, explain">
         <p>Young beginners can recognise a repeating group before naming its rule. Count the objects, compare one feature at a time, and explain what changes. Reading the explanation matters more than rushing to the next answer.</p>
         <p>Pictures use distinct shapes and directions, with text descriptions for nonvisual play. Completed practice joins the same private, browser-local Learning Journey as the other subjects.</p>

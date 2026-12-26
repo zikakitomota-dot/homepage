@@ -75,6 +75,7 @@
 
 @media (max-width:420px){
   .pb-intro,.pb-play{padding:12px}
+  .pb-tools .gk-btn{font-size:15px;gap:4px}
   .pb-yard{padding:8px}
   .pb-lid h2{font-size:25px}
   .pb-actions{grid-template-columns:1fr}

@@ -8,18 +8,36 @@ import { ArrowRight } from 'lucide-react';
 import { Fox } from '@/components/games/kit/art';
 import { Chip, Say, Stars, TopBar } from '@/components/games/kit/kit';
 import { useEarnedStars } from '@/hooks/use-earned-stars';
+import { Carrot, Horse, RoomThingArt, TanglePicture, roomHex, tangleColours } from './logic-puzzle-art';
 import '@/components/games/kit/game-kit.css';
 import './puzzle-box-hub.css';
 
-export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string };
+export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string; isNew?: boolean };
 
 // One colour per puzzle, matching the sticker each game gives on its results screen.
-export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0' };
+export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a' };
 
 const art = { viewBox: '0 0 240 150', 'aria-hidden': true as const, focusable: 'false' as const };
 const star = 'm0-18 5.3 11.3 12.4 1.6-9 8.6 2.2 12.3L0 9.8l-10.9 6 2.2-12.3-9-8.6 12.4-1.6z';
 
+/** Places one of the games' own drawings inside a preview. */
+const at = (x: number, y: number, size: number, drawing: ReactNode) => <svg x={x} y={y} width={size} height={size} className="pj-inner">{drawing}</svg>;
+
 const previews: Record<string, ReactNode> = {
+  'horse-hop': <svg {...art}>
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={24 + (i % 4) * 49} y={26 + Math.floor(i / 4) * 49} width="46" height="46" rx="8" fill={(i % 4 + Math.floor(i / 4)) % 2 ? '#8cc46d' : '#a8d58a'} />)}
+    {at(27, 28, 42, <Horse />)}{at(127, 80, 36, <Carrot />)}{at(176, 31, 36, <Carrot />)}{at(78, 80, 36, <Carrot />)}
+    <path d="M70 49h52v24" fill="none" stroke="#22173a" strokeWidth="4" strokeDasharray="7 6" />
+  </svg>,
+  'tangle-free': <svg {...art}>
+    <path d="M36 36h168v78h-56" fill="none" stroke={tangleColours[0]} strokeWidth="14" strokeLinejoin="round" /><path d="M36 114h56V75h56" fill="none" stroke={tangleColours[1]} strokeWidth="14" strokeLinejoin="round" />
+    {[[36, 36, 0], [148, 114, 0], [36, 114, 1], [148, 75, 1]].map(([x, y, pair]) => <g key={`${x}-${y}`} transform={`translate(${x - 23} ${y - 23}) scale(.46)`}><TanglePicture pair={pair} /></g>)}
+  </svg>,
+  'what-changed': <svg {...art}>
+    <path d="M16 116h208v10H16z" fill="#8a5a33" />
+    {at(22, 56, 60, <RoomThingArt thing="hat" colour={roomHex.red} />)}{at(92, 56, 60, <RoomThingArt thing="cup" colour={roomHex.blue} />)}{at(162, 52, 62, <RoomThingArt thing="kite" colour={roomHex.yellow} />)}
+    <path d="M108 34c0-22 28-20 26-2-1 10-13 9-13 18" fill="none" stroke="#a8327a" strokeWidth="7" strokeLinecap="round" />
+  </svg>,
   // Circle, square, square; circle, square, and what comes next?
   'pattern-detective': <svg {...art}>
     <circle cx="48" cy="44" r="20" fill="#e8503a" /><rect x="101" y="25" width="38" height="38" rx="5" fill="#2f80ed" /><rect x="173" y="25" width="38" height="38" rx="5" fill="#2f80ed" />
@@ -52,10 +70,11 @@ export function PuzzleBoxHub({ games }: { games: readonly PuzzleBoxGame[] }) {
     <div className="pj-body">
       <Say guide={<Fox />}><p>{tip}</p></Say>
       <ul className="pj-tray">
-        {games.map((game) => {
+        {games.map((game, index) => {
           const stars = earned[game.slug] ?? 0;
-          return <li key={game.slug}>
+          return <li key={game.slug} style={{ ['--pj-row' as string]: index }}>
             <Link href={game.route} className={stars > 0 ? 'pj-piece pj-solved' : 'pj-piece'} style={{ ['--pj-colour' as string]: logicStickerColours[game.slug] ?? '#6b3fa0' }} data-ga-event="game_launch" data-ga-label={game.slug}>
+              {game.isNew && stars === 0 && <span className="pj-new">New</span>}
               <span className="pj-art">{previews[game.slug]}</span>
               <strong>{game.title}</strong>
               <span className="pj-desc">{game.description}</span>

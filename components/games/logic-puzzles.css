@@ -1,0 +1,47 @@
+/* Horse Hop, Tangle-Free and What Changed? (puzzle-box world). Classes are prefixed lp-.
+   Colours are fixed across site themes: dark green on grass 7:1+, brown on used squares 6.6:1,
+   ink on the hint and horse squares 12:1+, ink on white answers 16:1. */
+
+/* Horse Hop: a grass field with ponds */
+.lp-field{display:grid;gap:4px;width:100%;margin:0 auto;padding:10px;border-radius:18px;background:#2f5d34}
+.lp-square,.lp-pond{aspect-ratio:1;border-radius:10px}
+.lp-square{display:grid;place-items:center;border:0;padding:0;background:#a8d58a;color:#1d3a20;font:700 clamp(17px,4.4vw,24px) var(--z-font-display),sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lp-dark{background:#8cc46d}
+.lp-square svg{width:78%;height:78%;pointer-events:none}
+.lp-pond{background:radial-gradient(ellipse at 50% 55%,transparent 0 22%,#d8effa 23% 27%,transparent 28% 42%,#d8effa 43% 47%,transparent 48%),#6fb7dc}
+.lp-used{background:#d9b48a;color:#4a2c12}
+.lp-here{background:#ffe39a}
+.lp-can{cursor:pointer;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px var(--gk-ink)}
+.lp-hint{box-shadow:inset 0 0 0 7px #f4b63f,inset 0 0 0 9px var(--gk-ink);animation:lp-pulse 1s ease-in-out infinite}
+.lp-square:focus-visible{outline:4px solid #ffd04f;outline-offset:1px}
+@keyframes lp-pulse{50%{scale:.92}}
+
+/* Tangle-Free: string on a cream board */
+.lp-board{position:relative;width:min(100%,460px);margin:4px auto;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fffaf0;box-shadow:0 0 0 4px var(--gk-soft-edge);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lp-board>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lp-cells{position:absolute;inset:0;display:grid}
+.lp-cells button{border:0;padding:0;background:none;cursor:pointer}
+.lp-cells button:focus-visible{outline:4px solid var(--gk-ink);outline-offset:-5px;border-radius:16px}
+.lp-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* What Changed?: a room behind a curtain */
+.lp-room{position:relative;width:100%;aspect-ratio:36/25;border-radius:16px;overflow:hidden}
+.lp-room>svg{position:absolute;inset:0;width:100%;height:100%}
+.lp-shut{aspect-ratio:36/12}
+.lp-curtain{position:absolute;inset:0;background:linear-gradient(#f4b63f 0 9%,transparent 9%),repeating-linear-gradient(90deg,#8f2c3c 0 5%,#a83a4c 5% 10%)}
+.lp-thing{position:absolute;width:20%;height:27%;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:none;-webkit-tap-highlight-color:transparent}
+.lp-thing svg{width:100%;height:100%;pointer-events:none}
+button.lp-thing{cursor:pointer}
+button.lp-thing[aria-disabled=true]{cursor:default}
+button.lp-thing:focus-visible{outline:4px solid var(--gk-ink);outline-offset:-2px}
+.lp-found{background:rgba(255,255,255,.75);box-shadow:0 0 0 4px #2f7d3c}
+.lp-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lp-answers button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;padding:8px;border:0;border-radius:16px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge);color:var(--gk-ink);font:700 16px var(--z-font-body),system-ui,sans-serif;cursor:pointer}
+.lp-answers button:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.lp-answers button[disabled]{opacity:.45;cursor:default}
+.lp-answers svg{width:52px;height:52px}
+.lp-swatch{width:40px;height:40px;border-radius:50%;border:3px solid var(--gk-ink)}
+
+/* Small phones: give the boards the full width so squares stay big enough to touch. */
+@media (max-width:420px){.lp-wide{padding-left:8px;padding-right:8px}.lp-field{padding:7px;gap:3px}}
+@media (prefers-reduced-motion:reduce){.lp-hint{animation:none}}
