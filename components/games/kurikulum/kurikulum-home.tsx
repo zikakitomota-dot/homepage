@@ -59,7 +59,7 @@ export function KurikulumHome() {
           <span className="zgk-year-num"><span>Tahun</span>2</span>
           <span className="zgk-year-body">
             <span className="zgk-year-title">Naik roket!</span>
-            <span className="zgk-year-text">Terbang ke planet subjek. Matematik sudah dibuka.</span>
+            <span className="zgk-year-text">Terbang ke planet subjek. Matematik dan Sains sudah dibuka.</span>
             <span className="zgk-track" aria-hidden="true"><i /><i /><i /><i /><Rocket className="h-6 w-6" /></span>
           </span>
         </Link>

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { indexedCurriculumRoutes } from '@/lib/learning/curriculum';
 import { matematikRoutes } from '@/lib/learning/matematik';
-import { openRooms } from '@/lib/learning/kilang-coklat';
+import { rooms } from '@/lib/learning/kilang-coklat';
+import { stations } from '@/lib/learning/makmal-cipta';
+import { kilangPath, makmalPath } from '@/lib/learning/tahun-2';
 import { beritaRoutes } from '@/lib/learning/bilik-berita';
 import { posterRoutes } from '@/lib/learning/studio-poster';
 import { konsertRoutes } from '@/lib/learning/pentas-konsert';
@@ -19,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   return [
     ...indexedCurriculumRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...openRooms.map(room => ({ url: baseUrl + room.route, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...[kilangPath, makmalPath, ...[...rooms, ...stations].map(place => place.route)].map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...matematikRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...beritaRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...posterRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),

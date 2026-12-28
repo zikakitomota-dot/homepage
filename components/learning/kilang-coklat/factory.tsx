@@ -15,13 +15,10 @@ export function Factory() {
   return <div className="kc kc-factory" lang={lang}>
     <Roof />
     <div className="kc-build">
-      <div className="kc-sign"><Koko /><div><h2>{L('Selamat datang!', 'Welcome!')}</h2><p>{L('Saya Koko. Jom mula di Dulang Darab!', 'I’m Koko. Let’s start at Times Trays!')}</p></div></div>
+      <div className="kc-sign"><Koko /><div><h2>{L('Selamat datang!', 'Welcome!')}</h2><p>{L('Saya Koko. Semua bilik sudah dibuka. Pilih satu!', 'I’m Koko. Every room is open. Pick one!')}</p></div></div>
       <ul className="kc-rooms">{rooms.map((r) => {
-        const stars = r.game ? gameStars(progress?.games[r.game]) : 0;
-        const label = <><b>{r.name[lang]}</b><span>{r.text[lang]}</span></>;
-        return <li key={r.id}>{r.route
-          ? <Link href={r.route} className="kc-room kc-open"><RoomArt id={r.id} /><div>{label}<strong>{stars ? L(`★ ${stars} daripada 9 bintang`, `★ ${stars} of 9 stars`) : L('Main →', 'Play →')}</strong></div></Link>
-          : <div className="kc-room"><RoomArt id={r.id} /><div>{label}<small>{L('Akan datang', 'Coming soon')}</small></div></div>}</li>;
+        const stars = gameStars(progress?.games[r.game]);
+        return <li key={r.id}><Link href={r.route} className="kc-room kc-open"><RoomArt id={r.id} /><div><b>{r.name[lang]}</b><span>{r.text[lang]}</span><strong>{stars ? L(`★ ${stars} daripada 9 bintang`, `★ ${stars} of 9 stars`) : L('Main →', 'Play →')}</strong></div></Link></li>;
       })}</ul>
     </div>
     <div className="kc-ground" />

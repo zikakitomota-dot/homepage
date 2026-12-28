@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
-import { openRooms } from '@/lib/learning/kilang-coklat';
+import { rooms } from '@/lib/learning/kilang-coklat';
+import { stations } from '@/lib/learning/makmal-cipta';
 import { laluanPath } from '@/lib/learning/laluan';
 import { bi } from '@/lib/learning/lang';
 import { misiPath, openPlanets, planets } from '@/lib/learning/tahun-2';
@@ -19,8 +20,10 @@ export function MisiPage() {
     <section className="px-3 py-8 sm:px-6 sm:py-12" aria-label="Misi Tahun 2"><RocketHub /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
       <Fold title={<T t={bi('Senarai semua aktiviti', 'List of all activities')} />}>
-        <h4 className="font-bold text-foreground"><T t={bi('Matematik: Kilang Coklat', 'Mathematics: Chocolate Factory')} /></h4>
-        <ul>{openRooms.map((r) => <li key={r.id}><Link href={r.route!} className="inline-flex min-h-[44px] items-center underline underline-offset-4"><T t={r.name} /></Link></li>)}</ul>
+        {[{ title: bi('Matematik: Kilang Coklat', 'Mathematics: Chocolate Factory'), places: rooms }, { title: bi('Sains: Makmal Cipta', 'Science: Inventor’s Lab'), places: stations }].map(({ title: subject, places }) => <div key={subject.ms}>
+          <h4 className="font-bold text-foreground"><T t={subject} /></h4>
+          <ul>{places.map((r) => <li key={r.id}><Link href={r.route} className="inline-flex min-h-[44px] items-center underline underline-offset-4"><T t={r.name} /></Link>: <T t={r.text} /></li>)}</ul>
+        </div>)}
       </Fold>
       <Fold title={<T t={bi('Kurikulum mana yang diikuti?', 'Which curriculum does it follow?')} />}><p><T t={bi(`Tahun 2 mengikut KSSR (Semakan 2017), iaitu kurikulum murid Tahun 2 sekarang. Tahun 1 pula mengikut Kurikulum Persekolahan 2027. Sebab itu kedua-dua tahun ada peta yang berbeza. Subjek: ${planets.map((p) => p.subject.ms).join(', ')}. Subjek lain sedang dibina.`, `Year 2 follows KSSR (2017 revision), the curriculum Year 2 pupils use now. Year 1 follows the 2027 school curriculum. That is why each year has its own map. Subjects: ${planets.map((p) => p.subject.en).join(', ')}. The other subjects are being built.`)} /></p><p><Link href={laluanPath}><T t={bi('Pergi ke Laluan Tahun 1', 'Go to the Year 1 train map')} /></Link></p></Fold>
       <Fold title={<T t={bi('Apakah maksud lencana dan bintang?', 'What do the badges and stars mean?')} />}><p><T t={bi('Satu planet memberi satu lencana selepas satu permainan di sana selesai. Bintang dan lencana ialah ganjaran permainan, bukan Tahap Penguasaan rasmi.', 'A planet gives one badge after one game there is finished. Stars and badges are game rewards, not an official mastery level (Tahap Penguasaan).')} /></p></Fold>

@@ -17,7 +17,6 @@
 .kc-room>div{flex:1;padding:9px 12px 12px;line-height:1.25}
 .kc-room b{display:block;font:700 clamp(16px,2vw,19px)/1.15 var(--z-font-display),sans-serif}
 .kc-room span{display:block;margin-top:2px;color:#6d4030;font-size:14px;font-weight:700}
-.kc-room small{display:inline-block;margin-top:7px;border:1.5px dashed #a07a68;border-radius:99px;padding:2px 9px;color:#6d4030;font-size:13px;font-weight:700}
 .kc-room strong{display:block;margin-top:7px;font-size:16px}
 .kc-open{transition:transform .15s}
 .kc-open:hover{transform:translateY(-3px)}

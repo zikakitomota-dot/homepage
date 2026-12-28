@@ -6,6 +6,7 @@ import { addLine, checkSecond, checkTray, countHint, dulangLevels, dulangVisit, 
 import { kilangPath, recordGame, starsFor, type Answer, type Level } from '@/lib/learning/tahun-2';
 import type { Bi } from '@/lib/learning/lang';
 import { useLang } from '../lang';
+import { useSteadyDrag } from '../tahun-2/use-steady-drag';
 import { useTahun2 } from '../tahun-2/use-tahun-2';
 import { Customer, Koko, Star } from './art';
 import './kilang-coklat.css';
@@ -44,6 +45,7 @@ export function DulangDarabGame() {
   }, [stage, index, visit]);
   useEffect(() => { if (step === 'right') forward.current?.focus({ preventScroll: true }); else if (step !== 'build') bubble.current?.focus({ preventScroll: true }); }, [step]);
 
+  useSteadyDrag(shell, stage);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const load = (r: DulangRound, i: number) => { setPoured(0); setFirst(null); setGold(false); const s = startTray(r); setIndex(i); setRows(s.rows); setCols(s.cols); setStep('build'); setWrong([]); setHint(null); };
