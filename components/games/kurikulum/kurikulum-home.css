@@ -16,6 +16,9 @@
   box-shadow: 0 6px 0 #0f2259;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
+.zgk-year-two { margin-top: 16px; background: #103d4d; box-shadow: 0 6px 0 #061e27; }
+.zgk-year-two .zgk-year-num { background: #ef5b3f; }
+.zgk-year-two .zgk-track i { background: #103d4d; }
 .zgk-year:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #0f2259; }
 .zgk-year:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f2259; }
 .zgk-year:focus-visible { outline: 4px solid var(--z-ink); outline-offset: 3px; }

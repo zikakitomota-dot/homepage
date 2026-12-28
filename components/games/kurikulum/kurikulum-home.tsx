@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { BookOpen, Lock, TrainFront } from 'lucide-react';
+import { BookOpen, Lock, Rocket, TrainFront } from 'lucide-react';
 import { inApp } from '@/lib/games-app/app-links';
 import { laluanPath, openSubjects } from '@/lib/learning/laluan';
+import { misiPath } from '@/lib/learning/tahun-2';
 import '@/app/games/play/games-play.css';
 import './kurikulum-home.css';
 
@@ -29,7 +30,7 @@ const worldText: Record<string, string> = {
   pj: 'Bangun, bergerak dan tiru Jojo',
 };
 
-const laterYears = [2, 3, 4, 5, 6];
+const laterYears = [3, 4, 5, 6];
 
 export function KurikulumHome() {
   return (
@@ -54,7 +55,16 @@ export function KurikulumHome() {
           </span>
         </Link>
 
-        <h2 className="zgk-heading">Terus main</h2>
+        <Link href={inApp(misiPath)} className="zgk-year zgk-year-two">
+          <span className="zgk-year-num"><span>Tahun</span>2</span>
+          <span className="zgk-year-body">
+            <span className="zgk-year-title">Naik roket!</span>
+            <span className="zgk-year-text">Terbang ke planet subjek. Matematik sudah dibuka.</span>
+            <span className="zgk-track" aria-hidden="true"><i /><i /><i /><i /><Rocket className="h-6 w-6" /></span>
+          </span>
+        </Link>
+
+        <h2 className="zgk-heading">Dunia Tahun 1</h2>
         <section aria-label="Dunia Tahun 1" className="zgp-grid zgk-worlds">
           {openSubjects.map((subject) => (
             <Link key={subject.id} href={inApp(subject.world!.route)} className="zgp-tile" style={worldStyle[subject.id]}>

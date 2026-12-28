@@ -1,0 +1,45 @@
+/* Misi Tahun 2: the rocket hub. Fixed colours, so site themes never recolour it. Prefix m2-. */
+.m2{max-width:1060px;margin:0 auto;border-radius:28px;overflow:clip;background:#103d4d;color:#fff6e2;font-family:var(--z-font-body),system-ui,sans-serif}
+.m2 *{box-sizing:border-box;min-width:0}
+.m2 p,.m2 h2,.m2 ul{margin:0;padding:0;list-style:none}
+.m2-bar{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:18px 20px 0}
+.m2-bar h2{font:700 clamp(24px,3.4vw,32px)/1.1 var(--z-font-display),sans-serif}
+.m2-log{display:flex;align-items:center;gap:10px;border-radius:14px;background:#fff6e2;color:#143440;padding:8px 14px!important;font-size:15px;font-weight:700}
+.m2-pips{display:flex;gap:5px}
+.m2-pips i{width:16px;height:16px;border-radius:50%;border:2.5px solid #143440}
+.m2-pips .m2-on{background:#ef5b3f}
+.m2-sky{position:relative;aspect-ratio:1000/600;container-type:inline-size}
+.m2-back{position:absolute;inset:0;width:100%;height:100%}
+.m2-phone{display:none}
+.m2-spot{position:absolute;left:var(--wx);top:var(--wy);transform:translateX(-50%)}
+.m2-planet{display:grid;justify-items:center;border:0;border-radius:18px;background:none;color:inherit;padding:0;font:inherit;line-height:1.2;cursor:pointer}
+.m2-planet svg{display:block;width:12.4cqw;height:12.4cqw;overflow:visible;transition:transform .2s}
+.m2-planet:hover svg,.m2-planet[aria-pressed=true] svg{transform:scale(1.07)}
+.m2-planet:focus-visible{outline:4px solid #ffd45c;outline-offset:6px}
+.m2-planet b,.m2-planet span,.m2-planet small{white-space:nowrap;text-shadow:0 0 5px #103d4d,0 0 5px #103d4d,0 0 3px #103d4d}
+.m2-planet b{margin-top:12px;font:700 clamp(16px,2vw,20px)/1.15 var(--z-font-display),sans-serif}
+.m2-planet span{color:#c6e8ea;font-size:14px;font-weight:700}
+.m2-planet small{color:#ffd45c;font-size:13px;font-weight:700}
+.m2-planet[aria-pressed=true] b{color:#ffd45c}
+.m2-rocket{position:absolute;z-index:3;left:var(--wx);top:var(--wy);width:clamp(54px,7.4cqw,74px);aspect-ratio:1;margin:calc(clamp(54px,7.4cqw,74px)/-2) 0 0 calc(clamp(54px,7.4cqw,74px)/-2);transform:rotate(var(--wr));transition:left 1s cubic-bezier(.5,0,.3,1),top 1s cubic-bezier(.5,0,.3,1),transform .5s;pointer-events:none}
+.m2-rocket svg{width:100%;height:100%;overflow:visible}
+.m2-land{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff6e2;color:#143440;padding:16px 20px;min-height:86px;font-size:16px;line-height:1.4}
+.m2-name{font:700 22px/1.2 var(--z-font-display),sans-serif}
+.m2-go,.m2-soon{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:16px;font:700 18px var(--z-font-display),sans-serif}
+.m2-go{background:#d8402a;color:#fff;text-decoration:none;box-shadow:0 5px 0 #8f2415}
+.m2-go:hover{background:#c43520}
+.m2-go:focus-visible{outline:4px solid #143440;outline-offset:3px}
+.m2-soon{background:#e4dac3;color:#3f4d50}
+:root[data-theme='night'] .m2{box-shadow:0 0 0 2px #555}
+@media (max-width:1000px){.m2-sky{aspect-ratio:1000/690}}
+@media (max-width:760px){
+  .m2-sky{aspect-ratio:360/1190}
+  .m2-wide{display:none}.m2-phone{display:block}
+  .m2-spot{left:var(--px);top:var(--py)}
+  .m2-planet svg{width:28cqw;height:28cqw}
+  .m2-planet b{margin-top:8px}
+  .m2-rocket{left:var(--px);top:var(--py);transform:rotate(var(--pr))}
+  .m2-land{padding:12px 16px 16px}
+  .m2-go,.m2-soon{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.m2-rocket,.m2-planet svg{transition:none}}
