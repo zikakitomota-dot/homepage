@@ -1,0 +1,82 @@
+/* Hidden Blocks, Make the Number, Weigh It Up, Ten-Second Bell and Flag Flash. Classes are prefixed lg-;
+   colours come from each game's world or are fixed, so they hold in every site theme: ink on white 14:1+,
+   ink on parcel brown 7:1, white on the curtain 8:1, white on the flag card backs 7:1. */
+.lg-card{border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.lg-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lg-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lg-tools .gk-btn{flex:1 1 130px;max-width:220px;font-size:17px;padding:8px 10px}
+.lg-number{min-width:72px;min-height:72px;padding:0 12px;border:0;border-radius:16px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-line);color:var(--gk-ink);font:700 30px var(--z-font-display),sans-serif;cursor:pointer;touch-action:manipulation}
+.lg-number[aria-pressed=true],.lg-picked{background:var(--gk-gold);box-shadow:0 5px 0 var(--gk-gold-edge),inset 0 0 0 3px var(--gk-ink)}
+.lg-number[aria-disabled=true]{cursor:default}
+.lg-number[aria-disabled=true]:not(.lg-picked){opacity:.45}
+.lg-number:focus-visible,.lg-parcel:focus-visible,.lg-flag-card:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+
+/* Hidden Blocks */
+.lg-pile{padding:12px}
+.lg-pile svg{display:block;width:100%;height:auto;max-height:300px}
+.lg-height{font:700 20px var(--z-font-display),sans-serif}
+
+/* Make the Number */
+.lg-target{display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px}
+.lg-target b{padding:10px 20px;border-radius:16px;background:var(--gk-ink);color:var(--gk-gold);font-size:46px;line-height:1}
+.lg-tiles{min-height:77px}
+.lg-sign{min-width:64px;min-height:64px;padding:0;border-radius:50%}
+
+/* Weigh It Up */
+.lg-scale{position:relative;overflow:hidden}
+.lg-half{position:absolute;top:0;bottom:0;width:50%;padding:14px}
+.lg-half[data-side=left]{left:0}.lg-half[data-side=right]{right:0}
+.lg-half span{display:grid;place-items:center;height:84px;border:3px dashed #7d9179;border-radius:16px;font-weight:800;font-size:15px;color:var(--gk-accent-edge)}
+.lg-over{background:#fff0bd}
+.lg-beam{position:relative;height:12px;margin:max(118px,calc(var(--lg-most) * 11px + 60px)) 12% 0;border-radius:9px;background:var(--gk-accent);transition:rotate .6s}
+.lg-pan{position:absolute;bottom:10px;width:46%;min-height:20px;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:6px;padding:0 2px 6px;border-bottom:10px solid var(--gk-accent-edge);border-radius:0 0 18px 18px;transition:rotate .6s}
+.lg-pan[data-side=left]{left:-9%}.lg-pan[data-side=right]{right:-9%}
+.lg-post{width:16px;height:70px;margin:-6px auto 0;background:var(--gk-accent-edge)}
+.lg-foot{width:46%;height:14px;margin:0 auto;border-radius:9px 9px 0 0;background:var(--gk-accent-edge)}
+.lg-parcel{display:grid;place-items:center;flex:none;width:62px;height:62px;padding:0;border:0;border-radius:14px;background:#d9a566;box-shadow:0 5px 0 #a06f35,inset 0 0 0 2px #a06f35;color:#1f2a22;font:700 24px var(--z-font-display),sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lg-parcel[aria-disabled=true]{cursor:default}
+.lg-parcel[aria-pressed=true],.lg-opened{background:var(--gk-gold);box-shadow:0 5px 0 var(--gk-gold-edge),inset 0 0 0 3px #1f2a22}
+.lg-pan .lg-parcel{width:44px;height:44px;border-radius:10px;font-size:18px}
+.lg-plain{opacity:.35}.lg-lifted{opacity:.25}
+.lg-floor{min-height:72px;align-items:center}
+.lg-note{font-weight:700;font-size:15px}
+.lg-answer{display:flex;align-items:center;justify-content:center;gap:14px;min-height:88px;padding:10px;border:4px dashed var(--gk-gold-edge);border-radius:18px;background:#fff8e1;font:700 18px/1.25 var(--z-font-display),sans-serif;text-align:center}
+.lg-answer.lg-over{background:#ffe08a}
+
+/* Ten-Second Bell */
+.lg-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;height:170px;border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);font-weight:700;font-size:17px;text-align:center}
+.lg-clock b{font:700 64px/1.1 var(--z-font-display),sans-serif}
+.lg-curtain{background:repeating-linear-gradient(90deg,#8f2c3c 0 5%,#a83a4c 5% 10%);color:#fff}
+.lg-curtain span{font:700 32px var(--z-font-display),sans-serif}
+.lg-bell{min-height:66px}
+.lg-goes{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.lg-goes li{display:grid;grid-template-columns:48px minmax(0,1fr) 56px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.lg-bar{position:relative;height:22px;border-radius:9px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.lg-bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--gk-accent)}
+.lg-bar u{position:absolute;top:-5px;bottom:-5px;left:66.6%;width:4px;margin-left:-2px;background:var(--gk-ink);box-shadow:0 0 0 1px #fff}
+.lg-key{margin:0;font-size:14px;color:var(--gk-muted);text-align:center}
+
+/* Flag Flash */
+.lg-flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:520px;margin:0 auto}
+.lg-flags[data-flags="4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:400px}
+.lg-flag-card{display:flex;flex-direction:column;padding:8px 6px 6px;border:0;border-radius:12px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge);color:var(--gk-ink);text-align:center}
+button.lg-flag-card{cursor:pointer;touch-action:manipulation}
+button.lg-flag-card[aria-disabled=true]{cursor:default}
+.lg-flag{display:grid;place-items:center;width:100%;aspect-ratio:3/2}
+.lg-flag img{width:auto;height:auto;max-width:100%;max-height:100%;filter:drop-shadow(0 0 1px rgba(19,41,61,.75))}
+.lg-flag svg{width:46%;height:auto;color:var(--gk-gold)}
+.lg-flag-name{display:grid;place-items:center;flex:1;min-height:38px;font:700 15px/1.2 var(--z-font-body),system-ui,sans-serif}
+.lg-back{background:var(--gk-accent);box-shadow:0 5px 0 var(--gk-accent-edge);color:#fff}
+.lg-got{box-shadow:0 5px 0 var(--gk-gold-edge),0 0 0 4px var(--gk-gold)}
+
+@media (max-width:560px){
+  /* Room for the longest message, so the scale does not jump while dragging. */
+  .lg-weigh .gk-say{min-height:88px}
+  .lg-beam{margin-top:max(112px,calc(var(--lg-most) * 24px + 44px))}
+  .lg-pan .lg-parcel{width:40px;height:40px}.lg-pan{gap:5px}
+  .lg-parcel{width:56px;height:56px}
+  .lg-number{min-width:62px;min-height:64px;padding:0 8px;font-size:26px}
+  .lg-flags{gap:9px}
+  .lg-flag-name{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.lg-beam,.lg-pan{transition:none}}

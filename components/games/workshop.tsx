@@ -1,7 +1,7 @@
 'use client';
 
 // Maths as a toy workshop: each game builds one toy for the shelf (a block tower for addition, a
-// train for subtraction, an abacus for number sense, a shape sorter for shapes). A toy that has not
+// train for subtraction, an abacus for number sense, a shape sorter for shapes, and so on). A toy that has not
 // been built yet stands on the shelf as a blueprint.
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
@@ -20,6 +20,8 @@ export const workshopToys: Record<string, { name: string; colour: string; mark: 
   'subtraction-level-1': { name: 'Toy train', colour: '#1d7a43', mark: '−' },
   'number-sense': { name: 'Abacus', colour: '#1f4f8a', mark: '12' },
   'shapes-and-geometry': { name: 'Shape sorter', colour: '#6b2fb3', mark: '△' },
+  'hidden-blocks': { name: 'Puzzle cube', colour: '#8a5300', mark: '?' },
+  'make-the-number': { name: 'Rocket', colour: '#1f6f8b', mark: '=' },
 };
 
 const blue = '#1f4f8a';
@@ -39,6 +41,20 @@ export function ToyArt({ slug, built, size = 112 }: { slug: string; built: boole
     return built
       ? <svg {...props}><rect x="14" y="14" width="92" height="96" rx="6" fill="#a8742a" /><rect x="22" y="22" width="76" height="80" rx="3" fill="#fff4dc" /><g stroke="#7d531c" strokeWidth="2.5"><path d="M22 40h76M22 62h76M22 84h76" /></g>{rows.map((beads, r) => beads.map((x, i) => <circle key={`${r}-${i}`} cx={x} cy={40 + r * 22} r="8" fill={['#e8503a', '#2f80ed', '#27ae60'][r]} />))}<circle cx="88" cy="40" r="8" fill="#e8503a" opacity=".35" /></svg>
       : <svg {...props}><rect x="14" y="14" width="92" height="96" rx="6" {...line} strokeWidth="3" strokeDasharray="6 5" /><g stroke={blue} strokeWidth="2"><path d="M14 40h92M14 62h92M14 84h92" /></g>{rows.map((beads, r) => beads.map((x, i) => <circle key={`${r}-${i}`} cx={x} cy={40 + r * 22} r="7" {...line} />))}</svg>;
+  }
+  if (slug === 'hidden-blocks') {
+    // Three faces of a cube, each cut into four squares.
+    const face = 'M60 14 104 37 60 60 16 37zM16 37 60 60V112L16 88zM104 37 60 60V112L104 88z';
+    const cuts = 'M38 25.5 82 48.5M82 25.5 38 48.5M16 62.500 60 86 104 62.500M38 48.500V100M82 48.500V100';
+    return built
+      ? <svg {...props}><path d="M60 14 82 25.5 60 37 38 25.5z" fill="#ffce00" /><path d="M38 25.5 60 37 38 48.5 16 37z" fill="#e8503a" /><path d="M82 25.5 104 37 82 48.5 60 37z" fill="#2f80ed" /><path d="M60 37 82 48.5 60 60 38 48.5z" fill="#27ae60" /><path d="M16 37 38 48.5V74L16 62.5z" fill="#2f80ed" /><path d="M38 48.5 60 60V86L38 74z" fill="#ffce00" /><path d="M16 62.5 38 74V100L16 88z" fill="#27ae60" /><path d="M38 74 60 86V112L38 100z" fill="#e8503a" /><path d="M104 37 82 48.5V74L104 62.5z" fill="#27ae60" /><path d="M82 48.5 60 60V86L82 74z" fill="#e8503a" /><path d="M104 62.5 82 74V100L104 88z" fill="#ffce00" /><path d="M82 74 60 86V112L82 100z" fill="#2f80ed" /><path d={`${face}${cuts}`} fill="none" stroke="#1a1a1a" strokeWidth="3" strokeLinejoin="round" /></svg>
+      : <svg {...props}><path d={face} {...line} strokeWidth="3" strokeDasharray="6 5" /><path d={cuts} {...line} strokeWidth="2" /></svg>;
+  }
+  if (slug === 'make-the-number') {
+    const body = 'M60 8C80 26 84 52 80 86H40C36 52 40 26 60 8z'; const fins = 'M39 60 20 84V102L41 88zM81 60l19 24v18L79 88z';
+    return built
+      ? <svg {...props}><path d="M48 90h24l-6 22-6-9-6 9z" fill="#ff9d2e" /><path d={fins} fill="#2f80ed" /><path d={body} fill="#e8503a" /><path d="M60 8c8 7 13 16 16 26H44C47 24 52 15 60 8z" fill="#ffce00" /><circle cx="60" cy="54" r="13" fill="#fff" stroke="#1a1a1a" strokeWidth="3" /><path d="M54 51h12M54 57h12" stroke="#1a1a1a" strokeWidth="3" strokeLinecap="round" /><rect x="42" y="82" width="36" height="9" rx="3" fill="#1a1a1a" /></svg>
+      : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={body} /><path d={fins} /></g><g {...line}><path d="M44 34h32M48 92l6 20 6-9 6 9 6-20" /><circle cx="60" cy="54" r="13" /></g></svg>;
   }
   return built
     ? <svg {...props}><rect x="14" y="44" width="92" height="64" rx="6" fill="#6b2fb3" /><g fill="#3e1a6b"><circle cx="38" cy="66" r="8" /><rect x="54" y="58" width="16" height="16" /><path d="M88 58l9 16H79z" /></g><circle cx="38" cy="28" r="11" fill="#e8503a" /><rect x="56" y="18" width="20" height="20" fill="#2f80ed" /><path d="M92 16l12 22H80z" fill="#ffce00" stroke="#1a1a1a" strokeWidth="1.5" /></svg>

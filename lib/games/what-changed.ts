@@ -1,6 +1,6 @@
 // What Changed?: look at a room, answer two questions with the curtain closed, then tap what changed.
 // Rooms are made at random, so there is a new one every time.
-import type { LogicDifficulty } from './logic-levels';
+import { shuffle, slipStars, type LogicDifficulty } from './logic-levels';
 
 export const WHAT_CHANGED_ID = 'what-changed';
 export const CHANGED_STARS_KEY = 'zalea-what-changed-v1';
@@ -23,15 +23,6 @@ const spots: Record<LogicDifficulty, readonly number[]> = {
 };
 
 type Random = () => number;
-function shuffle<T>(list: readonly T[], random: Random): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
 // Pairs that look alike to some colour-blind children are never swapped for each other.
 const alike: readonly (readonly [RoomColour, RoomColour])[] = [['red', 'green'], ['pink', 'white']];
 export const easyToTellApart = (a: RoomColour, b: RoomColour) => a !== b && !alike.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
@@ -60,9 +51,7 @@ export function createRoom(difficulty: LogicDifficulty, random: Random = Math.ra
 }
 
 /** Up to one slip still earns three stars across the three rooms, up to five earns two. */
-export function changedStars(slips: number) {
-  return slips <= 1 ? 3 : slips <= 5 ? 2 : 1;
-}
+export const changedStars = slipStars;
 
 export function sameItem(a: RoomItem, b: RoomItem) {
   return a.thing === b.thing && a.colour === b.colour;

@@ -38,6 +38,7 @@
     "test:english-storybook": "node --test scripts/english-storybook.test.mjs",
     "test:car-park-escape": "node --test scripts/car-park-escape.test.mjs",
     "test:logic-puzzles": "node --test scripts/logic-puzzles.test.mjs",
+    "test:level-games": "node --test scripts/level-games.test.mjs",
     "test:wobbly-hotel": "node --test scripts/wobbly-hotel.test.mjs",
     "test:breakfast-room": "node --test scripts/breakfast-room.test.mjs",
     "test:front-desk": "node --test scripts/front-desk.test.mjs",

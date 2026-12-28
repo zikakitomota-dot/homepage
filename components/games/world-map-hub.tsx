@@ -1,6 +1,6 @@
 'use client';
 
-// The Geography hub as a world map: a route joins four numbered pins, one per game, with a boarding pass
+// The Geography hub as a world map: a route joins the numbered pins, one per game, with a boarding pass
 // for each trip below. Finishing a trip stamps its boarding pass, the same stamp the passport keeps.
 import Link from 'next/link';
 import { ArrowRight, Check, Plane } from 'lucide-react';
@@ -13,14 +13,15 @@ import './world-map-hub.css';
 
 export type TripGame = { slug: string; title: string; description: string; detail: string; route: string };
 
-/** Where each pin stands on the 864 × 360 map: North America, the South Atlantic, Southeast Asia and western Europe. */
+/** Where each pin stands on the 864 × 360 map: North America, the South Atlantic, Southeast Asia, western Europe and Australia. */
 const pins: Record<string, { x: number; y: number }> = {
   'continent-explorer': { x: 192, y: 112 },
   'ocean-explorer': { x: 376, y: 276 },
   'flag-detective': { x: 676, y: 208 },
   'landmark-explorer': { x: 440, y: 102 },
+  'flag-flash': { x: 776, y: 296 },
 };
-const route = 'M192 112C190 220 280 290 376 276S600 300 676 208S560 40 440 102';
+const route = 'M192 112C190 220 280 290 376 276S600 300 676 208S560 40 440 102C540 20 800 60 776 296';
 
 export function WorldMapHub({ games }: { games: readonly TripGame[] }) {
   const earned = useEarnedStars('geography');

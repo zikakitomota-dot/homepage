@@ -1,7 +1,7 @@
 // Science as an explorer's field notebook: each finished game pastes a specimen card (its sticker) into
 // the notebook. The hub is the nature camp (nature-camp.tsx).
-import type { ReactNode } from 'react';
-import { Droplet, Feather, Leaf, Shell, type LucideIcon } from 'lucide-react';
+import type { ReactNode, Ref } from 'react';
+import { Droplet, Feather, Leaf, Mountain, Shell, type LucideIcon } from 'lucide-react';
 import { Sticker } from '@/components/games/kit/kit';
 import '@/components/games/kit/game-kit.css';
 import './field-notebook.css';
@@ -12,6 +12,7 @@ export const scienceSpecimens: Record<string, { name: string; colour: string; Ic
   'living-or-non-living': { name: 'Leaf', colour: '#3f7d3a', Icon: Leaf },
   'five-senses-explorer': { name: 'Shell', colour: '#1f6f8b', Icon: Shell },
   'weather-explorer': { name: 'Raindrop', colour: '#2f5ea8', Icon: Droplet },
+  'weigh-it-up': { name: 'Rock', colour: '#5f6b75', Icon: Mountain },
 };
 
 /** The specimen card shown on a game's results screen. */
@@ -27,10 +28,10 @@ export function SpecimenCard({ slug, isNew }: { slug: string; isNew: boolean }) 
 }
 
 /** The notebook cover used on each game's intro screen. */
-export function NotebookCover({ icon, title, titleId, detail }: { icon: ReactNode; title: string; titleId: string; detail: string }) {
+export function NotebookCover({ icon, title, titleId, detail, headingRef }: { icon: ReactNode; title: string; titleId: string; detail: string; headingRef?: Ref<HTMLHeadingElement> }) {
   return <div className="nb-cover">
     <span className="nb-cover-icon">{icon}</span>
-    <span className="nb-label"><h2 id={titleId} className="nb-heading">{title}</h2></span>
+    <span className="nb-label"><h2 id={titleId} ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="nb-heading">{title}</h2></span>
     <p>{detail}</p>
   </div>;
 }

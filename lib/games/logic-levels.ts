@@ -1,4 +1,4 @@
-// Shared by the Logic games that have Easy, Medium and Hard (Horse Hop, Tangle-Free, What Changed?).
+// Shared by the games that have Easy, Medium and Hard, such as Horse Hop, Hidden Blocks and Flag Flash.
 // Best stars per puzzle are kept on this device only.
 
 export const logicDifficulties = ['easy', 'medium', 'hard'] as const;
@@ -29,6 +29,20 @@ export function savePuzzleStars(storageKey: string, key: string, stars: number, 
 /** No hints earns three stars, a few hints two, more than that one. */
 export function hintStars(hints: number) {
   return hints === 0 ? 3 : hints <= 3 ? 2 : 1;
+}
+
+/** For games of several short rounds: one slip still earns three stars, up to five earns two. */
+export function slipStars(slips: number) {
+  return slips <= 1 ? 3 : slips <= 5 ? 2 : 1;
+}
+
+export function shuffle<T>(list: readonly T[], random: () => number = Math.random): T[] {
+  const items = [...list];
+  for (let i = items.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
 }
 
 /** The first puzzle in a level that has no stars yet, or the first one when all are done. */

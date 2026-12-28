@@ -17,6 +17,7 @@ const details: Record<string, string> = {
   'animal-habitats': '16 animals · 3 difficulties · Free',
   'living-or-non-living': '60-challenge bank · 10 per session · Free',
   'five-senses-explorer': '80 challenges · 2 modes · No timer · Free',
+  'weigh-it-up': 'New parcels every time · Easy, Medium, Hard · Free',
   'weather-explorer': '80 challenges · 2 modes · No timer · Free',
 };
 const games = gameRegistry.filter(game => game.subjectId === 'science' && game.status === 'available');

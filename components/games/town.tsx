@@ -5,7 +5,7 @@
 // buildings with a "Soon" sign until they are ready.
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Clock3, House, Scale, Store, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Bell, Clock3, House, Scale, Store, type LucideIcon } from 'lucide-react';
 import { Chip, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
 import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
 import '@/components/games/kit/game-kit.css';
@@ -20,6 +20,7 @@ export const townPlaces: Record<string, { name: string; colour: string; Icon: Lu
   'money-match': { name: 'Shop', colour: '#2f7d3c', Icon: Store },
   'daily-routine-builder': { name: 'Home', colour: '#b5462a', Icon: House },
   'needs-vs-wants': { name: 'Market', colour: '#1f6f8b', Icon: Scale },
+  'ten-second-bell': { name: 'School', colour: '#3f5f1f', Icon: Bell },
 };
 
 /** The building lighting up on a game's results screen. */
@@ -45,13 +46,13 @@ export function TownSign({ icon, title, titleId, detail, headingRef }: { icon: R
 
 const windowColour = (lit: boolean) => lit ? '#ffe27a' : '#b9c6cf';
 
-/** The street: home, clock tower, shop and market, with lit windows for finished games. */
+/** The street: home, clock tower, shop, market and school, with lit windows for finished games. */
 function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<string, boolean> }) {
   const home = lit['daily-routine-builder'] ?? false; const tower = lit['time-detective'] ?? false;
-  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false;
+  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false; const school = lit['ten-second-bell'] ?? false;
   const soon = (slug: string) => ready[slug] ? undefined : 'tw-soon';
-  return <svg viewBox="0 0 640 260" className="tw-street-art" aria-hidden="true" focusable="false">
-    <circle cx="590" cy="44" r="22" fill="#f4d58d" />
+  return <svg viewBox="0 0 800 260" className="tw-street-art" aria-hidden="true" focusable="false">
+    <circle cx="600" cy="44" r="22" fill="#f4d58d" />
     <path d="M40 60c10-12 30-12 38 0 12-4 22 4 20 14H32c-4-8 0-14 8-14z" fill="#fff" opacity=".85" />
     <path d="M380 40c8-10 24-10 31 0 10-3 18 3 16 11h-53c-3-6 0-11 6-11z" fill="#fff" opacity=".85" />
     <g className={soon('daily-routine-builder')}>
@@ -77,16 +78,24 @@ function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<st
       <circle cx="502" cy="164" r="7" fill="#d64545" /><circle cx="520" cy="164" r="7" fill="#f4b63f" /><circle cx="538" cy="164" r="7" fill="#6aa84f" />
       <rect x="560" y="146" width="36" height="22" fill={windowColour(market)} className={market ? 'tw-glow' : undefined} />
     </g>
-    <rect x="0" y="220" width="640" height="40" fill="#8a8f96" /><path d="M0 240h640" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
+    <g className={soon('ten-second-bell')}>
+      <rect x="650" y="124" width="132" height="96" fill="#f4b63f" /><path d="M642 128h148l-14-22H656z" fill="#3f5f1f" />
+      <rect x="696" y="66" width="40" height="42" fill="#fff6e6" /><path d="M688 70 716 38l28 32z" fill="#3f5f1f" />
+      <path d="M706 98c4-4 3-18 10-18s6 14 10 18z" fill={school ? '#ffc727' : '#b9c6cf'} stroke="#7d531c" strokeWidth="2" /><circle cx="716" cy="101" r="3" fill="#7d531c" />
+      <rect x="662" y="146" width="28" height="26" fill={windowColour(school)} className={school ? 'tw-glow' : undefined} /><rect x="742" y="146" width="28" height="26" fill={windowColour(school)} className={school ? 'tw-glow' : undefined} />
+      <rect x="700" y="164" width="32" height="56" fill="#3f5f1f" />
+    </g>
+    <rect x="0" y="220" width="800" height="40" fill="#8a8f96" /><path d="M0 240h800" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
   </svg>;
 }
 
 /** Where each building sits in the street, as percentages of the picture, for the tap targets and name signs. */
 const spots: Record<string, { left: number; top: number; width: number; height: number }> = {
-  'daily-routine-builder': { left: 3, top: 29, width: 21, height: 56 },
-  'time-detective': { left: 27.5, top: 7, width: 14.5, height: 78 },
-  'money-match': { left: 44.5, top: 42, width: 25, height: 43 },
-  'needs-vs-wants': { left: 73, top: 38, width: 24, height: 47 },
+  'daily-routine-builder': { left: 2.4, top: 29, width: 16.8, height: 56 },
+  'time-detective': { left: 22, top: 7, width: 11.6, height: 78 },
+  'money-match': { left: 35.6, top: 42, width: 20, height: 43 },
+  'needs-vs-wants': { left: 58.4, top: 38, width: 19.2, height: 47 },
+  'ten-second-bell': { left: 80.5, top: 14, width: 18, height: 71 },
 };
 
 export function TownHub({ games, planned }: { games: readonly TownGame[]; planned: readonly TownPlanned[] }) {

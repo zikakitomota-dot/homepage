@@ -19,6 +19,7 @@ const planned = games.filter(game => game.status === 'planned');
 const details: Record<string, string> = {
   'time-detective': '60 reviewed time challenges · 10 per session · No timer · Free',
   'daily-routine-builder': 'Morning, after school or bedtime · 6 jobs, then your own plan · No timer · Free',
+  'ten-second-bell': '3 goes a game · Easy, Medium, Hard · Free',
   'needs-vs-wants': '5 market days, picked from 9 · No timer · Free',
   'money-match': '80 validated challenges per currency · MYR and USD · 10 per session · No timer · Free',
 };
@@ -28,7 +29,7 @@ export default function LifeSkillsPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Life Skills Games', url: `${SITE_URL}/games/life-skills`, mainEntity: { '@type': 'ItemList', itemListElement: available.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `${SITE_URL}${game.route}` })) } }) }} />
     <SubjectPage subject="life-skills" crumb="Life Skills" title="Life Skills Games"
       intro={<p>Practise useful everyday skills through interactive challenges about time, money, routines and making decisions.</p>}
-      badges={['Free · No login', `${available.length} games · No timers`]}
+      badges={['Free · No login', `${available.length} games · No rush`]}
       cover={{ kicker: 'Welcome to', world: 'My Town', icon: House, unit: 'lights on', slugs: available.map(game => game.gameId) }}
       gamesId="life-skills-ready" gamesHeading="Choose a game" gamesIntro={<p>Finish a game to light up its building in town.</p>}
       games={<TownHub games={available.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} planned={planned.map(game => ({ slug: game.gameId, title: game.title }))} />}>

@@ -174,7 +174,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: path === '/games/missions' ? 0.8 : 0.7,
     })),
     ...['/games/logic', '/games/logic/pattern-detective', '/games/logic/memory-match', '/games/logic/car-park-escape', '/games/logic/horse-hop', '/games/logic/tangle-free', '/games/logic/what-changed'].map(path => ({ url: `${baseUrl}${path}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    ...['/games/life-skills', '/games/life-skills/time-detective', '/games/life-skills/money-match', '/games/life-skills/daily-routine-builder', '/games/life-skills/needs-vs-wants'].map(path => ({ url: `${baseUrl}${path}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...['/games/life-skills', '/games/life-skills/time-detective', '/games/life-skills/money-match', '/games/life-skills/daily-routine-builder', '/games/life-skills/needs-vs-wants', '/games/life-skills/ten-second-bell', '/games/math/hidden-blocks', '/games/math/make-the-number', '/games/science/weigh-it-up', '/games/geography/flag-flash'].map(path => ({ url: `${baseUrl}${path}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
     {
       url: `${baseUrl}/games/english`,
       changeFrequency: "weekly",

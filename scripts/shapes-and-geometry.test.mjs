@@ -100,8 +100,8 @@ test('200 seeded sessions are deterministic, unique and balanced 3/3/2/2', () =>
 
 test('Learning Journey records geometry without changing old progress or storage schema', () => {
   const available = gameRegistry.filter(game => game.status === 'available');
-  assert.equal(available.length, 53);
-  assert.equal(available.filter(game => game.subjectId === 'mathematics').length, 4);
+  assert.equal(available.length, 58);
+  assert.equal(available.filter(game => game.subjectId === 'mathematics').length, 6);
   assert.deepEqual(subjectOrder, ['english', 'mathematics', 'science', 'geography', 'logic', 'life-skills']);
   const storage = new MemoryStorage();
   journey.recordLearningSessionStart('addition-level-1', 'old-add', storage);
@@ -144,8 +144,8 @@ test('legacy imports remain compatible and the existing Maths Mission is unchang
 
 test('Resource Finder, roadmap, route, sitemap and ad safeguards include the game', () => {
   assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []);
-  assert.equal(resourceCatalogue.length, 105);
-  assert.equal(resourceCatalogue.filter(resource => resource.type === 'game').length, 55);
+  assert.equal(resourceCatalogue.length, 110);
+  assert.equal(resourceCatalogue.filter(resource => resource.type === 'game').length, 60);
   for (const query of ['shape', 'shapes', 'geometry', 'sides', 'corners', 'symmetry', 'maths', 'math']) {
     const results = searchResources(resourceCatalogue, { query, type: 'game', category: 'mathematics', sort: 'relevance' });
     assert.ok(results.some(result => result.href === '/games/math/shapes-and-geometry'), query);

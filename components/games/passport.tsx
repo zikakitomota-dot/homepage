@@ -1,7 +1,7 @@
 // Geography as a travel passport: each finished trip presses a stamp (the game's sticker) into the
 // passport. The hub is the world map (world-map-hub.tsx).
-import type { ReactNode } from 'react';
-import { Flag, Globe2, Landmark, Waves, type LucideIcon } from 'lucide-react';
+import type { ReactNode, Ref } from 'react';
+import { Flag, Globe2, Landmark, LayoutGrid, Waves, type LucideIcon } from 'lucide-react';
 import { Sticker } from '@/components/games/kit/kit';
 import '@/components/games/kit/game-kit.css';
 import './passport.css';
@@ -12,6 +12,7 @@ export const geographyStamps: Record<string, { name: string; colour: string; Ico
   'ocean-explorer': { name: 'Oceans', colour: '#1f6f8b', Icon: Waves },
   'flag-detective': { name: 'Flags', colour: '#6b3fa0', Icon: Flag },
   'landmark-explorer': { name: 'Landmarks', colour: '#8a5a1f', Icon: Landmark },
+  'flag-flash': { name: 'Memory', colour: '#a8327a', Icon: LayoutGrid },
 };
 
 /** The stamp shown on a game's results screen. */
@@ -27,11 +28,11 @@ export function PassportStamp({ slug, isNew }: { slug: string; isNew: boolean })
 }
 
 /** The passport cover used on each game's intro screen. */
-export function PassportCover({ icon, title, titleId, detail }: { icon: ReactNode; title: string; titleId: string; detail: string }) {
+export function PassportCover({ icon, title, titleId, detail, headingRef }: { icon: ReactNode; title: string; titleId: string; detail: string; headingRef?: Ref<HTMLHeadingElement> }) {
   return <div className="pp-cover">
     <span className="pp-cover-word">PASSPORT</span>
     <span className="pp-emblem">{icon}</span>
-    <h2 id={titleId} className="pp-heading">{title}</h2>
+    <h2 id={titleId} ref={headingRef} tabIndex={headingRef ? -1 : undefined} className="pp-heading">{title}</h2>
     <p>{detail}</p>
   </div>;
 }

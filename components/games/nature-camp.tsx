@@ -1,6 +1,6 @@
 'use client';
 
-// The Science hub as a nature camp: a trail winds down from the lookout hill to the mossy log, with one
+// The Science hub as a nature camp: a trail winds down from the lookout hill to the camp store, with one
 // game at each stop. Finishing a game wakes its stop up (the rainbow, the owl, the fire, the flower)
 // and adds its specimen to the field notebook.
 import type { ReactElement } from 'react';
@@ -82,12 +82,29 @@ function MossyLog({ on }: { on: boolean }) {
   </svg>;
 }
 
+function CampStore({ on }: { on: boolean }) {
+  const lean = on ? 0 : 9;
+  return <svg {...art}>
+    <rect width="320" height="200" fill={on ? '#fbe3b5' : '#cfe3ea'} />
+    <path d="M0 150c80-20 240-20 320 0v50H0z" fill="#6aa84f" />
+    <path d="M40 68h240v104H40z" fill="#a8742a" /><path d="M40 94h240M40 120h240M40 146h240" stroke="#8a5a24" strokeWidth="3" />
+    <path d="M22 72 52 26h216l30 46z" fill="#2f6b4f" /><path d="M22 72h276v8H22z" fill="#1f4a36" />
+    <rect x="66" y="88" width="188" height="66" rx="6" fill={on ? '#fff3cf' : '#5b4a3a'} />
+    <g stroke={on ? '#1f4a36' : '#c9b79a'} strokeWidth="5" strokeLinecap="round" fill="none"><path d="M160 152V104" /><g transform={`rotate(${lean} 160 106)`}><path d="M112 106h96" /></g></g>
+    <g fill="#d9a566" stroke="#7d531c" strokeWidth="2.5"><rect x="101" y={102 - lean * 2.2} width="22" height="22" rx="4" /><rect x="197" y={102 + lean * 1.4} width="22" height="22" rx="4" /></g>
+    <rect x="54" y="152" width="212" height="12" rx="4" fill="#7d531c" />
+    <path d="M268 80v14" stroke="#4d2c0d" strokeWidth="3" /><rect x="260" y="94" width="17" height="22" rx="5" fill={on ? '#ffc727' : '#8b9aa0'} stroke="#4d2c0d" strokeWidth="3" />
+    {on && <><circle cx="268" cy="105" r="22" fill="#ffc727" opacity=".35" /><path d="M20 182 26 164l16-8 17 6 7 20z" fill="#8f9aa0" stroke="#55606b" strokeWidth="3" strokeLinejoin="round" /></>}
+  </svg>;
+}
+
 /** The stops from the hilltop down. `woken` is what appears there once the game is finished. */
 const stops: readonly { slug: string; place: string; woken: string; Art: (props: { on: boolean }) => ReactElement }[] = [
   { slug: 'weather-explorer', place: 'Lookout hill', woken: 'A rainbow is out', Art: LookoutHill },
   { slug: 'animal-habitats', place: 'The old tree', woken: 'The owl is awake', Art: OldTree },
   { slug: 'five-senses-explorer', place: 'Campfire', woken: 'The fire is lit', Art: Campfire },
   { slug: 'living-or-non-living', place: 'Mossy log', woken: 'The flower is open', Art: MossyLog },
+  { slug: 'weigh-it-up', place: 'Camp store', woken: 'The store is open', Art: CampStore },
 ];
 
 export function NatureCamp({ games }: { games: readonly CampGame[] }) {

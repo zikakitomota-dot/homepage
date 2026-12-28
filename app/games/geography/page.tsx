@@ -29,6 +29,7 @@ const details: Record<string, string> = {
   'continent-explorer': '42-question bank · 10 per journey · Free',
   'ocean-explorer': '40-question bank · 10 per voyage · Free',
   'flag-detective': '96-question bank · 54 flags · 10 per case · Free',
+  'flag-flash': 'New boards every time · Easy, Medium, Hard · Free',
   'landmark-explorer': '60-question bank · 30 landmarks · 10 per journey · Free',
 };
 const games = gameRegistry.filter(game => game.subjectId === 'geography' && game.status === 'available');
@@ -38,7 +39,7 @@ export default function GeographyGamesPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
     <SubjectPage subject="geography" crumb="Geography" title="Geography Games for Young Explorers"
       intro={<p>Build world awareness one clear challenge at a time. Geography Level 1 introduces continents, oceans, countries and national flags through accessible activities and memorable visual clues.</p>}
-      badges={['Free · No login required', `${games.length} games · Level 1`]}
+      badges={['Free · No login required', `${games.length} games · No timers`]}
       cover={{ kicker: 'Explore the', world: 'World Map', icon: Globe2, unit: 'stamps', slugs: games.map(game => game.gameId) }}
       gamesId="geography-level-one" gamesHeading="Explore the World" gamesIntro={<p>Finish a trip to collect its stamp. Made for beginners, about ages 6–9.</p>}
       games={<WorldMapHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
