@@ -8,6 +8,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Extra accented letters first: those files only cover the letters the everyday files leave out (app/fonts/site-fonts.ts). */
+html {
+  --z-font-dynapuff: var(--z-font-dynapuff-ext), var(--z-font-dynapuff-latin);
+  --z-font-worksans: var(--z-font-worksans-ext), var(--z-font-worksans-latin);
+}
+
 @layer base {
   /* Tailwind tokens follow the visitor's theme (data-theme on <html>); see components/zalea-themes.css. */
   :root {

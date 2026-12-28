@@ -1,9 +1,9 @@
 // Small drawings for the rooms: animals and everyday things only. Never draw a prophet, family member or companion.
-import { Noto_Naskh_Arabic } from 'next/font/google';
+import localFont from 'next/font/local';
 import { GuestArt } from './art';
 
 /** Served with the site, so every Jawi letter looks the same on every device. */
-const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], weight: '600', display: 'swap', preload: false });
+const naskh = localFont({ src: '../../../app/fonts/noto-naskh-arabic-600.woff2', weight: '600', style: 'normal', display: 'swap', preload: false, adjustFontFallback: 'Times New Roman' });
 /** Arabic-script letters or a word, read from right to left. */
 export function Glyph({ children, className = '' }: { children: string; className?: string }) {
   return <span lang={children.length > 1 ? 'ms-Arab' : 'ar'} dir="rtl" className={`${naskh.className} rp-glyph ${className}`}>{children}</span>;
