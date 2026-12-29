@@ -7,11 +7,12 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const out = mkdtempSync(join(tmpdir(), 'zalea-tahun2-'));
-const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/dulang-darab.ts', 'lib/learning/kilang-coklat.ts', 'lib/learning/laluan.ts', 'lib/learning/kilang-rooms.ts', 'lib/learning/makmal-cipta.ts', 'lib/learning/tahun-2-pages.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--resolveJsonModule', '--esModuleInterop', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
+const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/dulang-darab.ts', 'lib/learning/kilang-coklat.ts', 'lib/learning/laluan.ts', 'lib/learning/kilang-rooms.ts', 'lib/learning/makmal-cipta.ts', 'lib/learning/perpustakaan.ts', 'lib/learning/big-top.ts', 'lib/learning/tahun-2-pages.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--resolveJsonModule', '--esModuleInterop', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
 if (compiled.status) throw Error(compiled.stdout + compiled.stderr);
 const require = createRequire(import.meta.url);
 const t2 = require(join(out, 'tahun-2.js')), kc = require(join(out, 'kilang-coklat.js')), dd = require(join(out, 'dulang-darab.js')), lt = require(join(out, 'laluan.js'));
 const kr = require(join(out, 'kilang-rooms.js')), mk = require(join(out, 'makmal-cipta.js')), pw = require(join(out, 'tahun-2-pages.js'));
+const bm = require(join(out, 'perpustakaan.js')), en = require(join(out, 'big-top.js'));
 test.after(() => rmSync(out, { recursive: true, force: true }));
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const store = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -20,7 +21,7 @@ test('Tahun 2 has seven planets and shares no world or address with Tahun 1', ()
   assert.equal(t2.planets.length, 7);
   const year1 = new Set(lt.subjects.flatMap((s) => [s.world.name, s.world.nameEn, s.world.route]));
   for (const p of t2.planets) for (const v of [p.world.ms, p.world.en, p.route]) assert.ok(!year1.has(v), `${v} is a Tahun 1 world`);
-  assert.deepEqual(t2.openPlanets.map((p) => p.id), ['mat', 'sn']);
+  assert.deepEqual(t2.openPlanets.map((p) => p.id), ['mat', 'sn', 'bm', 'bi']);
 });
 
 test('the rocket stays in the sky and never stops on a planet', () => {
@@ -240,4 +241,67 @@ test('both hubs and all the games can be found by search, and every picture exis
   const art = readFileSync('components/learning/tahun-2/icons.tsx', 'utf8'), has = (id) => assert.ok(new RegExp(`(^|[\\s,{])'?${id}'?: `, 'm').test(art), `no picture for ${id}`);
   for (const s of mk.stations) has(s.icon);
   for (const [id, from] of allGames) each(id, from, 40, (r) => { for (const x of [...(r.items ?? []), ...(r.steps ?? [])]) if (x.icon) has(x.icon); if (r.kind === 'uji') has(r.id); if (r.kind === 'pasang') r.tray.forEach(has); if (r.kind === 'pod') r.panel.forEach((n) => has(`n-${n}`)); });
+});
+
+// ---- Perpustakaan Ajaib and The Big Top ----
+const langWorlds = [['bm', bm, bm.books, bm.pustakaStandards], ['bi', en, en.tents, en.sarkasStandards]];
+/** Checks one round of a language game: it has exactly one right answer and that answer can be reached. */
+function checkWord(r, where) {
+  const say = (x) => `${where} ${r.kind}: ${x}`;
+  for (const t of [r.ask, r.fact]) for (const l of ['ms', 'en']) { assert.ok(t[l].trim(), say('words')); assert.doesNotMatch(t[l], /undefined|NaN|\[object|  /, say(t[l])); }
+  const single = (list, a) => { assert.equal(new Set(list).size, list.length, say(`same option twice: ${list}`)); assert.equal(list.filter((x) => x === a).length, 1, say(`${a} in ${list}`)); assert.ok(list.length >= 2); };
+  if (r.kind === 'pick') single(r.options.map((o) => o.id), r.answer);
+  if (r.kind === 'gap' || r.kind === 'fix' || r.kind === 'join') single(r.options, r.answer);
+  if (r.kind === 'fix') { assert.ok(r.bad >= 0 && r.bad < r.parts.length, say(r.parts.join('|'))); assert.notEqual(r.parts[r.bad], r.answer); assert.ok(r.options.includes(r.parts[r.bad]), say('keeps the mistake')); assert.ok(r.parts.every((x) => x.trim())); }
+  if (r.kind === 'chain') { const left = [...r.mixed]; for (const w of r.words) { const i = left.indexOf(w); assert.ok(i >= 0, say(w)); left.splice(i, 1); } assert.ok(r.words.some((w, i) => r.mixed[i] !== w), say('starts solved')); }
+  if (r.kind === 'scene') { assert.equal(new Set(r.things).size, r.things.length); for (const m of r.moves) assert.ok(r.things.includes(m.thing), say(m.thing)); }
+  if (r.kind === 'read') { if (r.options) single(r.options, r.answer); else assert.ok(r.line >= 0 && r.line < r.lines.length); }
+  if (r.kind === 'verse') { single(r.options, r.lines[r.gap]); assert.equal(r.rhyme.length, r.lines.length); }
+  if (r.kind === 'make') { const used = r.lines.flat().filter((x) => typeof x === 'number'); assert.deepEqual([...used].sort(), r.slots.map((_, i) => i)); r.slots.forEach((s) => assert.ok(s.length >= 2)); }
+  if (r.kind === 'dress') { for (const [slot, id] of Object.entries(r.wants)) { assert.equal(en.slotOf(id), slot); assert.ok(r.rail.includes(id)); } assert.equal(new Set(r.rail).size, r.rail.length); }
+  if (r.kind === 'sort') for (const i of r.items) assert.ok(r.bins.some((b) => b.id === i.bin) && r.why[i.bin]);
+  if (r.kind === 'order') assert.ok(r.mixed.some((n, i) => n !== i));
+}
+test('every language game gives solvable rounds that practise the standards it names', () => {
+  for (const [planet, world, places, standards] of langWorlds) {
+    assert.equal(places.length, 10);
+    assert.deepEqual(places.map((x) => x.id).sort(), Object.keys(t2.games).filter((g) => t2.games[g].planet === planet).sort());
+    const all = new Set();
+    for (const { id } of places) {
+      const seen = new Set();
+      for (const level of [1, 2, 3]) for (let seed = 1; seed <= 150; seed++) {
+        const visit = world[`${id}Visit`](level, seeded(seed * 7 + level));
+        assert.ok(visit.length >= 2 && visit.length <= 7, `${id} ${level}: ${visit.length}`);
+        for (const r of visit) { assert.ok(world[`${id}Levels`][level - 1].codes.includes(r.code), `${id} ${level} ${r.code}`); seen.add(r.code); checkWord(r, `${id} ${level}`); }
+      }
+      assert.deepEqual([...seen].sort(), [...t2.games[id].codes].sort(), `${id} codes`);
+      seen.forEach((c) => all.add(c));
+      assert.ok(pw.pageWords[id].seo && pw.pageWords[id].tip.en);
+    }
+    assert.deepEqual([...all].sort(), Object.keys(standards).sort());
+  }
+});
+test('letter teams that can say the same sound are never offered together', () => {
+  const pairs = [['ue', 'ew'], ['aw', 'au'], ['ir', 'er'], ['ay', 'a-e'], ['ie', 'i-e'], ['oe', 'o-e'], ['ea', 'e-e']];
+  for (let seed = 1; seed <= 400; seed++) for (const level of [1, 2, 3]) for (const r of en.soundsVisit(level, seeded(seed))) { assert.equal(r.options.length, 3); for (const [a, b] of pairs) assert.ok(!(r.options.includes(a) && r.options.includes(b)), r.options.join()); }
+  for (const level of [1, 2, 3]) for (const [word, a, team, b] of en.soundWords[level]) assert.equal(team.includes('-') ? `${a}${team[0]}${b}e` : a + team + b, word);
+});
+test('pantun rhyme a-b-a-b and chants rhyme where they say so', () => {
+  const end = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').trim().split(' ').pop();
+  for (const p of bm.pantuns) { assert.equal(p.length, 4); for (const [i, k] of [[0, 2], [1, 3]]) assert.equal(end(p[i]).match(/[aeiou][^aeiou]*$/)[0], end(p[k]).match(/[aeiou][^aeiou]*$/)[0], `${end(p[i])} / ${end(p[k])}`); }
+  for (const c of en.chants) assert.ok(!c.others.some((o) => o === c.lines[c.gap]));
+});
+test('every voice clip used in a game is on the list, and every listed clip is used', () => {
+  for (const [file, world, places] of [['bm', bm, bm.books], ['bi', en, en.tents]]) {
+    const list = JSON.parse(readFileSync(`lib/learning/tahun-2-${file}-audio.json`, 'utf8')).clips, used = new Set();
+    for (const { id } of places) for (const level of [1, 2, 3]) for (let seed = 1; seed <= 300; seed++) for (const r of world[`${id}Visit`](level, seeded(seed * 7919))) if (r.say) used.add(r.say.src);
+    assert.deepEqual([...used].sort(), list.map((c) => c.path).sort());
+  }
+});
+test('a spelling clip says its word last, in a short sentence, so no first sound is lost', () => {
+  const last = (s) => s.replace(/[.!?]$/, '').split(' ').pop();
+  for (let seed = 1; seed <= 60; seed++) for (const level of [1, 2, 3]) {
+    for (const r of en.soundsVisit(level, seeded(seed * 7919))) { const word = r.answer.includes('-') ? `${r.before}${r.answer[0]}${r.after}e` : r.before + r.answer + r.after; assert.equal(last(r.say.text), word); assert.ok(r.say.text.includes(' ')); }
+    for (const r of [...en.blendVisit(level, seeded(seed * 7919)), ...bm.ejaVisit(level, seeded(seed * 7919))]) if (r.say) { assert.ok(r.fact.en.endsWith(last(r.say.text)) || r.words.join('') === last(r.say.text), r.fact.en); assert.ok(r.say.text.includes(' ')); }
+  }
 });

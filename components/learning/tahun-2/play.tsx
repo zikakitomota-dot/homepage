@@ -16,18 +16,18 @@ import '../kilang-coklat/kilang-coklat.css';
 import './play.css';
 
 export type Play<R> = {
-  round: R; index: number; level: Level; done: boolean; lang: Lang; L: (ms: string, en: string) => string;
+  round: R; index: number; level: Level; done: boolean; /** Mistakes so far in this round. */ misses: number; lang: Lang; L: (ms: string, en: string) => string;
   /** The round is finished. */ win: (text: Bi) => void;
   /** A mistake, with a clue. */ slip: (clue: Bi) => void;
   /** Say something that is not a mistake; null goes back to the question. */ say: (text: Bi | null) => void;
 };
 type Props<R> = {
-  game: GameId; name: Bi; look: 'kilang' | 'makmal'; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
+  game: GameId; name: Bi; look: 'kilang' | 'makmal' | 'pustaka' | 'sarkas'; /** Language subjects: the whole game stays in this language. */ speak?: Lang; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
   levels: readonly LevelInfo[]; visit: (level: Level, rand: Rand) => R[]; ask: (round: R) => Bi; Board: ComponentType<{ p: Play<R> }>;
 };
 
-export function GameFrame<R extends { code: string; kind: string }>({ game, name, look, home, homeName, helper, intro, levels, visit: make, ask, Board }: Props<R>) {
-  const lang = useLang(), progress = useTahun2();
+export function GameFrame<R extends { code: string; kind: string }>({ game, name, look, speak, home, homeName, helper, intro, levels, visit: make, ask, Board }: Props<R>) {
+  const page = useLang(), lang = speak ?? page, progress = useTahun2();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const [stage, setStage] = useState<'pick' | 'play' | 'done'>('pick');
   const [level, setLevel] = useState<Level>(1);
@@ -35,7 +35,7 @@ export function GameFrame<R extends { code: string; kind: string }>({ game, name
   const [turn, setTurn] = useState(0); // a new number for every visit, so each board starts fresh
   const [index, setIndex] = useState(0);
   const [talk, setTalk] = useState<{ text: Bi; clue: boolean } | null>(null);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(false), [misses, setMisses] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [stars, setStars] = useState(0);
   const shell = useRef<HTMLDivElement>(null), bubble = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null), forward = useRef<HTMLButtonElement>(null);
@@ -49,15 +49,15 @@ export function GameFrame<R extends { code: string; kind: string }>({ game, name
   useSteadyDrag(shell, stage);
   useEffect(() => { if (done) forward.current?.focus({ preventScroll: true }); }, [done]);
 
-  const begin = (l: Level) => { setLevel(l); setVisit(make(l, Math.random)); setTurn((t) => t + 1); setIndex(0); setAnswers([]); setTalk(null); setDone(false); setStage('play'); };
+  const begin = (l: Level) => { setLevel(l); setVisit(make(l, Math.random)); setTurn((t) => t + 1); setIndex(0); setAnswers([]); setTalk(null); setDone(false); setMisses(0); setStage('play'); };
   const mark = (correct: boolean) => setAnswers((a) => [...a, { code: round.code, correct }]);
   const next = () => {
-    if (index < visit.length - 1) { setIndex(index + 1); setTalk(null); setDone(false); return; }
+    if (index < visit.length - 1) { setIndex(index + 1); setTalk(null); setDone(false); setMisses(0); return; }
     const s = starsFor(answers.filter((a) => !a.correct).length);
     recordGame(game, level, s, answers); setStars(s); setStage('done');
   };
   const starRow = (n: number, className: string) => <span className={className} role="img" aria-label={L(`${n} daripada 3 bintang`, `${n} of 3 stars`)}>{[1, 2, 3].map((s) => <Star key={s} on={s <= n} />)}</span>;
-  const top = (end: ReactNode) => <div className="kc-top"><strong>{name[lang]}{stage === 'play' && <> · <span className="t2-nowrap">{L('Tahap', 'Level')} {level}</span></>}</strong>{end}</div>;
+  const top = (end: ReactNode) => <div className="kc-top"><strong>{name[page]}{stage === 'play' && <> · <span className="t2-nowrap">{L('Tahap', 'Level')} {level}</span></>}</strong>{end}</div>;
   const back = <Link href={home}>← {homeName[lang]}</Link>;
   const wrap = `kc kc-game t2-${look}`;
 
@@ -84,9 +84,9 @@ export function GameFrame<R extends { code: string; kind: string }>({ game, name
 
   if (!round) return null;
   const p: Play<R> = {
-    round, index, level, done, lang, L,
+    round, index, level, done, misses, lang, L,
     win: (text) => { if (done) return; mark(true); setTalk({ text, clue: false }); setDone(true); },
-    slip: (text) => { if (done) return; mark(false); setTalk({ text, clue: true }); },
+    slip: (text) => { if (done) return; mark(false); setMisses((n) => n + 1); setTalk({ text, clue: true }); },
     say: (text) => { if (!done) setTalk(text && { text, clue: false }); },
   };
   return <div ref={shell} className={wrap} data-game-phase="playing" data-round={round.kind} data-done={done || undefined} lang={lang}>

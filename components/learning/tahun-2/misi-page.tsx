@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { rooms } from '@/lib/learning/kilang-coklat';
+import { tents } from '@/lib/learning/big-top';
 import { stations } from '@/lib/learning/makmal-cipta';
+import { books } from '@/lib/learning/perpustakaan';
 import { laluanPath } from '@/lib/learning/laluan';
 import { bi } from '@/lib/learning/lang';
 import { misiPath, openPlanets, planets } from '@/lib/learning/tahun-2';
@@ -20,7 +22,7 @@ export function MisiPage() {
     <section className="px-3 py-8 sm:px-6 sm:py-12" aria-label="Misi Tahun 2"><RocketHub /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
       <Fold title={<T t={bi('Senarai semua aktiviti', 'List of all activities')} />}>
-        {[{ title: bi('Matematik: Kilang Coklat', 'Mathematics: Chocolate Factory'), places: rooms }, { title: bi('Sains: Makmal Cipta', 'Science: Inventor’s Lab'), places: stations }].map(({ title: subject, places }) => <div key={subject.ms}>
+        {[{ title: bi('Matematik: Kilang Coklat', 'Mathematics: Chocolate Factory'), places: rooms }, { title: bi('Sains: Makmal Cipta', 'Science: Inventor’s Lab'), places: stations }, { title: bi('Bahasa Melayu: Perpustakaan Ajaib', 'Malay Language: Magic Library'), places: books }, { title: bi('Bahasa Inggeris: The Big Top', 'English: The Big Top'), places: tents }].map(({ title: subject, places }) => <div key={subject.ms}>
           <h4 className="font-bold text-foreground"><T t={subject} /></h4>
           <ul>{places.map((r) => <li key={r.id}><Link href={r.route} className="inline-flex min-h-[44px] items-center underline underline-offset-4"><T t={r.name} /></Link>: <T t={r.text} /></li>)}</ul>
         </div>)}

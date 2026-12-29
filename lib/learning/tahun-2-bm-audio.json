@@ -1,0 +1,254 @@
+{
+  "language": "ms",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/tahun-2-bm/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-29",
+  "clips": [
+    {
+      "id": "r-paus",
+      "text": "Haiwan ini hidup di laut dan sangat besar.",
+      "path": "/audio/tahun-2-bm/r-paus.wav",
+      "duration": 2.6,
+      "sha256": "436e46e0cc932d87eb2b6dcb3a759800b57c2c058e7a200d378f12f6e46fe382",
+      "approval": "approved"
+    },
+    {
+      "id": "r-gajah",
+      "text": "Haiwan ini mempunyai belalai yang panjang.",
+      "path": "/audio/tahun-2-bm/r-gajah.wav",
+      "duration": 2.32,
+      "sha256": "6536ca285b159090c32ae477ba00dcc9da781a47093e77e7ae8c299cacf1bbd0",
+      "approval": "approved"
+    },
+    {
+      "id": "r-payung",
+      "text": "Kita guna benda ini semasa hujan.",
+      "path": "/audio/tahun-2-bm/r-payung.wav",
+      "duration": 1.99,
+      "sha256": "cd3d33edc39051af3a46b2d4818889477636061eea6b20beb55b03a487c31e03",
+      "approval": "approved"
+    },
+    {
+      "id": "r-cawan",
+      "text": "Kita minum air menggunakan benda ini.",
+      "path": "/audio/tahun-2-bm/r-cawan.wav",
+      "duration": 2.35,
+      "sha256": "38e47f876d01608c333a0d540ded5b47663db3f42aee63d941f06cf6d9cae49a",
+      "approval": "approved"
+    },
+    {
+      "id": "r-epal",
+      "text": "Buah ini berwarna merah dan rangup.",
+      "path": "/audio/tahun-2-bm/r-epal.wav",
+      "duration": 2.36,
+      "sha256": "d09837ca919b689b6c83476e3344687b9ae3d617b9a96616474a3cc5a1ec523e",
+      "approval": "approved"
+    },
+    {
+      "id": "r-penyu",
+      "text": "Haiwan ini bertelur di tepi pantai.",
+      "path": "/audio/tahun-2-bm/r-penyu.wav",
+      "duration": 2.0,
+      "sha256": "dd322a379780bcb72631403d9f236bd0db610de9897964e6784bdd70ff1283c5",
+      "approval": "approved"
+    },
+    {
+      "id": "r-buku",
+      "text": "Kita membaca benda ini di perpustakaan.",
+      "path": "/audio/tahun-2-bm/r-buku.wav",
+      "duration": 2.55,
+      "sha256": "470b7560edf65e818a89ddad25e010722beffc145e67b5aade9fc2014a689948",
+      "approval": "approved"
+    },
+    {
+      "id": "r-bas",
+      "text": "Kenderaan ini membawa ramai murid ke sekolah.",
+      "path": "/audio/tahun-2-bm/r-bas.wav",
+      "duration": 2.54,
+      "sha256": "d1eedecaa79333cce9e52ce40a43cfa83a7d91d441d51bad2f54bb2fd2e60a01",
+      "approval": "approved"
+    },
+    {
+      "id": "s-bola-dalam",
+      "text": "Letakkan bola di dalam kotak.",
+      "path": "/audio/tahun-2-bm/s-bola-dalam.wav",
+      "duration": 1.55,
+      "sha256": "a95a483ce8e22e6c72918ac175d176382589bf0b22e594aed32c366341daccb6",
+      "approval": "approved"
+    },
+    {
+      "id": "s-buku-atas",
+      "text": "Letakkan buku di atas kotak.",
+      "path": "/audio/tahun-2-bm/s-buku-atas.wav",
+      "duration": 1.55,
+      "sha256": "7048fa8ff09c2316e3b8330d1ce54f4c22f6e9e19e8c402e64075c5a8ab45f03",
+      "approval": "approved"
+    },
+    {
+      "id": "s-kucing-bawah",
+      "text": "Letakkan kucing di bawah meja.",
+      "path": "/audio/tahun-2-bm/s-kucing-bawah.wav",
+      "duration": 1.88,
+      "sha256": "36d0986512cc3a965d147dc25cd481d46373023b010918a6a8304e5d3a29ccfb",
+      "approval": "approved"
+    },
+    {
+      "id": "s-epal-dalam",
+      "text": "Letakkan epal di dalam kotak.",
+      "path": "/audio/tahun-2-bm/s-epal-dalam.wav",
+      "duration": 1.81,
+      "sha256": "eb048c9d714585695a59009080a33050964350924d6d0a7c64e16d059529f6b4",
+      "approval": "approved"
+    },
+    {
+      "id": "s-topi-kiri",
+      "text": "Letakkan topi di sebelah kiri meja.",
+      "path": "/audio/tahun-2-bm/s-topi-kiri.wav",
+      "duration": 2.1,
+      "sha256": "3bb89ce9ec3b1d239280afb1b19fa9ccb430d009c3ec0ef7e255ec1c1c417bd4",
+      "approval": "approved"
+    },
+    {
+      "id": "s-payung-kanan",
+      "text": "Letakkan payung di sebelah kanan meja.",
+      "path": "/audio/tahun-2-bm/s-payung-kanan.wav",
+      "duration": 2.24,
+      "sha256": "e75c4e708aea203d007830558c92ac8facbd23d7c1308f0bbee38878e227c03f",
+      "approval": "approved"
+    },
+    {
+      "id": "s-bola-bawah",
+      "text": "Letakkan bola di bawah meja.",
+      "path": "/audio/tahun-2-bm/s-bola-bawah.wav",
+      "duration": 1.64,
+      "sha256": "dcb0251d83a98f7b0757ce276d9451bb0d22947fbb62444e31408dd46fd76c30",
+      "approval": "approved"
+    },
+    {
+      "id": "s-topi-atas",
+      "text": "Letakkan topi di atas kotak.",
+      "path": "/audio/tahun-2-bm/s-topi-atas.wav",
+      "duration": 1.8,
+      "sha256": "6868f04087efcb8b7333ef1834e61a8da2053f696bc90e64d819a374194c4450",
+      "approval": "approved"
+    },
+    {
+      "id": "d-epal-buku",
+      "text": "Letakkan epal di dalam kotak dan buku di bawah meja.",
+      "path": "/audio/tahun-2-bm/d-epal-buku.wav",
+      "duration": 3.26,
+      "sha256": "2df9e083c5c7215e832ed2e50cc4f1bed45f438acb656976fb64f367606aaf9c",
+      "approval": "approved"
+    },
+    {
+      "id": "d-kucing-bola",
+      "text": "Letakkan kucing di atas kotak dan bola di sebelah kiri meja.",
+      "path": "/audio/tahun-2-bm/d-kucing-bola.wav",
+      "duration": 2.97,
+      "sha256": "c2dfc9826a584d3c908bdf9c73cc02850e106ac7976a7412c586992288c99119",
+      "approval": "approved"
+    },
+    {
+      "id": "d-topi-payung",
+      "text": "Letakkan topi di dalam kotak dan payung di sebelah kanan meja.",
+      "path": "/audio/tahun-2-bm/d-topi-payung.wav",
+      "duration": 3.24,
+      "sha256": "6c371cfa3d2d96886764346f28dad12210149b584ea6845ec2acace720c032bb",
+      "approval": "approved"
+    },
+    {
+      "id": "p-cikgu",
+      "text": "Cikgu berpesan, esok bawa botol air dan topi.",
+      "path": "/audio/tahun-2-bm/p-cikgu.wav",
+      "duration": 2.86,
+      "sha256": "4d61584abf5d49300887f537a36a2182b161173dba7b0f6addc266bf898194c1",
+      "approval": "approved"
+    },
+    {
+      "id": "p-ibu",
+      "text": "Ibu berpesan, beli susu dan telur di kedai.",
+      "path": "/audio/tahun-2-bm/p-ibu.wav",
+      "duration": 2.86,
+      "sha256": "9c7e95637d609c374b1d3e2e98bbeb105ae86c922027b13a34eb8602cba2f95c",
+      "approval": "approved"
+    },
+    {
+      "id": "p-ayah",
+      "text": "Ayah berpesan, siram pokok bunga sebelum pergi ke sekolah.",
+      "path": "/audio/tahun-2-bm/p-ayah.wav",
+      "duration": 3.29,
+      "sha256": "af1da507633869223eb63a7f7a32790382b88f2c6f7f1d1a6f5964ea37cf4f70",
+      "approval": "approved"
+    },
+    {
+      "id": "w-sekolah",
+      "text": "Kami pergi ke sekolah.",
+      "path": "/audio/tahun-2-bm/w-sekolah.wav",
+      "duration": 1.34,
+      "sha256": "73570eae8cb95864d32ec0d61b791ec0718d38b660f5e4d258ddf798d18baebb",
+      "approval": "approved"
+    },
+    {
+      "id": "w-keluarga",
+      "text": "Saya sayang akan keluarga.",
+      "path": "/audio/tahun-2-bm/w-keluarga.wav",
+      "duration": 1.61,
+      "sha256": "598e7eaebdbdc4d41be15ae4757ab72cb8b81190e83a09f557e4ed558b01c46a",
+      "approval": "approved"
+    },
+    {
+      "id": "w-gembira",
+      "text": "Hari ini saya gembira.",
+      "path": "/audio/tahun-2-bm/w-gembira.wav",
+      "duration": 1.57,
+      "sha256": "f2908fd00d6d83134e6b249815f69ba4e81915bc8f6f99293a4a1ee7664c43e7",
+      "approval": "approved"
+    },
+    {
+      "id": "w-membaca",
+      "text": "Adik suka membaca.",
+      "path": "/audio/tahun-2-bm/w-membaca.wav",
+      "duration": 1.63,
+      "sha256": "9499b6e566bf1c9dfd4969355f2515d8efec2416fb578f16ce7ef492e689c422",
+      "approval": "approved"
+    },
+    {
+      "id": "w-makanan",
+      "text": "Ibu membeli makanan.",
+      "path": "/audio/tahun-2-bm/w-makanan.wav",
+      "duration": 1.33,
+      "sha256": "f78a45a7e070f420d050199f0f014a891988d1cecbc4fc8d08b0aa1f261b733a",
+      "approval": "approved"
+    },
+    {
+      "id": "w-belakang",
+      "text": "Kucing itu di belakang.",
+      "path": "/audio/tahun-2-bm/w-belakang.wav",
+      "duration": 1.75,
+      "sha256": "19b470e2aca69d367797c7e850a2d6746e5acf60121bf772b0bbaef61c76dc4e",
+      "approval": "approved"
+    },
+    {
+      "id": "w-bersama",
+      "text": "Kami bermain bersama.",
+      "path": "/audio/tahun-2-bm/w-bersama.wav",
+      "duration": 1.34,
+      "sha256": "c7905c7e1785fb100bafb50299f4064980f3cfff23411843d903ff1f916f9691",
+      "approval": "approved"
+    },
+    {
+      "id": "w-perpustakaan",
+      "text": "Buku itu di perpustakaan.",
+      "path": "/audio/tahun-2-bm/w-perpustakaan.wav",
+      "duration": 1.22,
+      "sha256": "38c16b9381913dd939bf5e6371f5cac9009f0f71d0ff3e706a313411c87760e1",
+      "approval": "approved"
+    }
+  ]
+}

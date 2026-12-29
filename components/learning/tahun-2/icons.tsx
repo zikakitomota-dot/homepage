@@ -1,15 +1,7 @@
 // Small pictures for the Tahun 2 games, each in a 48 box. Our own art.
-import { createElement, Fragment, type ReactNode } from 'react';
-
-const g = (...n: ReactNode[]) => createElement(Fragment, null, ...n);
-const c = (cx: number, cy: number, r: number, fill: string) => <circle cx={cx} cy={cy} r={r} fill={fill} />;
-const o = (cx: number, cy: number, rx: number, ry: number, fill: string, turn = 0) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={fill} transform={turn ? `rotate(${turn} ${cx} ${cy})` : undefined} />;
-const p = (d: string, fill: string) => <path d={d} fill={fill} />;
-const l = (d: string, stroke: string, w = 3) => <path d={d} fill="none" stroke={stroke} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
-const r = (x: number, y: number, w: number, h: number, fill: string, rx = 0) => <rect x={x} y={y} width={w} height={h} rx={rx} fill={fill} />;
-const eye = (x: number, y: number, s = 1.8) => c(x, y, s, ink);
-const at = (x: number, y: number, k: number, n: ReactNode) => <g transform={`translate(${x} ${y}) scale(${k})`}>{n}</g>;
-const ink = '#26333a', leaf = '#4f9d3a', wood = '#8a5a34', steel = '#9fb0b8', glass = '#d6eef5', edge = '#7fa6b3', sea = '#3f9fd8', skin = '#e0a878';
+import type { ReactNode } from 'react';
+import { g, c, o, p, l, r, eye, at, ink, leaf, wood, steel, glass, edge, sea, skin } from './draw';
+import { wordIcons } from './word-icons';
 
 const cow = (body: string, patch: string, horn: boolean) => g(r(11, 30, 4, 13, body), r(17, 31, 4, 12, body), r(29, 31, 4, 12, body), r(34, 30, 4, 13, body), r(8, 17, 32, 17, body, 8), o(20, 23, 6, 4.5, patch), o(33, 29, 4, 3, patch), l('M40 20q4 5 2 12', body, 2.5), horn && l('M5 10q-2-5 2-6M15 10q2-5-2-6', '#c9b48a', 2.5), r(3, 9, 14, 16, body, 6), o(10, 22, 7, 4.5, '#f2b3a6'), eye(7, 14), eye(13, 14));
 const cat = (f: string) => g(l('M35 38q9-3 6-14', f, 4), o(25, 34, 12, 11, f), p('M11 18V4l8 6h8l8-6v14z', f), c(23, 17, 12, f), eye(18, 16), eye(28, 16), p('M21 20h4l-2 3z', '#d9607a'), l('M23 23q-3 3-5 1M23 23q3 3 5 1', ink, 1.5), l('M10 19l-6-1M10 22l-6 2M36 19l6-1M36 22l6 2', ink, 1.2));
@@ -151,8 +143,11 @@ const icons: Record<string, ReactNode> = {
   'n-cahaya': g(l('M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4', '#f0a020', 4), c(24, 24, 12, '#ffc531')),
   'n-muzik': g(l('M17 37V11l21-5v25', '#7a4fb5', 4), l('M17 17l21-5', '#7a4fb5', 4), o(12, 38, 7, 5, '#7a4fb5', -15), o(33, 32, 7, 5, '#7a4fb5', -15)),
 };
-export const hasIcon = (id: string) => id in icons;
-export function Icon({ id, className }: { id: string; className?: string }) { return <svg viewBox="0 0 48 48" className={className} aria-hidden="true">{icons[id] ?? mug}</svg>; }
+/** English names for pictures that already have a Malay one. */
+const alias: Record<string, string> = { chair: 'kerusi', flower: 'bunga', cloud: 'awan', sea: 'laut', leaf: 'daun', snake: 'ular', frog: 'katak', whale: 'paus', cube: 'b-kubus', sun: 'matahari', cat: 'kucing', hat: 'topi', ball: 'bola', elephant: 'gajah', cow: 'lembu', fish: 'ikan', mouse: 'tikus', kite: 'layang' };
+const find = (id: string) => icons[id] ?? wordIcons[id] ?? icons[alias[id]] ?? wordIcons[alias[id]];
+export const hasIcon = (id: string) => !!find(id);
+export function Icon({ id, className }: { id: string; className?: string }) { return <svg viewBox="0 0 48 48" className={className} aria-hidden="true">{find(id) ?? mug}</svg>; }
 
 /** Zizi the mousedeer, who runs Makmal Cipta. */
 export function Zizi() {

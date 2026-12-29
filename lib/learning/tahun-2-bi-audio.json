@@ -1,0 +1,534 @@
+{
+  "language": "en",
+  "sourceKind": "generated",
+  "sourceUrl": "https://huggingface.co/onnx-community/chatterbox-multilingual-ONNX",
+  "sourceRevision": "452d3f434aa592098f1eedac9099f33642ab2da5",
+  "modelLicence": "MIT",
+  "licenceNotice": "/audio/tahun-2-bi/NOTICE.txt",
+  "voice": "Model-distributed default voice; no personal/child recording",
+  "changes": "Silence trimmed, slowed to 0.88x, peak set to -3 dBFS",
+  "reviewer": "Zalea Studio owner",
+  "reviewedAt": "2026-12-29",
+  "clips": [
+    {
+      "id": "ear",
+      "text": "This is my ear.",
+      "path": "/audio/tahun-2-bi/ear.wav",
+      "duration": 1.3,
+      "sha256": "a89f8071b4fc4b659b5f6dc02a08c1d3cf0c5bda8ceab2469e29422bf0178c37",
+      "approval": "approved"
+    },
+    {
+      "id": "chair",
+      "text": "I can see a chair.",
+      "path": "/audio/tahun-2-bi/chair.wav",
+      "duration": 1.22,
+      "sha256": "768f1795afc6a24905476be3300df1023e9b7cb5237bd7c14d136ec9a045c8f1",
+      "approval": "approved"
+    },
+    {
+      "id": "hair",
+      "text": "This is my hair.",
+      "path": "/audio/tahun-2-bi/hair.wav",
+      "duration": 1.13,
+      "sha256": "405eca235bc32d3b561528b73ac02b977d15348dc79ca03f8da0bf8d622e3f5e",
+      "approval": "approved"
+    },
+    {
+      "id": "pure",
+      "text": "The water is pure.",
+      "path": "/audio/tahun-2-bi/pure.wav",
+      "duration": 1.31,
+      "sha256": "5c321acea2a192ccd892ecdbe6080be0f39dce78cb1b2a93588667df26000e38",
+      "approval": "approved"
+    },
+    {
+      "id": "ladder",
+      "text": "I can see a ladder.",
+      "path": "/audio/tahun-2-bi/ladder.wav",
+      "duration": 1.25,
+      "sha256": "2109ff340ebaf254bb5bd1a0881977e3274a6733451aab471d81ec6d8e5f5833",
+      "approval": "approved"
+    },
+    {
+      "id": "flower",
+      "text": "I can see a flower.",
+      "path": "/audio/tahun-2-bi/flower.wav",
+      "duration": 1.39,
+      "sha256": "c71915d9a09ad7a7db405e9f908548f807eb35d4ec49783333b40cf8d3ddb1ca",
+      "approval": "approved"
+    },
+    {
+      "id": "play",
+      "text": "I like to play.",
+      "path": "/audio/tahun-2-bi/play.wav",
+      "duration": 1.02,
+      "sha256": "c7f6566b3e259128bdfdc6eaa763ef62ff9802ffbb783ed1932599c367a0f9b5",
+      "approval": "approved"
+    },
+    {
+      "id": "tray",
+      "text": "I can see a tray.",
+      "path": "/audio/tahun-2-bi/tray.wav",
+      "duration": 1.29,
+      "sha256": "3b877f88ed75ff317f80d7a91cd589b88378ef62e55d8db2a2de85adc29200c5",
+      "approval": "approved"
+    },
+    {
+      "id": "cloud",
+      "text": "I can see a cloud.",
+      "path": "/audio/tahun-2-bi/cloud.wav",
+      "duration": 1.23,
+      "sha256": "e9832e0c4741b790964607e2230ab770a3f2a14db013e6f4bc9f3d91c5c0a1c0",
+      "approval": "approved"
+    },
+    {
+      "id": "house",
+      "text": "I can see a house.",
+      "path": "/audio/tahun-2-bi/house.wav",
+      "duration": 1.26,
+      "sha256": "2aad9fa9df91650c0746d3349ee9499c04e51a62732ce29003c55ad189949ca5",
+      "approval": "approved"
+    },
+    {
+      "id": "pie",
+      "text": "I like apple pie.",
+      "path": "/audio/tahun-2-bi/pie.wav",
+      "duration": 1.3,
+      "sha256": "43d03a0fd8ae583a44fc4d732b4d91c8844bc0c52a2e414df178a7ef14ed315f",
+      "approval": "approved"
+    },
+    {
+      "id": "tie",
+      "text": "Look, this is a red tie.",
+      "path": "/audio/tahun-2-bi/tie.wav",
+      "duration": 1.78,
+      "sha256": "c660d631486725b16949aded31775c2e64774ccf6a22ee4166c26c81b21caaa3",
+      "approval": "approved"
+    },
+    {
+      "id": "sea",
+      "text": "I can see the sea.",
+      "path": "/audio/tahun-2-bi/sea.wav",
+      "duration": 1.2,
+      "sha256": "b241b4030b88fc6cc69cf5d62673477c482aa18185c46656f9695e3d9feaf091",
+      "approval": "approved"
+    },
+    {
+      "id": "leaf",
+      "text": "This is a green leaf.",
+      "path": "/audio/tahun-2-bi/leaf.wav",
+      "duration": 1.45,
+      "sha256": "e75046c2caa163c5581b8796fc400089e5dd0402be29ed00f9aa0e972ebdb576",
+      "approval": "approved"
+    },
+    {
+      "id": "toy",
+      "text": "I can see a toy.",
+      "path": "/audio/tahun-2-bi/toy.wav",
+      "duration": 1.29,
+      "sha256": "f69ac8d54adc4dd72c538eb29d7f2672989af4ce27c3f317b36d0eff59d8a06b",
+      "approval": "approved"
+    },
+    {
+      "id": "boy",
+      "text": "I can see a boy.",
+      "path": "/audio/tahun-2-bi/boy.wav",
+      "duration": 1.29,
+      "sha256": "5c98935cdcc727fb9a90350aa55e86bf469a07503ad6a07952cb3890bf2d7492",
+      "approval": "approved"
+    },
+    {
+      "id": "bird",
+      "text": "I can see a bird.",
+      "path": "/audio/tahun-2-bi/bird.wav",
+      "duration": 1.21,
+      "sha256": "ba93330e7add8c80ae5b852a708212cb3113f74ff00cf7b5fa5cf4ff7d4ca09b",
+      "approval": "approved"
+    },
+    {
+      "id": "girl",
+      "text": "I can see a girl.",
+      "path": "/audio/tahun-2-bi/girl.wav",
+      "duration": 1.29,
+      "sha256": "3edb5615bfce02683f9c35c24e2a5f4cbd4b0c622f92dbe2d8c628dcee546e28",
+      "approval": "approved"
+    },
+    {
+      "id": "blue",
+      "text": "The sky is blue.",
+      "path": "/audio/tahun-2-bi/blue.wav",
+      "duration": 1.23,
+      "sha256": "50b6dcc6588624d711e93ea362fc2887d6bb70449313f75ba2b41d6773f9ff40",
+      "approval": "approved"
+    },
+    {
+      "id": "glue",
+      "text": "I need some glue.",
+      "path": "/audio/tahun-2-bi/glue.wav",
+      "duration": 1.23,
+      "sha256": "0694a14539203b8be9dabf1183b70894b1d5cb63ae95fce91bd48e2567a36d70",
+      "approval": "approved"
+    },
+    {
+      "id": "paw",
+      "text": "I can see a paw.",
+      "path": "/audio/tahun-2-bi/paw.wav",
+      "duration": 1.23,
+      "sha256": "15423334030f70b116ddf36e9c958f6c78c5cc1bff291b72e99286561d445699",
+      "approval": "approved"
+    },
+    {
+      "id": "saw",
+      "text": "I can see a saw.",
+      "path": "/audio/tahun-2-bi/saw.wav",
+      "duration": 1.23,
+      "sha256": "a76e3943085d58cb9d7d128304999d87255892e2603c435a2ec803896f08ade4",
+      "approval": "approved"
+    },
+    {
+      "id": "wheel",
+      "text": "The clown has a big wheel.",
+      "path": "/audio/tahun-2-bi/wheel.wav",
+      "duration": 1.6,
+      "sha256": "ba3d449457c57b5d7776779bc80d0cb169a8e79eaeddc10c52fbf00ba15ec713",
+      "approval": "approved"
+    },
+    {
+      "id": "whale",
+      "text": "I can see a whale.",
+      "path": "/audio/tahun-2-bi/whale.wav",
+      "duration": 1.23,
+      "sha256": "2a86df90b15d13258f1fe27db7263c14602e5cb293406a4487d683502f2b626c",
+      "approval": "approved"
+    },
+    {
+      "id": "phone",
+      "text": "I can see a phone.",
+      "path": "/audio/tahun-2-bi/phone.wav",
+      "duration": 1.06,
+      "sha256": "af0f762078635a098d8f931cdb5da33d95243a221f58db120e80e7b0396e532d",
+      "approval": "approved"
+    },
+    {
+      "id": "dolphin",
+      "text": "I can see a dolphin.",
+      "path": "/audio/tahun-2-bi/dolphin.wav",
+      "duration": 1.24,
+      "sha256": "184d54a2541c5cf1a285e5a0a144c1241e65e66a33fa31394fd8887308e8b920",
+      "approval": "approved"
+    },
+    {
+      "id": "chew",
+      "text": "I bite and I chew.",
+      "path": "/audio/tahun-2-bi/chew.wav",
+      "duration": 1.55,
+      "sha256": "c87dbffe434556ba1c7a57de55c70cf41a10cd245f35e224c648052a1fcadc61",
+      "approval": "approved"
+    },
+    {
+      "id": "screw",
+      "text": "I can see a screw.",
+      "path": "/audio/tahun-2-bi/screw.wav",
+      "duration": 1.21,
+      "sha256": "38a4ed6683deb1802a493fc5d88c5a1601553b7a6c569613b0d9d130c04dae6a",
+      "approval": "approved"
+    },
+    {
+      "id": "toe",
+      "text": "This is my big toe.",
+      "path": "/audio/tahun-2-bi/toe.wav",
+      "duration": 1.33,
+      "sha256": "171ef94032c02f2a4e2bbbde143196f356d5e268437b0521cde9b07476fb1007",
+      "approval": "approved"
+    },
+    {
+      "id": "sauce",
+      "text": "I want some sauce.",
+      "path": "/audio/tahun-2-bi/sauce.wav",
+      "duration": 1.26,
+      "sha256": "5cb35145553f74fe2d561a9dfe7d84cee947f167c4e5ac8b84ed982ac2c4e7c7",
+      "approval": "approved"
+    },
+    {
+      "id": "cake",
+      "text": "I can see a cake.",
+      "path": "/audio/tahun-2-bi/cake.wav",
+      "duration": 1.2,
+      "sha256": "ee9556f876b71a0d9eb598b4558aa4acac5572c667913d7db89a8a72b324a00d",
+      "approval": "approved"
+    },
+    {
+      "id": "snake",
+      "text": "I can see a snake.",
+      "path": "/audio/tahun-2-bi/snake.wav",
+      "duration": 1.29,
+      "sha256": "946997ef6f2c09b4ef98b08012b5e76d2d0b66a4c7c0b3339c59854c86c6b177",
+      "approval": "approved"
+    },
+    {
+      "id": "these",
+      "text": "I like all of these.",
+      "path": "/audio/tahun-2-bi/these.wav",
+      "duration": 1.27,
+      "sha256": "07ded741baf63dcbbeb53595e24c3fe0d4b9a2cc315954a5636f2c727835f365",
+      "approval": "approved"
+    },
+    {
+      "id": "bike",
+      "text": "I can see a bike.",
+      "path": "/audio/tahun-2-bi/bike.wav",
+      "duration": 1.24,
+      "sha256": "0f50a15efeff85c6d4ef00c3d88d5591c57e4ef49a18de36ff1344790316b154",
+      "approval": "approved"
+    },
+    {
+      "id": "kite",
+      "text": "Look, this is my kite.",
+      "path": "/audio/tahun-2-bi/kite.wav",
+      "duration": 1.73,
+      "sha256": "7de307a905c80e7c8ba0574d227d60058fd6de788ec9338f730de97def6e01f2",
+      "approval": "approved"
+    },
+    {
+      "id": "bone",
+      "text": "I can see a bone.",
+      "path": "/audio/tahun-2-bi/bone.wav",
+      "duration": 1.13,
+      "sha256": "8b13d2d07f40cf6c2e6b9ae4c64ed6ca4143d76068d431500b115db2b207fe93",
+      "approval": "approved"
+    },
+    {
+      "id": "rope",
+      "text": "The clown has a big rope.",
+      "path": "/audio/tahun-2-bi/rope.wav",
+      "duration": 1.55,
+      "sha256": "b464335236f4f332b8cc347ce05c5d5c1985589aeb38def46cefa48d54de4e90",
+      "approval": "approved"
+    },
+    {
+      "id": "cube",
+      "text": "I can see a cube.",
+      "path": "/audio/tahun-2-bi/cube.wav",
+      "duration": 1.31,
+      "sha256": "5be148fa3b01b540efcc0d3a551bfc8e490d1c51cb0f7f6212ebd05a43f970e3",
+      "approval": "approved"
+    },
+    {
+      "id": "flute",
+      "text": "I can see a flute.",
+      "path": "/audio/tahun-2-bi/flute.wav",
+      "duration": 1.1,
+      "sha256": "2226f3f0c6d0085bea359d4d992836e5075134684856f700aa8469843120d9cb",
+      "approval": "approved"
+    },
+    {
+      "id": "mud",
+      "text": "I jump in the mud.",
+      "path": "/audio/tahun-2-bi/mud.wav",
+      "duration": 1.16,
+      "sha256": "8e31bc653ba309a480d81aa11773faacb1424c815f420c4c48cbe8e5810b6752",
+      "approval": "approved"
+    },
+    {
+      "id": "map",
+      "text": "I can see a map.",
+      "path": "/audio/tahun-2-bi/map.wav",
+      "duration": 1.24,
+      "sha256": "65cb8596cb77ed4eb25ca51743cb8ace0e5843e10a7eab6b3b08dad6ab30e4c8",
+      "approval": "approved"
+    },
+    {
+      "id": "leg",
+      "text": "This is my leg.",
+      "path": "/audio/tahun-2-bi/leg.wav",
+      "duration": 1.08,
+      "sha256": "d8cbd0127443907246159d49ed92aabd3c2bbf459c2a9ab68aecb5205a65c5e6",
+      "approval": "approved"
+    },
+    {
+      "id": "hat",
+      "text": "I can see a hat.",
+      "path": "/audio/tahun-2-bi/hat.wav",
+      "duration": 1.2,
+      "sha256": "3bce2dc826d655ca93f29d4cc3d3d8e82eacdf7a4257a9fc0fc1958b8dbd2d8d",
+      "approval": "approved"
+    },
+    {
+      "id": "sun",
+      "text": "I can see the sun.",
+      "path": "/audio/tahun-2-bi/sun.wav",
+      "duration": 1.23,
+      "sha256": "ac7932a10855fe356720894f8fe693f5461e3193b28124fd17e4f94c776d7beb",
+      "approval": "approved"
+    },
+    {
+      "id": "frog",
+      "text": "I can see a frog.",
+      "path": "/audio/tahun-2-bi/frog.wav",
+      "duration": 1.17,
+      "sha256": "e0f098f19faea747385140631d64edd468ac79a586083ea0501f67e1c865cb34",
+      "approval": "approved"
+    },
+    {
+      "id": "flag",
+      "text": "I can see a flag.",
+      "path": "/audio/tahun-2-bi/flag.wav",
+      "duration": 1.26,
+      "sha256": "2d47ee79613c0d7d6661a3e34a3831598219644bde8c0ade90d64ea65fdd25b5",
+      "approval": "approved"
+    },
+    {
+      "id": "crab",
+      "text": "I can see a crab.",
+      "path": "/audio/tahun-2-bi/crab.wav",
+      "duration": 1.36,
+      "sha256": "85579cacd2f83abd9e93bb5c515caa3d1f53941e951312007c72944735f5ab51",
+      "approval": "approved"
+    },
+    {
+      "id": "drum",
+      "text": "The clown has a big drum.",
+      "path": "/audio/tahun-2-bi/drum.wav",
+      "duration": 1.54,
+      "sha256": "6742873269e32256f0b6202b24d1a4783f9795d2cb82bbbbcd00e6f23438d486",
+      "approval": "approved"
+    },
+    {
+      "id": "clap",
+      "text": "We sing and we clap.",
+      "path": "/audio/tahun-2-bi/clap.wav",
+      "duration": 1.51,
+      "sha256": "b77f4586b0b949a2c79a970739d515689e2897187197d94095d2a362e61075de",
+      "approval": "approved"
+    },
+    {
+      "id": "i-ball-in",
+      "text": "Put the ball in the box.",
+      "path": "/audio/tahun-2-bi/i-ball-in.wav",
+      "duration": 1.4,
+      "sha256": "c918080b35368787b58429cc577e85cadf085640968131c4487032f0fe0c7473",
+      "approval": "approved"
+    },
+    {
+      "id": "i-hat-on",
+      "text": "Put the hat on the box.",
+      "path": "/audio/tahun-2-bi/i-hat-on.wav",
+      "duration": 1.44,
+      "sha256": "c03ccf9faa5c308b5bc9e684cac9225ecbb34fc5f2853c1657f9a60faf877f41",
+      "approval": "approved"
+    },
+    {
+      "id": "i-cat-under",
+      "text": "Put the cat under the table.",
+      "path": "/audio/tahun-2-bi/i-cat-under.wav",
+      "duration": 1.6,
+      "sha256": "0d0d1638564d56ab84d746881a22b382275633013d189ccbab581ff2ca752144",
+      "approval": "approved"
+    },
+    {
+      "id": "i-drum-under",
+      "text": "Put the drum under the table.",
+      "path": "/audio/tahun-2-bi/i-drum-under.wav",
+      "duration": 1.59,
+      "sha256": "bfc75e5844b779b5a69139abd5d2e2a2d77797b50e8d10b806bcf09015c19e31",
+      "approval": "approved"
+    },
+    {
+      "id": "i-flag-on",
+      "text": "Put the flag on the box.",
+      "path": "/audio/tahun-2-bi/i-flag-on.wav",
+      "duration": 1.53,
+      "sha256": "96fb3b420ce3ed292d400194b8d047634d76c667d192328b6ac35cfac2512dd1",
+      "approval": "approved"
+    },
+    {
+      "id": "i-cake-in",
+      "text": "Put the cake in the box.",
+      "path": "/audio/tahun-2-bi/i-cake-in.wav",
+      "duration": 1.29,
+      "sha256": "d0023bbca5af5aa88dcaf6da215bbb47436b7d4ba6cd9fbd5a350b32be942807",
+      "approval": "approved"
+    },
+    {
+      "id": "i-ball-next",
+      "text": "Put the ball next to the table.",
+      "path": "/audio/tahun-2-bi/i-ball-next.wav",
+      "duration": 1.68,
+      "sha256": "693035e5e70499d90f085b07b74bec76b8af20091d092e3fccb3a4e94b1bec70",
+      "approval": "approved"
+    },
+    {
+      "id": "i-hat-next",
+      "text": "Put the hat next to the table.",
+      "path": "/audio/tahun-2-bi/i-hat-next.wav",
+      "duration": 1.78,
+      "sha256": "27a20a6171cd09e22e3310e78525ef1ca4ae6a7483107a00c5c6a84bd7734891",
+      "approval": "approved"
+    },
+    {
+      "id": "g-parrot",
+      "text": "This animal can fly. It has two colourful wings.",
+      "path": "/audio/tahun-2-bi/g-parrot.wav",
+      "duration": 3.35,
+      "sha256": "4b19a90a1fd0d24bd38b77ddcae99f997672b38ea0eb5c3557b17281eb89180b",
+      "approval": "approved"
+    },
+    {
+      "id": "g-camel",
+      "text": "It lives in the hot desert.",
+      "path": "/audio/tahun-2-bi/g-camel.wav",
+      "duration": 1.67,
+      "sha256": "54fe38a2b51b458496f420650fe38a44ca4632c0c2251d4978f4fac0481a932c",
+      "approval": "approved"
+    },
+    {
+      "id": "g-shark",
+      "text": "Look out! It lives in the sea. It has big teeth.",
+      "path": "/audio/tahun-2-bi/g-shark.wav",
+      "duration": 2.99,
+      "sha256": "19e686259199a1e925e565150b9d038e84d463e5d003d8b704b1a81a1856cfdf",
+      "approval": "approved"
+    },
+    {
+      "id": "g-frog",
+      "text": "It is small and green. It can jump.",
+      "path": "/audio/tahun-2-bi/g-frog.wav",
+      "duration": 2.5,
+      "sha256": "72d87097d38efaf55ec41d15eeb67ae8a1700eabd98131eb966c412c5ec092ef",
+      "approval": "approved"
+    },
+    {
+      "id": "g-penguin",
+      "text": "It is a bird, but it cannot fly.",
+      "path": "/audio/tahun-2-bi/g-penguin.wav",
+      "duration": 1.88,
+      "sha256": "3f4e343ac89757ded67ea7dadd6ed377e0735becc6c9fcc1783c7a9e819e512c",
+      "approval": "approved"
+    },
+    {
+      "id": "n-sam",
+      "text": "Look at Sam. He goes to the circus. He eats an ice cream. Oh no! It falls on his shoe.",
+      "path": "/audio/tahun-2-bi/n-sam.wav",
+      "duration": 6.7,
+      "sha256": "6fd418d180aadc9254468d44f5f032a7aacbe9090d22fa0dc71fbe58490345a6",
+      "approval": "approved"
+    },
+    {
+      "id": "n-lily",
+      "text": "Look at Lily. She has a red kite. The wind is strong. The kite flies up into a tree.",
+      "path": "/audio/tahun-2-bi/n-lily.wav",
+      "duration": 5.34,
+      "sha256": "d3a2c934bf00ac5b349ec472fbbc11da89149ae1dc81f00a642f7edd25dd9672",
+      "approval": "approved"
+    },
+    {
+      "id": "n-robot",
+      "text": "The robot can dance. It turns around and around. Then it falls down.",
+      "path": "/audio/tahun-2-bi/n-robot.wav",
+      "duration": 4.59,
+      "sha256": "22d624ce934978ca566e304e5591112a82cb30e4d715e81caf2617bcb8e9b66d",
+      "approval": "approved"
+    }
+  ]
+}

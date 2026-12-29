@@ -5,7 +5,7 @@ import type { Level } from './tahun-2';
 
 export type SortItem = { id: string; name: Bi; bin: string; icon?: string };
 export type SortRound = { kind: 'sort'; code: string; ask: Bi; bins: { id: string; name: Bi }[]; items: SortItem[]; fact: Bi; why: Record<string, Bi> };
-export type OrderRound = { kind: 'order'; code: string; ask: Bi; steps: { id: string; name: Bi; icon?: string }[]; mixed: number[]; fact: Bi };
+export type OrderRound = { kind: 'order'; code: string; ask: Bi; steps: { id: string; name: Bi; icon?: string }[]; mixed: number[]; fact: Bi; /** Shown for a wrong place; the usual one asks what happens before it. */ clue?: Bi };
 /** One level of a game, and the learning standards it practises. */
 export type LevelInfo = { level: Level; name: Bi; codes: readonly string[] };
 

@@ -43,7 +43,7 @@ export function OrderBoard({ p }: { p: Play<OrderRound> }) {
     if (placed.includes(n)) return;
     if (n !== slot) {
       const s = r.steps[n].name;
-      p.slip({ ms: `“${s.ms}” bukan nombor ${slot + 1}. Fikir: apa yang jadi sebelum itu?`, en: `“${s.en}” is not number ${slot + 1}. Think: what happens before it?` });
+      p.slip(r.clue ?? { ms: `“${s.ms}” bukan nombor ${slot + 1}. Fikir: apa yang jadi sebelum itu?`, en: `“${s.en}” is not number ${slot + 1}. Think: what happens before it?` });
       return;
     }
     const now = [...placed, n];
