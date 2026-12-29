@@ -7,12 +7,12 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
 const out = mkdtempSync(join(tmpdir(), 'zalea-tahun2-'));
-const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/dulang-darab.ts', 'lib/learning/kilang-coklat.ts', 'lib/learning/laluan.ts', 'lib/learning/kilang-rooms.ts', 'lib/learning/makmal-cipta.ts', 'lib/learning/perpustakaan.ts', 'lib/learning/big-top.ts', 'lib/learning/tahun-2-pages.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--resolveJsonModule', '--esModuleInterop', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
+const compiled = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', 'lib/learning/dulang-darab.ts', 'lib/learning/kilang-coklat.ts', 'lib/learning/laluan.ts', 'lib/learning/kilang-rooms.ts', 'lib/learning/makmal-cipta.ts', 'lib/learning/perpustakaan.ts', 'lib/learning/big-top.ts', 'lib/learning/bot-memerang.ts', 'lib/learning/kem-ninja.ts', 'lib/learning/tahun-2-pages.ts', '--module', 'commonjs', '--moduleResolution', 'node', '--target', 'es2022', '--skipLibCheck', '--resolveJsonModule', '--esModuleInterop', '--outDir', out, '--rootDir', 'lib/learning'], { encoding: 'utf8' });
 if (compiled.status) throw Error(compiled.stdout + compiled.stderr);
 const require = createRequire(import.meta.url);
 const t2 = require(join(out, 'tahun-2.js')), kc = require(join(out, 'kilang-coklat.js')), dd = require(join(out, 'dulang-darab.js')), lt = require(join(out, 'laluan.js'));
 const kr = require(join(out, 'kilang-rooms.js')), mk = require(join(out, 'makmal-cipta.js')), pw = require(join(out, 'tahun-2-pages.js'));
-const bm = require(join(out, 'perpustakaan.js')), en = require(join(out, 'big-top.js'));
+const bm = require(join(out, 'perpustakaan.js')), en = require(join(out, 'big-top.js')), bt = require(join(out, 'bot-memerang.js')), nj = require(join(out, 'kem-ninja.js'));
 test.after(() => rmSync(out, { recursive: true, force: true }));
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 const store = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -21,7 +21,7 @@ test('Tahun 2 has seven planets and shares no world or address with Tahun 1', ()
   assert.equal(t2.planets.length, 7);
   const year1 = new Set(lt.subjects.flatMap((s) => [s.world.name, s.world.nameEn, s.world.route]));
   for (const p of t2.planets) for (const v of [p.world.ms, p.world.en, p.route]) assert.ok(!year1.has(v), `${v} is a Tahun 1 world`);
-  assert.deepEqual(t2.openPlanets.map((p) => p.id), ['mat', 'sn', 'bm', 'bi']);
+  assert.deepEqual(t2.openPlanets.map((p) => p.id), ['mat', 'sn', 'bm', 'bi', 'pm', 'pj']);
 });
 
 test('the rocket stays in the sky and never stops on a planet', () => {
@@ -118,7 +118,7 @@ test('progress keeps the best stars, counts answers and survives bad data', () =
 });
 
 test('every Tahun 2 page exists on the site and in the app, and both front doors link to it', () => {
-  for (const route of [t2.misiPath, t2.kilangPath, t2.makmalPath, ...kc.rooms.map((r) => r.route), ...mk.stations.map((r) => r.route)]) for (const base of ['/learning/malaysia/curriculum', '/games/kurikulum']) assert.ok(existsSync(`app${route.replace('/learning/malaysia/curriculum', base)}/page.tsx`), route);
+  for (const route of [t2.misiPath, t2.kilangPath, t2.makmalPath, ...kc.rooms.map((r) => r.route), ...mk.stations.map((r) => r.route), t2.botPath, t2.ninjaPath, ...bt.decks.map((r) => r.route), ...nj.stones.map((r) => r.route)]) for (const base of ['/learning/malaysia/curriculum', '/games/kurikulum']) assert.ok(existsSync(`app${route.replace('/learning/malaysia/curriculum', base)}/page.tsx`), route);
   assert.match(readFileSync('components/learning/curriculum-pages.tsx', 'utf8'), /href=\{misiPath\}/);
   assert.match(readFileSync('components/games/kurikulum/kurikulum-home.tsx', 'utf8'), /inApp\(misiPath\)/);
   const page = readFileSync('components/learning/tahun-2/misi-page.tsx', 'utf8');
@@ -304,4 +304,77 @@ test('a spelling clip says its word last, in a short sentence, so no first sound
     for (const r of en.soundsVisit(level, seeded(seed * 7919))) { const word = r.answer.includes('-') ? `${r.before}${r.answer[0]}${r.after}e` : r.before + r.answer + r.after; assert.equal(last(r.say.text), word); assert.ok(r.say.text.includes(' ')); }
     for (const r of [...en.blendVisit(level, seeded(seed * 7919)), ...bm.ejaVisit(level, seeded(seed * 7919))]) if (r.say) { assert.ok(r.fact.en.endsWith(last(r.say.text)) || r.words.join('') === last(r.say.text), r.fact.en); assert.ok(r.say.text.includes(' ')); }
   }
+});
+
+// ---- Bot Memerang and Kem Ninja ----
+const actWorlds = [['pm', bt, bt.decks, bt.moralStandards], ['pj', nj, nj.stones, nj.ninjaStandards]];
+const unique = (list, say) => assert.equal(new Set(list).size, list.length, `${say}: ${list}`);
+/** Every round can be won, has exactly the answers it says it has, and cannot start already solved. */
+function checkAct(r, say) {
+  for (const t of texts(r)) { assert.ok(t.ms.trim() && t.en.trim(), say); assert.doesNotMatch(t.ms + t.en, /undefined|NaN|\[object|\b[Ss]eret\b| {2}/, say); }
+  assert.ok(r.fact?.ms || r.kind === 'roda' || r.kind === 'order' || r.kind === 'sort', `${say} says nothing at the end`);
+  const oneOf = (list, a) => { unique(list, say); assert.ok(list.includes(a), `${say}: ${a}`); };
+  switch (r.kind) {
+    case 'kisah': case 'telefon': oneOf(r.options.map((o) => o.id), r.answer); unique(r.options.map((o) => o.text.ms), say); assert.equal(r.options.length, 3); for (const o of r.options) if (o.id !== r.answer) assert.ok(o.after.ms, say); break;
+    case 'spot': unique(r.items.map((x) => x.id), say); assert.ok(r.items.some((x) => x.hit) && r.items.some((x) => !x.hit), say); break;
+    case 'pack': unique(r.shelf.map((x) => x.id), say); assert.equal(r.need.length, 3); for (const x of r.need) assert.ok(r.shelf.some((s) => s.id === x), say); assert.ok(r.shelf.length > 3); break;
+    case 'lap': unique(r.spots, say); assert.ok(r.spots.length && r.spots.every((n) => n >= 0 && n < 12)); break;
+    case 'beri': unique(r.tray.map((x) => x.id), say); unique(r.tray.map((x) => x.name.ms), say); unique(r.targets.map((x) => x.id), say); for (const x of r.targets) assert.ok(r.tray.some((y) => y.id === x.id), say); break;
+    case 'balang': unique(r.cards.map((c) => c.id), say); assert.ok(r.cards.some((c) => c.good) && r.cards.some((c) => !c.good)); break;
+    case 'sort': unique(r.items.map((x) => x.id), say); for (const x of r.items) assert.ok(r.bins.some((b) => b.id === x.bin) && r.why[x.bin], say); for (const b of r.bins) assert.ok(r.items.some((x) => x.bin === b.id), `${say} empty bin`); break;
+    case 'order': assert.deepEqual([...r.mixed].sort(), r.steps.map((_, i) => i)); assert.ok(r.mixed.some((n, i) => n !== i), say); break;
+    case 'roda': assert.deepEqual([0, 1, 2, 3].filter((turn) => r.crew.every((_, i) => r.can[i].includes(bt.dutyAt(r.wheel, i, turn)))), [r.answer]); assert.notEqual(r.answer, 0, 'the wheel starts wrong'); for (const c of r.can) unique(c, say); break;
+    case 'kad': oneOf(r.reasons.map((x) => x.who), r.gift.who); unique(r.reasons.map((x) => x.reason.ms), say); break;
+    case 'salasilah': unique(r.tray, say); assert.ok(r.gaps.every((g) => r.tray.includes(g)) && r.tray.length > 1); break;
+    case 'kongsi': assert.equal(r.start.reduce((a, b) => a + b, r.pile), r.each * r.who.length, say); assert.ok(r.pile || r.start.some((n) => n !== r.each), 'starts fair'); break;
+    case 'tarik': { const w = r.crew.map((x) => bt.strength[x]); assert.ok(r.load > Math.max(...w), 'one alone cannot'); assert.ok(r.load <= w.reduce((a, b) => a + b), 'together they can'); break; }
+    case 'cukup': assert.ok(r.per * r.people.length <= r.max, say); break;
+    case 'sepakat': oneOf(r.tray, r.answer); assert.deepEqual(r.tray.filter((x) => r.likes.every((l) => l.includes(x))), [r.answer]); for (const x of r.tray) assert.ok(bt.fun[x] && r.likes.some((l) => l.includes(x)), `${say}: nobody likes ${x}`); break;
+    case 'gilir': { const k = r.who.length, gaps = r.turns.flatMap((x, i) => (x === null ? [i] : [])); let ways = 0; for (let n = 0; n < k ** gaps.length; n++) { const t = [...r.turns]; gaps.forEach((at, j) => { t[at] = Math.floor(n / k ** j) % k; }); if (!bt.turnFault(k, t)) ways++; } assert.ok(gaps.length && ways, `${say} ${r.turns}`); break; }
+    case 'nadi': assert.ok(['cepat', 'perlahan'].includes(r.left)); break;
+    case 'lompat': assert.ok(r.stone >= 1 && r.stone <= 5); break;
+    case 'tapak': assert.ok(nj.supports[r.pose].length < 5); break;
+    case 'baling': assert.ok(r.ring >= 1 && r.ring <= 6); break;
+    case 'kontak': assert.ok(['atas', 'tengah', 'bawah'].includes(r.answer)); break;
+    case 'tempo': assert.ok([1, 2, 3].includes(r.answer)); break;
+    case 'corak': { oneOf(r.options, r.seq[r.gap]); const fits = r.options.filter((o) => { const s = r.seq.map((m, i) => (i === r.gap ? o : m)); return [2, 3, 4].some((n) => n * 2 <= s.length && s.every((m, i) => i < n || m === s[i - n])); }); assert.deepEqual(fits, [r.seq[r.gap]], `${say} ${r.seq}`); break; }
+    case 'reka': unique(r.cards, say); assert.ok(r.cards.length >= 4); break;
+    case 'arah': assert.ok(r.hour >= 1 && r.hour <= 12); if (r.choices) oneOf(r.choices, r.hour); break;
+    case 'peta': { let at = r.from; for (const s of r.steps) { at = nj.walk(at, [s]); assert.ok(at.every((n) => n >= 0 && n < r.size), `${say} leaves the map`); } assert.deepEqual([...at], [...r.goal]); assert.notDeepEqual([...r.goal], [...r.from]); break; }
+    case 'postur': assert.ok(['duduk', 'berdiri'].includes(r.how)); break;
+    case 'nafas': assert.ok(r.times >= 1 && r.times <= 5); break;
+    default: assert.fail(`${say}: nobody checks this kind of round`);
+  }
+}
+test('every Moral and PE/Health round can be won and practises the standard it names', () => {
+  assert.deepEqual(actWorlds.map(([, , places]) => places.length), [10, 11]);
+  for (const [planet, world, places, standards] of actWorlds) {
+    assert.deepEqual(places.map((x) => x.id).sort(), Object.keys(t2.games).filter((g) => t2.games[g].planet === planet).sort());
+    const all = new Set();
+    for (const { id } of places) {
+      const seen = new Set(), levels = world[`${id}Levels`];
+      assert.deepEqual(levels.map((l) => l.level), [1, 2, 3]);
+      for (const level of [1, 2, 3]) for (let seed = 1; seed <= 150; seed++) {
+        const visit = world[`${id}Visit`](level, seeded(seed * 7919 + level));
+        assert.ok(visit.length >= 3 && visit.length <= 6, `${id} ${level}: ${visit.length}`);
+        for (const r of visit) { assert.ok(levels[level - 1].codes.includes(r.code), `${id} ${level} ${r.code}`); seen.add(r.code); checkAct(r, `${id} ${level} ${r.kind}`); }
+      }
+      assert.deepEqual([...seen].sort(), [...t2.games[id].codes].sort(), `${id} codes`);
+      seen.forEach((c) => all.add(c));
+      assert.ok(pw.pageWords[id].seo && pw.pageWords[id].tip.en);
+    }
+    assert.deepEqual([...all].sort(), Object.keys(standards).sort());
+  }
+});
+test('Moral covers all 14 topics, and Kem Ninja keeps PE and Health codes apart', () => {
+  assert.deepEqual([...new Set(Object.keys(bt.moralStandards).map((c) => +c.split('.')[0]))].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  for (const c of Object.keys(nj.ninjaStandards)) assert.match(c, /^P[JK] \d/);
+  for (const s of nj.stones) for (const c of t2.games[s.game].codes) assert.ok(c.startsWith(s.part), `${s.id} ${c}`);
+});
+test('Kem Ninja leaves out the topics that need a teacher, and says so to grown-ups', () => {
+  const page = readFileSync('components/learning/kem-ninja/ninja-pages.tsx', 'utf8');
+  for (const w of [/bukan nasihat perubatan/, /not medical advice/, /Sentuhan selamat/, /Safe touch/, /999/]) assert.match(page, w);
+  const said = nj.stones.flatMap(({ id }) => [1, 2, 3].flatMap((level) => Array.from({ length: 80 }, (_, n) => nj[`${id}Visit`](level, seeded(n * 7919 + level))))).flatMap((v) => texts(v)).map((t) => `${t.ms} ${t.en}`).join('\n');
+  assert.doesNotMatch(said, /rokok|vape|dadah|alkohol|cigarette|\bdrugs?\b|gemuk|kurus|\bfat\b|\bthin\b|berat badan|ubat/i);
+  assert.equal(nj.EMERGENCY, '999');
 });

@@ -1,6 +1,7 @@
 // Small pictures for the Tahun 2 games, each in a 48 box. Our own art.
 import type { ReactNode } from 'react';
 import { g, c, o, p, l, r, eye, at, ink, leaf, wood, steel, glass, edge, sea, skin } from './draw';
+import { actIcons } from './act-icons';
 import { wordIcons } from './word-icons';
 
 const cow = (body: string, patch: string, horn: boolean) => g(r(11, 30, 4, 13, body), r(17, 31, 4, 12, body), r(29, 31, 4, 12, body), r(34, 30, 4, 13, body), r(8, 17, 32, 17, body, 8), o(20, 23, 6, 4.5, patch), o(33, 29, 4, 3, patch), l('M40 20q4 5 2 12', body, 2.5), horn && l('M5 10q-2-5 2-6M15 10q2-5-2-6', '#c9b48a', 2.5), r(3, 9, 14, 16, body, 6), o(10, 22, 7, 4.5, '#f2b3a6'), eye(7, 14), eye(13, 14));
@@ -145,7 +146,7 @@ const icons: Record<string, ReactNode> = {
 };
 /** English names for pictures that already have a Malay one. */
 const alias: Record<string, string> = { chair: 'kerusi', flower: 'bunga', cloud: 'awan', sea: 'laut', leaf: 'daun', snake: 'ular', frog: 'katak', whale: 'paus', cube: 'b-kubus', sun: 'matahari', cat: 'kucing', hat: 'topi', ball: 'bola', elephant: 'gajah', cow: 'lembu', fish: 'ikan', mouse: 'tikus', kite: 'layang' };
-const find = (id: string) => icons[id] ?? wordIcons[id] ?? icons[alias[id]] ?? wordIcons[alias[id]];
+const find = (id: string) => icons[id] ?? wordIcons[id] ?? actIcons[id] ?? icons[alias[id]] ?? wordIcons[alias[id]];
 export const hasIcon = (id: string) => !!find(id);
 export function Icon({ id, className }: { id: string; className?: string }) { return <svg viewBox="0 0 48 48" className={className} aria-hidden="true">{find(id) ?? mug}</svg>; }
 

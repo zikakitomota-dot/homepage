@@ -9,6 +9,8 @@ export const kilangPath = misiPath + '/matematik';
 export const makmalPath = misiPath + '/sains';
 export const pustakaPath = misiPath + '/bahasa-melayu';
 export const sarkasPath = misiPath + '/bahasa-inggeris';
+export const botPath = misiPath + '/pendidikan-moral';
+export const ninjaPath = misiPath + '/jasmani-kesihatan';
 
 export type PlanetId = 'mat' | 'sn' | 'bm' | 'bi' | 'pi' | 'pm' | 'pj';
 export type Planet = {
@@ -28,8 +30,8 @@ export const planets: readonly Planet[] = [
   { id: 'bm', subject: bi('Bahasa Melayu', 'Malay Language'), world: bi('Perpustakaan Ajaib', 'Magic Library'), text: bi('Buka buku, masuk ke dalam cerita.', 'Open a book and step into the story.'), route: pustakaPath, wide: [550, 185], phone: phoneSpot(2) },
   { id: 'bi', subject: bi('Bahasa Inggeris', 'English'), world: bi('The Big Top', 'The Big Top'), text: bi('Sertai sarkas dan tunjuk kebolehan kamu.', 'Join the circus and show what you can do.'), route: sarkasPath, wide: [750, 40], phone: phoneSpot(3) },
   { id: 'pi', subject: bi('Pendidikan Islam', 'Islamic Education'), world: bi('Taman Rama-rama', 'Butterfly Garden'), text: bi('Taman yang tenang untuk belajar.', 'A calm garden for learning.'), wide: [872, 262], phone: phoneSpot(4) },
-  { id: 'pm', subject: bi('Pendidikan Moral', 'Moral Education'), world: bi('Bot Memerang', 'The Otters’ Boat'), text: bi('Bantu keluarga memerang di atas bot.', 'Help the otter family on their boat.'), wide: [672, 390], phone: phoneSpot(5) },
-  { id: 'pj', subject: bi('Jasmani dan Kesihatan', 'PE and Health'), world: bi('Kem Ninja', 'Ninja Camp'), text: bi('Lompat, imbang dan jaga badan.', 'Jump, balance and look after your body.'), wide: [415, 392], phone: phoneSpot(6) },
+  { id: 'pm', subject: bi('Pendidikan Moral', 'Moral Education'), world: bi('Bot Memerang', 'The Otters’ Boat'), text: bi('Bantu keluarga memerang di atas bot.', 'Help the otter family on their boat.'), route: botPath, wide: [672, 390], phone: phoneSpot(5) },
+  { id: 'pj', subject: bi('Jasmani dan Kesihatan', 'PE and Health'), world: bi('Kem Ninja', 'Ninja Camp'), text: bi('Lompat, imbang dan jaga badan.', 'Jump, balance and look after your body.'), route: ninjaPath, wide: [415, 392], phone: phoneSpot(6) },
 ];
 export const openPlanets = planets.filter((p) => p.route);
 
@@ -98,6 +100,27 @@ export const games = {
   diary: { planet: 'bi', codes: ['2.1.2', '3.2.2', '4.2.1'] },
   poster: { planet: 'bi', codes: ['4.2.3', '4.2.5', '4.3.1', '4.3.3'] },
   drums: { planet: 'bi', codes: ['5.1.2', '5.2.1', '5.3.1'] },
+  hening: { planet: 'pm', codes: ['1.1', '1.2', '1.3'] },
+  bantu: { planet: 'pm', codes: ['2.1', '2.2', '2.3', '11.1', '11.2', '11.3'] },
+  jadual: { planet: 'pm', codes: ['3.1', '3.2', '3.3'] },
+  kata: { planet: 'pm', codes: ['4.1', '4.2', '4.3', '5.1', '5.2', '5.3'] },
+  keluarga: { planet: 'pm', codes: ['6.1', '6.2', '6.3', '7.1', '7.2', '7.3'] },
+  kongsi: { planet: 'pm', codes: ['8.1', '8.2', '8.3'] },
+  berani: { planet: 'pm', codes: ['9.1', '9.2', '9.3', '10.1', '10.2', '10.3'] },
+  tarik: { planet: 'pm', codes: ['12.1', '12.2', '12.3'] },
+  pasar: { planet: 'pm', codes: ['13.1', '13.2', '13.3'] },
+  gilir: { planet: 'pm', codes: ['14.1', '14.2', '14.3'] },
+  stor: { planet: 'pj', codes: ['PJ 5.1.1', 'PJ 5.1.2', 'PJ 5.1.3', 'PJ 5.1.5', 'PJ 5.2.3', 'PJ 5.4.3'] },
+  api: { planet: 'pj', codes: ['PJ 4.1.1', 'PJ 4.1.2', 'PJ 4.1.3', 'PJ 4.1.4', 'PJ 4.2.2', 'PJ 4.3.1', 'PJ 4.4.2'] },
+  lompat: { planet: 'pj', codes: ['PJ 2.1.3', 'PJ 2.2.1', 'PJ 2.2.2', 'PJ 2.2.3'] },
+  imbang: { planet: 'pj', codes: ['PJ 2.5.2', 'PJ 2.6.1', 'PJ 2.6.2'] },
+  bola: { planet: 'pj', codes: ['PJ 2.3.1', 'PJ 2.3.2', 'PJ 2.3.3'] },
+  rentak: { planet: 'pj', codes: ['PJ 2.1.2', 'PJ 2.4.1', 'PJ 2.4.2'] },
+  harta: { planet: 'pj', codes: ['PJ 2.1.1', 'PJ 2.10.1', 'PJ 2.10.2', 'PJ 2.10.3'] },
+  rehat: { planet: 'pj', codes: ['PK 1.1.1', 'PK 1.1.2', 'PK 1.1.3'] },
+  hati: { planet: 'pj', codes: ['PK 3.1.1', 'PK 3.1.2', 'PK 4.1.2', 'PK 5.1.2'] },
+  sihat: { planet: 'pj', codes: ['PK 6.1.2', 'PK 8.1.1'] },
+  jaga: { planet: 'pj', codes: ['PK 7.1.1', 'PK 7.1.2', 'PK 9.1.1', 'PK 9.1.2'] },
 } as const satisfies Record<string, { planet: PlanetId; codes: readonly string[] }>;
 export type GameId = keyof typeof games;
 export type Level = 1 | 2 | 3;
