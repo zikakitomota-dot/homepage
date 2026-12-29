@@ -9,9 +9,9 @@ import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { T } from '../lang';
 
-type Props = { id: NewGame; name: Bi; text: Bi; path: string; subject: Bi; crumbs: { path: string; title: Bi }[]; levels: readonly LevelInfo[]; standards: Record<string, Bi>; curriculumNote: ReactNode; starsNote: ReactNode; /** One more fold, for safety. */ care?: ReactNode; children: ReactNode };
+type Props = { id: NewGame; name: Bi; text: Bi; path: string; subject: Bi; crumbs: { path: string; title: Bi }[]; levels: readonly LevelInfo[]; standards: Record<string, Bi>; curriculumNote: ReactNode; starsNote: ReactNode; /** One more fold, for safety. */ care?: ReactNode; /** More folds, just before the stars. */ folds?: ReactNode; children: ReactNode };
 /** The page around one Tahun 2 game: the game first, everything for grown-ups folded away below. */
-export function GamePage({ id, name, text, path, subject, crumbs, levels, standards, curriculumNote, starsNote, care, children }: Props) {
+export function GamePage({ id, name, text, path, subject, crumbs, levels, standards, curriculumNote, starsNote, care, folds, children }: Props) {
   const schema = { '@context': 'https://schema.org', '@type': ['LearningResource', 'WebApplication'], name: name.ms, url: SITE_URL + path, inLanguage: ['ms-MY', 'en'], applicationCategory: 'EducationalApplication', operatingSystem: 'Modern browser', isAccessibleForFree: true, educationalLevel: 'Tahun 2', teaches: text.ms };
   return <CurriculumShell path={path} title={name} description={bi(`${text.ms} · ${subject.ms} Tahun 2, KSSR (Semakan 2017)`, `${text.en} · Year 2 ${subject.en}, KSSR (2017 revision)`)} extraCrumbs={[...crumbs, { path, title: name }]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
@@ -20,6 +20,7 @@ export function GamePage({ id, name, text, path, subject, crumbs, levels, standa
       <Fold title={<T t={bi('Apa yang dilatih?', 'What does it practise?')} />}><ul>{levels.map((l) => <li key={l.level}><b><T t={bi(`Tahap ${l.level}: ${l.name.ms}`, `Level ${l.level}: ${l.name.en}`)} /></b> · SP {l.codes.join(', ')}</li>)}</ul><ul>{games[id].codes.map((code) => <li key={code}>SP {code}: <T t={standards[code]} /></li>)}</ul></Fold>
       <Fold title={<T t={bi('Bagaimana membantu di rumah?', 'How can I help at home?')} />}><p><T t={pageWords[id].tip} /></p></Fold>
       {care && <Fold title={<T t={bi('Keselamatan', 'Safety')} />}><p>{care}</p></Fold>}
+      {folds}
       <Fold title={<T t={bi('Bintang dan data', 'Stars and data')} />}><p>{starsNote}</p></Fold>
       <Fold title={<T t={bi('Rujukan kurikulum', 'Curriculum reference')} />}><p>{curriculumNote}</p></Fold>
     </GoodToKnow>

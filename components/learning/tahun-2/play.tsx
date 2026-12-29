@@ -15,6 +15,7 @@ import { useTahun2 } from './use-tahun-2';
 import '../kilang-coklat/kilang-coklat.css';
 import './play.css';
 import './act-boards.css';
+import './garden-boards.css';
 
 export type Play<R> = {
   round: R; index: number; level: Level; done: boolean; /** Mistakes so far in this round. */ misses: number; lang: Lang; L: (ms: string, en: string) => string;
@@ -23,7 +24,7 @@ export type Play<R> = {
   /** Say something that is not a mistake; null goes back to the question. */ say: (text: Bi | null) => void;
 };
 type Props<R> = {
-  game: GameId; name: Bi; look: 'kilang' | 'makmal' | 'pustaka' | 'sarkas' | 'bot' | 'ninja'; /** Language subjects: the whole game stays in this language. */ speak?: Lang; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
+  game: GameId; name: Bi; look: 'kilang' | 'makmal' | 'pustaka' | 'sarkas' | 'bot' | 'ninja' | 'taman'; /** Language subjects: the whole game stays in this language. */ speak?: Lang; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
   levels: readonly LevelInfo[]; visit: (level: Level, rand: Rand) => R[]; ask: (round: R) => Bi; Board: ComponentType<{ p: Play<R> }>;
 };
 

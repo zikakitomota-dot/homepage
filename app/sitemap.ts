@@ -6,8 +6,9 @@ import { tents } from '@/lib/learning/big-top';
 import { stations } from '@/lib/learning/makmal-cipta';
 import { decks } from '@/lib/learning/bot-memerang';
 import { stones } from '@/lib/learning/kem-ninja';
+import { beds } from '@/lib/learning/taman-rama-rama';
 import { books } from '@/lib/learning/perpustakaan';
-import { botPath, kilangPath, makmalPath, ninjaPath, pustakaPath, sarkasPath } from '@/lib/learning/tahun-2';
+import { botPath, kilangPath, makmalPath, ninjaPath, pustakaPath, sarkasPath, tamanPath } from '@/lib/learning/tahun-2';
 import { beritaRoutes } from '@/lib/learning/bilik-berita';
 import { posterRoutes } from '@/lib/learning/studio-poster';
 import { konsertRoutes } from '@/lib/learning/pentas-konsert';
@@ -25,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   return [
     ...indexedCurriculumRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...[kilangPath, makmalPath, pustakaPath, sarkasPath, botPath, ninjaPath, ...[...rooms, ...stations, ...books, ...tents, ...decks, ...stones].map(place => place.route)].map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...[kilangPath, makmalPath, pustakaPath, sarkasPath, tamanPath, botPath, ninjaPath, ...[...rooms, ...stations, ...books, ...tents, ...beds, ...decks, ...stones].map(place => place.route)].map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...matematikRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...beritaRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...posterRoutes.map(path => ({ url: baseUrl + path, changeFrequency: 'monthly' as const, priority: 0.7 })),

@@ -11,6 +11,7 @@ export const pustakaPath = misiPath + '/bahasa-melayu';
 export const sarkasPath = misiPath + '/bahasa-inggeris';
 export const botPath = misiPath + '/pendidikan-moral';
 export const ninjaPath = misiPath + '/jasmani-kesihatan';
+export const tamanPath = misiPath + '/pendidikan-islam';
 
 export type PlanetId = 'mat' | 'sn' | 'bm' | 'bi' | 'pi' | 'pm' | 'pj';
 export type Planet = {
@@ -29,7 +30,7 @@ export const planets: readonly Planet[] = [
   { id: 'sn', subject: bi('Sains', 'Science'), world: bi('Makmal Cipta', 'Inventor’s Lab'), text: bi('Bina, uji dan lihat apa jadi.', 'Build it, test it, see what happens.'), route: makmalPath, wide: [355, 40], phone: phoneSpot(1) },
   { id: 'bm', subject: bi('Bahasa Melayu', 'Malay Language'), world: bi('Perpustakaan Ajaib', 'Magic Library'), text: bi('Buka buku, masuk ke dalam cerita.', 'Open a book and step into the story.'), route: pustakaPath, wide: [550, 185], phone: phoneSpot(2) },
   { id: 'bi', subject: bi('Bahasa Inggeris', 'English'), world: bi('The Big Top', 'The Big Top'), text: bi('Sertai sarkas dan tunjuk kebolehan kamu.', 'Join the circus and show what you can do.'), route: sarkasPath, wide: [750, 40], phone: phoneSpot(3) },
-  { id: 'pi', subject: bi('Pendidikan Islam', 'Islamic Education'), world: bi('Taman Rama-rama', 'Butterfly Garden'), text: bi('Taman yang tenang untuk belajar.', 'A calm garden for learning.'), wide: [872, 262], phone: phoneSpot(4) },
+  { id: 'pi', subject: bi('Pendidikan Islam', 'Islamic Education'), world: bi('Taman Rama-rama', 'Butterfly Garden'), text: bi('Adab, amanah dan Jawi di taman bunga.', 'Manners, trust and Jawi among the flowers.'), route: tamanPath, wide: [872, 262], phone: phoneSpot(4) },
   { id: 'pm', subject: bi('Pendidikan Moral', 'Moral Education'), world: bi('Bot Memerang', 'The Otters’ Boat'), text: bi('Bantu keluarga memerang di atas bot.', 'Help the otter family on their boat.'), route: botPath, wide: [672, 390], phone: phoneSpot(5) },
   { id: 'pj', subject: bi('Jasmani dan Kesihatan', 'PE and Health'), world: bi('Kem Ninja', 'Ninja Camp'), text: bi('Lompat, imbang dan jaga badan.', 'Jump, balance and look after your body.'), route: ninjaPath, wide: [415, 392], phone: phoneSpot(6) },
 ];
@@ -100,6 +101,13 @@ export const games = {
   diary: { planet: 'bi', codes: ['2.1.2', '3.2.2', '4.2.1'] },
   poster: { planet: 'bi', codes: ['4.2.3', '4.2.5', '4.3.1', '4.3.3'] },
   drums: { planet: 'bi', codes: ['5.1.2', '5.2.1', '5.3.1'] },
+  piknik: { planet: 'pi', codes: ['5.1.1', '5.1.3', '5.1.4'] },
+  bangku: { planet: 'pi', codes: ['5.2.1', '5.2.3', '5.2.4'] },
+  titip: { planet: 'pi', codes: ['4.2.1', '4.2.3'] },
+  sedia: { planet: 'pi', codes: ['3.2.2', '3.2.4'] },
+  ulat: { planet: 'pi', codes: ['6.1.1', '6.1.2'] },
+  sayap: { planet: 'pi', codes: ['6.2.1', '6.2.2'] },
+  denai: { planet: 'pi', codes: ['6.3.1', '6.3.2'] },
   hening: { planet: 'pm', codes: ['1.1', '1.2', '1.3'] },
   bantu: { planet: 'pm', codes: ['2.1', '2.2', '2.3', '11.1', '11.2', '11.3'] },
   jadual: { planet: 'pm', codes: ['3.1', '3.2', '3.3'] },

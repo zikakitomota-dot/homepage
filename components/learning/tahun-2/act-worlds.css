@@ -1,4 +1,5 @@
-/* Two Tahun 2 hubs. bo- is Bot Memerang (a houseboat cut open), nj- is Kem Ninja (stepping stones through bamboo). */
+/* Three Tahun 2 hubs. bo- is Bot Memerang (a houseboat cut open), nj- is Kem Ninja (stepping stones through bamboo),
+   tm- is Taman Rama-rama (big flowers in two garden beds). */
 .bo,.nj{max-width:1060px;margin:0 auto;border-radius:28px;font-family:var(--z-font-body),system-ui,sans-serif;overflow:hidden}
 .bo *,.nj *{box-sizing:border-box;min-width:0}
 :root[data-theme='night'] :is(.bo,.nj){box-shadow:0 0 0 2px #555}
@@ -51,3 +52,37 @@
 }
 @media (max-width:345px){.bo-room b,.nj-stone b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.bo-room,.nj-stone{transition:none}}
+
+.tm{max-width:1060px;margin:0 auto;border-radius:28px;overflow:hidden;font-family:var(--z-font-body),system-ui,sans-serif;background:#f4efd2;color:#2c3320;padding:clamp(14px,2.4vw,26px) clamp(10px,2.4vw,28px) clamp(16px,2.4vw,28px)}
+.tm *{box-sizing:border-box;min-width:0}
+:root[data-theme='night'] .tm{box-shadow:0 0 0 2px #555}
+.tm-sign{display:flex;gap:14px;align-items:center;justify-content:center;max-width:640px;margin:0 auto}
+.tm-sign svg{flex:none;width:92px;height:92px}
+.tm-sign h2{margin:0;font:700 clamp(22px,3vw,30px)/1.15 var(--z-font-display),sans-serif}
+.tm-sign p{margin:2px 0 0;font-size:17px;font-weight:700;line-height:1.35}
+.tm-bed{margin-top:18px;border-radius:20px;background:#c5d48f;overflow:hidden}
+.tm-bed h3{margin:0;padding:14px 16px 2px;text-align:center;font:700 21px/1.2 var(--z-font-display),sans-serif}
+.tm-bed ul{display:flex;justify-content:center;gap:10px;margin:0;padding:10px 12px 0;list-style:none}
+.tm-bed li{flex:0 1 25%}
+.tm-flower{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;gap:4px;height:100%;color:inherit;text-align:center;text-decoration:none;padding:0 6px 16px}
+.tm-flower>span{position:relative;display:grid;place-items:center;width:min(168px,100%);aspect-ratio:1;transition:rotate .25s}
+.tm-flower>span>*{grid-area:1/1}
+.tm-flower>span svg:first-child{width:100%;height:100%}
+.tm-flower>span svg:last-child{width:44%;height:44%}
+.tm-flower:hover>span{rotate:9deg}
+.tm-flower:focus-visible{outline:4px solid #2c3320;outline-offset:-4px;border-radius:18px}
+.tm-flower b{font:700 clamp(17px,1.8vw,20px)/1.15 var(--z-font-display),sans-serif}
+.tm-flower small{font-size:15px;font-weight:700;line-height:1.25}
+.tm-flower strong{border-radius:99px;background:#33491c;color:#fff;margin-top:5px;padding:6px 14px;font-size:14px}
+.tm-bed li:nth-child(4n+1){--petal:#d8577a;--petal2:#ec8aa4}.tm-bed li:nth-child(4n+2){--petal:#e58a2f;--petal2:#f4b25e}.tm-bed li:nth-child(4n+3){--petal:#4f86c0;--petal2:#86b2dc}.tm-bed li:nth-child(4n){--petal:#c8402c;--petal2:#e5745c}
+.tm-bed+.tm-bed li:nth-child(1){--petal:#e3b01f;--petal2:#f6d25a}.tm-bed+.tm-bed li:nth-child(3){--petal:#d8577a;--petal2:#ec8aa4}
+.tm-soil{display:flex;justify-content:space-between;align-items:flex-end;height:50px;padding:0 9%;background:linear-gradient(transparent 26px,#7a5232 26px)}
+.tm-soil svg{width:44px;height:44px;margin-bottom:12px}
+@media (max-width:760px){
+  .tm-sign svg{width:78px;height:78px}
+  .tm-bed ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+  .tm-flower>span{width:min(140px,100%)}
+  .tm-bed li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:52%}
+}
+@media (max-width:345px){.tm-flower b{font-size:16px}.tm-flower small{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.tm-flower>span{transition:none}}
