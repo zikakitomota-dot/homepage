@@ -7,8 +7,9 @@ import { gameRegistry } from '@/lib/games/registry';
 import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 
-export const metadata = createEducationalMetadata({ title: 'Logic & Brain Games | Free Patterns & Memory Games', description: 'Play Horse Hop, Tangle-Free, What Changed? and more: free games for patterns, memory, planning and beginner reasoning.', path: '/games/logic' });
+export const metadata = createEducationalMetadata({ title: 'Logic & Brain Games | Free Patterns & Memory Games', description: 'Play Secret Rule, Horse Hop, What Changed? and more: free games for patterns, memory, planning and beginner reasoning.', path: '/games/logic' });
 const details: Record<string, string> = {
+  'secret-rule': 'New monsters every time · Easy, Medium, Hard · No timer · Free',
   'horse-hop': '24 boards · Easy, Medium, Hard · No timer · Free',
   'tangle-free': '24 boards · Easy, Medium, Hard · No timer · Free',
   'what-changed': 'New rooms every time · Easy, Medium, Hard · No timer · Free',
@@ -17,9 +18,9 @@ const details: Record<string, string> = {
   'pattern-detective': '60 reviewed puzzles · 10 per session · No timer · Free',
 };
 // The newest puzzles come first in the box and carry a New tag.
-const newest = ['horse-hop', 'tangle-free', 'what-changed'];
+const newest = ['secret-rule', 'horse-hop', 'tangle-free', 'what-changed'];
 const logicGames = gameRegistry.filter(game => game.subjectId === 'logic' && game.status === 'available');
-const games = [...logicGames.filter(game => newest.includes(game.gameId)), ...logicGames.filter(game => !newest.includes(game.gameId))];
+const games = [...newest.flatMap(id => logicGames.filter(game => game.gameId === id)), ...logicGames.filter(game => !newest.includes(game.gameId))];
 export default function LogicPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Logic & Brain Games', url: `${SITE_URL}/games/logic`, mainEntity: { '@type': 'ItemList', itemListElement: games.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `${SITE_URL}${game.route}` })) } }) }} />

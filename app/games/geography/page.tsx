@@ -30,6 +30,7 @@ const details: Record<string, string> = {
   'ocean-explorer': '40-question bank · 10 per voyage · Free',
   'flag-detective': '96-question bank · 54 flags · 10 per case · Free',
   'flag-flash': 'New boards every time · Easy, Medium, Hard · Free',
+  'treasure-steps': 'New maps every time · Easy, Medium, Hard · Free',
   'landmark-explorer': '60-question bank · 30 landmarks · 10 per journey · Free',
 };
 const games = gameRegistry.filter(game => game.subjectId === 'geography' && game.status === 'available');
@@ -47,7 +48,7 @@ export default function GeographyGamesPage() {
         <SkillCards items={[
           { icon: Globe2, title: 'Recognise', text: 'Name the seven continents and five oceans, then notice their broad positions.' },
           { icon: Target, title: 'Locate', text: 'Find continents and ocean markers using touch, mouse or keyboard controls.' },
-          { icon: Compass, title: 'Connect', text: 'Use countries, continents and nearby oceans as geographic clues.' },
+          { icon: Compass, title: 'Connect', text: 'Use countries, oceans and compass directions as geographic clues.' },
         ]} />
         <p style={{ marginTop: 22, fontSize: 14 }}>These are informal educational practice activities, not formal assessments or curriculum-accredited programmes. Children may meet different continent and ocean conventions in different countries and classrooms.</p>
       </SubjectSection>

@@ -22,6 +22,12 @@
 .pj-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--pj-colour);color:#fff;font-size:16px;font-weight:800}
 .pj-solved .pj-go{background:#fff;color:var(--gk-ink)}
 .pj-go svg{width:18px;height:18px}
+/* A last piece on its own fills the row, with its picture beside the words. */
+@media (min-width:761px){
+  .pj-tray li:last-child:nth-child(3n+1){grid-column:1/-1}
+  .pj-tray li:last-child:nth-child(3n+1) .pj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:24px;padding-right:18px}
+  .pj-tray li:last-child:nth-child(3n+1) .pj-art{grid-row:1/span 4;margin:0}
+}
 @media (max-width:760px){
   .pj-body{padding:16px 12px 20px}
   .pj-tray{grid-template-columns:minmax(0,1fr);padding:12px}

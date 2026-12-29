@@ -104,7 +104,7 @@ a.ws-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .ws-hub{max-width:1000px}
 .ws-body{display:flex;flex-direction:column;gap:16px;padding:22px 24px 26px}
 .ws-h{margin:0;font:700 22px/1.2 var(--z-font-display),sans-serif}
-.ws-shelf{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0 14px;list-style:none}
+.ws-shelf{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0;padding:0 14px;list-style:none}
 .ws-shelf::before{content:"";position:absolute;left:0;right:0;top:112px;height:18px;border-radius:4px;background:repeating-linear-gradient(0deg,#a8742a 0 9px,#9c6a24 9px 10px);box-shadow:0 6px 0 #7d531c}
 .ws-shelf li{display:flex;flex-direction:column;align-items:center}
 .ws-toy{display:grid;place-items:end center;width:100%;height:112px;border-radius:10px 10px 0 0}
@@ -115,6 +115,7 @@ a.ws-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .ws-done,.ws-plan{font-weight:800;font-size:13px}
 .ws-done{color:#1d6b3c}.ws-plan{color:#1f4f8a}
 .ws-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ws-games li:last-child:nth-child(odd){grid-column:1/-1}
 .ws-game{display:flex;align-items:center;gap:14px;height:100%;padding:16px;border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line),0 4px 0 var(--gk-soft-edge);color:var(--gk-ink);text-decoration:none}
 .ws-game:hover{box-shadow:inset 0 0 0 3px var(--gk-ink),0 4px 0 var(--gk-soft-edge)}
 .ws-game:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}

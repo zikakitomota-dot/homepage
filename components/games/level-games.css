@@ -1,4 +1,4 @@
-/* Hidden Blocks, Make the Number, Weigh It Up, Ten-Second Bell and Flag Flash. Classes are prefixed lg-;
+/* The games with Easy, Medium and Hard outside the first Logic ones: Hidden Blocks to Secret Rule. Classes are prefixed lg-;
    colours come from each game's world or are fixed, so they hold in every site theme: ink on white 14:1+,
    ink on parcel brown 7:1, white on the curtain 8:1, white on the flag card backs 7:1. */
 .lg-card{border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line)}
@@ -69,6 +69,79 @@ button.lg-flag-card[aria-disabled=true]{cursor:default}
 .lg-back{background:var(--gk-accent);box-shadow:0 5px 0 var(--gk-accent-edge);color:#fff}
 .lg-got{box-shadow:0 5px 0 var(--gk-gold-edge),0 0 0 4px var(--gk-gold)}
 
+/* Letter Ladder: two rails with the goal word at the top */
+.lg-ladder{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,330px);padding:10px 26px;border-inline:9px solid #a8692f;border-radius:6px}
+.lg-rung{width:100%;margin:0;padding:5px 10px;border-radius:8px;background:#e6cdb2;text-align:center;font:700 20px/1.3 var(--z-font-display),sans-serif}
+.lg-top{padding:8px 10px;border:3px dashed var(--gk-accent);background:#fff;font-size:28px}
+.lg-reached{border:3px solid var(--gk-ok-edge);background:#e3f5dc;color:var(--gk-ok-text)}
+.lg-word{flex-wrap:nowrap;gap:7px}
+.lg-word .lg-number{min-width:56px;padding:0}
+.lg-letter{min-width:56px;min-height:56px;font-size:26px}
+
+/* Pizza Party */
+.lg-pizza{align-self:center;width:min(70%,230px);padding:0;border:0;border-radius:50%;background:none}
+button.lg-pizza{cursor:pointer;touch-action:manipulation}
+.lg-pizza svg{display:block;width:100%;height:auto;overflow:visible}
+button.lg-pizza:focus-visible{outline:4px solid var(--gk-focus);outline-offset:4px}
+.lg-slice{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lg-slice:focus{outline:none}.lg-slice:focus-visible path:last-child{stroke:var(--gk-ink);stroke-width:8}
+.lg-plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;width:100%;max-width:520px;margin:0 auto}
+.lg-plates[data-plates="1"]{max-width:210px}.lg-plates[data-plates="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg-plate{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 8px;border:0;border-radius:16px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);color:var(--gk-ink);font:inherit}
+.lg-plate>svg{width:min(76%,104px);height:auto}
+button.lg-plate{cursor:pointer;touch-action:manipulation}
+button.lg-plate[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--gk-ink)}
+button.lg-plate:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.lg-kid{position:absolute;left:4px;top:4px;width:36px;height:36px}.lg-kid svg{display:block;width:100%;height:100%}
+.lg-order{font-weight:700;font-size:15px;text-align:center}.lg-order b{font:700 20px var(--z-font-display),sans-serif}
+
+/* Mirror Maze: a dark cave, so the light shows */
+.lg-maze{position:relative;align-self:center;width:min(100%,470px);padding:0;border-radius:18px;background:#16293a;box-shadow:0 0 0 8px #16293a}
+.lg-maze>svg{position:absolute;inset:0;width:100%;height:100%}
+.lg-mirror{position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:14%;background:rgba(255,255,255,.17);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lg-mirror[aria-disabled=true]{cursor:default}
+.lg-mirror span{width:92%;height:15%;border:2px solid #0f2230;border-radius:99px;background:linear-gradient(#e8f8ff 0 50%,#8fc9e6 50%);transition:rotate .2s}
+.lg-mirror:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.lg-glow{box-shadow:0 0 0 4px #ffc727}
+.lg-bloom{animation:lg-bloom .5s ease-out}
+@keyframes lg-bloom{from{opacity:.4}}
+
+/* Treasure Steps: a sandy grid map */
+.lg-clue{align-self:center;display:flex;align-items:center;gap:16px;padding:10px 18px;border-radius:16px;background:var(--gk-paper);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.lg-clue p{margin:0}.lg-clue ol{margin:2px 0 0;padding-left:22px;font:700 19px/1.4 var(--z-font-display),sans-serif}
+.lg-compass{flex:none;width:92px;height:92px}
+.lg-island{display:grid;gap:3px;width:min(100%,430px);margin:0 auto;padding:8px;border-radius:18px;background:#3f93c4}
+.lg-sand{display:grid;place-items:center;aspect-ratio:1;padding:0;border:0;border-radius:8px;background:#f7e4b5;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lg-dark{background:#efd59a}
+.lg-sand[aria-disabled=true]{cursor:default}
+.lg-sand svg{width:86%;height:86%;pointer-events:none}
+.lg-from{box-shadow:inset 0 0 0 4px #c23c27}
+.lg-step{background:#a5dba0}
+.lg-sand:focus-visible{outline:4px solid var(--gk-ink);outline-offset:-3px}
+.lg-chest{animation:lg-bloom .5s ease-out}
+
+/* Secret Rule */
+.lg-feeding{display:grid;grid-template-columns:1fr minmax(120px,170px) 1fr;align-items:stretch;gap:10px}
+.lg-monster{display:grid;place-items:center;border-radius:20px}
+.lg-monster svg{display:block;width:100%;height:auto}
+.lg-hungry{background:#fff3cf}
+.lg-clues{padding:8px 6px;border-radius:14px;background:#fff1ec;box-shadow:inset 0 0 0 2px #e8a091}
+.lg-yum{background:#eaf6e4;box-shadow:inset 0 0 0 2px #7fb573}
+.lg-clues h3{margin:0 0 4px;font-size:15px;font-weight:800;text-align:center}
+.lg-clues ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0;padding:0;list-style:none}
+.lg-clues svg{display:block;width:34px;height:34px}
+.lg-foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,76px));justify-content:center;gap:9px}
+.lg-food{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:8px;border:0;border-radius:16px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lg-food svg{display:block;width:100%;height:100%;pointer-events:none}
+.lg-food:focus-visible,.lg-rule:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3px}
+.lg-lifted{opacity:.35}
+.lg-ghost{position:fixed;z-index:60;width:70px;translate:-50% -50%;pointer-events:none}
+.lg-rules{margin:0;padding:0;border:0}
+.lg-rules legend{margin-bottom:8px;padding:0;font:700 16px var(--z-font-display),sans-serif}
+.lg-rules>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lg-rule{min-height:54px;padding:8px 10px;border:0;border-radius:14px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:700 16px/1.25 var(--z-font-body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.lg-rule[aria-disabled=true]{text-decoration:line-through;background:transparent;box-shadow:inset 0 0 0 2px var(--gk-soft-edge);cursor:default}
+
 @media (max-width:560px){
   /* Room for the longest message, so the scale does not jump while dragging. */
   .lg-weigh .gk-say{min-height:88px}
@@ -78,5 +151,8 @@ button.lg-flag-card[aria-disabled=true]{cursor:default}
   .lg-number{min-width:62px;min-height:64px;padding:0 8px;font-size:26px}
   .lg-flags{gap:9px}
   .lg-flag-name{font-size:14px}
+  .lg-ladder{padding:8px 14px}.lg-word .lg-number,.lg-letter{min-width:50px}.lg-new:has(:nth-child(6)){align-self:center;max-width:210px}
+  .lg-clue{gap:12px;padding:10px 12px}.lg-clue ol{font-size:17px}.lg-compass{width:80px;height:80px}
+  .lg-feeding{grid-template-columns:1fr 104px 1fr;gap:6px}.lg-clues svg{width:27px;height:27px}
 }
-@media (prefers-reduced-motion:reduce){.lg-beam,.lg-pan{transition:none}}
+@media (prefers-reduced-motion:reduce){.lg-beam,.lg-pan,.lg-mirror span{transition:none}.lg-bloom,.lg-chest{animation:none}}

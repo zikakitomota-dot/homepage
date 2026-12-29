@@ -29,7 +29,7 @@ export const hasLongChoices = (choices: readonly string[]) => choices.some((choi
 
 /** The library shelves: every free English game sits on exactly one, under the topic it practises. */
 export const englishShelves: readonly { id: string; area: 'Phonics' | 'Vocabulary' | 'Grammar'; topic: string; slugs: readonly string[] }[] = [
-  { id: 'phonics', area: 'Phonics', topic: 'Sounds and spelling', slugs: ['word-bakery'] },
+  { id: 'phonics', area: 'Phonics', topic: 'Sounds and spelling', slugs: ['word-bakery', 'letter-ladder'] },
   { id: 'actions', area: 'Vocabulary', topic: 'Actions and opposites', slugs: ['action-time', 'opposite-match'] },
   { id: 'things', area: 'Vocabulary', topic: 'Things around us', slugs: ['colour-quest', 'animal-friends', 'food-fun', 'at-home'] },
   { id: 'me', area: 'Vocabulary', topic: 'Me and my day', slugs: ['my-body', 'my-family', 'what-are-we-wearing', 'in-my-school-bag'] },
@@ -51,7 +51,7 @@ const stickerColours = ['#c2412d', '#2f80ed', '#27ae60', '#9b51e0', '#e07a1f', '
 const freeGameColours: Record<string, string> = {
   'a-or-an': '#c2412d', 'one-or-many': '#2f80ed', 'he-she-it': '#27ae60', 'is-am-are': '#9b51e0', 'can-or-cant': '#e07a1f',
   'who-is-it': '#0f8a9c', 'whose-is-it': '#d6457a', 'where-is-it': '#5b6bd6', 'this-that-these-those': '#8a6a1f', 'has-or-have': '#3c8d5a',
-  'word-bakery': '#a85a14',
+  'word-bakery': '#a85a14', 'letter-ladder': '#0f8a9c',
   'action-time': '#2f80ed', 'opposite-match': '#9b51e0', 'colour-quest': '#d6457a', 'animal-friends': '#3c8d5a', 'food-fun': '#e07a1f', 'at-home': '#5b6bd6',
   'my-body': '#c2412d', 'my-family': '#0f8a9c', 'what-are-we-wearing': '#9b51e0', 'in-my-school-bag': '#8a6a1f', 'in-on-at': '#e07a1f', 'sams-bag': '#8a6a1f',
   'add-s-or-not': '#0f8a9c', 'do-or-does': '#2f80ed', 'dont-or-doesnt': '#c2412d', 'was-or-were': '#3c8d5a', 'yesterday-actions': '#d6457a',

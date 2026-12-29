@@ -19,8 +19,8 @@ const ids=entries=>entries.map(entry=>entry.id);
 
 test('published free inventory is complete, unique and valid',()=>{
   assert.deepEqual(validateResourceCatalogue(resources),[]);
-  assert.equal(resources.length, 110);
-  assert.deepEqual(Object.fromEntries(['game','mission','worksheet','freebie','guide','calculator'].map(type=>[type,resources.filter(r=>r.type===type).length])),{game:60,mission:4,worksheet:1,freebie:13,guide:4,calculator:28});
+  assert.equal(resources.length, 115);
+  assert.deepEqual(Object.fromEntries(['game','mission','worksheet','freebie','guide','calculator'].map(type=>[type,resources.filter(r=>r.type===type).length])),{game:65,mission:4,worksheet:1,freebie:13,guide:4,calculator:28});
   assert.ok(resources.every(r=>r.access==='free'&&r.status==='available'));
   assert.ok(resources.every(r=>!r.href.includes('academy')&&!r.href.startsWith('/shop')));
   assert.equal(resources.filter(r=>r.href==='/worksheets').length,1);
@@ -50,7 +50,7 @@ test('grammar, geography and holidays find genuinely relevant resources',()=>{
   assert.equal(search('grammar',{type:'game'}).length,20);
   assert.ok(ids(search('grammar')).includes('worksheet:studio'));
   assert.ok(ids(search('geography')).includes('mission:world-explorer'));
-  assert.equal(search('geography',{type:'game'}).length,5);
+  assert.equal(search('geography',{type:'game'}).length,6);
   assert.deepEqual(ids(search('holidays')),['calculator:work-time:business-days-calculator']);
   assert.equal(search('holidays',{type:'game'}).length,0);
 });
@@ -75,7 +75,7 @@ test('English topic searches find games behind learner-friendly titles',()=>{
   assert.equal(search('worksheets')[0].id,'worksheet:studio');
 });
 test('combined filters, deterministic sorting, clearing and zero results',()=>{
-  const geography=search('',{type:'game',category:'geography'});assert.equal(geography.length,5);
+  const geography=search('',{type:'game',category:'geography'});assert.equal(geography.length,6);
   assert.equal(search('grammar',{type:'worksheet',category:'english'}).length,1);
   assert.equal(search('unmatched-zxy123').length,0);
   assert.equal(search('   ').length,resources.length);

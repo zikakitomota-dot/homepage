@@ -19,6 +19,7 @@ const workshopGames = [
   { slug: 'shapes-and-geometry', title: 'Shapes & Geometry', description: 'Name 2D shapes, count sides and corners, match objects and find simple symmetry.', detail: '60-question bank · No timer · Free', route: '/games/math/shapes-and-geometry' },
   { slug: 'hidden-blocks', title: 'Hidden Blocks', description: 'Count every block in the pile, even the ones you cannot see.', detail: 'New piles every time · Easy, Medium, Hard · Free', route: '/games/math/hidden-blocks' },
   { slug: 'make-the-number', title: 'Make the Number', description: 'Join number tiles with plus and minus to make the target.', detail: 'New numbers every time · Easy, Medium, Hard · Free', route: '/games/math/make-the-number' },
+  { slug: 'pizza-party', title: 'Pizza Party', description: 'Cut a pizza into fair shares and fill orders for halves, thirds and quarters.', detail: 'New orders every time · Easy, Medium, Hard · Free', route: '/games/math/pizza-party' },
 ];
 
 export default function MathematicsGamesPage() {

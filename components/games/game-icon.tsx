@@ -2,7 +2,7 @@ import {
   Apple, ArrowLeftRight, Award, Backpack, Bell, Bird, BookOpen, Boxes, CalendarDays, CarFront, Carrot, Cat, Clock3, CloudSun, Coins, Compass, Cookie, Dumbbell, Ear, Eye,
   Flag, Gift, Globe2, Hash, HelpCircle, House, Landmark, LayoutGrid, Layers, Leaf, Library, Link2, ListChecks, MessageCircle, Minus, Package, Palette,
   PawPrint, Pencil, Plus, Pointer, Puzzle, Scale, Search, Shapes, Shirt, Sparkles, Spline, Star, Target, Trophy, User, Users, Utensils, Waves, Ban, Hand,
-  Footprints, type LucideIcon,
+  Flashlight, Footprints, KeyRound, Map, Pizza, WholeWord, type LucideIcon,
 } from 'lucide-react';
 
 /**
@@ -25,6 +25,7 @@ const gameIcons: Record<string, LucideIcon> = {
   'pattern-detective': Puzzle, 'memory-match': Layers, 'car-park-escape': CarFront, 'horse-hop': Carrot, 'tangle-free': Spline, 'what-changed': Eye, 'time-detective': Clock3, 'money-match': Coins,
   'daily-routine-builder': ListChecks, 'needs-vs-wants': Scale,
   'hidden-blocks': Boxes, 'make-the-number': Target, 'weigh-it-up': Gift, 'ten-second-bell': Bell, 'flag-flash': LayoutGrid,
+  'letter-ladder': WholeWord, 'pizza-party': Pizza, 'mirror-maze': Flashlight, 'treasure-steps': Map, 'secret-rule': KeyRound,
 };
 
 const achievementIcons: Record<string, LucideIcon> = {

@@ -98,6 +98,20 @@ function CampStore({ on }: { on: boolean }) {
   </svg>;
 }
 
+function CrystalCave({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill="#dcebc9" />
+    <path d="M0 200V96C40 30 100 14 160 14s124 16 160 82v104z" fill="#8f9aa0" /><path d="M30 60c20 4 30 16 34 30M262 40c-16 8-24 18-26 32" stroke="#6b7a86" strokeWidth="5" strokeLinecap="round" fill="none" />
+    <path d="M48 200c-6-90 44-150 112-150s118 60 112 150z" fill="#1f3447" />
+    {on && <><path d="M48 126 160 92 226 158" fill="none" stroke="#ffe14d" strokeOpacity=".35" strokeWidth="20" strokeLinejoin="round" /><path d="M48 126 160 92 226 158" fill="none" stroke="#ffe14d" strokeWidth="7" strokeLinejoin="round" /></>}
+    <path d="M128 84h64" stroke="#0f2230" strokeWidth="14" strokeLinecap="round" /><path d="M128 84h64" stroke={on ? '#e8f8ff' : '#7f95a5'} strokeWidth="8" strokeLinecap="round" />
+    <g stroke="#0f2230" strokeWidth="3" strokeLinejoin="round" fill={on ? '#c79be8' : '#5f5a78'}><path d="M140 196l-8-34 10-16 12 16-4 34zM162 196l-4-20 8-12 9 12-3 20z" /><path d="M258 196l-4-24 8-12 9 12-3 24z" /></g>
+    <path d="M226 196v-32" stroke="#3c8d5a" strokeWidth="6" strokeLinecap="round" />
+    {on ? <g fill="#ff9ec0">{[0, 60, 120, 180, 240, 300].map((a) => <ellipse key={a} cx="226" cy="142" rx="9" ry="12" transform={`rotate(${a} 226 156)`} />)}<circle cx="226" cy="156" r="8" fill="#ffc727" /></g> : <path d="M226 144c12 6 10 20 0 24-10-4-12-18 0-24z" fill="#9a8aad" />}
+    <path d="M20 118h26l12-9v34l-12-9H20z" fill="#ef5b3f" stroke="#0f2230" strokeWidth="3" strokeLinejoin="round" />
+  </svg>;
+}
+
 /** The stops from the hilltop down. `woken` is what appears there once the game is finished. */
 const stops: readonly { slug: string; place: string; woken: string; Art: (props: { on: boolean }) => ReactElement }[] = [
   { slug: 'weather-explorer', place: 'Lookout hill', woken: 'A rainbow is out', Art: LookoutHill },
@@ -105,6 +119,7 @@ const stops: readonly { slug: string; place: string; woken: string; Art: (props:
   { slug: 'five-senses-explorer', place: 'Campfire', woken: 'The fire is lit', Art: Campfire },
   { slug: 'living-or-non-living', place: 'Mossy log', woken: 'The flower is open', Art: MossyLog },
   { slug: 'weigh-it-up', place: 'Camp store', woken: 'The store is open', Art: CampStore },
+  { slug: 'mirror-maze', place: 'Crystal cave', woken: 'The cave is glowing', Art: CrystalCave },
 ];
 
 export function NatureCamp({ games }: { games: readonly CampGame[] }) {

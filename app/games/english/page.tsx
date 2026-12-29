@@ -12,7 +12,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata = createEducationalMetadata({
   title: 'Free English Games for Kids | Phonics, Vocabulary, Grammar',
-  description: '31 free English games for kids: a phonics and spelling game with sound, 10 vocabulary games and 20 grammar games, sorted by topic. No login.',
+  description: '32 free English games for kids: 2 phonics and spelling games, 10 vocabulary games and 20 grammar games, sorted by topic. No login.',
   path: '/games/english',
 });
 
@@ -23,7 +23,7 @@ const pageJsonLd = {
       '@type': 'CollectionPage',
       name: 'Free English Games for Kids',
       url: `${SITE_URL}/games/english`,
-      description: '31 free phonics, vocabulary and grammar games, sorted by topic, for phones, tablets and computers.',
+      description: '32 free phonics, vocabulary and grammar games, sorted by topic, for phones, tablets and computers.',
       isAccessibleForFree: true,
     },
     {
@@ -46,7 +46,7 @@ export default function EnglishGamesPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }} />
     <SubjectPage subject="english" crumb="English Games" title="Free English Games for Kids"
       intro={<p>Spell short words, learn new ones, then put them together in sentences. Works on phones, tablets and computers.</p>}
-      badges={['31 free games · No login', 'Phonics · Vocabulary · Grammar']}
+      badges={['32 free games · No login', 'Phonics · Vocabulary · Grammar']}
       cover={{ kicker: 'Welcome to the', world: 'Story Library', icon: LibraryBig, unit: 'books finished', slugs: stories.map(game => game.slug) }}
       gamesId="grammar-level-one" gamesHeading="Pick a book" gamesIntro={<p>Each shelf is one topic. Finish a game to colour in its book.</p>}
       games={<StoryLibrary games={stories} />}>

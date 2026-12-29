@@ -1,7 +1,7 @@
 // Geography as a travel passport: each finished trip presses a stamp (the game's sticker) into the
 // passport. The hub is the world map (world-map-hub.tsx).
 import type { ReactNode, Ref } from 'react';
-import { Flag, Globe2, Landmark, LayoutGrid, Waves, type LucideIcon } from 'lucide-react';
+import { Compass, Flag, Globe2, Landmark, LayoutGrid, Waves, type LucideIcon } from 'lucide-react';
 import { Sticker } from '@/components/games/kit/kit';
 import '@/components/games/kit/game-kit.css';
 import './passport.css';
@@ -13,6 +13,7 @@ export const geographyStamps: Record<string, { name: string; colour: string; Ico
   'flag-detective': { name: 'Flags', colour: '#6b3fa0', Icon: Flag },
   'landmark-explorer': { name: 'Landmarks', colour: '#8a5a1f', Icon: Landmark },
   'flag-flash': { name: 'Memory', colour: '#a8327a', Icon: LayoutGrid },
+  'treasure-steps': { name: 'Treasure', colour: '#2f7348', Icon: Compass },
 };
 
 /** The stamp shown on a game's results screen. */

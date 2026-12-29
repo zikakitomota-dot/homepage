@@ -13,15 +13,16 @@ import './world-map-hub.css';
 
 export type TripGame = { slug: string; title: string; description: string; detail: string; route: string };
 
-/** Where each pin stands on the 864 × 360 map: North America, the South Atlantic, Southeast Asia, western Europe and Australia. */
+/** Where each pin stands on the 864 × 360 map: North America, the South Atlantic, Southeast Asia, western Europe, Australia and Madagascar. */
 const pins: Record<string, { x: number; y: number }> = {
   'continent-explorer': { x: 192, y: 112 },
   'ocean-explorer': { x: 376, y: 276 },
   'flag-detective': { x: 676, y: 208 },
   'landmark-explorer': { x: 440, y: 102 },
   'flag-flash': { x: 776, y: 296 },
+  'treasure-steps': { x: 552, y: 262 },
 };
-const route = 'M192 112C190 220 280 290 376 276S600 300 676 208S560 40 440 102C540 20 800 60 776 296';
+const route = 'M192 112C190 220 280 290 376 276S600 300 676 208S560 40 440 102C540 20 800 60 776 296C744 346 620 344 552 262';
 
 export function WorldMapHub({ games }: { games: readonly TripGame[] }) {
   const earned = useEarnedStars('geography');

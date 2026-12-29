@@ -79,6 +79,8 @@ export function useDragDrop<T>(onDrop: (item: T, target: string | null, tapped: 
   const start = (item: T) => (e: React.PointerEvent) => {
     if (e.button !== 0) return;
     e.preventDefault();
+    // Without this, phones treat a quick drag as a page fling and ignore the next tap for half a second.
+    e.currentTarget.addEventListener('touchstart', (touch) => touch.preventDefault(), { once: true, passive: false });
     setDrag({ item, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, over: null });
   };
   return { drag, target, start };

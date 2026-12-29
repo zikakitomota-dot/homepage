@@ -9,13 +9,14 @@ import { Fox } from '@/components/games/kit/art';
 import { Chip, Say, Stars, TopBar } from '@/components/games/kit/kit';
 import { useEarnedStars } from '@/hooks/use-earned-stars';
 import { Carrot, Horse, RoomThingArt, TanglePicture, roomHex, tangleColours } from './logic-puzzle-art';
+import { FoodArt, MonsterArt } from './secret-rule-art';
 import '@/components/games/kit/game-kit.css';
 import './puzzle-box-hub.css';
 
 export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string; isNew?: boolean };
 
 // One colour per puzzle, matching the sticker each game gives on its results screen.
-export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a' };
+export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a', 'secret-rule': '#1d6b5c' };
 
 const art = { viewBox: '0 0 240 150', 'aria-hidden': true as const, focusable: 'false' as const };
 const star = 'm0-18 5.3 11.3 12.4 1.6-9 8.6 2.2 12.3L0 9.8l-10.9 6 2.2-12.3-9-8.6 12.4-1.6z';
@@ -37,6 +38,10 @@ const previews: Record<string, ReactNode> = {
     <path d="M16 116h208v10H16z" fill="#8a5a33" />
     {at(22, 56, 60, <RoomThingArt thing="hat" colour={roomHex.red} />)}{at(92, 56, 60, <RoomThingArt thing="cup" colour={roomHex.blue} />)}{at(162, 52, 62, <RoomThingArt thing="kite" colour={roomHex.yellow} />)}
     <path d="M108 34c0-22 28-20 26-2-1 10-13 9-13 18" fill="none" stroke="#a8327a" strokeWidth="7" strokeLinecap="round" />
+  </svg>,
+  'secret-rule': <svg {...art}>
+    {at(60, 14, 120, <MonsterArt mood="happy" />)}{at(8, 14, 46, <FoodArt food={{ shape: 'circle', colour: 'red', size: 'big' }} />)}{at(8, 84, 46, <FoodArt food={{ shape: 'star', colour: 'red', size: 'big' }} />)}{at(188, 48, 46, <FoodArt food={{ shape: 'square', colour: 'blue', size: 'big' }} />)}
+    <path d="m194 112 32 30M226 112l-32 30" stroke="#c23c27" strokeWidth="7" strokeLinecap="round" />
   </svg>,
   // Circle, square, square; circle, square, and what comes next?
   'pattern-detective': <svg {...art}>

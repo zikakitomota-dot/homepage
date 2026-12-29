@@ -18,6 +18,7 @@ const details: Record<string, string> = {
   'living-or-non-living': '60-challenge bank · 10 per session · Free',
   'five-senses-explorer': '80 challenges · 2 modes · No timer · Free',
   'weigh-it-up': 'New parcels every time · Easy, Medium, Hard · Free',
+  'mirror-maze': 'New mazes every time · Easy, Medium, Hard · Free',
   'weather-explorer': '80 challenges · 2 modes · No timer · Free',
 };
 const games = gameRegistry.filter(game => game.subjectId === 'science' && game.status === 'available');
@@ -31,7 +32,7 @@ export default function ScienceGamesPage() {
       gamesId="science-available" gamesHeading="Choose a game" gamesIntro={<p>Follow the trail. Finish a game to wake up its stop and collect a specimen.</p>}
       games={<NatureCamp games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
       <SubjectSection band id="science-think" heading="Think like a scientist">
-        <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices.</p>
+        <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices. Mirror Maze shows how light travels and bounces.</p>
         <SubjectLinks links={[{ href: '/games/my-learning-journey', label: 'My Learning Journey' }, { href: '/resources', label: 'Find another free resource' }]} />
       </SubjectSection>
     </SubjectPage>

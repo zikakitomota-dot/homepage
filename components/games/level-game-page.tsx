@@ -8,6 +8,7 @@ import { SITE_URL } from '@/lib/site';
 
 type Area = { name: string; path: string; kicker: string; tone: string; band: string; ink: string; stage: string };
 const areas = {
+  english: { name: 'English Games', path: '/games/english', kicker: 'Free English Game', tone: 'english', band: 'border-violet-200 bg-violet-50/70', ink: 'text-violet-800', stage: 'bg-violet-50/30' },
   logic: { name: 'Logic & Brain Games', path: '/games/logic', kicker: 'Free Logic Game', tone: 'logic', band: 'border-purple-200 bg-purple-50/60', ink: 'text-purple-800', stage: 'bg-purple-50/30' },
   maths: { name: 'Mathematics', path: '/games/math', kicker: 'Free Mathematics Game', tone: 'maths', band: 'border-rose-100 bg-rose-50/60', ink: 'text-rose-800', stage: 'bg-rose-50/35' },
   science: { name: 'Science', path: '/games/science', kicker: 'Free Science Game', tone: 'science', band: 'border-[#d8decf] bg-[#edf3e7]', ink: 'text-sage-foreground', stage: 'bg-[#f1f6ed]' },

@@ -1,7 +1,7 @@
 // Science as an explorer's field notebook: each finished game pastes a specimen card (its sticker) into
 // the notebook. The hub is the nature camp (nature-camp.tsx).
 import type { ReactNode, Ref } from 'react';
-import { Droplet, Feather, Leaf, Mountain, Shell, type LucideIcon } from 'lucide-react';
+import { Droplet, Feather, Gem, Leaf, Mountain, Shell, type LucideIcon } from 'lucide-react';
 import { Sticker } from '@/components/games/kit/kit';
 import '@/components/games/kit/game-kit.css';
 import './field-notebook.css';
@@ -13,6 +13,7 @@ export const scienceSpecimens: Record<string, { name: string; colour: string; Ic
   'five-senses-explorer': { name: 'Shell', colour: '#1f6f8b', Icon: Shell },
   'weather-explorer': { name: 'Raindrop', colour: '#2f5ea8', Icon: Droplet },
   'weigh-it-up': { name: 'Rock', colour: '#5f6b75', Icon: Mountain },
+  'mirror-maze': { name: 'Crystal', colour: '#7a4aa0', Icon: Gem },
 };
 
 /** The specimen card shown on a game's results screen. */

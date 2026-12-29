@@ -7,12 +7,13 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = mkdtempSync(join(tmpdir(), 'zalea-level-games-'));
-const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'registry'].map((name) => `lib/games/${name}.ts`);
+const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
 const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', ...sources, '--rootDir', 'lib', '--module', 'commonjs', '--target', 'es2022', '--outDir', output, '--skipLibCheck'], { encoding: 'utf8' });
 if (compile.status !== 0) throw Error(compile.stdout + compile.stderr);
 const require = createRequire(import.meta.url);
 const load = (name) => require(join(output, `games/${name}.js`));
 const blocks = load('hidden-blocks'), numbers = load('make-the-number'), weigh = load('weigh-it-up'), bell = load('ten-second-bell'), flash = load('flag-flash'), levels = load('logic-levels'), flags = load('flag-detective');
+const ladder = load('letter-ladder'), pizza = load('pizza-party'), maze = load('mirror-maze'), steps = load('treasure-steps'), rules = load('secret-rule');
 const { gameRegistry } = load('registry');
 process.on('exit', () => rmSync(output, { recursive: true, force: true }));
 
@@ -116,18 +117,110 @@ test('Flag Flash: real flags, no look-alikes together, and new flags on each boa
   }
 });
 
+test('Letter Ladder: every ladder can be climbed with the letters shown, in the promised changes', () => {
+  const random = seeded(21);
+  for (const size of [3, 4]) {
+    for (const word of ladder.wordBook[size]) assert.match(word, size === 3 ? /^[a-z]{3}$/ : /^[a-z]{4}$/);
+    for (const word of ladder.ladderEnds[size]) assert.ok(ladder.isInBook(word), word);
+  }
+  for (const d of levels.logicDifficulties) {
+    const level = ladder.ladderLevels[d], seen = new Set();
+    for (let i = 0; i < 200; i += 1) {
+      const { start, goal, letters } = ladder.createLadder(d, random);
+      assert.equal(start.length, level.size); assert.equal(letters.length, level.letters); assert.equal(new Set(letters).size, letters.length);
+      const way = ladder.climb(start, goal, letters);
+      assert.equal(way.length, level.changes, `${start} ${goal}`); assert.equal(way.at(-1), goal);
+      way.forEach((word, n) => { const from = n ? way[n - 1] : start, change = ladder.changedLetter(from, word); assert.ok(ladder.isInBook(word)); assert.ok(letters.includes(change.letter)); assert.equal(ladder.wordAfter(from, change.place, change.letter), word); });
+      seen.add(`${start} ${goal}`);
+    }
+    assert.ok(seen.size > 60, `${d}: ${seen.size}`);
+  }
+  const first = ladder.createLadder('easy', random), second = ladder.createLadder('easy', random, [first.start, first.goal]);
+  assert.ok(![first.start, first.goal].includes(second.start) && ![first.start, first.goal].includes(second.goal));
+  assert.deepEqual(ladder.climb('cat', 'dog', ['d', 'g', 'o']), ['cot', 'dot', 'dog']); assert.equal(ladder.climb('cat', 'dog', ['z']), null);
+});
+
+test('Pizza Party: every pizza can be shared or ordered in whole slices', () => {
+  const random = seeded(22);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const rounds = pizza.createPizzas(d, random);
+    assert.equal(rounds.length, 3); assert.equal(new Set(rounds.map((r) => JSON.stringify(r.friends ?? r.orders))).size, 3);
+    for (const round of rounds) {
+      if (d === 'easy') { assert.ok(pizza.pizzaCuts.some((n) => { const { each, left } = pizza.shareOut(n, round.friends); return each >= 1 && left === 0; })); continue; }
+      assert.equal(round.orders.length, d === 'medium' ? 1 : 2); assert.ok(pizza.pizzaCuts.includes(round.slices));
+      const wanted = round.orders.map((order) => pizza.slicesFor(order, round.slices));
+      assert.ok(wanted.every((n) => Number.isInteger(n) && n >= 1)); assert.ok(wanted.reduce((a, b) => a + b) <= round.slices);
+    }
+  }
+  assert.deepEqual(pizza.shareOut(8, 3), { each: 2, left: 2 }); assert.deepEqual(pizza.simplest([2, 8]), [1, 4]); assert.deepEqual(pizza.simplest([1, 3]), [1, 3]);
+  assert.equal(pizza.fractionWords([1, 2]), 'one half'); assert.equal(pizza.fractionWords([3, 4]), 'three quarters');
+});
+
+test('Mirror Maze: the light bounces the right way, and every maze can be solved but is not solved yet', () => {
+  const at = (mirrors, extra = {}) => maze.shine({ size: 3, torch: 1, flower: 1, rocks: [], ...extra }, mirrors);
+  assert.deepEqual(at({ 4: '/' }).cells, [3, 4, 1]); assert.equal(at({ 4: '/' }).end, 'flower');
+  assert.deepEqual(at({ 4: '\\' }).cells, [3, 4, 7]); assert.deepEqual(at({ 4: '\\' }).out, [0, 1]); assert.equal(at({}).end, 'edge'); assert.equal(at({}, { rocks: [4] }).end, 'rock');
+  const random = seeded(23);
+  for (const d of levels.logicDifficulties) {
+    const level = maze.mazeLevels[d], seen = new Set();
+    for (let i = 0; i < 300; i += 1) {
+      const made = maze.createMaze(d, random), way = maze.solveMaze(made, made.mirrors);
+      assert.equal(Object.keys(made.mirrors).length, level.turns + level.spare); assert.equal(new Set(made.rocks).size, level.rocks);
+      assert.ok(![...made.rocks, ...Object.keys(made.mirrors).map(Number)].includes(made.flower)); assert.ok(made.rocks.every((cell) => !made.mirrors[cell]));
+      assert.notEqual(maze.shine(made, made.mirrors).end, 'flower'); assert.ok(way.length >= level.flips);
+      const turned = { ...made.mirrors }; for (const cell of way) turned[cell] = maze.flip(turned[cell]);
+      assert.equal(maze.shine(made, turned).end, 'flower'); seen.add(JSON.stringify(made));
+    }
+    assert.ok(seen.size > 100, `${d}: ${seen.size}`);
+  }
+  const counts = levels.logicDifficulties.map((d) => maze.mazeLevels[d].turns + maze.mazeLevels[d].spare);
+  assert.ok(read('components/games/mirror-maze-game.tsx').includes(`easy: '${counts[0]} mirrors', medium: '${counts[1]} mirrors', hard: '${counts[2]} mirrors'`));
+});
+
+test('Treasure Steps: every clue stays on the map and ends at the treasure, never on a landmark', () => {
+  const random = seeded(24);
+  for (const d of levels.logicDifficulties) {
+    const level = steps.treasureLevels[d], ways = new Set();
+    for (let i = 0; i < 1000; i += 1) {
+      const map = steps.createTreasureMap(d, random), spots = Object.values(map.places);
+      assert.equal(map.legs.length, level.legs); assert.equal(new Set(spots).size, level.places.length); assert.ok(!spots.includes(map.treasure));
+      assert.equal(steps.walk(map.size, map.places[map.start], map.legs).at(-1), map.treasure);
+      map.legs.forEach((leg, n) => { ways.add(leg.way); if (n) assert.notEqual(steps.wayMoves[leg.way][0] === 0, steps.wayMoves[map.legs[n - 1].way][0] === 0); });
+    }
+    assert.deepEqual([...ways].sort(), [...level.ways].sort());
+  }
+  assert.equal(steps.whereIs(5, 20, 11), '1 square east, 2 squares north'); assert.equal(steps.whereIs(5, 11, 20), '1 square west, 2 squares south');
+  assert.equal(steps.walk(5, 20, [{ way: 'south', squares: 1 }]), null);
+});
+
+test('Secret Rule: the things on the tray can always tell every rule apart', () => {
+  const random = seeded(25), hard = new Set();
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 600; i += 1) {
+    const { foods, rule, choices } = rules.createMonster(d, random), level = rules.ruleLevels[d];
+    assert.equal(foods.length, level.foods); assert.equal(new Set(foods.map(rules.foodKey)).size, foods.length);
+    assert.equal(choices.length, level.choices); assert.equal(new Set(choices.map(rules.ruleWords)).size, choices.length); assert.ok(choices.includes(rule));
+    const same = choices.filter((choice) => foods.every((food) => rules.eats(choice, food) === rules.eats(rule, food))); assert.deepEqual(same, [rule]);
+    const eaten = foods.filter((food) => rules.eats(rule, food)).length; assert.ok(eaten >= 2 && foods.length - eaten >= 2);
+    if (d === 'easy') assert.ok(foods.every((food) => food.size === 'big')); if (d === 'hard') hard.add(rule.not ? 'not' : 'two');
+  }
+  assert.equal(hard.size, 2);
+  assert.equal(rules.ruleWords({ colour: 'red' }), 'Only red things'); assert.equal(rules.ruleWords({ size: 'big', shape: 'star' }), 'Only big stars'); assert.equal(rules.ruleWords({ shape: 'circle', not: true }), 'Anything but circles');
+});
+
 test('stars and shuffling shared by the level games', () => {
   assert.deepEqual([0, 1, 2, 5, 6].map(levels.slipStars), [3, 3, 2, 2, 1]);
   const list = [1, 2, 3, 4, 5]; assert.deepEqual([...levels.shuffle(list, seeded(1))].sort(), list); assert.deepEqual(list, [1, 2, 3, 4, 5]);
 });
 
-test('the five games are listed as bonus games and wired in without adverts', () => {
-  const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'] };
+test('the ten games are listed as bonus games and wired in without adverts', () => {
+  const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'],
+    'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'] };
   for (const [id, [folder, world]] of Object.entries(homes)) {
     const entry = gameRegistry.find((g) => g.gameId === id), path = `/games/${folder}/${id}`;
     assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus, true);
     assert.ok(read('app/sitemap.ts').includes(`'${path}'`)); assert.ok(read('components/games/game-icon.tsx').includes(`'${id}':`)); assert.ok(!read('lib/adsense.ts').includes(path));
-    assert.ok(read(`components/games/${world}.tsx`).includes(`'${id}': {`), 'needs a sticker'); assert.ok(read(`app/games/${folder}/page.tsx`).includes(`'${id}'`), 'needs a hub card');
+    if (folder === 'english') assert.ok(load('storybook').englishShelfOrder.includes(id), 'needs a shelf');
+    else { assert.match(read(`components/games/${world}.tsx`), new RegExp(`'${id}': [{']`), 'needs a sticker'); assert.ok(read(`app/games/${folder}/page.tsx`).includes(`'${id}'`), 'needs a hub card'); }
     const page = read(`app${path}/page.tsx`), game = read(`components/games/${id}-game.tsx`);
     const title = /title: '([^']+)'/.exec(page)[1], description = /description: '([^']+)'/.exec(page)[1];
     assert.ok(title.length <= 60, `title is ${title.length} characters`); assert.ok(description.length >= 70 && description.length <= 160, `description is ${description.length} characters`);

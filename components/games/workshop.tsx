@@ -22,6 +22,7 @@ export const workshopToys: Record<string, { name: string; colour: string; mark: 
   'shapes-and-geometry': { name: 'Shape sorter', colour: '#6b2fb3', mark: '△' },
   'hidden-blocks': { name: 'Puzzle cube', colour: '#8a5300', mark: '?' },
   'make-the-number': { name: 'Rocket', colour: '#1f6f8b', mark: '=' },
+  'pizza-party': { name: 'Toy pizza', colour: '#a8327a', mark: '½' },
 };
 
 const blue = '#1f4f8a';
@@ -55,6 +56,13 @@ export function ToyArt({ slug, built, size = 112 }: { slug: string; built: boole
     return built
       ? <svg {...props}><path d="M48 90h24l-6 22-6-9-6 9z" fill="#ff9d2e" /><path d={fins} fill="#2f80ed" /><path d={body} fill="#e8503a" /><path d="M60 8c8 7 13 16 16 26H44C47 24 52 15 60 8z" fill="#ffce00" /><circle cx="60" cy="54" r="13" fill="#fff" stroke="#1a1a1a" strokeWidth="3" /><path d="M54 51h12M54 57h12" stroke="#1a1a1a" strokeWidth="3" strokeLinecap="round" /><rect x="42" y="82" width="36" height="9" rx="3" fill="#1a1a1a" /></svg>
       : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={body} /><path d={fins} /></g><g {...line}><path d="M44 34h32M48 92l6 20 6-9 6 9 6-20" /><circle cx="60" cy="54" r="13" /></g></svg>;
+  }
+  if (slug === 'pizza-party') {
+    // Six slices on a wooden board, with one pulled out.
+    const cuts = 'M54 66V20M54 66 94 43M54 66 94 89M54 66V112M54 66 14 89M54 66 14 43';
+    return built
+      ? <svg {...props}><circle cx="54" cy="66" r="50" fill="#a8742a" /><circle cx="54" cy="66" r="43" fill="#c98438" /><circle cx="54" cy="66" r="37" fill="#ffd36b" /><path d="M54 66V16a50 50 0 0 1 43 25z" fill="#a8742a" /><g fill="#e8503a"><circle cx="78" cy="66" r="7" /><circle cx="66" cy="88" r="7" /><circle cx="42" cy="88" r="7" /><circle cx="30" cy="66" r="7" /><circle cx="42" cy="44" r="7" /></g><path d={cuts} stroke="#7d3d12" strokeWidth="3" /><path d="M66 56V10a46 46 0 0 1 40 23z" fill="#ffd36b" stroke="#c98438" strokeWidth="6" strokeLinejoin="round" /><circle cx="79" cy="30" r="7" fill="#e8503a" /></svg>
+      : <svg {...props}><circle cx="54" cy="66" r="50" {...line} strokeWidth="3" strokeDasharray="6 5" /><circle cx="54" cy="66" r="40" {...line} /><path d={cuts} {...line} strokeWidth="2" /></svg>;
   }
   return built
     ? <svg {...props}><rect x="14" y="44" width="92" height="64" rx="6" fill="#6b2fb3" /><g fill="#3e1a6b"><circle cx="38" cy="66" r="8" /><rect x="54" y="58" width="16" height="16" /><path d="M88 58l9 16H79z" /></g><circle cx="38" cy="28" r="11" fill="#e8503a" /><rect x="56" y="18" width="20" height="20" fill="#2f80ed" /><path d="M92 16l12 22H80z" fill="#ffce00" stroke="#1a1a1a" strokeWidth="1.5" /></svg>
