@@ -1,6 +1,8 @@
 /* Curriculum front door in the Zalea Games app. Builds on app/games/play/games-play.css. */
 .zgk-hello { background: #e8edfa; }
 :root[data-theme='night'] .zgk-hello { background: #141d38; }
+.zgk-hello .zgp-wrap { flex-wrap: wrap; }
+.zgk-title { flex: 1 1 190px; min-width: 0; }
 .zgk-logo { display: flex; width: 72px; height: 72px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 20px; background: #1f3f95; color: #ffce00; box-shadow: 0 4px 14px rgba(31, 63, 149, 0.35); }
 
 .zgk-year {

@@ -83,7 +83,7 @@ test('the world is in the sitemap, on the train map and in the games app', () =>
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /\.\.\.pokokRoutes\.map/);
   assert.match(readFileSync('components/learning/laluan/train-map.tsx', 'utf8'), /pi: \{ played: pokok\.visits > 0, stars: pokok\.stars \}/);
   for (const r of rp.pokokRoutes) assert.match(readFileSync('app' + r.replace('/learning/malaysia/curriculum', '/games/kurikulum') + '/page.tsx', 'utf8'), /export \{ default, metadata \}/);
-  assert.match(readFileSync('components/games/kurikulum/kurikulum-home.tsx', 'utf8'), /pi: 'Adab/);
+  assert.match(readFileSync('components/games/kurikulum/kurikulum-home.tsx', 'utf8'), /pi: bi\('Adab/);
 });
 
 // ---- Beranda Huruf, Tangga Salam and Meja Jawi (pokok-rooms.ts)
