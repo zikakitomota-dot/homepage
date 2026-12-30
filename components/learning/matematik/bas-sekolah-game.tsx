@@ -8,6 +8,7 @@ import {
 } from '@/lib/learning/matematik';
 import { BusSticker, Driver, Guide, Hills, Kid, Star } from './art';
 import { useLang } from '../lang';
+import { steadyTouch } from '@/lib/steady-touch';
 import './pulau-nombor.css';
 
 type Stage = 'pick' | 'play' | 'done';
@@ -99,6 +100,7 @@ export function BasSekolahGame() {
   const startDrag = (from: 'bus' | 'stop', kid: number) => (e: React.PointerEvent) => {
     if (!canTake(from)) return;
     e.preventDefault();
+    steadyTouch(e);
     setDrag({ from, x: e.clientX, y: e.clientY, gx: e.clientX, gy: e.clientY, moved: false, kid, over: false });
   };
   const keyMove = (from: 'bus' | 'stop') => (e: React.KeyboardEvent) => { if ((e.key === 'Enter' || e.key === ' ') && canTake(from)) { e.preventDefault(); moveOne(); } };

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { emptyPostTally, postSegments, recordPost } from '@/lib/learning/wobbly-hotel';
 import { aboutMe, createPostDay, envelopeLines, FAR, isCapital, letters, roundClip, segmentOfRound, strips, trace, typedSentence, type LetterId, type Point, type PostRound } from '@/lib/learning/post-room';
+import { steadyTouch } from '@/lib/steady-touch';
 import { INK, ItemArt, RED, Tuppy, YELLOW } from './art';
 import { RoomShell, type RoundTools } from './room-shell';
 
@@ -59,6 +60,7 @@ function Letters({ round, tools }: P<'letters'>) {
     last.current = to;
   };
   const down = (e: React.PointerEvent) => {
+    steadyTouch(e);
     if (right) return;
     const p = place(e), start = path[Math.min(reached.current + 1, path.length - 1)];
     // Drawing starts at the pencil. A tap anywhere else does nothing.

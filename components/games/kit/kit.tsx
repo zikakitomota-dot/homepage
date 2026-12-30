@@ -5,6 +5,7 @@
 // the buttons, guide, stars, progress and drag-and-drop behave the same everywhere.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Star } from './art';
+import { steadyTouch } from '@/lib/steady-touch';
 import './game-kit.css';
 
 export type KitWorld = 'story' | 'workshop' | 'notebook' | 'passport' | 'puzzle' | 'town';
@@ -79,8 +80,7 @@ export function useDragDrop<T>(onDrop: (item: T, target: string | null, tapped: 
   const start = (item: T) => (e: React.PointerEvent) => {
     if (e.button !== 0) return;
     e.preventDefault();
-    // Without this, phones treat a quick drag as a page fling and ignore the next tap for half a second.
-    e.currentTarget.addEventListener('touchstart', (touch) => touch.preventDefault(), { once: true, passive: false });
+    steadyTouch(e);
     setDrag({ item, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, over: null });
   };
   return { drag, target, start };

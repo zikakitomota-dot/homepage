@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -205,6 +205,20 @@ test('Secret Rule: the things on the tray can always tell every rule apart', () 
   }
   assert.equal(hard.size, 2);
   assert.equal(rules.ruleWords({ colour: 'red' }), 'Only red things'); assert.equal(rules.ruleWords({ size: 'big', shape: 'star' }), 'Only big stars'); assert.equal(rules.ruleWords({ shape: 'circle', not: true }), 'Anything but circles');
+});
+
+test('every game with something to drag keeps phones from ignoring the next tap', () => {
+  const files = readdirSync('components', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx')).map((f) => f.replaceAll('\\', '/'));
+  const drags = files.filter((f) => /onPointerMove=|'pointermove'/.test(read(`components/${f}`)));
+  assert.ok(drags.length >= 12, `${drags.length}`);
+  // The Tahun 2 games share one list of draggable things. The torch in Lost and Found only follows the finger.
+  const listed = { 'tahun-2/play': ['t2-item', 't2-pull'], 'bot-memerang/bot-boards': ['t2-helm'], 'tahun-2/act-boards': ['t2-wipe'], 'taman-rama-rama/garden-boards': ['t2-qibla'], 'kilang-coklat/room-games': ['t2-clock'], 'kilang-coklat/dulang-darab-game': ['kc-tray'], 'wobbly-hotel/lost-and-found-game': [] };
+  const steady = read('components/learning/tahun-2/use-steady-drag.ts');
+  for (const file of drags) {
+    const names = listed[file.replace('learning/', '').replace('.tsx', '')];
+    if (names) for (const name of names) assert.ok(steady.includes(`.${name}`), `${file}: ${name}`);
+    else assert.match(read(`components/${file}`), /steadyTouch\(e\)/, file);
+  }
 });
 
 test('stars and shuffling shared by the level games', () => {

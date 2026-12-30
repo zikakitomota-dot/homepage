@@ -48,7 +48,7 @@
 .pn-seat .pn-kid{width:100%;height:100%}
 .pn-kid svg{display:block;width:100%;height:100%;pointer-events:none}
 .pn-kid:focus-visible{outline:3px solid var(--pn-red)}
-.pn-kid[disabled]{cursor:default}
+.pn-kid[disabled]{cursor:default;touch-action:auto}
 .pn-hop{animation:pn-hop .35s ease-out}
 @keyframes pn-hop{40%{transform:translateY(-10px) scale(1.1)}}
 .pn-ghost{position:fixed;width:48px;height:48px;pointer-events:none;z-index:60;transform:translate(-50%,-50%) scale(1.15)}

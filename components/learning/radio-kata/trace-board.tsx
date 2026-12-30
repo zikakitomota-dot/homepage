@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { TRACE_RADIUS, offPathShare, traceDone, traceSegment, type Point, type Shape } from '@/lib/learning/studio-poster';
+import { steadyTouch } from '@/lib/steady-touch';
 
 const SAMPLE_STEP = 3;
 
@@ -42,6 +43,7 @@ export function TraceBoard({ shape, lettered, onDone, onHint }: { shape: Shape; 
   const current = geo?.samples[stroke] ?? [];
 
   const down = (e: React.PointerEvent<SVGSVGElement>) => {
+    steadyTouch(e);
     if (finished || !ready) return;
     const p = toLocal(e); if (!p) return;
     const target = current[Math.max(0, furthest.current)];

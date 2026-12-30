@@ -9,6 +9,7 @@ import { Chip, GameFrame, Say, TopBar } from '@/components/games/kit/kit';
 import { PuzzleIntro, PuzzleResults, usePuzzleGame } from '@/components/games/logic-puzzle-parts';
 import { difficultyLabels, hintStars, type LogicDifficulty } from '@/lib/games/logic-levels';
 import { TANGLE_FREE_ID, TANGLE_STARS_KEY, isJoined, isUntangled, joinedCount, newTangle, pictureAt, tangleBoards, tanglePictures, tangleStep, type TangleAction, type TangleNote, type TangleState } from '@/lib/games/tangle-free';
+import { steadyTouch } from '@/lib/steady-touch';
 import { TanglePicture, tangleColours } from './logic-puzzle-art';
 
 const COUNT = tangleBoards.easy.length;
@@ -78,6 +79,7 @@ export function TangleFreeGame() {
   };
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || !e.isPrimary) return;
+    steadyTouch(e);
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* the pointer may already be gone */ }
     drawing.current = true;
     act({ type: 'tap', cell: cellAt(e) });

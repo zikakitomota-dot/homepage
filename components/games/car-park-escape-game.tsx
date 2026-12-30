@@ -13,6 +13,7 @@ import { useLearningSession } from '@/hooks/use-learning-session';
 import { trackEvent } from '@/lib/analytics';
 import { CAR_PARK_GAME_ID, CAR_PARK_SIZE, EXIT_ROW, carParkLevels, carParkStars, describeMove, isEscaped, slideLimits, solveCarPark, startPositions, type CarParkMove, type Vehicle } from '@/lib/games/car-park-escape';
 import { recordSticker } from '@/lib/games/stickers';
+import { steadyTouch } from '@/lib/steady-touch';
 import './puzzle-box.css';
 
 type Phase = 'intro' | 'playing' | 'results';
@@ -150,6 +151,7 @@ export function CarParkEscapeGame() {
   const cellPx = () => (grid.current?.getBoundingClientRect().width ?? 0) / N;
   const onPointerDown = (i: number) => (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (escaping || e.button !== 0) return;
+    steadyTouch(e);
     e.currentTarget.setPointerCapture(e.pointerId);
     const v = vehicles[i];
     setGrab({ i, pointer: e.pointerId, anchor: v.horizontal ? e.clientX : e.clientY, x0: e.clientX, y0: e.clientY, at: positions[i], bounds: slideLimits(vehicles, positions, i), moved: false });
