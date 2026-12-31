@@ -15,14 +15,11 @@
 
 .zgp-tile {
   display: flex;
-  min-height: 168px;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  overflow: hidden;
   border-radius: 24px;
   background: var(--sp-band);
   color: var(--sp-ink);
-  padding: 18px;
   text-decoration: none;
   box-shadow: 0 6px 0 var(--sp-cover, rgba(0, 0, 0, 0.25));
   transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -30,8 +27,8 @@
 .zgp-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--sp-cover, rgba(0, 0, 0, 0.25)); }
 .zgp-tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sp-cover, rgba(0, 0, 0, 0.25)); }
 .zgp-tile:focus-visible { outline: 4px solid var(--z-ink); outline-offset: 3px; }
-.zgp-tile-icon { display: flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 18px; background: var(--sp-chip); margin-bottom: auto; }
-.zgp-tile-title { margin-top: 14px; font-family: var(--z-font-dynapuff), system-ui, sans-serif; font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.zgp-tile-words { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; }
+.zgp-tile-title { font-family: var(--z-font-dynapuff), system-ui, sans-serif; font-size: clamp(1.1rem, 5.6vw, 1.45rem); font-weight: 700; line-height: 1.1; }
 .zgp-tile-text { font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
 
 .zgp-kurikulum {

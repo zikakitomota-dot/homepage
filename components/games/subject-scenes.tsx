@@ -174,7 +174,10 @@ function Town() {
 
 const scenes: Record<GameWorld, () => ReactNode> = { english: Library, maths: Workshop, science: Camp, geography: World, logic: PuzzleBox, 'life-skills': Town };
 
-export function SubjectScene({ world }: { world: GameWorld }) {
+/** Where the near-square crop starts for the small tiles in the Games app, so each keeps its guide or landmark. */
+const cropFrom: Record<GameWorld, number> = { english: 98, maths: 156, science: 132, geography: 16, logic: 95, 'life-skills': 56 };
+
+export function SubjectScene({ world, small = false }: { world: GameWorld; small?: boolean }) {
   const Scene = scenes[world];
-  return <svg className="sc" viewBox="0 0 480 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><Scene /></svg>;
+  return <svg className={small ? 'sc sc-small' : 'sc'} viewBox={small ? `${cropFrom[world]} 0 290 210` : '0 0 480 210'} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><Scene /></svg>;
 }

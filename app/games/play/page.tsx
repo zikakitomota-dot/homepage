@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookOpen, Brain, Clock3, Compass, Globe2, Leaf, Shapes, Trophy } from 'lucide-react';
+import { BookOpen, Compass, Trophy } from 'lucide-react';
+import { SubjectScene } from '@/components/games/subject-scenes';
 import { APP_CURRICULUM } from '@/lib/games-app/app-links';
 import '@/components/games/subject-page.css';
 import './games-play.css';
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
 };
 
 const subjects = [
-  { subject: 'english', href: '/games/english', icon: BookOpen, title: 'English', text: 'Spelling, words and grammar' },
-  { subject: 'maths', href: '/games/math', icon: Shapes, title: 'Maths', text: 'Numbers, sums and shapes' },
-  { subject: 'science', href: '/games/science', icon: Leaf, title: 'Science', text: 'Animals, senses and weather' },
-  { subject: 'geography', href: '/games/geography', icon: Globe2, title: 'Geography', text: 'Continents, flags and oceans' },
-  { subject: 'logic', href: '/games/logic', icon: Brain, title: 'Logic', text: 'Patterns and brain puzzles' },
-  { subject: 'life-skills', href: '/games/life-skills', icon: Clock3, title: 'Life Skills', text: 'Time, money and routines' },
+  { subject: 'english', href: '/games/english', title: 'English', text: 'Spelling, words and grammar' },
+  { subject: 'maths', href: '/games/math', title: 'Maths', text: 'Numbers, sums and shapes' },
+  { subject: 'science', href: '/games/science', title: 'Science', text: 'Animals, senses and weather' },
+  { subject: 'geography', href: '/games/geography', title: 'Geography', text: 'Continents, flags and oceans' },
+  { subject: 'logic', href: '/games/logic', title: 'Logic', text: 'Patterns and brain puzzles' },
+  { subject: 'life-skills', href: '/games/life-skills', title: 'Life Skills', text: 'Time, money and routines' },
 ] as const;
 
 export default function GamesAppHome() {
@@ -39,11 +40,13 @@ export default function GamesAppHome() {
 
       <div className="zgp-wrap">
         <section aria-label="Subjects" className="zgp-grid">
-          {subjects.map(({ subject, href, icon: Icon, title, text }) => (
+          {subjects.map(({ subject, href, title, text }) => (
             <Link key={href} href={href} className="sp zgp-tile" data-subject={subject}>
-              <span className="zgp-tile-icon"><Icon className="h-9 w-9" aria-hidden="true" /></span>
-              <span className="zgp-tile-title">{title}</span>
-              <span className="zgp-tile-text">{text}</span>
+              <SubjectScene world={subject} small />
+              <span className="zgp-tile-words">
+                <span className="zgp-tile-title">{title}</span>
+                <span className="zgp-tile-text">{text}</span>
+              </span>
             </Link>
           ))}
         </section>

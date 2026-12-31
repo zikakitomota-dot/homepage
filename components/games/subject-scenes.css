@@ -1,5 +1,6 @@
 /* Gentle movement in the /games subject pictures. Slow while resting, livelier when the card is pointed at. */
 .sc { display: block; width: 100%; aspect-ratio: 480 / 210; }
+.sc-small { aspect-ratio: 290 / 210; }
 :root[data-theme='soft'] .sc { filter: saturate(0.72); }
 :root[data-theme='night'] .sc { filter: brightness(0.82); }
 .sc-type { font-family: var(--z-font-display); font-weight: 700; }
@@ -20,11 +21,11 @@
   .sc-b { animation-delay: -1.7s; }
   .sc-c { animation-delay: -3.1s; }
   .sc :is(.sc-rise, .sc-pop, .sc-wave, .sc-hop, .sc-bus) { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .sp-pick:is(:hover, :focus-within) .sc-rise { transform: scaleY(1.1); }
-  .sp-pick:is(:hover, :focus-within) .sc-pop { transform: translateY(-3px); }
-  .sp-pick:is(:hover, :focus-within) .sc-hop { transform: translateY(-16px) rotate(10deg); }
-  .sp-pick:is(:hover, :focus-within) .sc-bus { transform: translateX(-16px); }
-  .sp-pick:is(:hover, :focus-within) .sc-wave { animation: sc-wave 0.7s ease-in-out infinite; }
+  :is(.sp-pick, .zgp-tile):is(:hover, :focus-within) .sc-rise { transform: scaleY(1.1); }
+  :is(.sp-pick, .zgp-tile):is(:hover, :focus-within) .sc-pop { transform: translateY(-3px); }
+  :is(.sp-pick, .zgp-tile):is(:hover, :focus-within) .sc-hop { transform: translateY(-16px) rotate(10deg); }
+  :is(.sp-pick, .zgp-tile):is(:hover, :focus-within) .sc-bus { transform: translateX(-16px); }
+  :is(.sp-pick, .zgp-tile):is(:hover, :focus-within) .sc-wave { animation: sc-wave 0.7s ease-in-out infinite; }
 }
 @keyframes sc-float { 50% { transform: translateY(-7px) rotate(4deg); } }
 @keyframes sc-bob { 50% { transform: scale(1.02, 0.965); } }
