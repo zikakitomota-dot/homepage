@@ -24,6 +24,12 @@ test('Tahun 2 has seven planets and shares no world or address with Tahun 1', ()
   assert.deepEqual(t2.openPlanets.map((p) => p.id), ['mat', 'sn', 'bm', 'bi', 'pi', 'pm', 'pj']);
 });
 
+test('one tap on a planet opens its world, with no second button', () => {
+  const hub = readFileSync('components/learning/tahun-2/rocket-hub.tsx', 'utf8');
+  assert.match(hub, /<Link href=\{p\.route\} className="m2-planet"/);
+  assert.doesNotMatch(hub, /Mendarat|<button/);
+});
+
 test('the rocket stays in the sky and never stops on a planet', () => {
   for (const i of [null, 0, 1, 2, 3, 4, 5, 6]) {
     const s = t2.rocketSpot(i);

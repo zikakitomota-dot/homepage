@@ -71,7 +71,7 @@ test('no recitation, no voice, no rulings, and the alignment is labelled provisi
   assert.doesNotMatch(child, /sunnah|wajib|haram|dosa|pahala|makruh|\bseret/i);
   assert.match(code, /Penjajaran KP2027 ini sementara/);
   assert.match(code, /bukan penerbitan atau pengesahan rasmi/);
-  assert.match(code, /href=\{laluanPath\}/);
+  assert.match(code, /<BackLink to="laluan" \/>/);
 });
 
 test('every step, guest and situation has a picture', () => {

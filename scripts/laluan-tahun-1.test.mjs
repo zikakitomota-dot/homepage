@@ -43,7 +43,8 @@ test('the Tahun 1 page is the train map, and the worlds link back to it', () => 
   const page = readFileSync('app/learning/malaysia/curriculum/primary/tahun-1/page.tsx', 'utf8');
   assert.match(page, /LaluanPage/);
   assert.match(page, /index: false/);
-  for (const f of ['components/learning/radio-kata/radio-kata-page.tsx', 'components/learning/matematik/matematik-pages.tsx', 'components/learning/wobbly-hotel/hotel-pages.tsx', 'components/learning/rumah-pokok/tree-pages.tsx', 'components/learning/zoo/zoo-pages.tsx', 'components/learning/pekan-gebu/gebu-pages.tsx']) assert.match(readFileSync(f, 'utf8'), /href=\{laluanPath\}/, f);
+  for (const f of ['components/learning/radio-kata/radio-kata-page.tsx', 'components/learning/matematik/matematik-pages.tsx', 'components/learning/wobbly-hotel/hotel-pages.tsx', 'components/learning/rumah-pokok/tree-pages.tsx', 'components/learning/zoo/zoo-pages.tsx', 'components/learning/pekan-gebu/gebu-pages.tsx']) assert.match(readFileSync(f, 'utf8'), /<BackLink to="laluan" \/>/, f);
+  assert.match(readFileSync('components/learning/back-link.tsx', 'utf8'), /laluan: \{ href: laluanPath/);
   const map = readFileSync('components/learning/laluan/train-map.tsx', 'utf8');
   assert.match(map, /prefers-reduced-motion/);
   assert.match(readFileSync('components/learning/laluan/laluan-page.tsx', 'utf8'), /bukan penerbitan atau pengesahan rasmi/);

@@ -1,0 +1,15 @@
+/* Back to the year's hub, dressed like that hub. Fixed colours, so site themes never recolour it. */
+.back-link{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:5px 20px 5px 13px;border-radius:17px;font:700 17px/1.2 var(--z-font-display),sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.back-arrow{flex:none;width:16px;height:16px;transition:transform .15s}
+.back-art{flex:none;width:34px;height:34px}
+.back-art svg{display:block;width:100%;height:100%;overflow:visible}
+.back-roket{background:#103d4d;color:#fff6e2;box-shadow:0 4px 0 #06222c}
+.back-roket .back-art{transform:rotate(-28deg)}
+.back-laluan{border:3px solid #1a1a1a;background:#fff6d6;color:#1a1a1a;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.back-link:hover{transform:translateY(-2px)}
+.back-link:hover .back-arrow{transform:translateX(-3px)}
+.back-link:active{transform:translateY(3px);box-shadow:none}
+.back-link:focus-visible{outline:3px solid #1f4f8a;outline-offset:3px}
+:root[data-theme='night'] .back-link:focus-visible{outline-color:#ffd45c}
+:root[data-theme='night'] .back-roket{box-shadow:0 0 0 2px #7fa3ad}
+@media (prefers-reduced-motion:reduce){.back-link,.back-arrow{transition:none}.back-link:hover,.back-link:active,.back-link:hover .back-arrow{transform:none}}

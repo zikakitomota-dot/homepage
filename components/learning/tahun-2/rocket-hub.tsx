@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type CSSProperties } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { badges, flightPath, planets, rocketSpot } from '@/lib/learning/tahun-2';
 import { useLang } from '../lang';
 import { PlanetArt, Rocket } from './planet-art';
@@ -23,14 +24,25 @@ function Sky({ view }: { view: 'wide' | 'phone' }) {
   </svg>;
 }
 
-/** Misi Tahun 2: pick a planet, the rocket flies there, then land in that subject's world. */
+const FLIGHT = 650; // as long as the rocket's move in tahun-2.css
+/** Misi Tahun 2: tap a planet, the rocket flies there and that subject's world opens. */
 export function RocketHub() {
   const lang = useLang();
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const progress = useTahun2();
   const [at, setAt] = useState<number | null>(null);
   const won = progress ? badges(progress) : [];
-  const here = at === null ? null : planets[at], stop = rocketSpot(at);
+  const stop = rocketSpot(at);
+  const router = useRouter(), landing = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(landing.current), []);
+  /** One tap opens the world, after a short flight. A second tap, a new tab or less motion skips the flight. */
+  const fly = (e: MouseEvent, i: number, route: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    clearTimeout(landing.current);
+    if (at === i || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault(); setAt(i);
+    landing.current = window.setTimeout(() => router.push(route), FLIGHT);
+  };
   return <div className="m2" lang={lang}>
     <div className="m2-bar">
       <h2>{L('Pilih planet', 'Pick a planet')}</h2>
@@ -38,21 +50,14 @@ export function RocketHub() {
     </div>
     <div className="m2-sky">
       <Sky view="wide" /><Sky view="phone" />
-      <ul>{planets.map((p, i) => <li key={p.id} className="m2-spot" style={spot(p.wide, p.phone) as CSSProperties}>
-        <button type="button" className="m2-planet" aria-pressed={at === i} onClick={() => setAt(i)}>
-          <PlanetArt id={p.id} />
-          <b lang={p.id === 'bi' ? 'en' : undefined}>{p.world[lang]}</b><span>{p.subject[lang]}</span>
-          {!p.route && <small>{L('Akan datang', 'Coming soon')}</small>}
-        </button>
-      </li>)}</ul>
+      <ul>{planets.map((p, i) => {
+        const face = <><PlanetArt id={p.id} /><b lang={p.id === 'bi' ? 'en' : undefined}>{p.world[lang]}</b><span>{p.subject[lang]}</span></>;
+        return <li key={p.id} className="m2-spot" style={spot(p.wide, p.phone) as CSSProperties}>
+          {p.route ? <Link href={p.route} className="m2-planet" data-here={at === i || undefined} onClick={(e) => fly(e, i, p.route!)}>{face}</Link>
+            : <div className="m2-planet">{face}<small>{L('Akan datang', 'Coming soon')}</small></div>}
+        </li>;
+      })}</ul>
       <div className="m2-rocket" style={{ ...spot(stop.wide, stop.phone), '--wr': `${stop.wideTurn}deg`, '--pr': `${stop.phoneTurn}deg` } as CSSProperties}><Rocket /></div>
-    </div>
-    <div className="m2-land">
-      <div aria-live="polite">
-        <p className="m2-name">{here ? here.world[lang] : L('Sedia untuk berlepas?', 'Ready for lift-off?')}</p>
-        <p>{here ? here.text[lang] : L('Tekan satu planet dan roket akan terbang ke sana.', 'Tap a planet and the rocket will fly there.')}</p>
-      </div>
-      {here && (here.route ? <Link href={here.route} className="m2-go">{L('Mendarat', 'Land here')}</Link> : <span className="m2-soon">{L('Akan datang', 'Coming soon')}</span>)}
     </div>
   </div>;
 }

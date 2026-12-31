@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { actsLevels, blendLevels, caravanLevels, diaryLevels, drumsLevels, dskpBI2, posterLevels, ringLevels, sarkasStandards, soundsLevels, tents, tourLevels, trunkLevels, type TentId } from '@/lib/learning/big-top';
@@ -6,6 +5,7 @@ import { bi } from '@/lib/learning/lang';
 import { misiPath, sarkasPath } from '@/lib/learning/tahun-2';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { BackLink } from '../back-link';
 import { T } from '../lang';
 import { GamePage } from '../tahun-2/game-page';
 import { BigTopGame } from './bigtop-game';
@@ -21,7 +21,7 @@ export function BigTopPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'The Big Top: Bahasa Inggeris Tahun 2', url: SITE_URL + sarkasPath, inLanguage: 'en', isAccessibleForFree: true, educationalLevel: 'Tahun 2', teaches: tents.map((s) => s.text.ms) };
   return <CurriculumShell path={sarkasPath} title={bi('The Big Top', 'The Big Top')} description={bi('Bahasa Inggeris Tahun 2 · KSSR (Semakan 2017)', 'Year 2 English · KSSR (2017 revision)')} extraCrumbs={crumbs}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={misiPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke roket', '← Back to the rocket')} /></Link></p>
+    <BackLink to="roket" />
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="The Big Top"><BigTopHub /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
       <Fold title={<T t={bi('Kemajuan anak saya', 'My child’s progress')} />}><BigTopProgress /><p>{starsNote}</p></Fold>

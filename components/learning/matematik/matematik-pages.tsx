@@ -10,9 +10,9 @@ import { CALENDAR_YEAR, jamLevels } from '@/lib/learning/menara-jam';
 import { ulatLevels } from '@/lib/learning/taman-ulat';
 import { kebunLevels } from '@/lib/learning/kebun-buah';
 import { bi, type Bi } from '@/lib/learning/lang';
-import { laluanPath } from '@/lib/learning/laluan';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { BackLink } from '../back-link';
 import { T } from '../lang';
 import { BasSekolahGame } from './bas-sekolah-game';
 import { KedaiGuliGame } from './kedai-guli-game';
@@ -46,7 +46,7 @@ export function MatematikSubjectPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pulau Nombor: Matematik Tahun 1', url: SITE_URL + matematikPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 1', teaches: topics.map((t) => t.title) };
   return <CurriculumShell path={matematikPath} title={bi('Matematik Tahun 1', 'Year 1 Mathematics')} description={bi('Pulau Nombor: belajar matematik sambil bermain. Satu tempat untuk setiap tajuk Matematik Tahun 1 (KP2027), percuma dan tanpa akaun.', 'Number Island: learn maths through play. One place for each Year 1 Maths topic (KP2027), free and with no account.')} extraCrumbs={[crumb]}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Year 1 train map')} /></Link></p>
+    <BackLink to="laluan" />
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pulau Nombor"><PulauNomborMap /></section>
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6" aria-labelledby="topics">
       <h2 id="topics" className="text-3xl font-bold tracking-tight"><T t={bi('Tujuh tajuk, tujuh tempat', 'Seven topics, seven places')} /></h2>

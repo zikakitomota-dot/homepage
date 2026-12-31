@@ -3,10 +3,10 @@ import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { enName, named } from '@/lib/learning/names';
 import { alamPath, dokumenAlam, klinikCeriaPath, klinikSegments, laterSegments, places, tamanAlamPath, tamanSegments, type LaterPlaceId, type Segment } from '@/lib/learning/alam-manusia';
-import { laluanPath } from '@/lib/learning/laluan';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { BackLink } from '../back-link';
 import { T } from '../lang';
 import { KampungMap, KampungParentCorner } from './kampung-map';
 import { BalaiKeselamatanGame } from './balai-keselamatan-game';
@@ -77,7 +77,7 @@ export function KampungPage() {
   return <CurriculumShell path={alamPath} title={named('Kampung Adiwira')} extraCrumbs={[crumb]}
     description={bi('Alam dan Manusia: Pembelajaran Bersepadu Tahun 1 (SK). Jalan-jalan di kampung, singgah di enam tempat dan kumpul lencana untuk jadi adiwira cilik. Percuma dan tanpa akaun.', 'Nature and People, integrated learning for Year 1 (SK). Walk round the village, stop at six places and collect badges to become a little superhero. Free, with no account.')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke Laluan Tahun 1', '← Back to the Year 1 train map')} /></Link></p>
+    <BackLink to="laluan" />
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Kampung Adiwira"><KampungMap /></section>
 
     <section className="mx-auto max-w-5xl px-4 pb-6 sm:px-6" aria-labelledby="ka-places">

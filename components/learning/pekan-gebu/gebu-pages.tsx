@@ -1,12 +1,11 @@
-import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { enName, named } from '@/lib/learning/names';
 import { dokumenMoral, gebuPath, places, sekolahTopiPath, stops, type DayPlaceId } from '@/lib/learning/pekan-gebu';
-import { laluanPath } from '@/lib/learning/laluan';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { BackLink } from '../back-link';
 import { T } from '../lang';
 import { GebuMap, GebuParentCorner } from './gebu-map';
 import { DayGame } from './day-game';
@@ -31,7 +30,7 @@ export function GebuPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Pekan Gebu: Pendidikan Moral Tahun 1', url: SITE_URL + gebuPath, inLanguage: 'ms-MY', isAccessibleForFree: true, educationalLevel: 'Tahun 1 (SK)', teaches: places.map((p) => p.area), hasPart: places.map((p) => ({ '@type': 'LearningResource', name: p.name, url: SITE_URL + p.route })) };
   return <CurriculumShell path={gebuPath} title={named('Pekan Gebu')} extraCrumbs={[crumb]} description={bi('Pendidikan Moral Tahun 1. Buat baik, jadi lebih gebu!', 'Moral Education for Year 1. Be kind and grow fluffier!')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={laluanPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('Kembali ke peta kereta api', 'Back to the train map')} /></Link></p>
+    <BackLink to="laluan" />
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Pekan Gebu"><GebuMap /></section>
     {parentCorner}
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>

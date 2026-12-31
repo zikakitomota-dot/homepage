@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { CurriculumShell } from '@/components/learning/curriculum-pages';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import { dulangLevels } from '@/lib/learning/dulang-darab';
@@ -8,6 +7,7 @@ import { games, kilangPath, misiPath } from '@/lib/learning/tahun-2';
 import { cartaLevels, dapurLevels, gudangLevels, jamLevels, kedaiLevels, kotakLevels, mejaLevels, tongLevels } from '@/lib/learning/kilang-rooms';
 import { safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { BackLink } from '../back-link';
 import { T } from '../lang';
 import { GamePage } from '../tahun-2/game-page';
 import { DulangDarabGame } from './dulang-darab-game';
@@ -23,7 +23,7 @@ export function KilangCoklatPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Kilang Coklat: Matematik Tahun 2', url: SITE_URL + kilangPath, inLanguage: ['ms-MY', 'en'], isAccessibleForFree: true, educationalLevel: 'Tahun 2', teaches: rooms.map((r) => r.text.ms) };
   return <CurriculumShell path={kilangPath} title={bi('Kilang Coklat', 'Chocolate Factory')} description={bi('Matematik Tahun 2 · KSSR (Semakan 2017)', 'Year 2 Mathematics · KSSR (2017 revision)')} extraCrumbs={crumbs}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
-    <p className="mx-auto max-w-5xl px-4 pt-6 sm:px-6"><Link href={misiPath} className="inline-flex min-h-[44px] items-center font-semibold text-blue-800 underline underline-offset-4"><T t={bi('← Kembali ke roket', '← Back to the rocket')} /></Link></p>
+    <BackLink to="roket" />
     <section className="px-3 pb-8 pt-2 sm:px-6 sm:pb-12" aria-label="Kilang Coklat"><Factory /></section>
     <GoodToKnow title={<T t={bi('Untuk ibu bapa dan guru', 'For parents and teachers')} />}>
       <Fold title={<T t={bi('Kemajuan anak saya', 'My child’s progress')} />}><FactoryProgress /><p>{starsNote}</p></Fold>

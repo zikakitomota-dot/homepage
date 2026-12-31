@@ -18,7 +18,6 @@ export type Planet = {
   id: PlanetId;
   subject: Bi; // the subject's official Malay name, and our English name for it
   world: Bi;
-  text: Bi;
   route?: string; // open planets only
   /** Where the planet sits: x and top y in the 1000 x 600 sky, and in the 360 x 1190 phone sky. */
   wide: readonly [number, number]; phone: readonly [number, number];
@@ -26,13 +25,13 @@ export type Planet = {
 
 const phoneSpot = (i: number) => [i % 2 ? 258 : 102, 150 + i * 146] as const;
 export const planets: readonly Planet[] = [
-  { id: 'mat', subject: bi('Matematik', 'Mathematics'), world: bi('Kilang Coklat', 'Chocolate Factory'), text: bi('Kira, darab dan potong coklat.', 'Count, multiply and cut chocolate.'), route: kilangPath, wide: [165, 190], phone: phoneSpot(0) },
-  { id: 'sn', subject: bi('Sains', 'Science'), world: bi('Makmal Cipta', 'Inventor’s Lab'), text: bi('Bina, uji dan lihat apa jadi.', 'Build it, test it, see what happens.'), route: makmalPath, wide: [355, 40], phone: phoneSpot(1) },
-  { id: 'bm', subject: bi('Bahasa Melayu', 'Malay Language'), world: bi('Perpustakaan Ajaib', 'Magic Library'), text: bi('Buka buku, masuk ke dalam cerita.', 'Open a book and step into the story.'), route: pustakaPath, wide: [550, 185], phone: phoneSpot(2) },
-  { id: 'bi', subject: bi('Bahasa Inggeris', 'English'), world: bi('The Big Top', 'The Big Top'), text: bi('Sertai sarkas dan tunjuk kebolehan kamu.', 'Join the circus and show what you can do.'), route: sarkasPath, wide: [750, 40], phone: phoneSpot(3) },
-  { id: 'pi', subject: bi('Pendidikan Islam', 'Islamic Education'), world: bi('Taman Rama-rama', 'Butterfly Garden'), text: bi('Adab, amanah dan Jawi di taman bunga.', 'Manners, trust and Jawi among the flowers.'), route: tamanPath, wide: [872, 262], phone: phoneSpot(4) },
-  { id: 'pm', subject: bi('Pendidikan Moral', 'Moral Education'), world: bi('Bot Memerang', 'The Otters’ Boat'), text: bi('Bantu keluarga memerang di atas bot.', 'Help the otter family on their boat.'), route: botPath, wide: [672, 390], phone: phoneSpot(5) },
-  { id: 'pj', subject: bi('Jasmani dan Kesihatan', 'PE and Health'), world: bi('Kem Ninja', 'Ninja Camp'), text: bi('Lompat, imbang dan jaga badan.', 'Jump, balance and look after your body.'), route: ninjaPath, wide: [415, 392], phone: phoneSpot(6) },
+  { id: 'mat', subject: bi('Matematik', 'Mathematics'), world: bi('Kilang Coklat', 'Chocolate Factory'), route: kilangPath, wide: [165, 190], phone: phoneSpot(0) },
+  { id: 'sn', subject: bi('Sains', 'Science'), world: bi('Makmal Cipta', 'Inventor’s Lab'), route: makmalPath, wide: [355, 40], phone: phoneSpot(1) },
+  { id: 'bm', subject: bi('Bahasa Melayu', 'Malay Language'), world: bi('Perpustakaan Ajaib', 'Magic Library'), route: pustakaPath, wide: [550, 185], phone: phoneSpot(2) },
+  { id: 'bi', subject: bi('Bahasa Inggeris', 'English'), world: bi('The Big Top', 'The Big Top'), route: sarkasPath, wide: [750, 40], phone: phoneSpot(3) },
+  { id: 'pi', subject: bi('Pendidikan Islam', 'Islamic Education'), world: bi('Taman Rama-rama', 'Butterfly Garden'), route: tamanPath, wide: [872, 262], phone: phoneSpot(4) },
+  { id: 'pm', subject: bi('Pendidikan Moral', 'Moral Education'), world: bi('Bot Memerang', 'The Otters’ Boat'), route: botPath, wide: [672, 390], phone: phoneSpot(5) },
+  { id: 'pj', subject: bi('Jasmani dan Kesihatan', 'PE and Health'), world: bi('Kem Ninja', 'Ninja Camp'), route: ninjaPath, wide: [415, 392], phone: phoneSpot(6) },
 ];
 export const openPlanets = planets.filter((p) => p.route);
 
