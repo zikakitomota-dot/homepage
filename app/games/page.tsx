@@ -27,7 +27,7 @@ const subjects = [
 ] as const;
 
 const more = [
-  { href: '/learning/malaysia/curriculum', icon: GraduationCap, title: 'Malaysia Curriculum', text: 'Tahun 1, by school subject' },
+  { href: '/learning/malaysia/curriculum', icon: GraduationCap, title: 'Malaysia Curriculum', text: 'Tahun 1 and 2, by school subject' },
   { href: '/games/missions', icon: Compass, title: 'Learning Missions', text: 'Follow a short path of games' },
   { href: '/games/my-learning-journey', icon: Trophy, title: 'My Learning Journey', text: 'See what you have played' },
 ] as const;

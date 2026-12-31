@@ -142,3 +142,8 @@ test('a connection that drops halfway never shows half a page', async () => {
   assert.deepEqual(await phone({ saved, fetch: dropsHalfway }).open(game, { page: true }), { status: 200, text: 'saved' });
   assert.equal((await phone({ fetch: dropsHalfway }).open(game, { page: true })).status, 503);
 });
+
+test('the Kurikulum screen keeps its own tile spacing, apart from the app home tiles', () => {
+  const css = readFileSync(path.join(root, 'components/games/kurikulum/kurikulum-home.css'), 'utf8');
+  assert.match(css, /\.zgk-worlds \.zgp-tile \{[^}]*padding: 18px/);
+});

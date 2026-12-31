@@ -54,9 +54,9 @@ export default function GamesAppHome() {
         <Link href={APP_CURRICULUM} className="zgp-kurikulum" lang="ms">
           <span className="zgp-kurikulum-icon"><BookOpen className="h-8 w-8" aria-hidden="true" /></span>
           <span>
-            <span className="zgp-kurikulum-kicker">Kurikulum Malaysia · Tahun 1</span>
+            <span className="zgp-kurikulum-kicker">Kurikulum Malaysia · Tahun 1 dan 2</span>
             <span className="zgp-kurikulum-title">Belajar ikut sukatan sekolah</span>
-            <span className="zgp-kurikulum-text">Tujuh subjek, tujuh dunia</span>
+            <span className="zgp-kurikulum-text">Tujuh subjek untuk setiap tahun</span>
           </span>
         </Link>
 

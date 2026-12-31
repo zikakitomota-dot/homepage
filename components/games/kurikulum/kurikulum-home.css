@@ -52,7 +52,9 @@
 
 .zgk-heading { margin: 28px 0 0; font-family: var(--z-font-dynapuff), system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; }
 .zgk-worlds { margin-top: 12px; }
-.zgk-worlds .zgp-tile { min-height: 150px; }
+/* These tiles hold words only, so they carry their own spacing (the app home's tiles have a picture on top). */
+.zgk-worlds .zgp-tile { min-height: 150px; align-items: flex-start; gap: 6px; padding: 18px; }
+.zgk-worlds .zgp-tile-title { margin-top: 14px; }
 .zgk-world-subject { margin-bottom: auto; border-radius: 999px; background: var(--sp-chip); padding: 4px 12px; font-size: 0.8rem; font-weight: 700; }
 
 .zgk-later { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
