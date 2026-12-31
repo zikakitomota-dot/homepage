@@ -16,7 +16,7 @@ import './puzzle-box-hub.css';
 export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string; isNew?: boolean };
 
 // One colour per puzzle, matching the sticker each game gives on its results screen.
-export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a', 'secret-rule': '#1d6b5c' };
+export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a', 'secret-rule': '#1d6b5c', 'pattern-detective-level-2': '#8a5300' };
 
 const art = { viewBox: '0 0 240 150', 'aria-hidden': true as const, focusable: 'false' as const };
 const star = 'm0-18 5.3 11.3 12.4 1.6-9 8.6 2.2 12.3L0 9.8l-10.9 6 2.2-12.3-9-8.6 12.4-1.6z';
@@ -25,6 +25,12 @@ const star = 'm0-18 5.3 11.3 12.4 1.6-9 8.6 2.2 12.3L0 9.8l-10.9 6 2.2-12.3-9-8.
 const at = (x: number, y: number, size: number, drawing: ReactNode) => <svg x={x} y={y} width={size} height={size} className="pj-inner">{drawing}</svg>;
 
 const previews: Record<string, ReactNode> = {
+  // A grid with a shape for each row and a colour for each column, and one piece on its way back.
+  'pattern-detective-level-2': <svg {...art}>
+    <rect x="20" y="8" width="136" height="134" rx="12" fill="#fff" stroke="#8a5300" strokeWidth="3" />
+    {(['circle', 'square', 'star'] as const).map((shape, row) => (['red', 'blue', 'yellow'] as const).map((colour, column) => (row === 1 && column === 2 ? null : <g key={colour + shape}>{at(28 + column * 42, 15 + row * 42, 36, <FoodArt food={{ shape, colour, size: 'big' }} />)}</g>)))}
+    <rect x="112" y="57" width="36" height="36" rx="6" fill="#fff3cf" stroke="#b9861a" strokeWidth="3" strokeDasharray="6 5" />{at(180, 78, 46, <FoodArt food={{ shape: 'square', colour: 'yellow', size: 'big' }} />)}<path d="M196 66c-4-18-18-20-34-8m1-12-3 14 14 1" fill="none" stroke="#22173a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>,
   'horse-hop': <svg {...art}>
     {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={24 + (i % 4) * 49} y={26 + Math.floor(i / 4) * 49} width="46" height="46" rx="8" fill={(i % 4 + Math.floor(i / 4)) % 2 ? '#8cc46d' : '#a8d58a'} />)}
     {at(27, 28, 42, <Horse />)}{at(127, 80, 36, <Carrot />)}{at(176, 31, 36, <Carrot />)}{at(78, 80, 36, <Carrot />)}

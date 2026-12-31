@@ -23,6 +23,8 @@ export const workshopToys: Record<string, { name: string; colour: string; mark: 
   'hidden-blocks': { name: 'Puzzle cube', colour: '#8a5300', mark: '?' },
   'make-the-number': { name: 'Rocket', colour: '#1f6f8b', mark: '=' },
   'pizza-party': { name: 'Toy pizza', colour: '#a8327a', mark: '½' },
+  'addition-level-2': { name: 'Toy castle', colour: '#a3361a', mark: '10' },
+  'subtraction-level-2': { name: 'Toy boat', colour: '#155e63', mark: '−10' },
 };
 
 const blue = '#1f4f8a';
@@ -56,6 +58,18 @@ export function ToyArt({ slug, built, size = 112 }: { slug: string; built: boole
     return built
       ? <svg {...props}><path d="M48 90h24l-6 22-6-9-6 9z" fill="#ff9d2e" /><path d={fins} fill="#2f80ed" /><path d={body} fill="#e8503a" /><path d="M60 8c8 7 13 16 16 26H44C47 24 52 15 60 8z" fill="#ffce00" /><circle cx="60" cy="54" r="13" fill="#fff" stroke="#1a1a1a" strokeWidth="3" /><path d="M54 51h12M54 57h12" stroke="#1a1a1a" strokeWidth="3" strokeLinecap="round" /><rect x="42" y="82" width="36" height="9" rx="3" fill="#1a1a1a" /></svg>
       : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={body} /><path d={fins} /></g><g {...line}><path d="M44 34h32M48 92l6 20 6-9 6 9 6-20" /><circle cx="60" cy="54" r="13" /></g></svg>;
+  }
+  if (slug === 'addition-level-2') {
+    const wall = 'M34 62h52v52H34z', towers = 'M12 40h26v74H12zM82 40h26v74H82z', roofs = 'M8 42 25 12l17 30zM78 42l17-30 17 30z', gate = 'M48 114V94a12 12 0 0 1 24 0v20z', tops = 'M34 62V52h10v10h8V52h16v10h8V52h10v10z';
+    return built
+      ? <svg {...props}><path d={wall} fill="#f0c27a" /><path d={tops} fill="#d99a3e" /><path d={towers} fill="#e8503a" /><path d={roofs} fill="#2f80ed" /><path d={gate} fill="#5a3412" /><g fill="#ffe27a" stroke="#1a1a1a" strokeWidth="2"><rect x="19" y="56" width="12" height="16" rx="6" /><rect x="89" y="56" width="12" height="16" rx="6" /></g><path d="M60 52V26" stroke="#1a1a1a" strokeWidth="3" /><path d="M61 26l20 7-20 7z" fill="#27ae60" /></svg>
+      : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={wall} /><path d={towers} /><path d={roofs} /></g><g {...line}><path d={gate} /><path d="M60 52V26l20 7-20 7" /></g></svg>;
+  }
+  if (slug === 'subtraction-level-2') {
+    const hull = 'M10 80h100l-16 30H26z', sails = 'M56 14v58H20zM64 24v48h36z';
+    return built
+      ? <svg {...props}><path d="M60 8v72" stroke="#7d531c" strokeWidth="5" /><path d="M56 14v58H20z" fill="#ffce00" stroke="#1a1a1a" strokeWidth="2" /><path d="M64 24v48h36z" fill="#2f80ed" /><path d={hull} fill="#e8503a" /><path d="M10 80h100l-5 9H15z" fill="#fff" stroke="#1a1a1a" strokeWidth="1.5" /><g fill="#1a1a1a"><circle cx="42" cy="99" r="4" /><circle cx="60" cy="99" r="4" /><circle cx="78" cy="99" r="4" /></g></svg>
+      : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={hull} /><path d={sails} /></g><path d="M60 8v72M15 89h90" {...line} /></svg>;
   }
   if (slug === 'pizza-party') {
     // Six slices on a wooden board, with one pulled out.

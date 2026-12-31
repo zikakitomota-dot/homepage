@@ -27,6 +27,7 @@
   .pj-tray li:last-child:nth-child(3n+1){grid-column:1/-1}
   .pj-tray li:last-child:nth-child(3n+1) .pj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:24px;padding-right:18px}
   .pj-tray li:last-child:nth-child(3n+1) .pj-art{grid-row:1/span 4;margin:0}
+  .pj-tray li:last-child:nth-child(3n+2){grid-column:span 2}.pj-tray li:last-child:nth-child(3n+2) .pj-art>svg{max-height:128px}
 }
 @media (max-width:760px){
   .pj-body{padding:16px 12px 20px}

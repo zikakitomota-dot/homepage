@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = mkdtempSync(join(tmpdir(), 'zalea-level-games-'));
-const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
+const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
 const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', ...sources, '--rootDir', 'lib', '--module', 'commonjs', '--target', 'es2022', '--outDir', output, '--skipLibCheck'], { encoding: 'utf8' });
 if (compile.status !== 0) throw Error(compile.stdout + compile.stderr);
 const require = createRequire(import.meta.url);
@@ -207,6 +207,73 @@ test('Secret Rule: the things on the tray can always tell every rule apart', () 
   assert.equal(rules.ruleWords({ colour: 'red' }), 'Only red things'); assert.equal(rules.ruleWords({ size: 'big', shape: 'star' }), 'Only big stars'); assert.equal(rules.ruleWords({ shape: 'circle', not: true }), 'Anything but circles');
 });
 
+test('Addition and Subtraction Level 2: every sum can be done with the blocks, swapping only when it is needed', () => {
+  const blocks = load('tens-and-ones'), random = seeded(26);
+  for (const kind of ['add', 'take']) for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const sums = blocks.createBlockSums(kind, d, random);
+    assert.equal(sums.length, blocks.SUMS_PER_GAME); assert.equal(new Set(sums.map((s) => s.a)).size, 3);
+    sums.forEach((sum, n) => {
+      const { a, b, answer, choices } = sum;
+      assert.equal(answer, kind === 'add' ? a + b : a - b); assert.ok(answer > 0 && b % 10 !== 0);
+      assert.equal(choices.length, 4); assert.equal(new Set(choices).size, 4); assert.ok(choices.includes(answer) && choices.every((c) => c > 0));
+      assert.equal(blocks.crossesTen(sum), !(d === 'medium' && n === 0));
+      if (d === 'easy') assert.ok(b < 10); else assert.ok(b > 10);
+      if (d === 'hard') assert.ok((kind === 'add' ? answer : a) > 100); else assert.ok(Math.max(a, answer) < 100);
+      let board = blocks.startBoard(sum), swaps = 0;
+      const go = (move) => { if (!move.board) return false; board = move.board; return true; };
+      for (let step = 0; step < 80 && !(kind === 'add' ? blocks.allAdded(board) : blocks.allTaken(sum, board)); step += 1) {
+        if (kind === 'add') { if (go(blocks.swapTen(board, 'tens')) || go(blocks.swapTen(board, 'ones'))) swaps += 1; else assert.ok(go(blocks.addBlock(board, 'ones')) || go(blocks.addBlock(board, 'tens'))); }
+        else if (go(blocks.openBlock(sum, board, 'tens')) || go(blocks.openBlock(sum, board, 'hundreds'))) swaps += 1;
+        else assert.ok(go(blocks.takeBlock(sum, board, 'ones')) || go(blocks.takeBlock(sum, board, 'tens')));
+        // Nothing is ever lost or made by moving, swapping or opening.
+        assert.equal(blocks.blocksValue(board.mat) + blocks.blocksValue(board.away), kind === 'add' ? answer : a);
+      }
+      assert.equal(blocks.blocksValue(board.mat), answer, `${a} ${kind} ${b}`); assert.equal(swaps > 0, blocks.crossesTen(sum) || d === 'hard');
+    });
+  }
+  const sum = { kind: 'take', a: 52, b: 7, answer: 45, choices: [] };
+  assert.equal(blocks.takeBlock(sum, { mat: blocks.blocksFor(50), away: blocks.blocksFor(2) }, 'ones').why, 'open-first');
+  assert.equal(blocks.openBlock({ ...sum, b: 1 }, blocks.startBoard(sum), 'tens').why, 'enough');
+  assert.equal(blocks.addBlock({ mat: { hundreds: 0, tens: 1, ones: 10 }, away: blocks.blocksFor(3) }, 'ones').why, 'swap-first');
+});
+
+test('Money Match Level 2: every customer can be served from the till in both currencies', () => {
+  const shop = load('money-level-two'), money = load('money-match'), random = seeded(27);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 300; i += 1) {
+    const customers = shop.createCustomers(d, random);
+    assert.equal(customers.length, shop.CUSTOMERS_PER_GAME); assert.equal(new Set(customers.map((c) => c.target)).size, 3);
+    assert.equal(new Set(customers.flatMap((c) => c.things.map((t) => t.name))).size, customers.length * (d === 'medium' ? 1 : 2));
+    for (const { things, total, paid, target } of customers) {
+      assert.equal(total, things.reduce((sum, t) => sum + t.price, 0)); assert.equal(target, paid === null ? total : paid - total); assert.equal(paid === null, d === 'easy');
+      assert.ok(target > 0); if (paid) { assert.ok(paid > total); const stops = shop.countUp(total, paid); assert.equal(stops[0], total); assert.equal(stops.at(-1), paid); }
+      for (const code of money.moneyCurrencyCodes) { const way = shop.fewestPieces(target, code); assert.equal(money.sumMoney(way, code), target); assert.ok(way.length <= 9, `${target} ${way.length}`); assert.ok(way.every((id) => money.getMoneyDenomination(code, id).value <= 500), 'only what is in the till'); }
+    }
+  }
+  assert.deepEqual(shop.countUp(370, 500), [370, 400, 500]); assert.deepEqual(shop.countUp(450, 500), [450, 500]);
+});
+
+test('Pattern Detective Level 2: the gaps have one right answer that the pieces left behind can show', () => {
+  const pattern = load('pattern-level-two'), random = seeded(28);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const rounds = pattern.createPatterns(d, random); assert.equal(rounds.length, 3);
+    for (const { cells, gaps, tray, kind } of rounds) {
+      assert.equal(cells.length, 9); assert.equal(gaps.length, d === 'hard' ? 3 : 2); assert.equal(new Set(gaps).size, gaps.length); assert.equal(tray.length, gaps.length + 2);
+      const left = [...tray]; for (const gap of gaps) { const at = left.findIndex((piece) => pattern.samePiece(piece, cells[gap])); assert.ok(at >= 0); left.splice(at, 1); }
+      assert.equal(left.length, 2); assert.ok(left.every((piece) => !gaps.some((gap) => pattern.samePiece(piece, cells[gap]))), 'the extra pieces never fit');
+      const shown = (n) => !gaps.includes(n);
+      if (kind === 'grid') for (const gap of gaps) {
+        const row = Math.floor(gap / 3) * 3, column = gap % 3;
+        assert.ok([0, 1, 2].filter((c) => shown(row + c)).every((c) => cells[row + c].shape === cells[gap].shape)); assert.equal([0, 1, 2].filter((c) => shown(row + c)).length, 2);
+        assert.ok([0, 3, 6].filter((r) => shown(r + column)).every((r) => cells[r + column].colour === cells[gap].colour)); assert.equal([0, 3, 6].filter((r) => shown(r + column)).length, 2);
+      } else {
+        assert.ok([0, 1, 2, 3].every(shown), 'the start always shows the pattern');
+        cells.forEach((cell, n) => { if (kind === 'group') assert.ok(pattern.samePiece(cell, cells[n % 3])); else { assert.equal(cell.colour, cells[n % 3].colour); assert.equal(cell.shape, cells[n % 2].shape); } });
+      }
+      assert.ok(pattern.patternClue(rounds.find((r) => r.cells === cells), gaps[0]).length > 20);
+    }
+  }
+});
+
 test('every game with something to drag keeps phones from ignoring the next tap', () => {
   const files = readdirSync('components', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx')).map((f) => f.replaceAll('\\', '/'));
   const drags = files.filter((f) => /onPointerMove=|'pointermove'/.test(read(`components/${f}`)));
@@ -226,9 +293,10 @@ test('stars and shuffling shared by the level games', () => {
   const list = [1, 2, 3, 4, 5]; assert.deepEqual([...levels.shuffle(list, seeded(1))].sort(), list); assert.deepEqual(list, [1, 2, 3, 4, 5]);
 });
 
-test('the ten games are listed as bonus games and wired in without adverts', () => {
+test('the level games are listed as bonus games and wired in without adverts', () => {
   const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'],
-    'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'] };
+    'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'],
+    'addition-level-2': ['math', 'workshop'], 'subtraction-level-2': ['math', 'workshop'], 'money-match-level-2': ['life-skills', 'town'], 'pattern-detective-level-2': ['logic', 'puzzle-box-hub'] };
   for (const [id, [folder, world]] of Object.entries(homes)) {
     const entry = gameRegistry.find((g) => g.gameId === id), path = `/games/${folder}/${id}`;
     assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus, true);

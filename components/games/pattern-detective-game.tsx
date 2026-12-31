@@ -81,7 +81,7 @@ export function PatternDetectiveGame() {
       <p className="pb-message">Every explanation is a new clue for next time. A score is a record of practice, not a test of intelligence.</p>
       <h3 className="pb-subhead">Clues you practised</h3><ul className="pb-clues">{Object.values(typeLabels).map(label => <li key={label}>{label}</li>)}</ul>
       <div className="pb-actions"><button type="button" onClick={start} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />New session</button><Link href="/games/my-learning-journey" className="gk-btn gk-soft">My Learning Journey</Link></div>
-      <nav aria-label="Continue learning" className="pb-links"><Link href="/games/logic" className="pb-link">Puzzle Box</Link><Link href="/games/math/subtraction-level-1" className="pb-link">Try Subtraction Adventure</Link></nav>
+      <nav aria-label="Continue learning" className="pb-links"><Link href="/games/logic/pattern-detective-level-2" className="pb-link">Try Level 2</Link><Link href="/games/logic" className="pb-link">Puzzle Box</Link><Link href="/games/math/subtraction-level-1" className="pb-link">Try Subtraction Adventure</Link></nav>
     </div>
   </GameFrame>;
 

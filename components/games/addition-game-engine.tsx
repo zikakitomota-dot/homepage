@@ -117,7 +117,7 @@ export function AdditionGameEngine() {
           <button type="button" onClick={startGame} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Play Again</button>
           <button type="button" onClick={() => setPhase('intro')} className="gk-btn gk-soft"><Settings2 aria-hidden="true" />Change Difficulty</button>
         </div>
-        <nav aria-label="Continue learning" className="ws-links"><Link href="/games/math/subtraction-level-1" className="ws-link">Build the toy train next</Link><Link href="/games/math" className="ws-link">Back to the workshop</Link></nav>
+        <nav aria-label="Continue learning" className="ws-links"><Link href="/games/math/addition-level-2" className="ws-link">Try Addition Level 2</Link><Link href="/games/math/subtraction-level-1" className="ws-link">Build the toy train next</Link><Link href="/games/math" className="ws-link">Back to the workshop</Link></nav>
       </div>
     </GameFrame>;
   }

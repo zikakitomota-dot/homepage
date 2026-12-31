@@ -1,4 +1,4 @@
-/* The games with Easy, Medium and Hard outside the first Logic ones: Hidden Blocks to Secret Rule. Classes are prefixed lg-;
+/* The games with Easy, Medium and Hard outside the first Logic ones: Hidden Blocks to the Level 2 games. Classes are prefixed lg-;
    colours come from each game's world or are fixed, so they hold in every site theme: ink on white 14:1+,
    ink on parcel brown 7:1, white on the curtain 8:1, white on the flag card backs 7:1. */
 .lg-card{border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line)}
@@ -142,6 +142,68 @@ button.lg-plate:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3
 .lg-rule{min-height:54px;padding:8px 10px;border:0;border-radius:14px;background:var(--gk-card);box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-soft-edge);color:var(--gk-ink);font:700 16px/1.25 var(--z-font-body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .lg-rule[aria-disabled=true]{text-decoration:line-through;background:transparent;box-shadow:inset 0 0 0 2px var(--gk-soft-edge);cursor:default}
 
+/* Addition and Subtraction Level 2: a mat with a column for each kind of block */
+.lg-sum{font-size:34px}
+.lg-mat{display:grid;grid-template-columns:minmax(0,1fr) 166px;gap:8px;padding:8px;border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line)}
+.lg-mat[data-columns="3"]{grid-template-columns:86px minmax(0,1fr) 166px}
+.lg-column{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:206px;padding:8px 4px;border-radius:12px;background:#eef5fb;color:#1a1a1a}
+.lg-column[data-part=ones]{background:#fff8e1}.lg-column[data-part=hundreds]{background:#eaf7ee}
+.lg-column.lg-over,.lg-box.lg-over{box-shadow:inset 0 0 0 4px #1a1a1a}
+.lg-count{margin:0;font-weight:700;font-size:16px;text-align:center}.lg-count b{font:700 22px var(--z-font-display),sans-serif}
+.lg-blocks{display:block;width:100%;padding:6px 0;border:0;border-radius:12px;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lg-blocks:hover{background:rgba(255,255,255,.75)}
+.lg-blocks:focus-visible,.lg-swap:focus-visible{outline:3px solid var(--gk-focus);outline-offset:1px}
+.lg-pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;pointer-events:none}
+.lg-pieces svg{display:block}.lg-cube{width:26px;height:26px}.lg-rod{width:15px;height:98px}.lg-flat{width:74px;height:74px}
+.lg-pieces[data-part=ones]{display:grid;grid-template-columns:repeat(5,26px)}
+.lg-pieces i{box-sizing:border-box;border:2px dashed #b08a3c;border-radius:5px;width:26px;height:26px}
+.lg-swap{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:auto;padding:4px 14px;border:0;border-radius:14px;background:#ffc727;box-shadow:0 4px 0 #b98900,0 0 0 4px #fff;color:#1a1a1a;font:700 18px var(--z-font-display),sans-serif;cursor:pointer;touch-action:manipulation;animation:lg-nudge 1s ease-in-out infinite}
+.lg-swap svg{width:20px;height:20px}
+@keyframes lg-nudge{50%{transform:scale(1.07)}}
+.lg-box{padding:10px;border:4px solid #8a5a2b;border-top-width:10px;border-radius:14px;background:#f6e2c4;color:#1a1a1a}
+.lg-tray{border-style:dashed;border-width:3px}
+.lg-boxed{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;margin-top:6px}
+.lg-pieces[data-small] .lg-rod,.lg-pieces[data-small][data-part=tens] i{width:11px;height:66px}
+.lg-pieces[data-small] .lg-cube,.lg-pieces[data-small][data-part=ones] i{width:20px;height:20px}
+.lg-pieces[data-small][data-part=ones]{grid-template-columns:repeat(5,20px)}
+.lg-lift .lg-blocks{min-width:48px;padding:8px 12px;background:rgba(255,255,255,.65)}
+.lg-block-ghost{width:auto;filter:drop-shadow(0 5px 4px rgba(0,0,0,.3))}.lg-block-ghost .lg-cube{width:34px;height:34px}
+
+/* Money Match Level 2: the toy shop */
+.lg-shop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}
+.lg-things{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+.lg-things li{display:flex;flex-direction:column;align-items:center;width:124px;padding:8px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--gk-line);color:#1b2a3a;font-weight:700;font-size:15px;text-align:center}
+.lg-things svg{width:62px;height:62px}.lg-things b{font:700 22px var(--z-font-display),sans-serif}
+.lg-payer{display:flex;align-items:center;gap:8px;font-weight:700}.lg-payer p{margin:0}.lg-payer b{display:block;font:700 24px var(--z-font-display),sans-serif}
+.lg-payer-kid{width:64px;height:64px}.lg-payer-kid svg{display:block;width:100%;height:100%}
+.lg-climb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;font-weight:700}
+.lg-climb-bar{position:relative;height:20px;overflow:hidden;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 2px #1b2a3a}
+.lg-climb-bar i{position:absolute;inset:0 auto 0 0;background:#27ae60;transition:width .3s}
+.lg-climb-bar u{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#1b2a3a}
+.lg-climb p{grid-column:1/-1;margin:0;text-align:center}.lg-climb p b{font:700 20px var(--z-font-display),sans-serif}
+.lg-counter{min-height:122px;padding:10px;border:3px dashed #a3361a;border-radius:16px;background:#fff7ec;color:#1b2a3a}
+.lg-counter.lg-over{border-style:solid;background:#ffe6c7}
+.lg-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:66px}
+.lg-pay em{font-style:normal;font-weight:700;font-size:15px;text-align:center}
+.lg-paid{padding:0;border:0;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation}.lg-paid[aria-disabled=true]{cursor:default}
+.lg-till{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:16px;background:#8a5a2b}
+.lg-money{display:grid;place-items:center;min-width:64px;min-height:64px;padding:4px;border:0;border-radius:14px;background:#fff7ec;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.lg-paid:focus-visible,.lg-money:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px}
+.lg-money-ghost{width:auto;filter:drop-shadow(0 6px 5px rgba(0,0,0,.3))}
+
+/* Pattern Detective Level 2 */
+.lg-pattern{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:12px;border-radius:18px;background:var(--gk-card);box-shadow:inset 0 0 0 2px var(--gk-line);list-style:none}
+.lg-pattern[data-kind=grid]{display:grid;grid-template-columns:repeat(3,76px)}
+.lg-spot{display:grid;place-items:center;width:62px;height:62px;border-radius:12px}
+.lg-pattern[data-kind=grid] .lg-spot{width:76px;height:76px;background:#f4effb}
+.lg-spot>svg{width:46px;height:46px}
+.lg-gap{border:3px dashed #6b3fa0;background:#fff8dc!important;color:#22173a}.lg-gap b{font:700 28px var(--z-font-display),sans-serif}
+.lg-gap .lg-food{width:100%;height:100%;padding:4px;border-radius:9px;background:none;box-shadow:none}
+.lg-gap.lg-over{border-style:solid;background:#ffe08a!important}
+.lg-look{border-color:#c23c27;box-shadow:0 0 0 4px #ffc727}
+.lg-fits{border:3px solid #2f7d3c;background:#e3f5dc!important}
+.lg-spares{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,76px);justify-content:center;gap:8px;max-width:none;margin:0;padding:0;list-style:none}.lg-spares .lg-food{width:100%}.lg-spares i{display:block;aspect-ratio:1;border:2px dashed var(--gk-soft-edge);border-radius:16px}
+
 @media (max-width:560px){
   /* Room for the longest message, so the scale does not jump while dragging. */
   .lg-weigh .gk-say{min-height:88px}
@@ -153,6 +215,14 @@ button.lg-plate:focus-visible{outline:3px solid var(--gk-focus);outline-offset:3
   .lg-flag-name{font-size:14px}
   .lg-ladder{padding:8px 14px}.lg-word .lg-number,.lg-letter{min-width:50px}.lg-new:has(:nth-child(6)){align-self:center;max-width:210px}
   .lg-clue{gap:12px;padding:10px 12px}.lg-clue ol{font-size:17px}.lg-compass{width:80px;height:80px}
+  .lg-mat{grid-template-columns:minmax(0,1fr) 136px;gap:5px;padding:5px}.lg-mat[data-columns="3"]{grid-template-columns:56px minmax(0,1fr) 132px;gap:4px;padding:4px}
+  .lg-column{min-height:176px;padding:6px 2px}.lg-box{padding:6px}.lg-boxed{gap:6px 10px}
+  .lg-lift .lg-blocks{padding:6px 8px}.lg-lift .lg-cube,.lg-lift .lg-pieces i{width:22px;height:22px}.lg-lift .lg-pieces[data-part=ones]{grid-template-columns:repeat(5,22px);gap:4px}.lg-lift .lg-rod{width:12px;height:70px}
+  .lg-column .lg-cube,.lg-column .lg-pieces i{width:22px;height:22px}.lg-column .lg-pieces[data-part=ones]{grid-template-columns:repeat(5,22px);gap:4px}.lg-column .lg-pieces[data-part=tens]{gap:4px}.lg-column .lg-rod{width:12px;height:76px}.lg-flat{width:46px;height:46px}
+  .lg-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lg-picks .lg-number{width:100%;min-width:0;padding-inline:0}
+  .lg-pattern{gap:6px;padding:10px 6px}.lg-pattern:not([data-kind=grid]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.lg-pattern:not([data-kind=grid]) .lg-spot{width:100%;height:auto;aspect-ratio:1}.lg-spot>svg{width:80%;height:80%}.lg-things{flex-wrap:nowrap;gap:8px}.lg-things li{display:grid;grid-template-columns:44px auto;column-gap:6px;width:auto;min-width:0;padding:6px 10px;text-align:left;line-height:1.2}.lg-things svg{grid-row:span 2;width:44px;height:44px}.lg-things b{font-size:19px}
+  .lg-counter{min-height:104px;padding:8px}.lg-till{gap:6px;padding:8px}.lg-money{min-width:50px;min-height:52px;padding:3px}.lg-money>*,.lg-paid>*{zoom:.78}
+  .lg-count{font-size:14px}.lg-column[data-part=hundreds] .lg-count{font-size:12px}
   .lg-feeding{grid-template-columns:1fr 104px 1fr;gap:6px}.lg-clues svg{width:27px;height:27px}
 }
-@media (prefers-reduced-motion:reduce){.lg-beam,.lg-pan,.lg-mirror span{transition:none}.lg-bloom,.lg-chest{animation:none}}
+@media (prefers-reduced-motion:reduce){.lg-beam,.lg-pan,.lg-mirror span,.lg-climb-bar i{transition:none}.lg-bloom,.lg-chest,.lg-swap{animation:none}}

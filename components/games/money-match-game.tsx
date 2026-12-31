@@ -175,7 +175,7 @@ export function MoneyMatchGame() {
         <p className="tw-message">{getMoneyCurrency(currency).displayName} · {mode === 'intro' ? 'Start with the basics' : 'Full Level 1 practice'}. Your score is saved privately in My Learning Journey.</p>
         <h3 className="tw-legend">Skills you practised</h3><ul className="tw-skills">{practised.map(mechanic => <li key={mechanic}>{moneyMechanicLabels[mechanic]}</li>)}</ul>
         <div className="tw-actions"><button type="button" onClick={start} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />New session, same settings</button><button type="button" onClick={returnToSettings} className="gk-btn gk-soft">Change currency or mode</button></div>
-        <nav aria-label="Continue learning" className="tw-links"><Link href="/games/my-learning-journey" className="tw-link">My Learning Journey</Link><Link href="/games/life-skills/time-detective" className="tw-link">Play Time Detective</Link><Link href="/games/life-skills" className="tw-link">Back to town</Link></nav>
+        <nav aria-label="Continue learning" className="tw-links"><Link href="/games/life-skills/money-match-level-2" className="tw-link">Try Money Match Level 2</Link><Link href="/games/my-learning-journey" className="tw-link">My Learning Journey</Link><Link href="/games/life-skills/time-detective" className="tw-link">Play Time Detective</Link><Link href="/games/life-skills" className="tw-link">Back to town</Link></nav>
       </div>
     </GameFrame>;
   }

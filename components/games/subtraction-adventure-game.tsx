@@ -89,7 +89,7 @@ export function SubtractionAdventureGame() {
         <WorkshopBuilt slug="subtraction-level-1" isNew={newToy} />
         <BoltSays><p>You practised taking away with objects, expressions, missing numbers and number-line steps.</p></BoltSays>
         <div className="ws-actions"><button type="button" onClick={() => startGame('play_again')} className="gk-btn gk-go"><RotateCcw aria-hidden="true" />Play Again</button></div>
-        <nav aria-label="Continue learning" className="ws-links"><Link href="/games/math/number-sense" className="ws-link">Build the abacus next</Link><Link href="/games/math" className="ws-link">Back to the workshop</Link></nav>
+        <nav aria-label="Continue learning" className="ws-links"><Link href="/games/math/subtraction-level-2" className="ws-link">Try Subtraction Level 2</Link><Link href="/games/math/number-sense" className="ws-link">Build the abacus next</Link><Link href="/games/math" className="ws-link">Back to the workshop</Link></nav>
       </div>
     </GameFrame>;
   }

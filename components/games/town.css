@@ -8,7 +8,7 @@
   background:repeating-linear-gradient(0deg,#8a5a24 0 15px,#7d501f 15px 17px);box-shadow:inset 0 0 0 3px #5f3c15,4px 6px 0 rgba(27,42,58,.18)}
 .tw-sign::before,.tw-sign::after{content:"";position:absolute;top:-18px;width:4px;height:18px;border-radius:2px;background:#5f3c15}
 .tw-sign::before{left:22%}.tw-sign::after{right:22%}
-.tw-sign-title{margin:0;font:700 27px/1.1 var(--z-font-display),sans-serif;color:#fff6e6;outline:none;scroll-margin-top:96px}
+.tw-sign-title{text-wrap:balance;margin:0;font:700 27px/1.1 var(--z-font-display),sans-serif;color:#fff6e6;outline:none;scroll-margin-top:96px}
 .tw-sign p{margin:0;font-weight:800;font-size:14px}
 .tw-emblem{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff6e6;color:var(--gk-accent)}
 .tw-emblem svg{width:30px;height:30px}
@@ -174,7 +174,9 @@ a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
   .tw-two{grid-template-columns:1fr}
   .tw-setter,.tw-picked{grid-template-columns:1fr}
   .tw-till{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tw-label{font-size:11px;padding:2px 7px}
+  .tw-label{font-size:11px;padding:2px 6px}
+  /* Six signs do not fit side by side on a phone, so every other one hangs lower. */
+  .tw-street{padding-bottom:22px}.tw-label{bottom:24px}.tw-label:nth-of-type(even){bottom:3px}
 }
 /* Phones: the stars or "New" move under the text so the description keeps a readable width. */
 @media (max-width:560px){.tw-place{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.tw-place .gk-sticker{width:42px;height:42px}.tw-place .tw-meta{flex-basis:100%;margin-left:0;padding-left:54px}}

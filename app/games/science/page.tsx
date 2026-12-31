@@ -1,8 +1,8 @@
-import { Tent } from 'lucide-react';
+import { Fold } from '@/components/good-to-know';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { NatureCamp } from '@/components/games/nature-camp';
-import { SubjectLinks, SubjectPage, SubjectSection } from '@/components/games/subject-page';
+import { SubjectPage } from '@/components/games/subject-page';
 import { gameRegistry } from '@/lib/games/registry';
 import { createEducationalMetadata, safeJsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
@@ -27,14 +27,11 @@ export default function ScienceGamesPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
     <SubjectPage subject="science" crumb="Science" title="Science Games for Young Explorers"
       intro={<p>Observe animals, plants, objects and environments. Each short activity helps children notice evidence and explain a scientific choice.</p>}
-      badges={['Free · No login required', `${games.length} games · No timers`]}
-      cover={{ kicker: 'Welcome to', world: 'Nature Camp', icon: Tent, unit: 'specimens', slugs: games.map(game => game.gameId) }}
-      gamesId="science-available" gamesHeading="Choose a game" gamesIntro={<p>Follow the trail. Finish a game to wake up its stop and collect a specimen.</p>}
+      gamesId="science-available"
       games={<NatureCamp games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
-      <SubjectSection band id="science-think" heading="Think like a scientist">
+      <Fold title="Think like a scientist">
         <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices. Mirror Maze shows how light travels and bounces.</p>
-        <SubjectLinks links={[{ href: '/games/my-learning-journey', label: 'My Learning Journey' }, { href: '/resources', label: 'Find another free resource' }]} />
-      </SubjectSection>
+      </Fold>
     </SubjectPage>
   </main><SiteFooter /></div>;
 }

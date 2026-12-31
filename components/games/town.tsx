@@ -5,7 +5,7 @@
 // buildings with a "Soon" sign until they are ready.
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bell, Clock3, House, Scale, Store, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Bell, Clock3, House, Scale, Store, ToyBrick, type LucideIcon } from 'lucide-react';
 import { Chip, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
 import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
 import '@/components/games/kit/game-kit.css';
@@ -21,6 +21,7 @@ export const townPlaces: Record<string, { name: string; colour: string; Icon: Lu
   'daily-routine-builder': { name: 'Home', colour: '#b5462a', Icon: House },
   'needs-vs-wants': { name: 'Market', colour: '#1f6f8b', Icon: Scale },
   'ten-second-bell': { name: 'School', colour: '#3f5f1f', Icon: Bell },
+  'money-match-level-2': { name: 'Toy shop', colour: '#a8327a', Icon: ToyBrick },
 };
 
 /** The building lighting up on a game's results screen. */
@@ -46,12 +47,12 @@ export function TownSign({ icon, title, titleId, detail, headingRef }: { icon: R
 
 const windowColour = (lit: boolean) => lit ? '#ffe27a' : '#b9c6cf';
 
-/** The street: home, clock tower, shop, market and school, with lit windows for finished games. */
+/** The street: home, clock tower, shop, market, school and toy shop, with lit windows for finished games. */
 function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<string, boolean> }) {
   const home = lit['daily-routine-builder'] ?? false; const tower = lit['time-detective'] ?? false;
-  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false; const school = lit['ten-second-bell'] ?? false;
+  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false; const school = lit['ten-second-bell'] ?? false; const toys = lit['money-match-level-2'] ?? false;
   const soon = (slug: string) => ready[slug] ? undefined : 'tw-soon';
-  return <svg viewBox="0 0 800 260" className="tw-street-art" aria-hidden="true" focusable="false">
+  return <svg viewBox="0 0 960 260" className="tw-street-art" aria-hidden="true" focusable="false">
     <circle cx="600" cy="44" r="22" fill="#f4d58d" />
     <path d="M40 60c10-12 30-12 38 0 12-4 22 4 20 14H32c-4-8 0-14 8-14z" fill="#fff" opacity=".85" />
     <path d="M380 40c8-10 24-10 31 0 10-3 18 3 16 11h-53c-3-6 0-11 6-11z" fill="#fff" opacity=".85" />
@@ -85,17 +86,24 @@ function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<st
       <rect x="662" y="146" width="28" height="26" fill={windowColour(school)} className={school ? 'tw-glow' : undefined} /><rect x="742" y="146" width="28" height="26" fill={windowColour(school)} className={school ? 'tw-glow' : undefined} />
       <rect x="700" y="164" width="32" height="56" fill="#3f5f1f" />
     </g>
-    <rect x="0" y="220" width="800" height="40" fill="#8a8f96" /><path d="M0 240h800" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
+    <g className={soon('money-match-level-2')}>
+      <rect x="812" y="104" width="130" height="116" fill="#d9579f" /><path d="M804 104h146l-8 24H812z" fill="#ffd96b" /><path d="M804 104h24l-3 24h-13zM853 104h24v24h-24zM902 104h24l5 24h-26z" fill="#a8327a" />
+      <circle cx="877" cy="74" r="20" fill="#c98b5a" /><circle cx="861" cy="57" r="8" fill="#c98b5a" /><circle cx="893" cy="57" r="8" fill="#c98b5a" /><ellipse cx="877" cy="81" rx="9" ry="7" fill="#f3d9bd" /><circle cx="869" cy="71" r="3" fill="#1b2a3a" /><circle cx="885" cy="71" r="3" fill="#1b2a3a" /><path d="M873 79h8l-4 4z" fill="#1b2a3a" /><path d="M855 104c0-14 44-14 44 0z" fill="#c98b5a" />
+      <rect x="824" y="142" width="56" height="44" fill={windowColour(toys)} className={toys ? 'tw-glow' : undefined} /><rect x="832" y="170" width="16" height="16" fill="#e8503a" /><rect x="848" y="170" width="16" height="16" fill="#2f80ed" /><rect x="840" y="154" width="16" height="16" fill="#27ae60" />
+      <rect x="894" y="150" width="34" height="70" fill="#7a2059" /><rect x="900" y="158" width="22" height="24" fill={windowColour(toys)} className={toys ? 'tw-glow' : undefined} />
+    </g>
+    <rect x="0" y="220" width="960" height="40" fill="#8a8f96" /><path d="M0 240h960" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
   </svg>;
 }
 
 /** Where each building sits in the street, as percentages of the picture, for the tap targets and name signs. */
 const spots: Record<string, { left: number; top: number; width: number; height: number }> = {
-  'daily-routine-builder': { left: 2.4, top: 29, width: 16.8, height: 56 },
-  'time-detective': { left: 22, top: 7, width: 11.6, height: 78 },
-  'money-match': { left: 35.6, top: 42, width: 20, height: 43 },
-  'needs-vs-wants': { left: 58.4, top: 38, width: 19.2, height: 47 },
-  'ten-second-bell': { left: 80.5, top: 14, width: 18, height: 71 },
+  'daily-routine-builder': { left: 2.0, top: 29, width: 14.0, height: 56 },
+  'time-detective': { left: 18.3, top: 7, width: 9.7, height: 78 },
+  'money-match': { left: 29.7, top: 42, width: 16.7, height: 43 },
+  'needs-vs-wants': { left: 48.7, top: 38, width: 16.0, height: 47 },
+  'money-match-level-2': { left: 83.8, top: 20, width: 15.2, height: 65 },
+  'ten-second-bell': { left: 67.1, top: 14, width: 15.0, height: 71 },
 };
 
 export function TownHub({ games, planned }: { games: readonly TownGame[]; planned: readonly TownPlanned[] }) {
@@ -119,7 +127,7 @@ export function TownHub({ games, planned }: { games: readonly TownGame[]; planne
     <div className="tw-street">
       <Street lit={lit} ready={ready} />
       {games.map((game) => { const spot = spots[game.slug]; return spot ? <Link key={game.slug} href={game.route} className="tw-hit" tabIndex={-1} aria-hidden="true" style={{ left: `${spot.left}%`, top: `${spot.top}%`, width: `${spot.width}%`, height: `${spot.height}%` }} data-ga-event="game_launch" data-ga-label={game.slug} /> : null; })}
-      {[...games.map((game) => ({ slug: game.slug, soon: false })), ...planned.map((game) => ({ slug: game.slug, soon: true }))].map(({ slug, soon }) => { const spot = spots[slug]; const place = townPlaces[slug]; return spot && place ? <span key={slug} className={`tw-label${soon ? ' tw-label-soon' : ''}`} style={{ left: `${spot.left + spot.width / 2}%` }} aria-hidden="true">{place.name}{soon ? ' · Soon' : ''}</span> : null; })}
+      {[...games.map((game) => ({ slug: game.slug, soon: false })), ...planned.map((game) => ({ slug: game.slug, soon: true }))].map(({ slug, soon }) => { const spot = spots[slug]; const place = townPlaces[slug]; return spot && place ? <span key={slug} className={`tw-label${soon ? ' tw-label-soon' : ''}`} style={{ left: `min(${spot.left + spot.width / 2}%, calc(100% - 44px))` }} aria-hidden="true">{place.name}{soon ? ' · Soon' : ''}</span> : null; })}
     </div>
     <ul className="tw-places">
       {games.map((game) => {
