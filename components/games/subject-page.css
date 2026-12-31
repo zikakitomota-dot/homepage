@@ -131,16 +131,22 @@
 .sp-game > a { margin-top: 12px !important; }
 .sp-games-body .sp-game .sp-skill-icon { background: var(--z-ink); color: var(--z-paper); }
 
-/* Subject picker cards on /games: the subject colour on top, neutral body, same ink button as the subject pages. */
-.sp-pick { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--z-card); box-shadow: inset 0 0 0 1px var(--z-line); }
-:root[data-theme='night'] .sp-pick { box-shadow: var(--sp-card-edge); }
-.sp-pick-head { display: flex; align-items: center; gap: 14px; padding: 20px 24px; background: var(--sp-band); color: var(--sp-ink); }
-.sp-pick-head h3 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--sp-ink); }
-.sp-pick-icon { display: flex; height: 48px; width: 48px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px; background: var(--sp-chip); color: var(--sp-ink); }
-.sp-pick-body { display: flex; flex: 1; flex-direction: column; padding: 20px 24px 24px; }
-.sp-pick-body p { margin: 0; line-height: 1.65; color: var(--z-body); }
-:root .sp a.sp-pick-go.sp-pick-go, :root[data-theme] .sp a.sp-pick-go.sp-pick-go { background: var(--z-ink) !important; color: var(--z-paper) !important; }
-.sp a.sp-pick-go:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 3px; box-shadow: none; }
+/* Subject picker cards on /games: a picture of the subject's world on top, the subject colour below.
+   The play button stretches over the card, so a tap anywhere opens the subject. */
+.sp.sp-pick { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--sp-band); color: var(--sp-ink); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.sp.sp-pick:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18); }
+:root[data-theme='night'] .sp.sp-pick::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: var(--sp-card-edge); pointer-events: none; }
+.sp-pick-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 14px; padding: 18px 22px 22px; }
+.sp-pick-body h3 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.15; color: var(--sp-ink); }
+.sp-pick-body p { margin: 4px 0 0; line-height: 1.5; color: var(--sp-ink); }
+/* The class is repeated to outrank the site-wide button colours in the theme files. */
+:root[data-theme] .sp a.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go, :root .sp a.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go.sp-pick-go { align-self: flex-start; min-height: 48px; border-radius: 999px; font-size: 16px; font-weight: 700; background: var(--sp-btn) !important; color: var(--sp-btn-ink) !important; }
+.sp a.sp-pick-go::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+.sp a.sp-pick-go:focus-visible { outline: none; box-shadow: none; }
+.sp a.sp-pick-go:focus-visible::after { outline: 4px solid var(--sp-ink); outline-offset: -8px; }
+.sp-pick-go svg { transition: transform 0.2s ease; }
+.sp-pick:hover .sp-pick-go svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .sp.sp-pick, .sp-pick-go svg { transition: none; } .sp.sp-pick:hover, .sp-pick:hover .sp-pick-go svg { transform: none; } }
 /* A small solid tile in the subject colour (roadmap headers). */
 .sp.sp-swatch { background: var(--sp-band); color: var(--sp-ink); }
 

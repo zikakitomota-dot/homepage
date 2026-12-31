@@ -1,10 +1,11 @@
 import { ResourceFinderLink } from '@/components/resources/resource-finder-link';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Brain, Clock3, Compass, Globe2, GraduationCap, Leaf, Shapes, Trophy } from 'lucide-react';
+import { ArrowRight, Compass, GraduationCap, Trophy } from 'lucide-react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { GameRoadmap } from '@/components/games/game-roadmap';
 import { GameLaunchLink } from '@/components/games/game-launch-link';
+import { SubjectScene } from '@/components/games/subject-scenes';
 import { InstallGamesApp } from '@/components/games/install-games-app';
 import { createEducationalMetadata } from '@/lib/seo';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
@@ -17,12 +18,12 @@ export const metadata = createEducationalMetadata({
 });
 
 const subjects = [
-  { subject: 'english', launch: 'english', href: '/games/english', icon: BookOpen, title: 'English Games', text: 'Spelling, words and grammar', cta: 'Play English' },
-  { subject: 'maths', launch: 'mathematics', href: '/games/math', icon: Shapes, title: 'Math Games', text: 'Numbers, sums and shapes', cta: 'Play Math' },
-  { subject: 'science', launch: 'science', href: '/games/science', icon: Leaf, title: 'Science Games', text: 'Animals, senses and weather', cta: 'Play Science' },
-  { subject: 'geography', launch: 'geography', href: '/games/geography', icon: Globe2, title: 'Geography Games', text: 'Continents, flags and oceans', cta: 'Play Geography' },
-  { subject: 'logic', launch: 'logic', href: '/games/logic', icon: Brain, title: 'Logic & Brain Games', text: 'Patterns and brain puzzles', cta: 'Play Logic' },
-  { subject: 'life-skills', launch: 'life-skills', href: '/games/life-skills', icon: Clock3, title: 'Life Skills Games', text: 'Time, money and routines', cta: 'Play Life Skills' },
+  { subject: 'english', launch: 'english', href: '/games/english', title: 'English Games', text: 'Spelling, words and grammar', cta: 'Play English' },
+  { subject: 'maths', launch: 'mathematics', href: '/games/math', title: 'Math Games', text: 'Numbers, sums and shapes', cta: 'Play Math' },
+  { subject: 'science', launch: 'science', href: '/games/science', title: 'Science Games', text: 'Animals, senses and weather', cta: 'Play Science' },
+  { subject: 'geography', launch: 'geography', href: '/games/geography', title: 'Geography Games', text: 'Continents, flags and oceans', cta: 'Play Geography' },
+  { subject: 'logic', launch: 'logic', href: '/games/logic', title: 'Logic & Brain Games', text: 'Patterns and brain puzzles', cta: 'Play Logic' },
+  { subject: 'life-skills', launch: 'life-skills', href: '/games/life-skills', title: 'Life Skills Games', text: 'Time, money and routines', cta: 'Play Life Skills' },
 ] as const;
 
 const more = [
@@ -41,9 +42,9 @@ export default function GamesPage() {
     <section className="mx-auto max-w-[1000px] px-4 pt-10 sm:px-6 lg:px-8" aria-label="Learning games by subject"><h2 className="text-3xl font-bold">Pick a subject</h2></section>
     <section className="mx-auto max-w-[1000px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pb-20">
       <div className="grid gap-5 md:grid-cols-2">
-        {subjects.map(({ subject, launch, href, icon: Icon, title, text, cta }) => <article key={href} className="sp sp-pick" data-subject={subject}>
-          <div className="sp-pick-head"><span className="sp-pick-icon"><Icon className="h-6 w-6" aria-hidden="true" /></span><h3>{title}</h3></div>
-          <div className="sp-pick-body"><p>{text}</p><GameLaunchLink subject={launch} href={href} className="sp-pick-go mt-6">{cta}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></GameLaunchLink></div>
+        {subjects.map(({ subject, launch, href, title, text, cta }) => <article key={href} className="sp sp-pick" data-subject={subject}>
+          <SubjectScene world={subject} />
+          <div className="sp-pick-body"><div><h3>{title}</h3><p>{text}</p></div><GameLaunchLink subject={launch} href={href} className="sp-pick-go mt-0">{cta}<ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" /></GameLaunchLink></div>
         </article>)}
       </div>
     </section>

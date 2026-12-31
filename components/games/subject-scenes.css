@@ -1,0 +1,35 @@
+/* Gentle movement in the /games subject pictures. Slow while resting, livelier when the card is pointed at. */
+.sc { display: block; width: 100%; aspect-ratio: 480 / 210; }
+:root[data-theme='soft'] .sc { filter: saturate(0.72); }
+:root[data-theme='night'] .sc { filter: brightness(0.82); }
+.sc-type { font-family: var(--z-font-display); font-weight: 700; }
+.sc :is(.sc-float, .sc-bob, .sc-rise, .sc-pop, .sc-spin, .sc-wave, .sc-hop, .sc-glow, .sc-fly, .sc-bus, .sc-clock, .sc-drift) { transform-box: fill-box; transform-origin: center; }
+.sc .sc-spin { transform-box: view-box; transform-origin: 0 0; }
+.sc .sc-clock { transform-origin: 50% 100%; }
+.sc .sc-wave { transform-origin: 0 100%; }
+.sc :is(.sc-rise, .sc-bob, .sc-hop) { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sc-float { animation: sc-float 5s ease-in-out infinite; }
+  .sc-bob { animation: sc-bob 4s ease-in-out infinite; }
+  .sc-spin { animation: sc-turn 24s linear infinite; }
+  .sc-clock { animation: sc-turn 20s linear infinite; }
+  .sc-glow { animation: sc-glow 5s ease-in-out infinite; }
+  .sc-drift { animation: sc-drift 14s ease-in-out infinite; }
+  .sc-fly { animation: sc-fly 6s ease-in-out infinite; }
+  .sc-b { animation-delay: -1.7s; }
+  .sc-c { animation-delay: -3.1s; }
+  .sc :is(.sc-rise, .sc-pop, .sc-wave, .sc-hop, .sc-bus) { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .sp-pick:is(:hover, :focus-within) .sc-rise { transform: scaleY(1.1); }
+  .sp-pick:is(:hover, :focus-within) .sc-pop { transform: translateY(-3px); }
+  .sp-pick:is(:hover, :focus-within) .sc-hop { transform: translateY(-16px) rotate(10deg); }
+  .sp-pick:is(:hover, :focus-within) .sc-bus { transform: translateX(-16px); }
+  .sp-pick:is(:hover, :focus-within) .sc-wave { animation: sc-wave 0.7s ease-in-out infinite; }
+}
+@keyframes sc-float { 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes sc-bob { 50% { transform: scale(1.02, 0.965); } }
+@keyframes sc-turn { to { transform: rotate(360deg); } }
+@keyframes sc-glow { 50% { transform: scale(1.14); } }
+@keyframes sc-drift { 50% { transform: translateX(16px); } }
+@keyframes sc-fly { 50% { transform: translate(8px, 7px); } }
+@keyframes sc-wave { 50% { transform: rotate(-16deg); } }
