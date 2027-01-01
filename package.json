@@ -50,6 +50,7 @@
     "test:pekan-gebu": "node --test scripts/pekan-gebu.test.mjs",
     "test:zoo-gerak-geri": "node --test scripts/zoo-gerak-geri.test.mjs",
     "test:tahun-2": "node --test scripts/tahun-2.test.mjs",
+    "test:tahun-3": "node --test scripts/tahun-3.test.mjs",
     "test:games-app": "node --test scripts/games-app.test.mjs"
   },
   "dependencies": {

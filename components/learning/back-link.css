@@ -5,6 +5,7 @@
 .back-art svg{display:block;width:100%;height:100%;overflow:visible}
 .back-roket{background:#103d4d;color:#fff6e2;box-shadow:0 4px 0 #06222c}
 .back-roket .back-art{transform:rotate(-28deg)}
+.back-selam{background:#ffc93c;color:#0e2a3d;box-shadow:0 4px 0 #a87a00}
 .back-laluan{border:3px solid #1a1a1a;background:#fff6d6;color:#1a1a1a;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .back-link:hover{transform:translateY(-2px)}
 .back-link:hover .back-arrow{transform:translateX(-3px)}

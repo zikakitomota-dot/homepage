@@ -1,0 +1,96 @@
+/* Selaman Tahun 3: the undersea hub, its worlds and games. Fixed colours in every site theme. Prefix t3-. */
+.t3{max-width:760px;margin:0 auto;border-radius:28px;overflow:hidden;background:#fff8e8;color:#0e2a3d;font-family:var(--z-font-body),system-ui,sans-serif}
+.t3 *{box-sizing:border-box;min-width:0}
+.t3 p,.t3 h2,.t3 ul{margin:0;padding:0;list-style:none}
+:root[data-theme='night'] .t3{box-shadow:0 0 0 2px #555}
+.t3-bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:12px 18px;background:#ffc93c;border-bottom:6px dotted #a87a00}
+.t3-bar h2{font:700 clamp(21px,4vw,27px)/1.15 var(--z-font-display),sans-serif}
+.t3-bar p{border-radius:99px;background:#fff;padding:5px 14px!important;font-size:15px;font-weight:700}
+.t3-sea{position:relative}
+.t3-sea>svg,.t3-view{display:block;width:100%;height:auto}
+.t3-sub{transition:transform .9s ease-in-out}
+.t3-spot{position:absolute;width:34%;height:30%;transform:translate(-50%,-50%);border-radius:24px}
+.t3-name{position:absolute;transform:translateX(-50%);border-radius:99px;background:#fff;padding:3px 11px;font-size:15px;font-weight:800;line-height:1.3;white-space:nowrap;pointer-events:none}
+.t3-far{background:#0f3b56;color:#fff;font-size:13px;font-weight:700}
+.t3-worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px!important}
+.t3-card{display:flex;align-items:center;gap:12px;height:100%;border-radius:18px;background:#fff;color:#0e2a3d;box-shadow:0 5px 0 #d9c594;padding:12px;text-decoration:none;font-weight:600;line-height:1.3;transition:transform .15s}
+.t3-card svg{flex:none;width:110px;height:auto}
+.t3-card span{display:block}
+.t3-card b{display:block;font:700 20px/1.15 var(--z-font-display),sans-serif}
+.t3-card i{display:block;margin-top:2px;color:#a32a13;font-style:normal;font-weight:800}
+a.t3-card:hover{transform:translateY(-3px)}
+a.t3-card:active{transform:translateY(3px)}
+.t3 a:focus-visible{outline:4px solid #1f5f8a;outline-offset:3px}
+.t3 .t3-spot:focus-visible{outline-color:#ffc93c}
+.t3-in{display:grid;gap:16px;padding:16px}
+.t3-hello{display:flex;align-items:center;gap:12px}
+.t3-hello>svg{flex:none;width:72px;height:auto}
+.t3-hello p{flex:1;border-radius:4px 16px 16px 16px;background:#fff;box-shadow:2px 3px 0 #d9c594;padding:11px 15px!important;font-weight:700;line-height:1.4}
+.t3-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.t3-rooms .t3-card{flex-direction:column;gap:6px;padding:14px 6px;text-align:center}
+.t3-rooms .t3-card svg{width:76px}
+.t3-rooms .t3-card b{font-size:18px}
+.t3-shut{background:#f3ead0;box-shadow:none}
+.t3-shut svg{opacity:.5}
+
+/* The two games, inside the shared game frame */
+.t2-kapal,.t2-paus{--t2-lip:#d9c594;--t2-ink:#0e2a3d;--t2-soft:#f3ead0;--t2-hot:#a32a13;--t2-line:#8a7a50}
+.kc-game.t2-kapal,.kc-game.t2-paus{color:#0e2a3d;background:#fff8e8}
+:is(.t2-kapal,.t2-paus) .kc-top{padding:12px 16px;background:#ffc93c;color:#0e2a3d;border-bottom:6px dotted #a87a00}
+:is(.t2-kapal,.t2-paus) .kc-top :is(span,a){background:#fff;color:#0e2a3d}
+:is(.t2-kapal,.t2-paus) .kc-body{padding-top:14px}
+:is(.t2-kapal,.t2-paus) .kc-talk>svg{height:auto}
+:is(.t2-kapal,.t2-paus) .kc-say{box-shadow:2px 3px 0 #d9c594}
+:is(.t2-kapal,.t2-paus) .kc-hint{color:#a32a13}
+:is(.t2-kapal,.t2-paus) .kc-go{background:#cf3f27;box-shadow:0 5px 0 #8f2410}
+:is(.t2-kapal,.t2-paus) :is(.kc-soft,.kc-level){color:#0e2a3d;box-shadow:0 5px 0 #d9c594}
+:is(.t2-kapal,.t2-paus) .kc-level i{border-radius:50%;background:#1b6f8f;color:#fff}
+.kc .t3-sign{text-align:center;font:700 26px/1.1 var(--z-font-display),sans-serif}
+.t3-frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.08;text-align:center}
+.t3-frac span+span{border-top:3px solid currentColor}
+.t3-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.t3-three>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d9c594;padding:6px 2px;font:700 20px/1.15 var(--z-font-display),sans-serif}
+.t3-three small{font:700 14px/1.3 var(--z-font-body),sans-serif}
+.t3-three.t3-won>div{background:#ffc93c}
+.t3-floor{justify-self:center;width:min(100%,340px);border-radius:14px;background:#7b4a22;box-shadow:0 6px 0 #55300f;padding:10px;margin-bottom:4px}
+.t3-grid{display:grid;grid-template:repeat(10,minmax(0,1fr))/repeat(10,minmax(0,1fr));grid-auto-flow:column;gap:2px;aspect-ratio:1;background:#55300f}
+.t3-grid i{border-radius:2px;background:#e8d6ae}
+.t3-grid .t3-new{animation:kc-pop .25s}
+.t3-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t3-tray>button{min-width:0;min-height:78px}
+.t3-ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1px;width:100%;max-width:120px}
+.t3-ten i,.t3-one{height:22px;border-radius:2px;background:#d8432b}
+.t3-one{width:22px}
+.t3-undo{display:grid;justify-items:center;align-content:center;gap:4px;border:0;border-radius:16px;background:#fff;color:inherit;box-shadow:0 4px 0 #d9c594;font:700 15px/1.2 var(--z-font-body),sans-serif;cursor:pointer}
+.t3-undo:disabled{opacity:.45;cursor:default}
+.t3-undo svg{width:28px;height:28px}
+.t3-crane{justify-self:center;width:min(100%,400px);border-radius:16px;overflow:hidden}
+.t3-crane svg{display:block;width:100%;height:auto}
+.t3-num{font:700 21px var(--z-font-display),sans-serif;fill:#0e2a3d}
+.t3-rope{cursor:grab;touch-action:none}
+.t3-rope:active{cursor:grabbing}
+.t3-rope:focus-visible{outline:4px solid #ffc93c;outline-offset:2px;border-radius:12px}
+.t3-nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.t3-nums button{min-height:54px;border:0;border-radius:14px;background:#fff;color:inherit;box-shadow:0 5px 0 #d9c594;padding:0;font:700 22px var(--z-font-display),sans-serif;cursor:pointer}
+.t3-nums button:disabled{opacity:.45;cursor:default}
+.t3-uses svg{width:min(88px,100%);height:auto}
+.kc .t3-uses>button{padding:8px 3px}
+.kc .t3-lines{grid-template-columns:minmax(0,1fr)}
+
+.t3-bub{animation:t3-up 5s linear infinite}
+.t3-bub:nth-of-type(even){animation-delay:-2.5s}
+@keyframes t3-up{from{transform:translateY(40px)}to{transform:translateY(-60px);opacity:0}}
+.t3-sway{animation:t3-sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes t3-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.t3-nudge{animation:t3-nudge .9s ease-in-out infinite alternate}
+@keyframes t3-nudge{to{transform:translateY(6px)}}
+@media (max-width:560px){
+  .t3-name{font-size:13px;padding:2px 8px}.t3-far{font-size:11.5px}
+  .t3-worlds,.t3-in{padding:12px!important}
+  .t3-worlds .t3-card{flex-direction:column;gap:4px;padding:10px 6px;text-align:center}
+  .t3-card svg{width:92px}.t3-rooms{gap:8px}.t3-rooms .t3-card svg{width:60px}.t3-rooms .t3-card b{font-size:15.5px;overflow-wrap:break-word}
+  .t3-floor{width:min(100%,292px)}
+  .kc .t3-uses{gap:7px}.kc .t3-uses>button{font-size:14px;hyphens:manual}
+  :is(.t2-kapal,.t2-paus) .kc-say{min-height:84px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.t3-sub,.t3-card{transition:none}.t3-bub,.t3-sway,.t3-nudge,.t3-grid .t3-new{animation:none}}

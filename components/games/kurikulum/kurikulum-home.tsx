@@ -6,6 +6,8 @@ import { LangSwitch, T } from '@/components/learning/lang';
 import { bi, type Bi } from '@/lib/learning/lang';
 import { laluanPath, openSubjects } from '@/lib/learning/laluan';
 import { misiPath } from '@/lib/learning/tahun-2';
+import { selamPath } from '@/lib/learning/tahun-3';
+import { Submarine } from '@/components/learning/tahun-3/sea-art';
 import '@/app/games/play/games-play.css';
 import './kurikulum-home.css';
 
@@ -34,7 +36,7 @@ const worldText: Record<string, Bi> = {
 };
 
 const say = (ms: string, en: string) => <T t={bi(ms, en)} />;
-const laterYears = [3, 4, 5, 6];
+const laterYears = [4, 5, 6];
 
 export function KurikulumHome() {
   return (
@@ -66,6 +68,15 @@ export function KurikulumHome() {
             <span className="zgk-year-title">{say('Naik roket!', 'Ride the rocket!')}</span>
             <span className="zgk-year-text">{say('Terbang ke planet subjek. Semua tujuh planet sudah dibuka.', 'Fly to the subject planets. All seven are open.')}</span>
             <span className="zgk-track" aria-hidden="true"><i /><i /><i /><i /><Rocket className="h-6 w-6" /></span>
+          </span>
+        </Link>
+
+        <Link href={inApp(selamPath)} className="zgk-year zgk-year-three">
+          <span className="zgk-year-num"><span>{say('Tahun', 'Year')}</span>3</span>
+          <span className="zgk-year-body">
+            <span className="zgk-year-title">{say('Naik kapal selam!', 'Ride the submarine!')}</span>
+            <span className="zgk-year-text">{say('Selam ke dasar laut. Matematik dan Sains sudah dibuka.', 'Dive to the sea bed. Mathematics and Science are open.')}</span>
+            <span className="zgk-track" aria-hidden="true"><i /><i /><i /><i /><Submarine /></span>
           </span>
         </Link>
 

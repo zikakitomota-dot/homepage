@@ -3,6 +3,9 @@
 // (the train map, KP2027). KP2027 only reaches Tahun 2 in 2028; check every standard again then.
 import { malaysiaCurriculumPath } from './curriculum';
 import { bi, type Bi } from './lang';
+import { yearStore, type YearProgress } from './year-progress';
+
+export { gameStars, starsFor, type Answer, type GameProgress, type Level, type Tally } from './year-progress';
 
 export const misiPath = malaysiaCurriculumPath + '/primary/tahun-2';
 export const kilangPath = misiPath + '/matematik';
@@ -130,48 +133,11 @@ export const games = {
   jaga: { planet: 'pj', codes: ['PK 7.1.1', 'PK 7.1.2', 'PK 9.1.1', 'PK 9.1.2'] },
 } as const satisfies Record<string, { planet: PlanetId; codes: readonly string[] }>;
 export type GameId = keyof typeof games;
-export type Level = 1 | 2 | 3;
-export type Answer = { code: string; correct: boolean };
-export type Tally = { correct: number; tries: number };
-export type GameProgress = { stars: Partial<Record<Level, number>>; standards: Record<string, Tally>; plays: number };
-export type Tahun2Progress = { version: 1; games: Partial<Record<GameId, GameProgress>> };
-type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
-
-export const emptyTahun2 = (): Tahun2Progress => ({ version: 1, games: {} });
-const whole = (v: unknown, max: number): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max;
-export function parseTahun2(text: string): Tahun2Progress {
-  const raw = JSON.parse(text), out = emptyTahun2();
-  if (raw?.version !== 1) return out;
-  for (const id of Object.keys(games) as GameId[]) {
-    const g = raw.games?.[id];
-    if (!g || typeof g !== 'object') continue;
-    const clean: GameProgress = { stars: {}, standards: {}, plays: whole(g.plays, 1e6) ? g.plays : 0 };
-    for (const l of [1, 2, 3] as const) if (whole(g.stars?.[l], 3) && g.stars[l] > 0) clean.stars[l] = g.stars[l];
-    for (const code of games[id].codes) { const t = g.standards?.[code]; if (whole(t?.tries, 1e6) && whole(t?.correct, t.tries)) clean.standards[code] = { correct: t.correct, tries: t.tries }; }
-    out.games[id] = clean;
-  }
-  return out;
-}
-function area(target?: StorageLike): StorageLike | null {
-  if (target) return target; try { return typeof window !== 'undefined' ? window.localStorage : null; } catch { return null; }
-}
-export function readTahun2(target?: StorageLike): Tahun2Progress {
-  try { const text = area(target)?.getItem(TAHUN2_STORAGE_KEY); return text ? parseTahun2(text) : emptyTahun2(); } catch { return emptyTahun2(); }
-}
-/** Saves one finished game: the best stars for its level and the answers for each learning standard. */
-export function recordGame(id: GameId, level: Level, stars: number, answers: readonly Answer[], target?: StorageLike): Tahun2Progress {
-  const p = readTahun2(target), g = p.games[id] ?? { stars: {}, standards: {}, plays: 0 }, codes: readonly string[] = games[id].codes;
-  g.stars[level] = Math.max(g.stars[level] ?? 0, stars);
-  for (const a of answers) { if (!codes.includes(a.code)) continue; const t = g.standards[a.code] ?? { correct: 0, tries: 0 }; t.tries++; if (a.correct) t.correct++; g.standards[a.code] = t; }
-  g.plays++;
-  p.games[id] = g;
-  try { area(target)?.setItem(TAHUN2_STORAGE_KEY, JSON.stringify(p)); if (typeof window !== 'undefined') window.dispatchEvent(new Event(TAHUN2_EVENT)); } catch { /* progress is a convenience */ }
-  return p;
-}
-export const gameStars = (g?: GameProgress) => Object.values(g?.stars ?? {}).reduce<number>((n, s) => n + (s ?? 0), 0);
+export type Tahun2Progress = YearProgress<GameId>;
+export const tahun2Store = yearStore<GameId>(TAHUN2_STORAGE_KEY, TAHUN2_EVENT, games);
+export const { parse: parseTahun2, read: readTahun2, record: recordGame } = tahun2Store;
 /** The planets with a badge: at least one game there has been finished. */
 export function badges(p: Tahun2Progress): PlanetId[] {
   const won = new Set((Object.keys(games) as GameId[]).filter((id) => p.games[id]?.plays).map((id) => games[id].planet as PlanetId));
   return planets.filter((x) => won.has(x.id)).map((x) => x.id);
 }
-export const starsFor = (slips: number): 1 | 2 | 3 => (slips === 0 ? 3 : slips <= 2 ? 2 : 1);

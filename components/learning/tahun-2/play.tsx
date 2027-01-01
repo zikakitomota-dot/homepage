@@ -1,17 +1,19 @@
 'use client';
 
-// The shared frame for Tahun 2 games (pick a level, play the rounds, get stars) and the hands-on pieces they use:
+// The shared frame for Tahun 2 and Tahun 3 games (pick a level, play the rounds, get stars) and the hands-on pieces they use:
 // things to drag or tap into place, a handle to pull, and a number pad. Dulang Darab has its own frame.
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import type { Bi, Lang } from '@/lib/learning/lang';
 import type { LevelInfo } from '@/lib/learning/play-rounds';
 import type { Rand } from '@/lib/learning/rand';
-import { recordGame, starsFor, type Answer, type GameId, type Level } from '@/lib/learning/tahun-2';
+import { tahun2Store, type GameId } from '@/lib/learning/tahun-2';
+import type { GameId as GameId3 } from '@/lib/learning/tahun-3';
+import { starsFor, type Answer, type Level, type YearStore } from '@/lib/learning/year-progress';
 import { Star } from '../kilang-coklat/art';
 import { useLang } from '../lang';
 import { useSteadyDrag } from './use-steady-drag';
-import { useTahun2 } from './use-tahun-2';
+import { useYearProgress } from './use-tahun-2';
 import '../kilang-coklat/kilang-coklat.css';
 import './play.css';
 import './act-boards.css';
@@ -24,12 +26,12 @@ export type Play<R> = {
   /** Say something that is not a mistake; null goes back to the question. */ say: (text: Bi | null) => void;
 };
 type Props<R> = {
-  game: GameId; name: Bi; look: 'kilang' | 'makmal' | 'pustaka' | 'sarkas' | 'bot' | 'ninja' | 'taman'; /** Language subjects: the whole game stays in this language. */ speak?: Lang; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
+  game: GameId | GameId3; /** Where the stars go. Tahun 2 unless told otherwise. */ store?: YearStore; name: Bi; look: 'kapal' | 'paus' | 'kilang' | 'makmal' | 'pustaka' | 'sarkas' | 'bot' | 'ninja' | 'taman'; /** Language subjects: the whole game stays in this language. */ speak?: Lang; home: string; homeName: Bi; helper: ReactNode; intro: Bi;
   levels: readonly LevelInfo[]; visit: (level: Level, rand: Rand) => R[]; ask: (round: R) => Bi; Board: ComponentType<{ p: Play<R> }>;
 };
 
-export function GameFrame<R extends { code: string; kind: string }>({ game, name, look, speak, home, homeName, helper, intro, levels, visit: make, ask, Board }: Props<R>) {
-  const page = useLang(), lang = speak ?? page, progress = useTahun2();
+export function GameFrame<R extends { code: string; kind: string }>({ game, store = tahun2Store, name, look, speak, home, homeName, helper, intro, levels, visit: make, ask, Board }: Props<R>) {
+  const page = useLang(), lang = speak ?? page, progress = useYearProgress(store);
   const L = (ms: string, en: string) => (lang === 'en' ? en : ms);
   const [stage, setStage] = useState<'pick' | 'play' | 'done'>('pick');
   const [level, setLevel] = useState<Level>(1);
@@ -56,7 +58,7 @@ export function GameFrame<R extends { code: string; kind: string }>({ game, name
   const next = () => {
     if (index < visit.length - 1) { setIndex(index + 1); setTalk(null); setDone(false); setMisses(0); return; }
     const s = starsFor(answers.filter((a) => !a.correct).length);
-    recordGame(game, level, s, answers); setStars(s); setStage('done');
+    store.record(game, level, s, answers); setStars(s); setStage('done');
   };
   const starRow = (n: number, className: string) => <span className={className} role="img" aria-label={L(`${n} daripada 3 bintang`, `${n} of 3 stars`)}>{[1, 2, 3].map((s) => <Star key={s} on={s <= n} />)}</span>;
   const top = (end: ReactNode) => <div className="kc-top"><strong>{name[page]}{stage === 'play' && <> · <span className="t2-nowrap">{L('Tahap', 'Level')} {level}</span></>}</strong>{end}</div>;

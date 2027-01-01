@@ -21,6 +21,9 @@
 .zgk-year-two { margin-top: 16px; background: #103d4d; box-shadow: 0 6px 0 #061e27; }
 .zgk-year-two .zgk-year-num { background: #ef5b3f; }
 .zgk-year-two .zgk-track i { background: #103d4d; }
+.zgk-year-three { margin-top: 16px; background: #1b6f8f; box-shadow: 0 6px 0 #0c3a4d; }
+.zgk-year-three .zgk-track i { background: #1b6f8f; }
+.zgk-year-three .zgk-track svg { width: 46px; height: auto; }
 .zgk-year:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #0f2259; }
 .zgk-year:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f2259; }
 .zgk-year:focus-visible { outline: 4px solid var(--z-ink); outline-offset: 3px; }
