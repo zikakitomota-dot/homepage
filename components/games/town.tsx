@@ -5,7 +5,7 @@
 // buildings with a "Soon" sign until they are ready.
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bell, Clock3, House, Scale, Store, ToyBrick, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Backpack, Bell, Clock3, House, Scale, Store, ToyBrick, TrafficCone, type LucideIcon } from 'lucide-react';
 import { Chip, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
 import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
 import '@/components/games/kit/game-kit.css';
@@ -22,6 +22,8 @@ export const townPlaces: Record<string, { name: string; colour: string; Icon: Lu
   'needs-vs-wants': { name: 'Market', colour: '#1f6f8b', Icon: Scale },
   'ten-second-bell': { name: 'School', colour: '#3f5f1f', Icon: Bell },
   'money-match-level-2': { name: 'Toy shop', colour: '#a8327a', Icon: ToyBrick },
+  'pack-the-school-bag': { name: 'Bus stop', colour: '#8a5300', Icon: Backpack },
+  'cross-the-road': { name: 'Crossing', colour: '#374a5c', Icon: TrafficCone },
 };
 
 /** The building lighting up on a game's results screen. */
@@ -47,12 +49,15 @@ export function TownSign({ icon, title, titleId, detail, headingRef }: { icon: R
 
 const windowColour = (lit: boolean) => lit ? '#ffe27a' : '#b9c6cf';
 
-/** The street: home, clock tower, shop, market, school and toy shop, with lit windows for finished games. */
-function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<string, boolean> }) {
+/** The street is one long picture in two halves: side by side on computers, one above the other on phones. */
+const halves = [{ from: 0, width: 636 }, { from: 636, width: 636 }] as const;
+
+/** Home, clock tower, shop and market, then school, toy shop, bus stop and crossing, lit up for finished games. */
+function Street({ half, lit, ready }: { half: number; lit: Record<string, boolean>; ready: Record<string, boolean> }) {
   const home = lit['daily-routine-builder'] ?? false; const tower = lit['time-detective'] ?? false;
-  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false; const school = lit['ten-second-bell'] ?? false; const toys = lit['money-match-level-2'] ?? false;
+  const shop = lit['money-match'] ?? false; const market = lit['needs-vs-wants'] ?? false; const school = lit['ten-second-bell'] ?? false; const toys = lit['money-match-level-2'] ?? false; const stop = lit['pack-the-school-bag'] ?? false; const crossing = lit['cross-the-road'] ?? false;
   const soon = (slug: string) => ready[slug] ? undefined : 'tw-soon';
-  return <svg viewBox="0 0 960 260" className="tw-street-art" aria-hidden="true" focusable="false">
+  return <svg viewBox={`${halves[half].from} 0 ${halves[half].width} 260`} className="tw-street-art" aria-hidden="true" focusable="false">
     <circle cx="600" cy="44" r="22" fill="#f4d58d" />
     <path d="M40 60c10-12 30-12 38 0 12-4 22 4 20 14H32c-4-8 0-14 8-14z" fill="#fff" opacity=".85" />
     <path d="M380 40c8-10 24-10 31 0 10-3 18 3 16 11h-53c-3-6 0-11 6-11z" fill="#fff" opacity=".85" />
@@ -92,18 +97,31 @@ function Street({ lit, ready }: { lit: Record<string, boolean>; ready: Record<st
       <rect x="824" y="142" width="56" height="44" fill={windowColour(toys)} className={toys ? 'tw-glow' : undefined} /><rect x="832" y="170" width="16" height="16" fill="#e8503a" /><rect x="848" y="170" width="16" height="16" fill="#2f80ed" /><rect x="840" y="154" width="16" height="16" fill="#27ae60" />
       <rect x="894" y="150" width="34" height="70" fill="#7a2059" /><rect x="900" y="158" width="22" height="24" fill={windowColour(toys)} className={toys ? 'tw-glow' : undefined} />
     </g>
-    <rect x="0" y="220" width="960" height="40" fill="#8a8f96" /><path d="M0 240h960" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
+    <path d="M1010 52c9-11 27-11 34 0 11-3 20 4 18 13h-59c-3-7 1-13 7-13z" fill="#fff" opacity=".85" />
+    <rect x="0" y="220" width="1272" height="40" fill="#8a8f96" /><path d="M0 240h1272" stroke="#fff" strokeWidth="3" strokeDasharray="16 12" />
+    <g className={soon('pack-the-school-bag')}>
+      <path d="M984 134v86M1096 134v86" stroke="#55606b" strokeWidth="7" /><rect x="990" y="142" width="100" height="58" fill={windowColour(stop)} className={stop ? 'tw-glow' : undefined} opacity=".8" /><path d="M972 136l14-24h108l14 24z" fill="#8a5300" /><rect x="998" y="190" width="84" height="9" fill="#7d531c" /><path d="M1006 199v21M1074 199v21" stroke="#7d531c" strokeWidth="6" />
+      <path d="M1034 166c0-9 14-9 14 0" fill="none" stroke="#1b2a3a" strokeWidth="3" /><rect x="1026" y="165" width="30" height="27" rx="7" fill="#e8503a" stroke="#1b2a3a" strokeWidth="2" /><rect x="1031" y="178" width="20" height="10" rx="3" fill="#ffd96b" />
+      <path d="M1116 220V112" stroke="#55606b" strokeWidth="5" /><circle cx="1116" cy="104" r="16" fill="#f4b63f" stroke="#7d531c" strokeWidth="3" /><rect x="1108" y="98" width="16" height="11" rx="2" fill="#fff" /><path d="M1108 105h16" stroke="#7d531c" strokeWidth="2" />
+    </g>
+    <g className={soon('cross-the-road')}>
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={1154 + i * 19} y="221" width="11" height="38" fill="#fff" />)}
+      <path d="M1152 220V96" stroke="#374a5c" strokeWidth="7" /><rect x="1134" y="42" width="36" height="66" rx="8" fill="#1b2a3a" stroke="#fff" strokeWidth="2" /><g fill={crossing ? '#4b5661' : '#ff6b57'} stroke={crossing ? '#4b5661' : '#ff6b57'} strokeWidth="5" strokeLinecap="round"><circle cx="1152" cy="52" r="3" /><path d="M1152 59v8M1149 69v3M1155 69v3" /></g><g fill={crossing ? '#5ff08a' : '#4b5661'} stroke={crossing ? '#5ff08a' : '#4b5661'} strokeWidth="5" strokeLinecap="round" className={crossing ? 'tw-glow' : undefined}><circle cx="1152" cy="82" r="3" /><path d="M1152 88v5M1150 95l-5 7M1153 95l6 6" /></g>
+      <circle cx="1222" cy="134" r="34" fill="#4f9a40" /><circle cx="1244" cy="118" r="24" fill="#3c8d5a" /><path d="M1228 150v70" stroke="#7d531c" strokeWidth="10" />
+    </g>
   </svg>;
 }
 
-/** Where each building sits in the street, as percentages of the picture, for the tap targets and name signs. */
-const spots: Record<string, { left: number; top: number; width: number; height: number }> = {
-  'daily-routine-builder': { left: 2.0, top: 29, width: 14.0, height: 56 },
-  'time-detective': { left: 18.3, top: 7, width: 9.7, height: 78 },
-  'money-match': { left: 29.7, top: 42, width: 16.7, height: 43 },
-  'needs-vs-wants': { left: 48.7, top: 38, width: 16.0, height: 47 },
-  'money-match-level-2': { left: 83.8, top: 20, width: 15.2, height: 65 },
-  'ten-second-bell': { left: 67.1, top: 14, width: 15.0, height: 71 },
+/** Where each building sits: which half of the street, then its box in the picture, for the tap targets and name signs. */
+const spots: Record<string, { half: number; x: number; y: number; width: number; height: number }> = {
+  'daily-routine-builder': { half: 0, x: 18, y: 74, width: 136, height: 146 },
+  'time-detective': { half: 0, x: 174, y: 18, width: 96, height: 202 },
+  'money-match': { half: 0, x: 284, y: 110, width: 162, height: 110 },
+  'needs-vs-wants': { half: 0, x: 470, y: 98, width: 152, height: 122 },
+  'ten-second-bell': { half: 1, x: 642, y: 36, width: 148, height: 184 },
+  'money-match-level-2': { half: 1, x: 804, y: 50, width: 146, height: 170 },
+  'pack-the-school-bag': { half: 1, x: 970, y: 86, width: 164, height: 134 },
+  'cross-the-road': { half: 1, x: 1134, y: 40, width: 130, height: 218 },
 };
 
 export function TownHub({ games, planned }: { games: readonly TownGame[]; planned: readonly TownPlanned[] }) {
@@ -125,9 +143,18 @@ export function TownHub({ games, planned }: { games: readonly TownGame[]; planne
   return <div className="gk gk-town gk-frame tw-town" data-theme-keep="">
     <TopBar title="My Town"><Chip>{count} of {games.length} lights on</Chip></TopBar>
     <div className="tw-street">
-      <Street lit={lit} ready={ready} />
-      {games.map((game) => { const spot = spots[game.slug]; return spot ? <Link key={game.slug} href={game.route} className="tw-hit" tabIndex={-1} aria-hidden="true" style={{ left: `${spot.left}%`, top: `${spot.top}%`, width: `${spot.width}%`, height: `${spot.height}%` }} data-ga-event="game_launch" data-ga-label={game.slug} /> : null; })}
-      {[...games.map((game) => ({ slug: game.slug, soon: false })), ...planned.map((game) => ({ slug: game.slug, soon: true }))].map(({ slug, soon }) => { const spot = spots[slug]; const place = townPlaces[slug]; return spot && place ? <span key={slug} className={`tw-label${soon ? ' tw-label-soon' : ''}`} style={{ left: `min(${spot.left + spot.width / 2}%, calc(100% - 44px))` }} aria-hidden="true">{place.name}{soon ? ' · Soon' : ''}</span> : null; })}
+      {halves.map(({ from, width }, half) => <div key={from} className="tw-half">
+        <Street half={half} lit={lit} ready={ready} />
+        {[...games.map((game) => ({ slug: game.slug, route: game.route })), ...planned.map((game) => ({ slug: game.slug, route: null }))].map(({ slug, route }) => {
+          const spot = spots[slug]; const place = townPlaces[slug];
+          if (!spot || !place || spot.half !== half) return null;
+          const left = (spot.x - from) / width * 100, wide = spot.width / width * 100;
+          return <span key={slug}>
+            {route && <Link href={route} className="tw-hit" tabIndex={-1} aria-hidden="true" style={{ left: `${left}%`, top: `${spot.y / 2.6}%`, width: `${wide}%`, height: `${spot.height / 2.6}%` }} data-ga-event="game_launch" data-ga-label={slug} />}
+            <span className={`tw-label${route ? '' : ' tw-label-soon'}`} style={{ left: `${left + wide / 2}%` }} aria-hidden="true">{place.name}{route ? '' : ' · Soon'}</span>
+          </span>;
+        })}
+      </div>)}
     </div>
     <ul className="tw-places">
       {games.map((game) => {

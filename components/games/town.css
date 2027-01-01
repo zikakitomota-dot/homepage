@@ -99,10 +99,11 @@ a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 
 /* Hub: the street with its buildings, then one shop card per place */
 .tw-town{max-width:1000px}
-.tw-street{position:relative;margin-top:-12px;padding-top:14px;background:linear-gradient(#cfe9f4,#eaf6fb)}
+.tw-street{display:grid;grid-template-columns:1fr 1fr;margin-top:-12px;padding-top:14px;background:linear-gradient(#cfe9f4,#eaf6fb)}
 .tw-street-art{display:block;width:100%;height:auto}
 .tw-soon{opacity:.45}
 .tw-glow{filter:drop-shadow(0 0 5px #ffd84d)}
+.tw-half{position:relative}
 .tw-hit{position:absolute;border-radius:10px}
 .tw-hit:hover{background:rgba(255,255,255,.18);outline:3px solid rgba(255,255,255,.8)}
 .tw-label{position:absolute;bottom:3%;translate:-50% 0;padding:3px 10px;border-radius:99px;background:#fff;color:var(--gk-ink);font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 rgba(27,42,58,.2)}
@@ -175,8 +176,7 @@ a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
   .tw-setter,.tw-picked{grid-template-columns:1fr}
   .tw-till{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tw-label{font-size:11px;padding:2px 6px}
-  /* Six signs do not fit side by side on a phone, so every other one hangs lower. */
-  .tw-street{padding-bottom:22px}.tw-label{bottom:24px}.tw-label:nth-of-type(even){bottom:3px}
+  .tw-street{grid-template-columns:1fr}
 }
 /* Phones: the stars or "New" move under the text so the description keeps a readable width. */
 @media (max-width:560px){.tw-place{flex-wrap:wrap;align-items:flex-start;gap:4px 12px}.tw-place .gk-sticker{width:42px;height:42px}.tw-place .tw-meta{flex-basis:100%;margin-left:0;padding-left:54px}}

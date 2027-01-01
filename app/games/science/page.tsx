@@ -18,6 +18,8 @@ const details: Record<string, string> = {
   'living-or-non-living': '60-challenge bank · 10 per session · Free',
   'five-senses-explorer': '80 challenges · 2 modes · No timer · Free',
   'weigh-it-up': 'New parcels every time · Easy, Medium, Hard · Free',
+  'float-or-sink': 'New things every time · Easy, Medium, Hard · Free',
+  'food-chains': 'New chains every time · Easy, Medium, Hard · Free',
   'mirror-maze': 'New mazes every time · Easy, Medium, Hard · Free',
   'weather-explorer': '80 challenges · 2 modes · No timer · Free',
 };
@@ -30,7 +32,7 @@ export default function ScienceGamesPage() {
       gamesId="science-available"
       games={<NatureCamp games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
       <Fold title="Think like a scientist">
-        <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices. Mirror Maze shows how light travels and bounces.</p>
+        <p>Science starts with careful observation. In Animal Habitats, learners connect visible features with environmental needs. In Living or Non-Living?, they look beyond movement and use evidence such as growth, cells and life processes. In Five Senses Explorer, they connect a supplied observation with a sense and make careful, safe decisions. Weather Explorer connects observations with fictional forecasts, suitable clothing and weather-safety choices. Mirror Maze shows how light travels and bounces. Float or Sink asks for a guess before every test, and Food Chains links plants and animals.</p>
       </Fold>
     </SubjectPage>
   </main><SiteFooter /></div>;

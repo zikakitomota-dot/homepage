@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata = createEducationalMetadata({
   title: 'Life Skills Games | Free Everyday Learning Activities',
-  description: 'Practise useful everyday skills through free interactive challenges about telling time, money, routines and making decisions.',
+  description: 'Practise useful everyday skills through free interactive challenges about telling time, money, routines, road safety and making decisions.',
   path: '/games/life-skills',
 });
 
@@ -18,6 +18,8 @@ const available = games.filter(game => game.status === 'available');
 const planned = games.filter(game => game.status === 'planned');
 const details: Record<string, string> = {
   'money-match-level-2': 'New customers every time · MYR and USD · Easy, Medium, Hard · Free',
+  'pack-the-school-bag': 'New mornings every time · Easy, Medium, Hard · Free',
+  'cross-the-road': '3 roads a game · Easy, Medium, Hard · No timer · Free',
   'time-detective': '60 reviewed time challenges · 10 per session · No timer · Free',
   'daily-routine-builder': 'Morning, after school or bedtime · 6 jobs, then your own plan · No timer · Free',
   'ten-second-bell': '3 goes a game · Easy, Medium, Hard · Free',

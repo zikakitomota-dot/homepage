@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = mkdtempSync(join(tmpdir(), 'zalea-level-games-'));
-const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
+const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'pack-the-school-bag', 'cross-the-road', 'float-or-sink', 'food-chains', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
 const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', ...sources, '--rootDir', 'lib', '--module', 'commonjs', '--target', 'es2022', '--outDir', output, '--skipLibCheck'], { encoding: 'utf8' });
 if (compile.status !== 0) throw Error(compile.stdout + compile.stderr);
 const require = createRequire(import.meta.url);
@@ -274,6 +274,75 @@ test('Pattern Detective Level 2: the gaps have one right answer that the pieces 
   }
 });
 
+test('Pack the School Bag: each morning can be packed, and what stays home belongs to another day', () => {
+  const bag = load('pack-the-school-bag'), random = seeded(31);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const mornings = bag.createMornings(d, random); assert.equal(mornings.length, 3);
+    for (const m of mornings) {
+      assert.equal(m.things.length, d === 'hard' ? 10 : 8); assert.equal(new Set(m.things).size, m.things.length); assert.equal(new Set(m.needs).size, m.needs.length);
+      assert.ok(m.needs.every((id) => m.things.includes(id)) && m.things.every((id) => bag.thingNames[id])); assert.deepEqual(bag.checkBag(m, m.needs), { ok: true });
+      assert.equal(m.plans.length, { easy: 0, medium: 3, hard: 4 }[d]); assert.equal(m.bag.length, d === 'hard' ? 3 : 0);
+      if (d === 'hard') assert.equal(m.bag.filter((id) => m.needs.includes(id)).length, 1);
+      const extra = m.things.filter((id) => !m.needs.includes(id)); assert.ok(extra.length >= 3);
+      if (d !== 'easy') { assert.deepEqual([...m.needs].sort(), m.plans.flatMap((p) => p.needs).sort()); assert.equal(m.plans.filter((p) => ['rain', 'sun'].includes(p.id)).length, 1); }
+      // Nobody is told off for packing something that is always sensible.
+      for (const id of ['lunch', 'water', 'pencil', 'notebook', 'umbrella', 'hat', 'towel', 'book']) assert.ok(!extra.includes(id), id);
+      assert.equal(bag.checkBag(m, [...m.needs, extra[0]]).extra, extra[0]);
+      const short = bag.checkBag(m, m.needs.slice(1)); assert.equal(short.missing, m.needs[0]); if (d !== 'easy') assert.ok(short.plan.needs.includes(m.needs[0]));
+    }
+  }
+});
+
+test('Cross the Road: nobody can cross before looking both ways, and every road can be crossed', () => {
+  const r = load('cross-the-road'), random = seeded(32); let rolling = 0;
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const roads = r.createRoads(d, random); assert.equal(roads.length, 3);
+    for (const road of roads) {
+      assert.ok(road.cars.left + road.cars.right >= 1, 'there is always a car to wait for');
+      if (d === 'hard') { assert.equal(new Set(road.places).size, 3); assert.deepEqual(road.places.filter((id) => r.crossingPlaces[id].safe), [road.kind]); } else assert.equal(road.places.length, 0);
+      let state = r.startRoad(road), waits = 0; assert.notEqual(r.canCross(road, state), 'ok');
+      if (road.kind === 'lights') { assert.equal(r.canCross(road, r.look(r.look(state, 'left'), 'right')), 'press'); assert.equal(r.wait(state).waits, 0, 'the light needs the button'); state = { ...state, pressed: true }; }
+      for (; waits < 10; waits += 1) {
+        assert.notEqual(r.canCross(road, state), 'ok', 'always look again'); assert.notEqual(r.canCross(road, r.look(state, 'left')), 'ok', 'one side is not enough');
+        const both = r.look(r.look(state, 'left'), 'right'), answer = r.canCross(road, both);
+        if (answer === 'ok') { assert.ok(r.sides.every((side) => r.viewOf(road, both, side) !== 'coming')); break; }
+        if (r.isGreen(road, both) && answer === 'car') rolling += 1;
+        state = r.wait(both);
+      }
+      assert.ok(waits >= 1 && waits <= 4, `${waits}`);
+    }
+  }
+  assert.ok(rolling > 100, 'the green man alone is not enough');
+});
+
+test('Float or Sink: every tank mixes both, and every boat can be filled to its line', () => {
+  const f = load('float-or-sink'), random = seeded(33);
+  for (const d of ['easy', 'medium']) for (let i = 0; i < 400; i += 1) {
+    const tanks = f.createTanks(d, random), all = tanks.flat(); assert.equal(tanks.length, 3); assert.equal(new Set(all).size, 12);
+    for (const tank of tanks) { const up = tank.filter((id) => f.floatThings[id].floats).length; assert.equal(tank.length, 4); assert.ok(up >= 1 && up <= 3); }
+  }
+  for (let i = 0; i < 600; i += 1) for (const boat of f.createBoats(random)) {
+    assert.equal(new Set(boat.crates).size, 5); assert.ok(f.loadOf(boat, [0, 1, 2, 3, 4]) > boat.holds, 'not everything fits');
+    const way = f.finishLoad(boat, []); assert.equal(f.loadOf(boat, way), boat.holds); assert.ok(way.length >= 2);
+    const rest = f.finishLoad(boat, [way[0]]); assert.equal(f.loadOf(boat, [way[0], ...rest]), boat.holds);
+  }
+});
+
+test('Food Chains: every answer is a true chain that starts with a plant, and wrong orders are caught', () => {
+  const c = load('food-chains'), random = seeded(34), ids = Object.keys(c.living);
+  for (const id of ids) for (const food of c.living[id].eats ?? []) { assert.ok(ids.includes(food), food); assert.ok(!c.living[food].eats?.includes(id), `${id} and ${food} cannot eat each other`); }
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const chains = c.createChains(d, random); assert.equal(chains.length, 3); assert.equal(new Set(chains.map((x) => x.land)).size, 3);
+    for (const { land, answer, tray, gone } of chains) {
+      assert.equal(answer.length, d === 'easy' ? 3 : 4); assert.equal(c.brokenAt(answer), -1); assert.ok(tray.every((id) => c.lands[land].home.includes(id)));
+      assert.equal(new Set(tray).size, answer.length + (d === 'hard' ? 2 : 1)); assert.ok(answer.every((id) => tray.includes(id)));
+      assert.ok(c.brokenAt([...answer].reverse()) >= 0); assert.equal(c.brokenAt(answer.slice(1)), 0);
+      if (d === 'hard') assert.ok(gone >= 0 && gone <= 2); else assert.equal(gone, null);
+    }
+    if (d === 'hard') assert.equal(new Set(chains.map((x) => x.gone)).size, 3);
+  }
+});
+
 test('every game with something to drag keeps phones from ignoring the next tap', () => {
   const files = readdirSync('components', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx')).map((f) => f.replaceAll('\\', '/'));
   const drags = files.filter((f) => /onPointerMove=|'pointermove'/.test(read(`components/${f}`)));
@@ -296,7 +365,8 @@ test('stars and shuffling shared by the level games', () => {
 test('the level games are listed as bonus games and wired in without adverts', () => {
   const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'],
     'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'],
-    'addition-level-2': ['math', 'workshop'], 'subtraction-level-2': ['math', 'workshop'], 'money-match-level-2': ['life-skills', 'town'], 'pattern-detective-level-2': ['logic', 'puzzle-box-hub'] };
+    'addition-level-2': ['math', 'workshop'], 'subtraction-level-2': ['math', 'workshop'], 'money-match-level-2': ['life-skills', 'town'], 'pattern-detective-level-2': ['logic', 'puzzle-box-hub'],
+    'pack-the-school-bag': ['life-skills', 'town'], 'cross-the-road': ['life-skills', 'town'], 'float-or-sink': ['science', 'field-notebook'], 'food-chains': ['science', 'field-notebook'] };
   for (const [id, [folder, world]] of Object.entries(homes)) {
     const entry = gameRegistry.find((g) => g.gameId === id), path = `/games/${folder}/${id}`;
     assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus, true);

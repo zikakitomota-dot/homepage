@@ -1,0 +1,128 @@
+/* Pack the School Bag, Cross the Road, Float or Sink and Food Chains. Classes are prefixed wg-. Colours are fixed
+   or come from the game's world, so they hold in every site theme: ink #1b2a3a on white, cream or pale blue is
+   10:1+, white on the bag blue #1f5fae 6:1, ink on crate brown 7:1, ink on the water #9bd3ee 9:1. */
+.wg-thing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 3px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-line);color:#1b2a3a;font:700 14px/1.15 var(--z-font-body),system-ui,sans-serif;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.wg-thing[aria-disabled=true]{cursor:default}
+.wg-thing svg{display:block;width:52px;height:52px;pointer-events:none}
+.wg-thing:focus-visible,.wg-crate:focus-visible,.wg-place:focus-visible,.wg-side:focus-visible,.wg-walkers:focus-visible,.wg-button:focus-visible,.wg-here:focus-visible{outline:3px solid #1b2a3a;outline-offset:2px}
+.wg-chosen,.wg-look{box-shadow:0 0 0 4px #ffc727,inset 0 0 0 2px #1b2a3a}
+/* Room for two lines, so the picture below does not jump with every message. */
+.wg-play .gk-say{display:flex;flex-direction:column;justify-content:center;min-height:62px}
+.wg-first::first-letter{text-transform:uppercase}
+.wg-shelf{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:9px;min-height:88px;padding:10px;border-bottom:10px solid #8a5a2b;border-radius:14px 14px 4px 4px;background:#f6e2c4}
+.wg-shelf .wg-thing{width:96px}
+.wg-shelf em,.wg-inside em{align-self:center;color:#1b2a3a;font-style:normal;font-weight:700;font-size:15px;text-align:center}
+
+/* Pack the School Bag */
+.wg-plans{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:10px;border-radius:14px;background:#fffbe6;box-shadow:inset 0 0 0 2px #e2c98a;color:#1b2a3a;list-style:none;font-weight:700;font-size:16px}
+.wg-plans li{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px #e2c98a}
+.wg-plans li>svg{flex:none;width:24px;height:24px;color:#a3361a}
+.wg-list li>svg{width:32px;height:32px}
+.wg-ticked{background:#e3f5dc!important;color:#1f6b33}
+.wg-room{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;gap:9px;min-height:94px;padding:10px;border-radius:14px;background:#e3eef5;border-bottom:10px solid #a8742a}
+.wg-room.lg-over{background:#fff0bd}
+.wg-bag{position:relative;align-self:center;width:min(100%,520px);margin-top:16px;padding:14px 12px 34px;border:4px solid #163f74;border-radius:44px 44px 26px 26px;background:#1f5fae}
+.wg-strap{position:absolute;left:50%;top:-22px;width:88px;height:24px;margin-left:-44px;border:8px solid #163f74;border-bottom:0;border-radius:24px 24px 0 0}
+.wg-inside{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:112px;padding:10px;border-radius:30px 30px 14px 14px;background:#eaf3fc}
+.wg-inside em{grid-column:1/-1;justify-self:center}
+.wg-bag.lg-over .wg-inside{background:#ffe9a8}
+.wg-zip{position:absolute;left:28px;right:28px;bottom:13px;height:8px;border-radius:9px;background:repeating-linear-gradient(90deg,#ffc727 0 5px,#8a5f00 5px 8px)}
+.wg-zip i{position:absolute;left:0;top:-5px;width:16px;height:18px;border-radius:5px;background:#fff;box-shadow:0 0 0 2px #163f74;transition:left .9s}
+.wg-zipped .wg-zip i{left:calc(100% - 16px)}
+
+/* Cross the Road: everything is placed on the picture in percentages */
+.wg-road{position:relative;align-self:center;width:min(100%,560px);overflow:hidden;border-radius:18px;box-shadow:0 0 0 3px #1b2a3a}
+.wg-road>svg{display:block;width:100%;height:auto}
+.wg-far{position:absolute;left:28%;right:28%;top:0;height:54%;border-radius:0 0 18px 18px}
+.wg-far.lg-over{background:rgba(255,224,138,.6)}
+.wg-side{position:absolute;top:34%;height:40%;width:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border:0;background:rgba(27,42,58,.9);color:#fff;font:700 20px var(--z-font-display),sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wg-side svg{width:38px;height:38px}
+.wg-side-left{left:0;border-radius:0 18px 18px 0}.wg-side-right{right:0;border-radius:18px 0 0 18px}
+.wg-seen{justify-content:flex-end;background:none;cursor:default}
+.wg-seen b{padding:2px 12px;border-radius:99px;background:#fff;color:#1b2a3a;font-size:16px;box-shadow:0 0 0 2px #1b2a3a}
+.wg-side-left.wg-seen{justify-content:flex-end}.wg-side-right.wg-seen{justify-content:flex-start}
+.wg-car{position:absolute;width:25%}.wg-car svg{display:block;width:100%;height:auto}
+.wg-left{left:4%;top:36%}.wg-right{right:4%;top:55.5%}.wg-right svg{transform:scaleX(-1)}
+.wg-drive.wg-left{animation:wg-go-right 1s ease-in forwards}.wg-drive.wg-right{animation:wg-go-left 1s ease-in forwards}
+@keyframes wg-go-right{to{left:104%}}
+@keyframes wg-go-left{to{right:104%}}
+.wg-button{position:absolute;left:66%;bottom:5%;min-width:78px;min-height:52px;padding:4px 12px;border:4px solid #1b2a3a;border-radius:14px;background:#ffc727;color:#1b2a3a;font:700 18px var(--z-font-display),sans-serif;cursor:pointer;touch-action:manipulation}
+.wg-pressed{background:#1b2a3a;color:#ffc727;cursor:default}
+.wg-walkers{position:absolute;left:50%;top:73%;width:22%;margin-left:-11%;padding:0;border:0;border-radius:16px;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:top 1.8s linear,width 1.8s linear,margin 1.8s linear}
+.wg-walkers svg{display:block;width:100%;height:auto;pointer-events:none}
+.wg-walkers.wg-over{top:14%;width:16%;margin-left:-8%;cursor:default}
+.wg-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wg-place{display:flex;flex-direction:column;gap:8px;padding:8px 8px 12px;border:0;border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-line);color:#1b2a3a;font:700 17px/1.2 var(--z-font-display),sans-serif;text-align:center;cursor:pointer;touch-action:manipulation}
+.wg-place svg{display:block;width:100%;height:auto;border-radius:12px}
+.wg-place span{margin:auto}
+.wg-place[aria-disabled=true]{background:#f1e5da;box-shadow:inset 0 0 0 2px var(--gk-line);text-decoration:line-through;cursor:default}
+.wg-place[aria-disabled=true] svg{opacity:.5}
+
+/* Float or Sink: the tank */
+.wg-tank{overflow:hidden;border:5px solid #55707c;border-top:0;border-radius:6px 6px 24px 24px;background:#fffdf6;color:#1b2a3a}
+.wg-band{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:146px;padding:8px 8px 10px}
+.wg-band>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:84px}
+.wg-band-float{background:linear-gradient(#fffdf6 0 74px,#4a90b8 74px 77px,#bfe6f7 77px)}
+.wg-band-sink{background:linear-gradient(#bfe6f7,#9bd3ee 78%,#e6cf9a 78%)}
+.wg-band.lg-over{box-shadow:inset 0 0 0 5px #ffc727}
+.wg-band-name{padding:1px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 2px #55707c;font-size:16px}
+.wg-here{min-height:44px;padding:4px 20px;border:0;border-radius:99px;background:#ffc727;box-shadow:0 4px 0 #b98900;color:#1b2a3a;font:700 18px var(--z-font-display),sans-serif;cursor:pointer;touch-action:manipulation}
+.wg-band .wg-thing{width:82px;background:rgba(255,255,255,.86)}
+.wg-band .wg-thing svg{width:44px;height:44px}
+.wg-floats{animation:wg-rise 1s ease-out,wg-bob 2.4s 1s ease-in-out infinite}
+.wg-sinks{animation:wg-fall 1.2s ease-in}
+.wg-surprise{box-shadow:0 0 0 4px #ffc727}
+@keyframes wg-rise{from{translate:0 120px}}
+@keyframes wg-fall{from{translate:0 -130px}}
+@keyframes wg-bob{50%{translate:0 5px}}
+
+/* Float or Sink: the boat. --wg-dip runs from 0 (empty) to 1 (water at the red line) */
+.wg-harbour{position:relative;height:250px;overflow:hidden;border-radius:18px;background:linear-gradient(#dff3fb,#f6fbfd);color:#1b2a3a}
+.wg-harbour.lg-over{box-shadow:inset 0 0 0 5px #ffc727}
+.wg-load{position:absolute;left:0;right:0;top:8px;z-index:3;margin:0;font-weight:700;font-size:17px;text-align:center}.wg-load b{font:700 26px var(--z-font-display),sans-serif}
+.wg-boat{position:absolute;left:50%;top:74px;width:240px;margin-left:-120px;translate:0 calc(var(--wg-dip)*30px);transition:translate .6s,rotate .6s,left 2.2s .5s ease-in}
+.wg-boat>svg{display:block;width:240px;height:120px}
+.wg-deck{position:absolute;left:16px;right:16px;bottom:74px;display:flex;justify-content:center;gap:4px}
+.wg-sea{position:absolute;inset:180px 0 0;z-index:2;border-top:4px solid #2b7aa3;background:rgba(74,160,205,.72);pointer-events:none}
+.wg-sunk{translate:0 130px;rotate:12deg}
+.wg-sail{left:135%}
+.wg-jetty{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:88px;padding:10px;border-bottom:10px solid #7d531c;border-radius:12px;background:#f6e2c4}
+.wg-crate{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border:0;border-radius:10px;background:#d9a566;box-shadow:inset 0 0 0 3px #8a5a2b,0 4px 0 #8a5a2b;color:#1b2a3a;font:700 24px/1 var(--z-font-display),sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.wg-crate small{font-size:13px}
+.wg-deck .wg-crate{width:48px;height:48px;font-size:20px;box-shadow:inset 0 0 0 3px #8a5a2b}
+
+/* Food Chains */
+.wg-land{position:relative;padding:58px 12px 18px;border-radius:18px;background:linear-gradient(#cdeaf7 0 46%,#a9d58c 46%);color:#1b2a3a}
+.wg-land[data-land=sea]{background:linear-gradient(#cdeaf7 0 22%,#8ccbe6 22%,#5fb0d6)}
+.wg-land[data-land=paddy]{background:linear-gradient(#cdeaf7 0 46%,#c5dd8a 46%)}
+.wg-land[data-land=plains]{background:linear-gradient(#fbe3b5 0 46%,#e6cf7a 46%)}
+.wg-sun{position:absolute;left:14px;top:6px;width:52px;height:52px}.wg-sun svg{display:block;width:100%;height:100%}
+.wg-chain{display:grid;grid-template-columns:repeat(var(--wg-links),minmax(0,1fr));gap:26px;max-width:620px;margin:0 auto;padding:0;list-style:none}
+.wg-chain li{position:relative}
+.wg-arrow{position:absolute;left:-25px;top:50%;width:24px;height:24px;margin-top:-12px;color:#1b2a3a;stroke-width:3.5}
+.wg-arrow-bad{color:#a3261a}
+.wg-place-in{display:grid;place-items:center;min-height:104px;border:3px dashed #1b2a3a;border-radius:16px;background:rgba(255,255,255,.75);font:700 18px var(--z-font-display),sans-serif}
+.wg-place-in:has(.wg-thing){border-style:solid;border-color:transparent;background:none}
+.wg-place-in.lg-over{background:#ffe08a;border-color:#1b2a3a}
+.wg-place-in .wg-thing{width:100%;height:100%}
+.wg-gone .wg-thing{opacity:.45;border:3px dashed #1b2a3a}
+.wg-place-in .wg-thing[data-link]{cursor:pointer;touch-action:manipulation}
+.wg-alive .wg-arrow{animation:wg-pass 1s ease-in-out 3}
+.wg-alive li:nth-child(3) .wg-arrow{animation-delay:.25s}.wg-alive li:nth-child(4) .wg-arrow{animation-delay:.5s}
+@keyframes wg-pass{50%{color:#a84300;transform:scale(1.6)}}
+
+@media (max-width:560px){
+  .wg-thing{font-size:13px;border-radius:12px;gap:1px;padding:5px 2px}.wg-thing svg{width:42px;height:42px}
+  .wg-packing{gap:9px}.wg-packing .wg-thing svg{width:36px;height:36px}
+  .wg-shelf{gap:7px;padding:7px}.wg-shelf .wg-thing{width:78px}
+  .wg-plans{gap:6px;padding:7px;font-size:14px}.wg-plans li{gap:5px;padding:4px 8px}.wg-plans li>svg{width:20px;height:20px}.wg-list li>svg{width:24px;height:24px}
+  .wg-room{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:7px}
+  .wg-bag{padding:10px 8px 30px;border-radius:34px 34px 20px 20px}.wg-inside{gap:6px;min-height:88px;padding:7px;border-radius:24px 24px 12px 12px}
+  .wg-places{gap:8px}.wg-place{padding:5px 5px 9px;font-size:14px}
+  .wg-side{font-size:17px}.wg-side svg{width:32px;height:32px}.wg-button{min-width:68px;min-height:46px;padding:2px 8px;font-size:16px}
+  .wg-band{min-height:124px;padding:6px 4px 8px}.wg-band>div{gap:5px;min-height:70px}.wg-band .wg-thing{width:70px}.wg-band .wg-thing svg{width:36px;height:36px}
+  .wg-band-float{background:linear-gradient(#fffdf6 0 64px,#4a90b8 64px 67px,#bfe6f7 67px)}
+  .wg-land{padding:54px 7px 12px}.wg-chain{gap:17px}.wg-arrow{left:-18px;width:18px;height:18px;margin-top:-9px}
+  .wg-place-in{min-height:92px;border-radius:12px;font-size:15px}.wg-crate{width:54px;height:54px}
+}
+@media (prefers-reduced-motion:reduce){.wg-floats,.wg-sinks,.wg-alive .wg-arrow{animation:none}.wg-boat,.wg-walkers,.wg-zip i{transition:none}.wg-sail{left:50%}}

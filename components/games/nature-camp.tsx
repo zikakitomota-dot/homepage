@@ -8,8 +8,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { scienceSpecimens } from '@/components/games/field-notebook';
 import { Frog } from '@/components/games/kit/art';
+import { LivingPicture } from '@/components/games/science-pictures';
 import { Chip, Say, Stars, Sticker, TopBar } from '@/components/games/kit/kit';
 import { useEarnedStars } from '@/hooks/use-earned-stars';
+import type { LivingId } from '@/lib/games/food-chains';
 import '@/components/games/kit/game-kit.css';
 import './nature-camp.css';
 
@@ -112,6 +114,29 @@ function CrystalCave({ on }: { on: boolean }) {
   </svg>;
 }
 
+function LakeJetty({ on }: { on: boolean }) {
+  return <svg {...art}>
+    <rect width="320" height="200" fill={on ? '#cfeefa' : '#c9d9df'} />
+    <path d="M0 78 54 34l44 36 50-50 60 54 44-32 68 46v22H0z" fill="#5f9a6a" /><path d="M0 88h320v112H0z" fill={on ? '#5fb0d6' : '#7f9fae'} />
+    <path d="M14 106h40M84 98h30M250 104h44M30 168h34M150 184h40" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" />
+    <path d="M206 200v-52M304 200v-52M254 200v-52" stroke="#5f3c15" strokeWidth="11" /><path d="M186 138h134v16H186z" fill="#a8742a" stroke="#5f3c15" strokeWidth="3" />
+    <g stroke="#5f3c15" strokeWidth="2.5"><rect x="238" y="112" width="27" height="26" rx="4" fill="#d9a566" /><rect x="268" y="112" width="27" height="26" rx="4" fill="#d9a566" /><rect x="253" y="86" width="27" height="26" rx="4" fill="#edc894" /></g>
+    {on ? <g transform="translate(24 -12)" stroke="#1f2a22" strokeWidth="3" strokeLinejoin="round"><path d="M98 138V50" strokeWidth="5" /><path d="M104 52v72h50z" fill="#fff" /><path d="M92 66v58H56z" fill="#ffc727" /><path d="M46 134h112l-18 32H64z" fill="#e8503a" /></g>
+      : <g transform="translate(50 -14)"><path d="M98 190V126" stroke="#5f3c15" strokeWidth="6" /><path d="m98 128 26 30H98z" fill="#c9d3da" /><g fill="none" stroke="#fff" strokeWidth="3"><circle cx="76" cy="130" r="6" /><circle cx="64" cy="112" r="4" /><circle cx="84" cy="108" r="5" /></g></g>}
+    <path d="M0 176c40-10 100-6 196 4v20H0z" fill={on ? '#4a9cc4' : '#6f8f9e'} opacity=".75" />
+  </svg>;
+}
+
+function SunnyMeadow({ on }: { on: boolean }) {
+  const put = (x: number, y: number, size: number, id: LivingId) => <svg x={x} y={y} width={size} height={size}><LivingPicture id={id} /></svg>;
+  return <svg {...art}>
+    <rect width="320" height="200" fill={on ? '#cdeaf7' : '#f3dcc0'} /><circle cx="44" cy={on ? 42 : 92} r="24" fill="#ffc727" />
+    <path d="M0 104c70-34 120-22 180-8s100 0 140-14v118H0z" fill="#8fc46a" /><path d="M0 142c90-26 210-20 320-4v62H0z" fill="#6aa84f" />
+    {put(10, 124, 62, 'grass')}{put(70, 142, 46, 'grass')}{put(266, 138, 52, 'grass')}
+    {on ? <>{put(140, 110, 60, 'rabbit')}{put(206, 98, 72, 'fox')}{put(206, 6, 78, 'eagle')}</> : <><g transform="translate(8 -24)"><path d="M140 176c0-26 46-26 46 0zM224 176c0-26 46-26 46 0z" fill="#3d2414" /><g fill="#ffe27a"><circle cx="156" cy="168" r="3" /><circle cx="168" cy="168" r="3" /><circle cx="240" cy="168" r="3" /><circle cx="252" cy="168" r="3" /></g></g></>}
+  </svg>;
+}
+
 /** The stops from the hilltop down. `woken` is what appears there once the game is finished. */
 const stops: readonly { slug: string; place: string; woken: string; Art: (props: { on: boolean }) => ReactElement }[] = [
   { slug: 'weather-explorer', place: 'Lookout hill', woken: 'A rainbow is out', Art: LookoutHill },
@@ -120,6 +145,8 @@ const stops: readonly { slug: string; place: string; woken: string; Art: (props:
   { slug: 'living-or-non-living', place: 'Mossy log', woken: 'The flower is open', Art: MossyLog },
   { slug: 'weigh-it-up', place: 'Camp store', woken: 'The store is open', Art: CampStore },
   { slug: 'mirror-maze', place: 'Crystal cave', woken: 'The cave is glowing', Art: CrystalCave },
+  { slug: 'food-chains', place: 'Sunny meadow', woken: 'The animals are out', Art: SunnyMeadow },
+  { slug: 'float-or-sink', place: 'Lake jetty', woken: 'The boat is afloat', Art: LakeJetty },
 ];
 
 export function NatureCamp({ games }: { games: readonly CampGame[] }) {
