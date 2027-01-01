@@ -16,7 +16,7 @@ import '@/components/games/kit/game-kit.css';
 import './storybook.css';
 
 type Earned = Record<string, number>;
-type Book = Pick<GameSummary, 'slug' | 'title' | 'shortDescription'>;
+type Book = Pick<GameSummary, 'slug' | 'title'>;
 
 /** Stars per game: the sticker record, or (for rounds played before stickers existed) the best score. */
 function readEarned(slugs: readonly string[]): Earned {
@@ -69,7 +69,6 @@ export function StoryLibrary({ games }: { games: readonly Book[] }) {
                 <Link href={`/games/english/${slug}`} className={stars > 0 ? 'sb-vol sb-vol-done' : 'sb-vol'} style={{ '--sb-book': stickerColour(slug) } as CSSProperties} data-ga-event="game_launch" data-ga-label={slug}>
                   <span className="sb-vol-icon"><GameIcon id={slug} /></span>
                   <strong>{game.title}</strong>
-                  <span className="sb-vol-desc">{game.shortDescription}</span>
                   <span className="sb-vol-state">{stars > 0 ? <Stars count={stars} label={`Finished, ${stars} of 3 stars`} /> : <>Play<ArrowRight aria-hidden="true" /></>}</span>
                 </Link>
               </li>;

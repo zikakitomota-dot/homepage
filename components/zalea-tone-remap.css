@@ -1180,3 +1180,9 @@
 :root[data-theme='soft'] [data-subject-tone='life-skills'] { --primary: 247 10% 18%; --ring: 247 10% 18%; --zt-tint: color-mix(in srgb, #f0a46e 30%, var(--z-card)); }
 
 :root[data-theme='night'] [data-subject-tone='life-skills'] { --primary: 0 0% 95%; --ring: 0 0% 95%; --zt-tint: color-mix(in srgb, #ff7a1a 38%, var(--z-card)); }
+
+:root [data-subject-tone='art-music'] { --primary: 183 100% 25%; --ring: 183 100% 25%; --zt-tint: color-mix(in srgb, #00797f 10%, var(--z-card)); }
+
+:root[data-theme='soft'] [data-subject-tone='art-music'] { --primary: 183 43% 32%; --ring: 183 43% 32%; --zt-tint: color-mix(in srgb, #2f7276 10%, var(--z-card)); }
+
+:root[data-theme='night'] [data-subject-tone='art-music'] { --primary: 182 60% 66%; --ring: 182 60% 66%; --zt-tint: color-mix(in srgb, #00797f 22%, var(--z-card)); }

@@ -1,6 +1,6 @@
 // Makes the 1200x630 share images (the picture shown when a link is posted on WhatsApp, Facebook,
 // Telegram ...). One per site section, in the Paper Cut-outs look, using real screenshots or a
-// drawn icon. Needs Chrome. Run: node scripts/make-share-images.mjs
+// drawn icon. Needs Chrome. Run: node scripts/make-share-images.mjs (add a name, like games-math, to make only that one)
 // Output: public/images/share/<section>.png. lib/share-images.ts maps each page to its section's image.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -33,6 +33,7 @@ const cards = [
   { out: 'public/images/share/games-geography.png', title: 'Free Geography games for kids', sub: 'Continents, oceans, flags and famous landmarks', icon: 'globe', color: '#0369a1', alt: 'Free Geography games for kids from Zalea Studio' },
   { out: 'public/images/share/games-logic.png', title: 'Free logic and brain games', sub: 'Spot the pattern and find the matching pairs', icon: 'puzzle', color: '#6b21a8', alt: 'Free logic and brain games for kids from Zalea Studio' },
   { out: 'public/images/share/games-life-skills.png', title: 'Free life skills games', sub: 'Count money and read the time', icon: 'coins', color: '#b45309', alt: 'Free life skills games for kids from Zalea Studio' },
+  { out: 'public/images/share/games-art-music.png', title: 'Free art and music games', sub: 'Mix colours, paint pictures and copy a beat', icon: 'palette', color: '#a3184a', alt: 'Free art and music games for kids from Zalea Studio' },
   { out: 'public/images/share/finance.png', title: 'Everyday money calculators', sub: 'Unit price, discounts, split bills, savings goals and fuel', shot: 'public/images/previews/unit-price-calculator.webp', alt: 'Free everyday money calculators from Zalea Studio' },
   { out: 'public/images/share/work-time.png', title: 'Work &amp; time calculators', sub: 'Work hours, overtime, business days and pay', shot: 'public/images/previews/work-hours-calculator.webp', alt: 'Free work and time calculators from Zalea Studio' },
   { out: 'public/images/share/education.png', title: 'Grade calculators', sub: 'Test grades, weighted grades, final exam targets and GPA', shot: 'public/images/previews/grade-calculator.webp', alt: 'Free grade calculators from Zalea Studio' },
@@ -98,7 +99,8 @@ try {
   ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
   const send = (method, params = {}) => new Promise((r) => { id += 1; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
   await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
-  for (const card of cards) {
+  const only = process.argv[2];
+  for (const card of cards.filter(({ out }) => !only || out.endsWith(`/${only}.png`))) {
     const file = join(work, 'card.html');
     writeFileSync(file, html(card));
     await send('Page.navigate', { url: pathToFileURL(file).href });
@@ -111,6 +113,7 @@ try {
   // English games keep their existing artwork (public/images/english-games-social.png), re-saved
   // through Chrome: the original file had a damaged compressed block that browsers tolerate but
   // the Next.js build and some apps reject.
+  if (!only) {
   const file = join(work, 'english.html');
   writeFileSync(file, `<!doctype html><body style="margin:0"><img src="${fileUrl('public/images/english-games-social.png')}" style="display:block;width:1200px;height:630px">`);
   await send('Page.navigate', { url: pathToFileURL(file).href });
@@ -118,6 +121,7 @@ try {
   const { result } = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 } });
   writeFileSync(resolve(root, 'public/images/english-games-social.png'), Buffer.from(result.data, 'base64'));
   console.log('re-saved public/images/english-games-social.png');
+  }
   ws.close();
 } finally {
   chrome.kill();

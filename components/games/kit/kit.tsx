@@ -8,7 +8,7 @@ import { Star } from './art';
 import { steadyTouch } from '@/lib/steady-touch';
 import './game-kit.css';
 
-export type KitWorld = 'story' | 'workshop' | 'notebook' | 'passport' | 'puzzle' | 'town';
+export type KitWorld = 'story' | 'workshop' | 'notebook' | 'passport' | 'puzzle' | 'town' | 'carousel';
 
 /** `attrs` carries extra data-* attributes a game already exposes (for example data-memory-phase). */
 export function GameFrame({ world, phase, label, labelledBy, className = '', attrs, children }: { world: KitWorld; phase: 'intro' | 'playing' | 'results'; label?: string; labelledBy?: string; className?: string; attrs?: Record<`data-${string}`, string | undefined>; children: ReactNode }) {

@@ -2,7 +2,7 @@ import {
   Apple, ArrowLeftRight, Award, Backpack, Bell, Bird, BookOpen, Boxes, CalendarDays, CarFront, Carrot, Cat, Clock3, CloudSun, Coins, Compass, Cookie, Dumbbell, Ear, Eye,
   Flag, Gift, Globe2, Hash, HelpCircle, House, Landmark, LayoutGrid, Layers, Leaf, Library, Link2, ListChecks, MessageCircle, Minus, Package, Palette,
   PawPrint, Pencil, Plus, Pointer, Puzzle, Scale, Search, Shapes, Shirt, Sparkles, Spline, Star, Target, Trophy, User, Users, Utensils, Waves, Ban, Hand,
-  Bot, CopyMinus, CopyPlus, HandHeart, Link, Sailboat, TrafficCone, Flashlight, Footprints, Grid3x3, HandCoins, KeyRound, Map, Pizza, WholeWord, type LucideIcon,
+  BellRing, Bot, CopyMinus, CopyPlus, Drum, FlipHorizontal2, HandHeart, Link, Sailboat, TrafficCone, Flashlight, Footprints, Grid3x3, HandCoins, KeyRound, Map, PaintBucket, Pizza, WholeWord, type LucideIcon,
 } from 'lucide-react';
 
 /**
@@ -26,6 +26,7 @@ const gameIcons: Record<string, LucideIcon> = {
   'daily-routine-builder': ListChecks, 'needs-vs-wants': Scale,
   'hidden-blocks': Boxes, 'make-the-number': Target, 'weigh-it-up': Gift, 'ten-second-bell': Bell, 'flag-flash': LayoutGrid,
   'letter-ladder': WholeWord, 'pizza-party': Pizza, 'mirror-maze': Flashlight, 'treasure-steps': Map, 'secret-rule': KeyRound,
+  'paint-pot': PaintBucket, 'mirror-picture': FlipHorizontal2, 'copy-the-beat': Drum, 'bell-ladder': BellRing,
   'share-it-out': HandHeart, 'times-table-parade': Bot, 'pack-the-school-bag': Backpack, 'cross-the-road': TrafficCone, 'float-or-sink': Sailboat, 'food-chains': Link,
   'addition-level-2': CopyPlus, 'subtraction-level-2': CopyMinus, 'money-match-level-2': HandCoins, 'pattern-detective-level-2': Grid3x3,
 };

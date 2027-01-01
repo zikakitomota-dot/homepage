@@ -163,7 +163,7 @@ test('the three games are listed as bonus games and wired in without adverts', (
     assert.ok(readFileSync('app/sitemap.ts', 'utf8').includes(`'${path}'`));
     assert.ok(readFileSync('components/games/game-icon.tsx', 'utf8').includes(`'${id}':`));
     assert.ok(!readFileSync('lib/adsense.ts', 'utf8').includes(path));
-    assert.equal(hub.split(`'${id}':`).length, 3, 'needs a colour and a preview'); assert.ok(hubPage.includes(`'${id}': '`));
+    assert.equal(hub.split(`'${id}':`).length, 3, 'needs a colour and a preview'); assert.match(hubPage, /game\.subjectId === 'logic'/);
     const page = readFileSync(`app${path}/page.tsx`, 'utf8'), game = readFileSync(`components/games/${id}-game.tsx`, 'utf8');
     const title = /title: '([^']+)'/.exec(page)[1], description = /description: '([^']+)'/.exec(page)[1];
     assert.ok(title.length <= 60, `title is ${title.length} characters`);

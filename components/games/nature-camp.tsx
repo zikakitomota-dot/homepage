@@ -15,7 +15,7 @@ import type { LivingId } from '@/lib/games/food-chains';
 import '@/components/games/kit/game-kit.css';
 import './nature-camp.css';
 
-export type CampGame = { slug: string; title: string; description: string; detail: string; route: string };
+export type CampGame = { slug: string; title: string; route: string };
 
 const art = { viewBox: '0 0 320 200', 'aria-hidden': true as const, focusable: 'false' as const };
 
@@ -171,8 +171,6 @@ export function NatureCamp({ games }: { games: readonly CampGame[] }) {
                 {stop && <span className="nc-art"><stop.Art on={stars > 0} /><span className="nc-place">{stars > 0 ? stop.woken : stop.place}</span></span>}
                 <span className="nc-sign">
                   <strong>{game.title}</strong>
-                  <span className="nc-desc">{game.description}</span>
-                  <span className="nc-small">{game.detail}</span>
                   <span className="nc-foot">
                     <span className="nc-go">Explore<ArrowRight aria-hidden="true" /></span>
                     {stars > 0 && specimen && <span className="nc-got"><Stars count={stars} label={`Finished, ${stars} of 3 stars`} /><Sticker colour={specimen.colour} label={`${specimen.name} specimen collected`}><specimen.Icon /></Sticker></span>}

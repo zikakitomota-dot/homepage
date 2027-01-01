@@ -83,17 +83,15 @@
 .sb-bay-phonics .sb-area{background:#1f4f8a}.sb-bay-actions .sb-area,.sb-bay-things .sb-area,.sb-bay-me .sb-area{background:#1d5c3a}
 .sb-books{display:grid;grid-template-columns:repeat(var(--sb-cols),minmax(0,1fr));flex:1;margin:0;padding:12px 7px 0;list-style:none;border-bottom:14px solid #a86c33;box-shadow:0 5px 0 #6e4119}
 .sb-books li{display:flex;min-width:0;padding:0 7px}
-.sb-vol{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:196px;padding:16px 10px 12px 20px;border-radius:5px 12px 0 0;background:linear-gradient(90deg,var(--sb-book) 0 10px,transparent 10px),#fffaf2;box-shadow:3px 0 0 rgba(27,42,58,.14);color:var(--gk-ink);text-align:center;text-decoration:none;transition:translate .15s}
+.sb-vol{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:150px;padding:16px 10px 12px 20px;border-radius:5px 12px 0 0;background:linear-gradient(90deg,var(--sb-book) 0 10px,transparent 10px),#fffaf2;box-shadow:3px 0 0 rgba(27,42,58,.14);color:var(--gk-ink);text-align:center;text-decoration:none;transition:translate .15s}
 .sb-vol:hover{translate:0 -4px}
 .sb-vol:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px}
-.sb-vol-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:2px dashed var(--sb-book);color:var(--sb-book)}
-.sb-vol-icon svg{width:26px;height:26px}
-.sb-vol strong{font:700 17px/1.15 var(--z-font-display),sans-serif;text-wrap:balance}
-.sb-vol-desc{font-size:14px;line-height:1.35;color:var(--gk-muted)}
+.sb-vol-icon{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;border:2px dashed var(--sb-book);color:var(--sb-book)}
+.sb-vol-icon svg{width:30px;height:30px}
+.sb-vol strong{font:700 18px/1.15 var(--z-font-display),sans-serif;text-wrap:balance}
 .sb-vol-state{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:4px;font-size:14px;font-weight:800}
 .sb-vol-state>svg{width:16px;height:16px}
 .sb-vol-done{background:linear-gradient(90deg,rgba(0,0,0,.45) 0 10px,rgba(0,0,0,.3) 10px),var(--sb-book);color:#fff}
-.sb-vol-done .sb-vol-desc{color:#fff}
 .sb-vol-done .sb-vol-icon{border:0;background:#fff}
 .sb-decor{align-items:flex-end;justify-content:center}
 .sb-decor svg{display:block;width:100%;max-width:150px;height:auto}

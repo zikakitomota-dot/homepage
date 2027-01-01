@@ -1,13 +1,13 @@
 // Sticker collection shared by every game world. One sticker per game, kept with its best star count.
 // Stored on this device only, with no names or personal details.
 
-export type GameWorld = 'english' | 'maths' | 'science' | 'geography' | 'logic' | 'life-skills';
+export type GameWorld = 'english' | 'maths' | 'science' | 'geography' | 'logic' | 'life-skills' | 'art-music';
 export type StickerRecord = { stars: number; plays: number };
 export type StickerBook = Partial<Record<GameWorld, Record<string, StickerRecord>>>;
 
 export const STICKER_KEY = 'zalea-game-stickers-v1';
 export const STICKER_EVENT = 'zalea-game-stickers-changed';
-const worlds: readonly GameWorld[] = ['english', 'maths', 'science', 'geography', 'logic', 'life-skills'];
+const worlds: readonly GameWorld[] = ['english', 'maths', 'science', 'geography', 'logic', 'life-skills', 'art-music'];
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 const storage = (): StorageLike | null => (typeof window === 'undefined' ? null : window.localStorage);

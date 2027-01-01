@@ -12,7 +12,7 @@ import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
 import '@/components/games/kit/game-kit.css';
 import './workshop.css';
 
-export type WorkshopGame = { slug: string; title: string; description: string; detail: string; route: string };
+export type WorkshopGame = { slug: string; title: string; route: string };
 
 /** One toy per game, with the colour of its card mark (white text on each is at least 5:1). */
 export const workshopToys: Record<string, { name: string; colour: string; mark: string }> = {
@@ -166,8 +166,6 @@ export function WorkshopHub({ games }: { games: readonly WorkshopGame[] }) {
               <span className="ws-game-text">
                 <span className="ws-kind">{toy?.name}</span>
                 <strong>{game.title}</strong>
-                <span className="ws-desc">{game.description}</span>
-                <span className="ws-desc">{game.detail}</span>
                 <span className="ws-go">{stars > 0 ? 'Build again' : 'Build it'}<ArrowRight aria-hidden="true" /></span>
               </span>
               <span className="ws-meta">{stars > 0 ? <Stars count={stars} /> : <span className="ws-new">New</span>}</span>

@@ -26,14 +26,6 @@ const pageJsonLd = {
   ],
 };
 
-const details: Record<string, string> = {
-  'continent-explorer': '42-question bank · 10 per journey · Free',
-  'ocean-explorer': '40-question bank · 10 per voyage · Free',
-  'flag-detective': '96-question bank · 54 flags · 10 per case · Free',
-  'flag-flash': 'New boards every time · Easy, Medium, Hard · Free',
-  'treasure-steps': 'New maps every time · Easy, Medium, Hard · Free',
-  'landmark-explorer': '60-question bank · 30 landmarks · 10 per journey · Free',
-};
 const games = gameRegistry.filter(game => game.subjectId === 'geography' && game.status === 'available');
 
 export default function GeographyGamesPage() {
@@ -42,7 +34,7 @@ export default function GeographyGamesPage() {
     <SubjectPage subject="geography" crumb="Geography" title="Geography Games for Young Explorers"
       intro={<p>Build world awareness one clear challenge at a time. Geography Level 1 introduces continents, oceans, countries and national flags through accessible activities and memorable visual clues. Made for beginners, about ages 6–9.</p>}
       gamesId="geography-level-one"
-      games={<WorldMapHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} />}>
+      games={<WorldMapHub games={games.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], route: game.route! }))} />}>
       <Fold title="What learners will practise">
         <SkillCards items={[
           { icon: Globe2, title: 'Recognise', text: 'Name the seven continents and five oceans, then notice their broad positions.' },

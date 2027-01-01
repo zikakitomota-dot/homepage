@@ -104,3 +104,13 @@ export function Bolt() {
     <rect x="19" y="32.5" width="6" height="4.5" rx="1" fill="#ffce00" />
   </svg>;
 }
+
+/** Pip the chameleon, the Art & Music guide. Pip can take the colour being painted. */
+export function Pip({ colour = '#35a08f' }: { colour?: string }) {
+  const line = { stroke: '#2b1420', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' } as const, tail = 'M20 38C6 36 2 50 11 53c8 2 11-8 4-9';
+  return <svg viewBox="0 0 72 66" aria-hidden="true"><g fill="none" {...line}>
+    <path d="M2 57h68" stroke="#8a5a1c" strokeWidth="7" /><path d={tail} strokeWidth="9" /><path d={tail} stroke={colour} strokeWidth="4.5" />
+    <path d="M24 42l-2 13M44 42l3 13" strokeWidth="10" /><path d="M24 42l-2 12M44 42l3 12" stroke={colour} strokeWidth="5" />
+    <path d="M14 40c0-18 14-26 28-24L48 3c8 3 14 9 16 17l5 6c-2 7-9 10-17 9-4 9-12 12-22 12-8 0-16-2-16-7z" fill={colour} /><circle cx="52" cy="20" r="8" fill="#fff" /><path d="M52 32c6 1 11-1 15-4" />
+  </g><circle cx="54" cy="20" r="3.4" fill="#2b1420" /><g fill="#fff3cf"><circle cx="27" cy="29" r="3" /><circle cx="36" cy="35" r="3" /><circle cx="38" cy="24" r="2.5" /></g></svg>;
+}

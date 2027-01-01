@@ -114,6 +114,9 @@
   .zv-tile, .zv-switch-button { transition: none; }
 }
 
+/* The seventh subject sits alone on its row, so it fills it. */
+@media (min-width: 561px) { .zv-panel-kid .zv-tile-wrap:last-child:nth-child(odd) { grid-column: 1 / -1; --zv-tilt: -.4deg; } }
+
 /* Kid tiles use the same subject colours as the subject pages (components/games/subject-page.css). */
 .zv-tile[data-subject] { --zv-on: #ffffff; }
 .zv-tile[data-subject='maths'], .zv-tile[data-subject='life-skills'] { --zv-on: #1a1a1a; }
@@ -123,12 +126,14 @@
 .zv-tile[data-subject='geography'] { --zv-a: #0061ef; --zv-b: #0a2a66; }
 .zv-tile[data-subject='logic'] { --zv-a: #6c2bd9; --zv-b: #3d1785; }
 .zv-tile[data-subject='life-skills'] { --zv-a: #ff7a1a; --zv-b: #1a1a1a; }
+.zv-tile[data-subject='art-music'] { --zv-a: #00797f; --zv-b: #f7c52b; }
 :root[data-theme='soft'] .zv-tile[data-subject='english'] { --zv-a: #b04656; --zv-b: #5e2430; }
 :root[data-theme='soft'] .zv-tile[data-subject='maths'] { --zv-a: #f2d16b; }
 :root[data-theme='soft'] .zv-tile[data-subject='science'] { --zv-a: #3f7d55; --zv-b: #1f402c; }
 :root[data-theme='soft'] .zv-tile[data-subject='geography'] { --zv-a: #3a66a8; --zv-b: #213f6e; }
 :root[data-theme='soft'] .zv-tile[data-subject='logic'] { --zv-a: #7352b0; --zv-b: #4a2f80; }
 :root[data-theme='soft'] .zv-tile[data-subject='life-skills'] { --zv-a: #f0a46e; }
+:root[data-theme='soft'] .zv-tile[data-subject='art-music'] { --zv-a: #2f7276; --zv-b: #f2d16b; }
 /* Night cards are dark, so the second colour uses a lighter tint instead of the deep cover colour. */
 :root[data-theme='night'] .zv-tile[data-subject='english'] { --zv-a: #b3122f; }
 :root[data-theme='night'] .zv-tile[data-subject='science'] { --zv-a: #00733a; --zv-b: #5fc98a; }

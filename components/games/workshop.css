@@ -121,7 +121,6 @@ a.ws-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .ws-mark{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;color:#fff;font:700 22px var(--z-font-display),sans-serif;outline:3px dashed rgba(255,255,255,.7);outline-offset:-7px}
 .ws-game-text{flex:1 1 0;display:flex;flex-direction:column;gap:3px}
 .ws-game strong{font:700 20px/1.15 var(--z-font-display),sans-serif}
-.ws-desc{font-size:14px;line-height:1.45;color:var(--gk-muted)}
 .ws-go{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-weight:800;font-size:15px}
 .ws-go svg{width:16px;height:16px}
 .ws-meta{flex:none;align-self:flex-start}

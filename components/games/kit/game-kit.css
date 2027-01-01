@@ -33,6 +33,13 @@
 .gk-town{--gk-bg:#fbf1e3;--gk-paper:#fffaf2;--gk-card:#fff;--gk-ink:#1b2a3a;--gk-muted:#55606b;--gk-line:#efdcc4;--gk-accent:#a3361a;--gk-accent-edge:#74240f;--gk-accent-ink:#fff;--gk-gold:#f4b63f;--gk-gold-edge:#b9861a;--gk-soft:#fff3e2;--gk-soft-edge:#e2c3a0;--gk-wood:#a8742a;--gk-wood-edge:#7d531c;--gk-focus:#1b2a3a}
 .gk-town .gk-top{position:relative;z-index:1;margin-bottom:12px;border-bottom:0;background:repeating-linear-gradient(90deg,var(--gk-accent) 0 26px,#8f2e15 26px 52px);color:#fff}
 .gk-town .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 13px 0,var(--gk-accent) 12px,transparent 12.5px) 0 0/52px 12px repeat-x,radial-gradient(circle at 39px 0,#8f2e15 12px,transparent 12.5px) 0 0/52px 12px repeat-x}
+/* Art & Music carousel: a raspberry awning with a gold scalloped edge over pink, white cards inside.
+   White on the awning 7.9:1, ink on pink 14:1, muted on white 8:1, ink on gold 10:1; fixed colours,
+   so they hold in the Bright, Soft and Night site themes alike. */
+.gk-carousel{--gk-bg:#fbdfe8;--gk-paper:#fff5f8;--gk-card:#fff;--gk-ink:#2b1420;--gk-muted:#5f4350;--gk-line:#ecc3d2;--gk-accent:#a3184a;--gk-accent-edge:#710c30;--gk-accent-ink:#fff;--gk-gold:#f7c52b;--gk-gold-edge:#b98a00;--gk-soft:#fff;--gk-soft-edge:#e0aabd;--gk-focus:#2b1420}
+.gk-carousel .gk-top{position:relative;z-index:1;border-bottom:0;background:repeating-linear-gradient(90deg,var(--gk-accent) 0 28px,#8c1340 28px 56px);color:#fff}
+.gk-carousel .gk-top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 14px 0,var(--gk-gold) 13px,transparent 13.5px) 0 0/28px 12px repeat-x}
+.gk-carousel :is(.pb-intro,.pb-play,.gk-center){padding-top:26px}
 /* Maths toy workshop: a yellow ruler bar over a grey pegboard wall, white workbench cards inside.
    Ink on the ruler 13:1, ink on the pegboard 14:1, muted on white 7.5:1, white on the dark accent 17:1;
    fixed colours, so they hold in the Bright, Soft and Night site themes alike. */

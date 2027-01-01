@@ -38,7 +38,7 @@ const pageJsonLd = {
 
 /** Every English game, in shelf order. */
 const stories = englishShelfOrder.flatMap((slug) => gameRegistry.filter((game) => game.gameId === slug))
-  .map((game) => ({ slug: game.gameId, title: game.title, shortDescription: game.gameId === 'word-bakery' ? 'Spell and read short words.' : game.description }));
+  .map((game) => ({ slug: game.gameId, title: game.title }));
 
 export default function EnglishGamesPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>

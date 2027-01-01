@@ -29,6 +29,7 @@ const subjectStyles = {
   science: { label: 'Science', colour: 'science' },
   geography: { label: 'Geography', colour: 'geography' },
   'life-skills': { label: 'Life Skills', colour: 'life-skills' },
+  'art-music': { label: 'Art & Music', colour: 'art-music' },
 } as const;
 
 const availableGames = gameRegistry.filter((game) => game.status === 'available' && game.route);

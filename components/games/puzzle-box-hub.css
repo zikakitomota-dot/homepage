@@ -16,8 +16,6 @@
 .pj-art>svg{display:block;width:100%;height:auto}
 .pj-new{position:absolute;left:8px;top:6px;z-index:1;padding:3px 11px;border-radius:99px;background:#f4b63f;color:var(--gk-ink);font-weight:800;font-size:14px;rotate:-5deg}
 .pj-piece strong{font:700 23px/1.15 var(--z-font-display),sans-serif;text-wrap:balance}
-.pj-desc{font-size:15px;line-height:1.45}
-.pj-small{font-size:14px;line-height:1.4}
 .pj-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 .pj-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--pj-colour);color:#fff;font-size:16px;font-weight:800}
 .pj-solved .pj-go{background:#fff;color:var(--gk-ink)}

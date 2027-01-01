@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = mkdtempSync(join(tmpdir(), 'zalea-level-games-'));
-const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'pack-the-school-bag', 'cross-the-road', 'float-or-sink', 'food-chains', 'share-it-out', 'times-table-parade', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
+const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'pack-the-school-bag', 'cross-the-road', 'float-or-sink', 'food-chains', 'share-it-out', 'times-table-parade', 'paint-pot', 'mirror-picture', 'copy-the-beat', 'bell-ladder', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
 const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', ...sources, '--rootDir', 'lib', '--module', 'commonjs', '--target', 'es2022', '--outDir', output, '--skipLibCheck'], { encoding: 'utf8' });
 if (compile.status !== 0) throw Error(compile.stdout + compile.stderr);
 const require = createRequire(import.meta.url);
@@ -372,6 +372,49 @@ test('Times Table Parade: every parade has equal rows, one right answer and an e
   }
 });
 
+test('Paint Pot: every colour can be made, looks different and explains a wrong mix', () => {
+  const p = load('paint-pot'), all = Object.values(p.mixes).flat(), none = { red: 0, yellow: 0, blue: 0, white: 0 };
+  const far = (a, b) => [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0);
+  for (const mix of all) {
+    const drops = p.paints.flatMap((paint) => Array(mix.parts[paint]).fill(paint)); assert.ok(drops.length >= 2 && drops.length * 2 <= p.POT_HOLDS, mix.name);
+    assert.match(p.stirred(mix.parts), /^#[0-9a-f]{6}$/); assert.deepEqual(p.checkMix(mix, p.countDrops(drops)), { result: 'right' }); assert.deepEqual(p.checkMix(mix, p.countDrops([...drops, ...drops])), { result: 'right' });
+    for (const other of all) if (other !== mix) { assert.ok(far(p.stirred(mix.parts), p.stirred(other.parts)) > 40, `${mix.name} and ${other.name}`); assert.notEqual(p.checkMix(mix, other.parts).result, 'right'); }
+  }
+  const [orange] = p.mixes.easy; assert.deepEqual(p.checkMix(orange, { ...none, red: 1, blue: 1 }), { result: 'extra', paint: 'blue' }); assert.deepEqual(p.checkMix(orange, { ...none, red: 2 }), { result: 'missing', paint: 'yellow' }); assert.deepEqual(p.checkMix(orange, { ...none, red: 2, yellow: 1 }), { result: 'amounts' });
+  for (const d of levels.logicDifficulties) { const made = p.createMixes(d, seeded(7)); assert.equal(made.length, 3); assert.equal(new Set(made.map((m) => m.name)).size, 3); }
+  assert.ok(p.mixes.hard.every((m) => !m.parts.white)); assert.ok(p.mixes.medium.every((m) => m.parts.white === 1));
+});
+
+test('Mirror Picture: the fold sits between the halves and only a true mirror is accepted', () => {
+  const m = load('mirror-picture');
+  for (const [d, list] of Object.entries(m.pictures)) for (const picture of list) {
+    const [wide, tall] = { easy: [3, 5], medium: [4, 5], hard: [4, 6] }[d]; assert.equal(picture.half.length, tall, picture.name);
+    for (const row of picture.half) { assert.equal(row.length, wide, picture.name); assert.ok(row.every((c) => m.pictureColours[c])); }
+    assert.ok(m.coloursIn(picture).length >= 1 && m.coloursIn(picture).length <= 4);
+    const right = picture.half.map((row) => [...row].reverse()); assert.deepEqual(m.mismatches(picture, right), [], picture.name);
+    assert.ok(m.mismatches(picture, picture.half).length > 0, `${picture.name}: copying without turning it round must not pass`); assert.ok(m.mismatches(picture, m.blankHalf(picture)).length >= 5);
+  }
+  for (const d of levels.logicDifficulties) { assert.equal(m.pictures[d].length, 5); assert.equal(new Set(m.createPictures(d, seeded(8)).map((p) => p.name)).size, 2); }
+});
+
+test('Copy the Beat: every beat starts with the drum, has a quiet beat and uses its sounds', () => {
+  const c = load('copy-the-beat'), random = seeded(9);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 300; i += 1) {
+    const beats = c.createBeats(d, random), { steps, sounds } = c.beatLevels[d]; assert.equal(new Set(beats.map(String)).size, 3);
+    for (const beat of beats) { assert.equal(beat.length, steps); assert.equal(beat[0], 1); assert.ok(beat.includes(0)); assert.equal(beat.includes(2), sounds === 2); assert.equal(c.firstDifference(beat, beat), -1); assert.equal(c.firstDifference(beat, beat.map(() => 0)), 0); }
+  }
+});
+
+test('Bell Ladder: bells start mixed up, go up in even steps and have one right order', () => {
+  const b = load('bell-ladder'), random = seeded(10);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const bells = b.createLadder(d, random), up = [...bells].sort((x, y) => x.place - y.place); assert.equal(bells.length, b.ladderLevels[d].bells);
+    assert.ok(bells.every((bell) => b.notes.includes(bell.hz))); assert.equal(new Set(bells.map((x) => x.colour)).size, bells.length); assert.deepEqual(bells.map((x) => x.id), bells.map((_, k) => k));
+    assert.equal(b.firstSlip(up), -1); assert.ok(b.firstSlip(bells) > 0, 'never already in order');
+    for (let k = 1; k < up.length; k += 1) assert.ok(b.wavesFor(up[k].hz) > b.wavesFor(up[k - 1].hz), 'the wavy lines must look different');
+  }
+});
+
 test('every game with something to drag keeps phones from ignoring the next tap', () => {
   const files = readdirSync('components', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx')).map((f) => f.replaceAll('\\', '/'));
   const drags = files.filter((f) => /onPointerMove=|'pointermove'/.test(read(`components/${f}`)));
@@ -395,13 +438,15 @@ test('the level games are listed as bonus games and wired in without adverts', (
   const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'],
     'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'],
     'addition-level-2': ['math', 'workshop'], 'subtraction-level-2': ['math', 'workshop'], 'money-match-level-2': ['life-skills', 'town'], 'pattern-detective-level-2': ['logic', 'puzzle-box-hub'],
-    'pack-the-school-bag': ['life-skills', 'town'], 'cross-the-road': ['life-skills', 'town'], 'float-or-sink': ['science', 'field-notebook'], 'food-chains': ['science', 'field-notebook'], 'share-it-out': ['math', 'workshop'], 'times-table-parade': ['math', 'workshop'] };
+    'pack-the-school-bag': ['life-skills', 'town'], 'cross-the-road': ['life-skills', 'town'], 'float-or-sink': ['science', 'field-notebook'], 'food-chains': ['science', 'field-notebook'], 'share-it-out': ['math', 'workshop'], 'times-table-parade': ['math', 'workshop'],
+    'paint-pot': ['art-music', 'carousel'], 'mirror-picture': ['art-music', 'carousel'], 'copy-the-beat': ['art-music', 'carousel'], 'bell-ladder': ['art-music', 'carousel'] };
   for (const [id, [folder, world]] of Object.entries(homes)) {
     const entry = gameRegistry.find((g) => g.gameId === id), path = `/games/${folder}/${id}`;
-    assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus, true);
+    assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus ?? false, folder !== 'art-music', 'Art & Music is a whole subject, so its games count for the Subject Explorer badge');
     assert.ok(read('app/sitemap.ts').includes(`'${path}'`)); assert.ok(read('components/games/game-icon.tsx').includes(`'${id}':`)); assert.ok(!read('lib/adsense.ts').includes(path));
     if (folder === 'english') assert.ok(load('storybook').englishShelfOrder.includes(id), 'needs a shelf');
-    else { assert.match(read(`components/games/${world}.tsx`), new RegExp(`'${id}': [{']`), 'needs a sticker'); assert.ok(read(`app/games/${folder}/page.tsx`).includes(`'${id}'`), 'needs a hub card'); }
+    else { assert.match(read(`components/games/${world}.tsx`), new RegExp(`'${id}': [{']`), 'needs a sticker'); assert.ok(read(`app/games/${folder}/page.tsx`).includes(folder === 'math' ? `'${id}'` : `game.subjectId === '${folder}'`), 'needs a hub card'); }
+    assert.doesNotMatch(read(`components/games/${world ?? 'story-library'}.tsx`), /\{game\.(description|detail|shortDescription)\}/, 'cards show only the picture, name and Play');
     const page = read(`app${path}/page.tsx`), game = read(`components/games/${id}-game.tsx`);
     const title = /title: '([^']+)'/.exec(page)[1], description = /description: '([^']+)'/.exec(page)[1];
     assert.ok(title.length <= 60, `title is ${title.length} characters`); assert.ok(description.length >= 70 && description.length <= 160, `description is ${description.length} characters`);

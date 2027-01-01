@@ -116,9 +116,9 @@ test('old exports merge without erasing either Logic game or original subjects',
   assert.deepEqual(j.parseLearningJourneyImport(j.exportLearningJourney(result)), result);
 });
 test('the Logic games remain intact with the sixth subject and registry-backed resources', () => {
-  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 73);
+  assert.equal(gameRegistry.filter(g => g.status === 'available').length, 77);
   assert.deepEqual(gameRegistry.filter(g => g.subjectId === 'logic').map(g => g.gameId), ['pattern-detective', 'pattern-detective-level-2', 'memory-match', 'car-park-escape', 'horse-hop', 'tangle-free', 'what-changed', 'secret-rule']);
-  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 125);
+  assert.deepEqual(validateResourceCatalogue(resourceCatalogue), []); assert.equal(resourceCatalogue.length, 129);
   for (const query of ['memory', 'matching', 'pairs', 'cards', 'recall']) assert.ok(searchResources(resourceCatalogue, { query, type: 'game', category: 'logic', sort: 'relevance' }).some(r => r.href === '/games/logic/memory-match'));
   assert.ok(existsSync('app/games/logic/memory-match/page.tsx')); assert.ok(readFileSync('app/sitemap.ts', 'utf8').includes("'/games/logic/memory-match'"));
   assert.ok(!readFileSync('lib/adsense.ts', 'utf8').includes('/games/logic'));

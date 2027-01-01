@@ -22,7 +22,6 @@
 .wm-strip-to{margin-left:auto}
 .wm-main{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
 .wm-main strong{font:700 22px/1.15 var(--z-font-display),sans-serif}
-.wm-desc{font-size:15px;line-height:1.4}
 .wm-small{font-size:14px;line-height:1.4;color:var(--gk-muted)}
 .wm-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;font-size:16px;font-weight:800;color:var(--wm-colour)}
 .wm-go svg{width:18px;height:18px}

@@ -14,6 +14,7 @@ const areas = {
   science: { name: 'Science', path: '/games/science', kicker: 'Free Science Game', tone: 'science', band: 'border-[#d8decf] bg-[#edf3e7]', ink: 'text-sage-foreground', stage: 'bg-[#f1f6ed]' },
   geography: { name: 'Geography', path: '/games/geography', kicker: 'Free Geography Game', tone: 'geography', band: 'border-sky-100 bg-sky-50/60', ink: 'text-sky-800', stage: 'bg-sky-50/30' },
   'life-skills': { name: 'Life Skills', path: '/games/life-skills', kicker: 'Free Life Skills Game', tone: 'life-skills', band: 'border-orange-200 bg-orange-50/60', ink: 'text-orange-800', stage: 'bg-orange-50/30' },
+  'art-music': { name: 'Art & Music', path: '/games/art-music', kicker: 'Free Art & Music Game', tone: 'art-music', band: 'border-teal-100 bg-teal-50/60', ink: 'text-teal-800', stage: 'bg-teal-50/30' },
 } satisfies Record<string, Area>;
 
 export function LevelGamePage({ area = 'logic', title, path, kind, intro, teaches, help, note, children }: { area?: keyof typeof areas; title: string; path: string; kind: string; intro: string; teaches: readonly string[]; help: readonly (readonly [string, string])[]; note: string; children: ReactNode }) {

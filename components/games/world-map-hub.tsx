@@ -11,7 +11,7 @@ import { useEarnedStars } from '@/hooks/use-earned-stars';
 import '@/components/games/kit/game-kit.css';
 import './world-map-hub.css';
 
-export type TripGame = { slug: string; title: string; description: string; detail: string; route: string };
+export type TripGame = { slug: string; title: string; route: string };
 
 /** Where each pin stands on the 864 × 360 map: North America, the South Atlantic, Southeast Asia, western Europe, Australia and Madagascar. */
 const pins: Record<string, { x: number; y: number }> = {
@@ -57,8 +57,6 @@ export function WorldMapHub({ games }: { games: readonly TripGame[] }) {
               <span className="wm-strip"><Plane aria-hidden="true" />Trip {index + 1}<span className="wm-strip-to">{stamp?.name}</span></span>
               <span className="wm-main">
                 <strong>{game.title}</strong>
-                <span className="wm-desc">{game.description}</span>
-                <span className="wm-small">{game.detail}</span>
                 <span className="wm-go">Travel<ArrowRight aria-hidden="true" /></span>
               </span>
               <span className="wm-stub">

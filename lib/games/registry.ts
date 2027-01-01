@@ -1,7 +1,7 @@
 export type GameStatus = 'available' | 'coming-soon' | 'planned';
 
 export type GameRegistryEntry = {
-  subjectId: 'english' | 'mathematics' | 'science' | 'geography' | 'logic' | 'life-skills';
+  subjectId: 'english' | 'mathematics' | 'science' | 'geography' | 'logic' | 'life-skills' | 'art-music';
   subjectName: string;
   gameId: string;
   title: string;
@@ -92,9 +92,13 @@ export const gameRegistry: readonly GameRegistryEntry[] = [
   { subjectId: 'life-skills', subjectName: 'Life Skills', gameId: 'ten-second-bell', title: 'Ten-Second Bell', level: 1, description: 'Count in your head and ring the bell at the right time.', route: '/games/life-skills/ten-second-bell', status: 'available', displayOrder: 5, isNew: true, bonus: true, icon: '🔔', searchKeywords: ['time', 'seconds', 'counting', 'estimating', 'clock', 'patience'] },
   { subjectId: 'life-skills', subjectName: 'Life Skills', gameId: 'pack-the-school-bag', title: 'Pack the School Bag', level: 1, description: 'Pack what today needs and leave the rest at home.', route: '/games/life-skills/pack-the-school-bag', status: 'available', displayOrder: 7, isNew: true, bonus: true, icon: '🎒', searchKeywords: ['school', 'bag', 'packing', 'list', 'planning', 'getting ready', 'independence'] },
   { subjectId: 'life-skills', subjectName: 'Life Skills', gameId: 'cross-the-road', title: 'Cross the Road', level: 1, description: 'Stop, look both ways and wait until it is safe to walk.', route: '/games/life-skills/cross-the-road', status: 'available', displayOrder: 8, isNew: true, bonus: true, icon: '🚸', searchKeywords: ['road safety', 'zebra crossing', 'traffic lights', 'green man', 'cars', 'safety'] },
+  { subjectId: 'art-music', subjectName: 'Art & Music', gameId: 'paint-pot', title: 'Paint Pot', level: 1, description: 'Mix paint to make new colours.', route: '/games/art-music/paint-pot', status: 'available', displayOrder: 1, isNew: true, icon: '🎨', searchKeywords: ['art', 'colours', 'mixing', 'paint', 'primary colours'] },
+  { subjectId: 'art-music', subjectName: 'Art & Music', gameId: 'mirror-picture', title: 'Mirror Picture', level: 1, description: 'Paint the other half so both sides match.', route: '/games/art-music/mirror-picture', status: 'available', displayOrder: 2, isNew: true, icon: '🦋', searchKeywords: ['art', 'symmetry', 'painting', 'drawing', 'pictures'] },
+  { subjectId: 'art-music', subjectName: 'Art & Music', gameId: 'copy-the-beat', title: 'Copy the Beat', level: 1, description: 'Listen to a beat, then make it too.', route: '/games/art-music/copy-the-beat', status: 'available', displayOrder: 3, isNew: true, icon: '🥁', searchKeywords: ['music', 'rhythm', 'drum', 'listening'] },
+  { subjectId: 'art-music', subjectName: 'Art & Music', gameId: 'bell-ladder', title: 'Bell Ladder', level: 1, description: 'Hang bells from low sounds to high ones.', route: '/games/art-music/bell-ladder', status: 'available', displayOrder: 4, isNew: true, icon: '🔔', searchKeywords: ['music', 'high and low', 'pitch', 'sounds', 'listening'] },
 ];
 
-export const subjectOrder = ['english', 'mathematics', 'science', 'geography', 'logic', 'life-skills'] as const;
+export const subjectOrder = ['english', 'mathematics', 'science', 'geography', 'logic', 'life-skills', 'art-music'] as const;
 
 export function getRoadmapBySubject() {
   return subjectOrder.map((subjectId) => ({

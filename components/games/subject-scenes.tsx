@@ -1,6 +1,7 @@
 // The picture on top of each subject card on /games: a peek into that subject's world, with its guide
 // waving from inside. Drawn by us in plain SVG. Moving parts are named in subject-scenes.css.
 import type { ReactNode } from 'react';
+import { CarouselRide } from '@/components/games/carousel-art';
 import type { GameWorld } from '@/lib/games/stickers';
 import './subject-scenes.css';
 
@@ -172,10 +173,21 @@ function Town() {
   </>;
 }
 
-const scenes: Record<GameWorld, () => ReactNode> = { english: Library, maths: Workshop, science: Camp, geography: World, logic: PuzzleBox, 'life-skills': Town };
+function Carousel() {
+  return <>
+    <rect width="480" height="210" fill="#bfe6e2" />
+    <g fill="#fff" className="sc-drift"><path d={cloud} transform="translate(16 46)" /><path d={cloud} transform="translate(376 38)" /></g>
+    <path d="M0 158q60-34 130-10t150-6 200 2v66H0z" fill="#58ab7b" /><path d="M0 186q120-14 240-4t240-2v30H0z" fill="#3f8f63" />
+    <g transform="translate(89 38) scale(.42)"><CarouselRide painted={() => true} move="sc-hop" /></g>
+    <g className="sc-float" fill="#a3184a"><path d="M36 96V68l20-5v28" fill="none" stroke="#a3184a" strokeWidth="5" strokeLinejoin="round" /><ellipse cx="30" cy="97" rx="8" ry="6" /><ellipse cx="50" cy="92" rx="8" ry="6" /></g>
+    <g className="sc-float sc-b" fill="#0d6468"><path d="M440 108V74l12 10" fill="none" stroke="#0d6468" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><ellipse cx="433" cy="109" rx="9" ry="7" /></g>
+  </>;
+}
+
+const scenes: Record<GameWorld, () => ReactNode> = { english: Library, maths: Workshop, science: Camp, geography: World, logic: PuzzleBox, 'life-skills': Town, 'art-music': Carousel };
 
 /** Where the near-square crop starts for the small tiles in the Games app, so each keeps its guide or landmark. */
-const cropFrom: Record<GameWorld, number> = { english: 98, maths: 156, science: 132, geography: 16, logic: 95, 'life-skills': 56 };
+const cropFrom: Record<GameWorld, number> = { english: 98, maths: 156, science: 132, geography: 16, logic: 95, 'life-skills': 56, 'art-music': 95 };
 
 export function SubjectScene({ world, small = false }: { world: GameWorld; small?: boolean }) {
   const Scene = scenes[world];

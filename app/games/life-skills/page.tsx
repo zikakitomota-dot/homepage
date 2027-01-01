@@ -16,16 +16,6 @@ export const metadata = createEducationalMetadata({
 const games = gameRegistry.filter(game => game.subjectId === 'life-skills');
 const available = games.filter(game => game.status === 'available');
 const planned = games.filter(game => game.status === 'planned');
-const details: Record<string, string> = {
-  'money-match-level-2': 'New customers every time · MYR and USD · Easy, Medium, Hard · Free',
-  'pack-the-school-bag': 'New mornings every time · Easy, Medium, Hard · Free',
-  'cross-the-road': '3 roads a game · Easy, Medium, Hard · No timer · Free',
-  'time-detective': '60 reviewed time challenges · 10 per session · No timer · Free',
-  'daily-routine-builder': 'Morning, after school or bedtime · 6 jobs, then your own plan · No timer · Free',
-  'ten-second-bell': '3 goes a game · Easy, Medium, Hard · Free',
-  'needs-vs-wants': '5 market days, picked from 9 · No timer · Free',
-  'money-match': '80 validated challenges per currency · MYR and USD · 10 per session · No timer · Free',
-};
 
 export default function LifeSkillsPage() {
   return <div className="min-h-screen bg-background"><SiteHeader /><main>
@@ -33,7 +23,7 @@ export default function LifeSkillsPage() {
     <SubjectPage subject="life-skills" crumb="Life Skills" title="Life Skills Games"
       intro={<p>Practise useful everyday skills through interactive challenges about time, money, routines and making decisions.</p>}
       gamesId="life-skills-ready"
-      games={<TownHub games={available.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], description: game.description, detail: details[game.gameId] ?? 'No timer · Free', route: game.route! }))} planned={planned.map(game => ({ slug: game.gameId, title: game.title }))} />}>
+      games={<TownHub games={available.map(game => ({ slug: game.gameId, title: game.title.split(' —')[0], route: game.route! }))} planned={planned.map(game => ({ slug: game.gameId, title: game.title }))} />}>
       <Fold title="Practise, explain, use it again">
         <p>Life Skills games use clear examples without suggesting that every family, school or community follows the same routine. Learners can take their time, read the feedback, and connect the skill to a situation that is familiar to them.</p>
         <SubjectLinks links={[{ href: '/games/math', label: 'Explore Mathematics Games' }]} />

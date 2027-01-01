@@ -10,7 +10,7 @@ import './games-play.css';
 // The website's own /games page stays the public, searchable hub.
 export const metadata: Metadata = {
   title: { absolute: 'Zalea Games' },
-  description: 'Pick a subject and play: English, Maths, Science, Geography, Logic and Life Skills games, plus the Malaysia curriculum.',
+  description: 'Pick a subject and play: English, Maths, Science, Geography, Logic, Life Skills and Art & Music games, plus the Malaysia curriculum.',
   robots: { index: false, follow: true },
   alternates: { canonical: '/games' },
 };
@@ -22,6 +22,7 @@ const subjects = [
   { subject: 'geography', href: '/games/geography', title: 'Geography', text: 'Continents, flags and oceans' },
   { subject: 'logic', href: '/games/logic', title: 'Logic', text: 'Patterns and brain puzzles' },
   { subject: 'life-skills', href: '/games/life-skills', title: 'Life Skills', text: 'Time, money and routines' },
+  { subject: 'art-music', href: '/games/art-music', title: 'Art & Music', text: 'Colours, pictures and beats' },
 ] as const;
 
 export default function GamesAppHome() {

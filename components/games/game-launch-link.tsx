@@ -9,6 +9,7 @@ const categoryColors = {
   geography: 'bg-sky-700 hover:bg-sky-800 focus-visible:ring-sky-700',
   logic: 'bg-purple-800 hover:bg-purple-900 focus-visible:ring-purple-800',
   'life-skills': 'bg-orange-800 hover:bg-orange-900 focus-visible:ring-orange-800',
+  'art-music': 'bg-teal-800 hover:bg-teal-900 focus-visible:ring-teal-800',
 } as const;
 
 type Props = ComponentProps<typeof Link> & { subject: keyof typeof categoryColors };

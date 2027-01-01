@@ -115,7 +115,6 @@ a.tw-link:focus-visible{outline:3px solid var(--gk-focus);outline-offset:2px;bor
 .tw-place>span:not(.gk-sticker):not(.tw-meta){flex:1 1 0;display:flex;flex-direction:column;gap:3px}
 .tw-place strong{font:700 20px/1.15 var(--z-font-display),sans-serif}
 .tw-place-where{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gk-accent)}
-.tw-desc{font-size:14px;line-height:1.45;color:var(--gk-muted)}
 .tw-visit{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-weight:800;font-size:15px;color:var(--gk-accent)}
 .tw-visit svg{width:16px;height:16px}
 .tw-meta{flex:none;align-self:flex-start}

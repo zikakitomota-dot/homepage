@@ -15,8 +15,6 @@
 .nc-row:nth-child(even) .nc-art{order:2}
 .nc-row:nth-child(even) .nc-sign{margin:0 -28px 0 0}
 .nc-sign strong{font:700 24px/1.15 var(--z-font-display),sans-serif}
-.nc-desc{font-size:16px;line-height:1.45}
-.nc-small{font-size:14px;line-height:1.4}
 .nc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .nc-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:99px;background:#ffd75e;color:#1f2a22;font-size:16px;font-weight:800}
 .nc-go svg{width:18px;height:18px}

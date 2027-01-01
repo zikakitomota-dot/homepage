@@ -13,7 +13,7 @@ import { FoodArt, MonsterArt } from './secret-rule-art';
 import '@/components/games/kit/game-kit.css';
 import './puzzle-box-hub.css';
 
-export type PuzzleBoxGame = { slug: string; title: string; description: string; detail: string; route: string; isNew?: boolean };
+export type PuzzleBoxGame = { slug: string; title: string; route: string; isNew?: boolean };
 
 // One colour per puzzle, matching the sticker each game gives on its results screen.
 export const logicStickerColours: Record<string, string> = { 'pattern-detective': '#b5462a', 'memory-match': '#1f6f8b', 'car-park-escape': '#6b3fa0', 'horse-hop': '#2f7d3c', 'tangle-free': '#c23c27', 'what-changed': '#a8327a', 'secret-rule': '#1d6b5c', 'pattern-detective-level-2': '#8a5300' };
@@ -88,8 +88,6 @@ export function PuzzleBoxHub({ games }: { games: readonly PuzzleBoxGame[] }) {
               {game.isNew && stars === 0 && <span className="pj-new">New</span>}
               <span className="pj-art">{previews[game.slug]}</span>
               <strong>{game.title}</strong>
-              <span className="pj-desc">{game.description}</span>
-              <span className="pj-small">{game.detail}</span>
               <span className="pj-foot"><span className="pj-go">Solve<ArrowRight aria-hidden="true" /></span>{stars > 0 && <Stars count={stars} label={`Solved, ${stars} of 3 stars`} />}</span>
             </Link>
           </li>;

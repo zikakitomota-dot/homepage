@@ -19,6 +19,7 @@ const sections: ReadonlyArray<[prefix: string, share: ShareImage]> = [
   ['/games/geography', image('games-geography', 'Free Geography games for kids from Zalea Studio')],
   ['/games/logic', image('games-logic', 'Free logic and brain games for kids from Zalea Studio')],
   ['/games/life-skills', image('games-life-skills', 'Free life skills games for kids from Zalea Studio')],
+  ['/games/art-music', image('games-art-music', 'Free art and music games for kids from Zalea Studio')],
   ['/games', image('games', 'Free learning games for kids from Zalea Studio')],
   ['/finance', image('finance', 'Free everyday money calculators from Zalea Studio')],
   ['/work-time', image('work-time', 'Free work and time calculators from Zalea Studio')],

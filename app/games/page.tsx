@@ -13,7 +13,7 @@ import '@/components/games/subject-page.css';
 
 export const metadata = createEducationalMetadata({
   title: 'Free Learning Games for Kids | Zalea Studio',
-  description: 'Choose a free English, Math, Science, Geography, Logic or Life Skills game by subject and the clues a learner is ready to use. No login required.',
+  description: 'Choose a free English, Math, Science, Geography, Logic, Life Skills or Art and Music game by subject. Practise with clear clues. No login required.',
   path: '/games',
 });
 
@@ -24,6 +24,7 @@ const subjects = [
   { subject: 'geography', launch: 'geography', href: '/games/geography', title: 'Geography Games', text: 'Continents, flags and oceans', cta: 'Play Geography' },
   { subject: 'logic', launch: 'logic', href: '/games/logic', title: 'Logic & Brain Games', text: 'Patterns and brain puzzles', cta: 'Play Logic' },
   { subject: 'life-skills', launch: 'life-skills', href: '/games/life-skills', title: 'Life Skills Games', text: 'Time, money and routines', cta: 'Play Life Skills' },
+  { subject: 'art-music', launch: 'art-music', href: '/games/art-music', title: 'Art & Music Games', text: 'Colours, pictures and beats', cta: 'Play Art & Music' },
 ] as const;
 
 const more = [

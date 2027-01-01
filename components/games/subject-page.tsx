@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { Fold, GoodToKnow } from '@/components/good-to-know';
 import './subject-page.css';
 
-export type SubjectKey = 'english' | 'maths' | 'science' | 'geography' | 'logic' | 'life-skills';
+export type SubjectKey = 'english' | 'maths' | 'science' | 'geography' | 'logic' | 'life-skills' | 'art-music';
 
 export function SubjectPage({ subject, crumb, title, intro, gamesId, games, children }: {
   subject: SubjectKey;

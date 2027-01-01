@@ -11,7 +11,7 @@ import { STICKER_EVENT, readStickerBook } from '@/lib/games/stickers';
 import '@/components/games/kit/game-kit.css';
 import './town.css';
 
-export type TownGame = { slug: string; title: string; description: string; detail: string; route: string };
+export type TownGame = { slug: string; title: string; route: string };
 export type TownPlanned = { slug: string; title: string };
 
 /** One building per game; the sticker each game gives on its results screen uses the same colour and icon. */
@@ -166,8 +166,6 @@ export function TownHub({ games, planned }: { games: readonly TownGame[]; planne
             <span>
               <span className="tw-place-where">{place?.name}</span>
               <strong>{game.title}</strong>
-              <span className="tw-desc">{game.description}</span>
-              <span className="tw-desc">{game.detail}</span>
               <span className="tw-visit">Visit<ArrowRight aria-hidden="true" /></span>
             </span>
             <span className="tw-meta">{stars > 0 ? <Stars count={stars} /> : <span className="tw-new">New</span>}</span>

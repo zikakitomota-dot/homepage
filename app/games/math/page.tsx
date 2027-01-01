@@ -13,17 +13,17 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [
 ] };
 
 const workshopGames = [
-  { slug: 'addition-level-1', title: 'Addition Level 1', description: 'Join quantities and solve addition within 10 and 20.', detail: '10 questions per round · No timer · Free', route: '/games/math/addition-level-1' },
-  { slug: 'addition-level-2', title: 'Addition Level 2', description: 'Add bigger numbers with blocks, and swap ten ones for one ten.', detail: 'New sums every time · Easy, Medium, Hard · Free', route: '/games/math/addition-level-2' },
-  { slug: 'subtraction-level-1', title: 'Subtraction Adventure', description: 'Take objects away, find missing numbers and move backwards on number lines.', detail: '60-question bank · No timer · Free', route: '/games/math/subtraction-level-1' },
-  { slug: 'subtraction-level-2', title: 'Subtraction Level 2', description: 'Take away bigger numbers with blocks, and open a ten when the ones run out.', detail: 'New sums every time · Easy, Medium, Hard · Free', route: '/games/math/subtraction-level-2' },
-  { slug: 'number-sense', title: 'Number Sense', description: 'Compare and order quantities, fill counting gaps and explore number lines from 0 to 20.', detail: '80 challenges per mode · No timer · Free', route: '/games/math/number-sense' },
-  { slug: 'shapes-and-geometry', title: 'Shapes & Geometry', description: 'Name 2D shapes, count sides and corners, match objects and find simple symmetry.', detail: '60-question bank · No timer · Free', route: '/games/math/shapes-and-geometry' },
-  { slug: 'hidden-blocks', title: 'Hidden Blocks', description: 'Count every block in the pile, even the ones you cannot see.', detail: 'New piles every time · Easy, Medium, Hard · Free', route: '/games/math/hidden-blocks' },
-  { slug: 'make-the-number', title: 'Make the Number', description: 'Join number tiles with plus and minus to make the target.', detail: 'New numbers every time · Easy, Medium, Hard · Free', route: '/games/math/make-the-number' },
-  { slug: 'share-it-out', title: 'Share It Out', description: 'Share treats so every friend gets the same.', detail: 'New shares every time · Easy, Medium, Hard · Free', route: '/games/math/share-it-out' },
-  { slug: 'times-table-parade', title: 'Times Table Parade', description: 'March robots out in rows to see how times tables work.', detail: 'New parades every time · Easy, Medium, Hard · Free', route: '/games/math/times-table-parade' },
-  { slug: 'pizza-party', title: 'Pizza Party', description: 'Cut a pizza into fair shares and fill orders for halves, thirds and quarters.', detail: 'New orders every time · Easy, Medium, Hard · Free', route: '/games/math/pizza-party' },
+  { slug: 'addition-level-1', title: 'Addition Level 1', route: '/games/math/addition-level-1' },
+  { slug: 'addition-level-2', title: 'Addition Level 2', route: '/games/math/addition-level-2' },
+  { slug: 'subtraction-level-1', title: 'Subtraction Adventure', route: '/games/math/subtraction-level-1' },
+  { slug: 'subtraction-level-2', title: 'Subtraction Level 2', route: '/games/math/subtraction-level-2' },
+  { slug: 'number-sense', title: 'Number Sense', route: '/games/math/number-sense' },
+  { slug: 'shapes-and-geometry', title: 'Shapes & Geometry', route: '/games/math/shapes-and-geometry' },
+  { slug: 'hidden-blocks', title: 'Hidden Blocks', route: '/games/math/hidden-blocks' },
+  { slug: 'make-the-number', title: 'Make the Number', route: '/games/math/make-the-number' },
+  { slug: 'share-it-out', title: 'Share It Out', route: '/games/math/share-it-out' },
+  { slug: 'times-table-parade', title: 'Times Table Parade', route: '/games/math/times-table-parade' },
+  { slug: 'pizza-party', title: 'Pizza Party', route: '/games/math/pizza-party' },
 ];
 
 export default function MathematicsGamesPage() {
