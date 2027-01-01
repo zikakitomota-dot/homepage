@@ -24,6 +24,8 @@ export const workshopToys: Record<string, { name: string; colour: string; mark: 
   'make-the-number': { name: 'Rocket', colour: '#1f6f8b', mark: '=' },
   'pizza-party': { name: 'Toy pizza', colour: '#a8327a', mark: '½' },
   'addition-level-2': { name: 'Toy castle', colour: '#a3361a', mark: '10' },
+  'share-it-out': { name: 'Tea set', colour: '#7a4aa0', mark: '÷' },
+  'times-table-parade': { name: 'Toy robot', colour: '#2f5ea8', mark: '×' },
   'subtraction-level-2': { name: 'Toy boat', colour: '#155e63', mark: '−10' },
 };
 
@@ -70,6 +72,18 @@ export function ToyArt({ slug, built, size = 112 }: { slug: string; built: boole
     return built
       ? <svg {...props}><path d="M60 8v72" stroke="#7d531c" strokeWidth="5" /><path d="M56 14v58H20z" fill="#ffce00" stroke="#1a1a1a" strokeWidth="2" /><path d="M64 24v48h36z" fill="#2f80ed" /><path d={hull} fill="#e8503a" /><path d="M10 80h100l-5 9H15z" fill="#fff" stroke="#1a1a1a" strokeWidth="1.5" /><g fill="#1a1a1a"><circle cx="42" cy="99" r="4" /><circle cx="60" cy="99" r="4" /><circle cx="78" cy="99" r="4" /></g></svg>
       : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={hull} /><path d={sails} /></g><path d="M60 8v72M15 89h90" {...line} /></svg>;
+  }
+  if (slug === 'share-it-out') {
+    const pot = 'M28 56c0-20 50-20 50 0 8 26-4 40-25 40S20 82 28 56z', spout = 'M76 64c12 0 10-18 24-20-2 20-6 34-24 38', handle = 'M29 60C8 54 8 88 30 84', cup = 'M78 88h32c0 14-5 22-16 22S78 102 78 88z';
+    return built
+      ? <svg {...props}><path d={handle} fill="none" stroke="#7a4aa0" strokeWidth="8" /><path d={spout} fill="#7a4aa0" /><path d={pot} fill="#b184d6" stroke="#1a1a1a" strokeWidth="2" /><path d="M30 50c6-16 40-16 46 0z" fill="#7a4aa0" /><circle cx="53" cy="33" r="7" fill="#ffce00" stroke="#1a1a1a" strokeWidth="2" /><g fill="#fff"><circle cx="40" cy="70" r="6" /><circle cx="60" cy="66" r="6" /><circle cx="52" cy="84" r="6" /></g><path d={cup} fill="#ffce00" stroke="#1a1a1a" strokeWidth="2" /><path d="M8 112h104" stroke="#e8503a" strokeWidth="6" strokeLinecap="round" /></svg>
+      : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><path d={pot} /><path d={cup} /></g><g {...line}><path d={spout} /><path d={handle} /><circle cx="53" cy="33" r="7" /></g></svg>;
+  }
+  if (slug === 'times-table-parade') {
+    const legs = 'M42 96v16M78 96v16', arms = 'M32 70 16 84M88 70l16-16';
+    return built
+      ? <svg {...props}><path d="M60 22V10" stroke="#1a1a1a" strokeWidth="4" /><circle cx="60" cy="8" r="6" fill="#e8503a" stroke="#1a1a1a" strokeWidth="2" /><path d={legs} stroke="#1a1a1a" strokeWidth="11" strokeLinecap="round" /><path d={arms} stroke="#55606b" strokeWidth="10" strokeLinecap="round" /><rect x="30" y="22" width="60" height="36" rx="9" fill="#2f80ed" stroke="#1a1a1a" strokeWidth="2.5" /><circle cx="47" cy="38" r="7" fill="#fff" /><circle cx="73" cy="38" r="7" fill="#fff" /><circle cx="47" cy="38" r="3" fill="#1a1a1a" /><circle cx="73" cy="38" r="3" fill="#1a1a1a" /><path d="M50 50h20" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><rect x="34" y="62" width="52" height="36" rx="6" fill="#ffce00" stroke="#1a1a1a" strokeWidth="2.5" /><path d="m52 72 16 16M68 72 52 88" stroke="#1a1a1a" strokeWidth="5" strokeLinecap="round" /></svg>
+      : <svg {...props}><g {...line} strokeWidth="3" strokeDasharray="6 5"><rect x="30" y="22" width="60" height="36" rx="9" /><rect x="34" y="62" width="52" height="36" rx="6" /></g><g {...line}><path d={legs} /><path d={arms} /><path d="M60 22V10" /><circle cx="47" cy="38" r="7" /><circle cx="73" cy="38" r="7" /></g></svg>;
   }
   if (slug === 'pizza-party') {
     // Six slices on a wooden board, with one pulled out.

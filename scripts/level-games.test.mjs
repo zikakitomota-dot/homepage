@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const output = mkdtempSync(join(tmpdir(), 'zalea-level-games-'));
-const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'pack-the-school-bag', 'cross-the-road', 'float-or-sink', 'food-chains', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
+const sources = ['hidden-blocks', 'make-the-number', 'weigh-it-up', 'ten-second-bell', 'flag-flash', 'letter-ladder', 'pizza-party', 'mirror-maze', 'treasure-steps', 'secret-rule', 'tens-and-ones', 'money-match', 'money-level-two', 'pattern-level-two', 'pack-the-school-bag', 'cross-the-road', 'float-or-sink', 'food-chains', 'share-it-out', 'times-table-parade', 'storybook', 'registry'].map((name) => `lib/games/${name}.ts`);
 const compile = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', ...sources, '--rootDir', 'lib', '--module', 'commonjs', '--target', 'es2022', '--outDir', output, '--skipLibCheck'], { encoding: 'utf8' });
 if (compile.status !== 0) throw Error(compile.stdout + compile.stderr);
 const require = createRequire(import.meta.url);
@@ -343,6 +343,35 @@ test('Food Chains: every answer is a true chain that starts with a plant, and wr
   }
 });
 
+test('Share It Out: every share is fair, and what is left over can never go round again', () => {
+  const s = load('share-it-out'), random = seeded(41);
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const shares = s.createShares(d, random); assert.equal(shares.length, 3); assert.equal(new Set(shares.map((x) => x.treat)).size, 3);
+    for (const share of shares) {
+      const { friends, each, left, total, choices } = share;
+      assert.equal(total, friends * each + left); assert.ok(left < friends); assert.equal(left > 0, d === 'hard'); assert.ok(total <= (d === 'easy' ? 12 : 20));
+      assert.equal(choices.length, 4); assert.equal(new Set(choices).size, 4); assert.ok(choices.includes(each) && choices.every((n) => n > 0));
+      let plates = Array(friends).fill(0); assert.equal(s.checkShares(share, plates), 'more');
+      for (let n = 0; n < friends * each; n += 1) { const to = s.nextPlate(plates); plates = plates.map((x, k) => x + (k === to ? 1 : 0)); if (n < friends * each - 1) assert.notEqual(s.checkShares(share, plates), 'fair'); }
+      assert.ok(plates.every((n) => n === each)); assert.equal(s.checkShares(share, plates), 'fair'); assert.equal(s.inPile(share, plates), left);
+      assert.equal(s.checkShares(share, [each + 1, ...plates.slice(1)]), 'uneven');
+    }
+  }
+});
+
+test('Times Table Parade: every parade has equal rows, one right answer and an easier split on Hard', () => {
+  const p = load('times-table-parade'), random = seeded(42), allowed = { easy: [2, 5, 10], medium: [3, 4, 6], hard: [6, 7, 8, 9] };
+  for (const d of levels.logicDifficulties) for (let i = 0; i < 400; i += 1) {
+    const parades = p.createParades(d, random); assert.equal(parades.length, 4); assert.equal(new Set(parades.map((x) => x.total)).size, 4);
+    for (const { rows, of, total, rowSizes, choices } of parades) {
+      assert.ok(allowed[d].includes(of)); assert.equal(total, rows * of); assert.equal(p.countByRows(of, rows).at(-1), total); assert.ok(of <= 10 && rows <= 9);
+      assert.equal(choices.length, 4); assert.equal(new Set(choices).size, 4); assert.ok(choices.includes(total) && choices.every((n) => n > 0));
+      assert.ok(rowSizes.includes(of)); assert.equal(new Set(rowSizes).size, d === 'medium' ? 2 : 1);
+      if (d === 'hard') assert.ok(p.BEST_CUT < rows && p.easyPart(p.BEST_CUT));
+    }
+  }
+});
+
 test('every game with something to drag keeps phones from ignoring the next tap', () => {
   const files = readdirSync('components', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx')).map((f) => f.replaceAll('\\', '/'));
   const drags = files.filter((f) => /onPointerMove=|'pointermove'/.test(read(`components/${f}`)));
@@ -366,7 +395,7 @@ test('the level games are listed as bonus games and wired in without adverts', (
   const homes = { 'hidden-blocks': ['math', 'workshop'], 'make-the-number': ['math', 'workshop'], 'weigh-it-up': ['science', 'field-notebook'], 'ten-second-bell': ['life-skills', 'town'], 'flag-flash': ['geography', 'passport'],
     'letter-ladder': ['english'], 'pizza-party': ['math', 'workshop'], 'mirror-maze': ['science', 'field-notebook'], 'treasure-steps': ['geography', 'passport'], 'secret-rule': ['logic', 'puzzle-box-hub'],
     'addition-level-2': ['math', 'workshop'], 'subtraction-level-2': ['math', 'workshop'], 'money-match-level-2': ['life-skills', 'town'], 'pattern-detective-level-2': ['logic', 'puzzle-box-hub'],
-    'pack-the-school-bag': ['life-skills', 'town'], 'cross-the-road': ['life-skills', 'town'], 'float-or-sink': ['science', 'field-notebook'], 'food-chains': ['science', 'field-notebook'] };
+    'pack-the-school-bag': ['life-skills', 'town'], 'cross-the-road': ['life-skills', 'town'], 'float-or-sink': ['science', 'field-notebook'], 'food-chains': ['science', 'field-notebook'], 'share-it-out': ['math', 'workshop'], 'times-table-parade': ['math', 'workshop'] };
   for (const [id, [folder, world]] of Object.entries(homes)) {
     const entry = gameRegistry.find((g) => g.gameId === id), path = `/games/${folder}/${id}`;
     assert.equal(entry?.route, path); assert.equal(entry.status, 'available'); assert.equal(entry.bonus, true);

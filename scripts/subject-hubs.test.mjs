@@ -7,7 +7,7 @@ const registry = read('lib/games/registry.ts');
 const slugs = (subject) => [...registry.matchAll(new RegExp(`subjectId: '${subject}'.*?gameId: '([^']+)'.*?status: 'available'`, 'g'))].map((match) => match[1]);
 
 test('every Maths, Science, Geography, Logic and Life Skills game has its own place in its hub scene', () => {
-  for (const [subject, file, count] of [['science', 'nature-camp', 8], ['geography', 'world-map-hub', 6], ['logic', 'puzzle-box-hub', 8], ['mathematics', 'workshop', 9], ['life-skills', 'town', 8]]) {
+  for (const [subject, file, count] of [['science', 'nature-camp', 8], ['geography', 'world-map-hub', 6], ['logic', 'puzzle-box-hub', 8], ['mathematics', 'workshop', 11], ['life-skills', 'town', 8]]) {
     const games = slugs(subject); const source = read(`components/games/${file}.tsx`);
     assert.equal(games.length, count, subject);
     for (const slug of games) assert.ok(source.includes(`'${slug}'`), `${subject}: ${slug}`);

@@ -1,4 +1,4 @@
-/* Pack the School Bag, Cross the Road, Float or Sink and Food Chains. Classes are prefixed wg-. Colours are fixed
+/* Pack the School Bag, Cross the Road, Float or Sink, Food Chains, Share It Out and Times Table Parade. Classes are prefixed wg-. Colours are fixed
    or come from the game's world, so they hold in every site theme: ink #1b2a3a on white, cream or pale blue is
    10:1+, white on the bag blue #1f5fae 6:1, ink on crate brown 7:1, ink on the water #9bd3ee 9:1. */
 .wg-thing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 3px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--gk-soft-edge),inset 0 0 0 2px var(--gk-line);color:#1b2a3a;font:700 14px/1.15 var(--z-font-body),system-ui,sans-serif;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -111,7 +111,54 @@
 .wg-alive li:nth-child(3) .wg-arrow{animation-delay:.25s}.wg-alive li:nth-child(4) .wg-arrow{animation-delay:.5s}
 @keyframes wg-pass{50%{color:#a84300;transform:scale(1.6)}}
 
+/* Share It Out */
+.wg-sum{font-size:30px}
+.wg-friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.wg-friend{display:flex;flex-direction:column;gap:6px;padding:8px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--gk-line);color:#1a1a1a;font:700 16px var(--z-font-body),system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wg-friend[aria-disabled=true]{cursor:default}
+.wg-friend.lg-over{background:#ffe9a8;box-shadow:inset 0 0 0 4px #1a1a1a}
+.wg-friend:focus-visible,.wg-treat:focus-visible,.wg-garage-row:focus-visible,.wg-line:focus-visible,.wg-rope:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px}
+.wg-friend-top{display:flex;align-items:center;justify-content:center;gap:6px}.wg-friend-top svg{width:38px;height:38px}
+.wg-plate{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;min-height:76px;padding:8px;border-radius:50%/46%;background:#eaf2f8;box-shadow:inset 0 0 0 3px #8aa0b0}
+.wg-plate svg{width:28px;height:28px}
+.wg-pile{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:8px;border:5px solid #7d531c;border-radius:16px;background:#f3dcb4;color:#1a1a1a}
+.wg-pile em{font-style:normal;font-weight:700}
+.wg-treat{width:42px;height:42px;padding:4px;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.wg-treat svg{display:block;width:100%;height:100%;pointer-events:none}
+.wg-treat-ghost{width:54px}
+.wg-over-left{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-weight:700;font-size:17px}.wg-over-left span{display:flex;gap:3px}.wg-over-left svg{width:30px;height:30px}
+
+/* Times Table Parade. --wg-of is how many robots stand in a row */
+.wg-ground{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border-radius:18px;background:#dfe9d2;box-shadow:inset 0 0 0 2px #9fb585;color:#1a1a1a}
+.wg-ground.lg-over{background:#ffe9a8}
+.wg-line{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:480px;min-height:36px;padding:2px 52px;border:0;border-radius:10px;background:none;color:#1a1a1a}
+.wg-line b{position:absolute;right:4px;top:50%;translate:0 -50%;min-width:40px;border-radius:99px;background:#1a1a1a;color:#ffce00;font:700 18px/1.5 var(--z-font-display),sans-serif;text-align:center}
+.wg-robots{display:grid;grid-template-columns:repeat(var(--wg-of),minmax(0,1fr));gap:3px;width:min(100%,calc(var(--wg-of)*32px));min-height:32px;pointer-events:none}
+.wg-robots svg{display:block;width:100%;height:auto;max-height:34px}
+.wg-empty .wg-robots{border:2px dashed #7d9179;border-radius:9px}
+.wg-new-row .wg-robots{animation:wg-march .5s ease-out}
+.wg-marching .wg-robots svg{animation:wg-bob .6s ease-in-out 5}
+@keyframes wg-march{from{translate:-70px 0;opacity:.3}}
+.wg-hard-row{display:contents}
+.wg-hard-row .wg-line{min-height:32px;padding-inline:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wg-hard-row .wg-line[aria-disabled=true]{cursor:default}
+.wg-hard-row .wg-line:hover:not([aria-disabled=true]){background:#eef5e4}
+.wg-second{background:#dcebfb}
+.wg-cut-here{box-shadow:0 5px 0 #a84300}
+.wg-rope{display:grid;place-items:center;width:100%;max-width:480px;height:36px;padding:0;border:0;background:linear-gradient(transparent 14px,#a84300 14px 22px,transparent 22px);color:#fff;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.wg-rope svg{width:58px;height:30px;padding:3px;border-radius:99px;background:#a84300;pointer-events:none}
+.wg-rope-ghost{width:220px}
+.wg-parts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0;font-weight:700}.wg-parts b{padding:4px 14px;border-radius:99px;background:#fdeae5;box-shadow:inset 0 0 0 2px #e8503a;color:#1a1a1a;font:700 19px var(--z-font-display),sans-serif}.wg-parts b:last-child{background:#dcebfb;box-shadow:inset 0 0 0 2px #2f80ed}
+.wg-garage{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px;border-radius:16px;background:#55606b}
+.wg-garage-row{display:grid;place-items:center;width:100%;max-width:400px;min-height:54px;padding:6px 10px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 0 #2c343b;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.wg-row-ghost{width:min(80vw,calc(var(--wg-of)*32px))}
+
 @media (max-width:560px){
+  .wg-friends{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wg-friends[data-friends="2"],.wg-friends[data-friends="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-friend{padding:6px 4px;font-size:14px;gap:4px}.wg-friend-top svg{width:28px;height:28px}.wg-plate{min-height:64px;padding:6px 4px;gap:2px}.wg-plate svg{width:22px;height:22px}
+  .wg-treat{width:36px;height:36px;padding:3px}.wg-pile{gap:2px;padding:6px;min-height:84px}
+  .wg-three:has(:nth-child(3)) .gk-btn{flex:1 1 88px;padding-inline:6px;font-size:15px}.wg-three:has(:nth-child(3)) .gk-btn svg{display:none}
+  .wg-ground{padding:7px 5px;gap:2px}.wg-line{min-height:32px;padding-inline:4px 46px}.wg-robots{min-height:28px}.wg-robots svg{max-height:29px}.wg-hard-row .wg-line{padding-inline:4px}.wg-rope{height:32px;background:linear-gradient(transparent 12px,#a84300 12px 20px,transparent 20px)}
   .wg-thing{font-size:13px;border-radius:12px;gap:1px;padding:5px 2px}.wg-thing svg{width:42px;height:42px}
   .wg-packing{gap:9px}.wg-packing .wg-thing svg{width:36px;height:36px}
   .wg-shelf{gap:7px;padding:7px}.wg-shelf .wg-thing{width:78px}
@@ -125,4 +172,4 @@
   .wg-land{padding:54px 7px 12px}.wg-chain{gap:17px}.wg-arrow{left:-18px;width:18px;height:18px;margin-top:-9px}
   .wg-place-in{min-height:92px;border-radius:12px;font-size:15px}.wg-crate{width:54px;height:54px}
 }
-@media (prefers-reduced-motion:reduce){.wg-floats,.wg-sinks,.wg-alive .wg-arrow{animation:none}.wg-boat,.wg-walkers,.wg-zip i{transition:none}.wg-sail{left:50%}}
+@media (prefers-reduced-motion:reduce){.wg-floats,.wg-sinks,.wg-alive .wg-arrow,.wg-new-row .wg-robots,.wg-marching .wg-robots svg{animation:none}.wg-boat,.wg-walkers,.wg-zip i{transition:none}.wg-sail{left:50%}}
